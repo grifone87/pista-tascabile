@@ -1,5 +1,5 @@
 // Simulazione condivisa (gioco e test): pista, urti con le barriere, giri, pilota automatico.
-import { carStep } from './physics.js?v=5';
+import { carStep } from './physics.js?v=6';
 
 export const DS = 0.01;      // passo dei campioni della linea centrale (m)
 export const W = 0.15;       // larghezza carreggiata (m)

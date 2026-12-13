@@ -5,9 +5,9 @@ import { XRControllerModelFactory } from 'three/addons/webxr/XRControllerModelFa
 import { XRHandModelFactory } from 'three/addons/webxr/XRHandModelFactory.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { CARS } from './physics.js?v=5';
-import { stepRacer, autopilot, collideCars, assists, lateral } from './sim.js?v=5';
-import { T, START, analyze, canAdd, autoClose, sampleTrack, PRESETS } from './track.js?v=5';
+import { CARS } from './physics.js?v=6';
+import { stepRacer, autopilot, collideCars, assists, lateral } from './sim.js?v=6';
+import { T, START, analyze, canAdd, autoClose, sampleTrack, PRESETS } from './track.js?v=6';
 
 // ---------- costanti di gioco ----------
 const W = 0.15, DS = 0.01;
@@ -123,6 +123,9 @@ const M = {
   cone: new THREE.MeshStandardMaterial({ color: '#ff7a1a', roughness: 0.5 }),
   leaf: new THREE.MeshStandardMaterial({ color: '#2f8f3a', roughness: 0.8, flatShading: true }),
   leaf2: new THREE.MeshStandardMaterial({ color: '#57b346', roughness: 0.8, flatShading: true }),
+  leafY: new THREE.MeshStandardMaterial({ color: '#e8c23a', roughness: 0.8, flatShading: true }),
+  glove: new THREE.MeshPhysicalMaterial({ color: '#f4f5f7', roughness: 0.45, clearcoat: 0.6 }),
+  cuff: new THREE.MeshStandardMaterial({ color: '#e23b3b', roughness: 0.5 }),
   trunk: new THREE.MeshStandardMaterial({ color: '#7b4a2a', roughness: 0.9 }),
   stand: new THREE.MeshStandardMaterial({ color: '#9aa7b8', roughness: 0.6, metalness: 0.2 }),
   roofS: new THREE.MeshStandardMaterial({ color: '#1f6feb', roughness: 0.4 }),
@@ -171,13 +174,23 @@ const grassGeo = new RoundedBoxGeometry(T * 0.985, 0.01, T * 0.985, 3, 0.004);
 // numeri pseudo-casuali ripetibili: stessa pista = stesse decorazioni per tutti
 function rng(seed) { let s = 0; for (const ch of seed) s = (s * 31 + ch.charCodeAt(0)) >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
 function tree(r) {
-  const g = new THREE.Group(), h = 0.05 + r() * 0.04;
-  const t = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.006, h * 0.5, 6), M.trunk); t.position.y = h * 0.25; g.add(t);
-  for (let i = 0; i < 2; i++) {
-    const c = new THREE.Mesh(new THREE.ConeGeometry(0.03 - i * 0.008, h * 0.6, 7), i ? M.leaf2 : M.leaf);
-    c.position.y = h * (0.5 + i * 0.3); g.add(c);
+  const g = new THREE.Group(), h = 0.045 + r() * 0.04;
+  const t = new THREE.Mesh(new THREE.CylinderGeometry(0.0028, 0.0055, h * 0.75, 7), M.trunk); t.position.y = h * 0.37; t.rotation.z = (r() - 0.5) * 0.2; g.add(t);
+  // ramo laterale
+  const b = new THREE.Mesh(new THREE.CylinderGeometry(0.0014, 0.0024, h * 0.35, 5), M.trunk); b.position.set(0.006, h * 0.6, 0); b.rotation.z = -0.8; g.add(b);
+  // chioma a nuvola: tre-cinque sfere sfaccettate, ogni tanto una gialla
+  const n = 3 + Math.floor(r() * 3);
+  for (let i = 0; i < n; i++) {
+    const rad = 0.012 + r() * 0.01, a = r() * 6.28, d = i ? 0.008 + r() * 0.01 : 0;
+    const c = new THREE.Mesh(new THREE.IcosahedronGeometry(rad, 1), r() < 0.12 ? M.leafY : (r() < 0.5 ? M.leaf : M.leaf2));
+    c.position.set(Math.cos(a) * d, h * 0.82 + r() * 0.012, Math.sin(a) * d); g.add(c);
   }
   g.traverse(o => { o.castShadow = true; }); return g;
+}
+function tuft(r) {
+  const g = new THREE.Group();
+  for (let i = 0; i < 4; i++) { const c = new THREE.Mesh(new THREE.ConeGeometry(0.0012, 0.008 + r() * 0.006, 4), M.leaf2); c.position.set((r() - .5) * 0.006, 0.005, (r() - .5) * 0.006); c.rotation.set((r() - .5) * 0.6, 0, (r() - .5) * 0.6); g.add(c); }
+  return g;
 }
 function tyreStack(n) {
   const g = new THREE.Group();
@@ -210,6 +223,7 @@ function decorate(a) {
     const g = new THREE.Mesh(grassGeo, M.grass); g.position.set(x * T, 0.005, z * T); g.receiveShadow = true; trackMesh.add(g);
     const n = 2 + Math.floor(r() * 3);
     for (let i = 0; i < n; i++) { const t = tree(r); t.position.set(x * T + (r() - 0.5) * T * 0.7, 0.01, z * T + (r() - 0.5) * T * 0.7); t.rotation.y = r() * 6; trackMesh.add(t); }
+    for (let i = 0; i < 6; i++) { const t = tuft(r); t.position.set(x * T + (r() - 0.5) * T * 0.85, 0.01, z * T + (r() - 0.5) * T * 0.85); trackMesh.add(t); }
   }
   if (!S.closed) return;
   // gomme all'esterno delle curve, coni a inizio curva
@@ -782,7 +796,7 @@ for (let i = 0; i < 2; i++) {
   c.addEventListener('squeezeend', () => { info.squeeze = false; endDrag(info); });
   scene.add(c);
   grip.add(cmf.createControllerModel(grip)); scene.add(grip);
-  const hand = renderer.xr.getHand(i); hand.add(hmf.createHandModel(hand, 'mesh')); scene.add(hand);
+  const hand = renderer.xr.getHand(i); info.hm = hmf.createHandModel(hand, 'mesh'); hand.add(info.hm); scene.add(hand);
   ctrls.push(info);
 }
 const ray = new THREE.Raycaster(), tmpM = new THREE.Matrix4();
@@ -978,18 +992,55 @@ function updatePedals(inp) {
 }
 const hubCanvas = document.createElement('canvas'); hubCanvas.width = hubCanvas.height = 256;
 const hubTex = new THREE.CanvasTexture(hubCanvas); hubTex.colorSpace = THREE.SRGBColorSpace;
-const hub = new THREE.Mesh(new THREE.CircleGeometry(0.05, 40), new THREE.MeshBasicMaterial({ map: hubTex, toneMapped: false }));
+const hub = new THREE.Mesh(new THREE.CircleGeometry(0.058, 48), new THREE.MeshBasicMaterial({ map: hubTex, toneMapped: false }));
 hub.position.z = 0.012; wheelRig.add(hub); // il contachilometri resta dritto
 const W_ = { angle: 0, hands: 0 };
 let hubT = 0;
 function drawHub() {
-  const g = hubCanvas.getContext('2d');
-  g.fillStyle = '#0b1220'; g.beginPath(); g.arc(128, 128, 126, 0, 7); g.fill();
-  const rpm = me.rpm || 0; g.strokeStyle = rpm > 0.9 ? '#ef4444' : '#22d3ee'; g.lineWidth = 14; g.beginPath(); g.arc(128, 128, 108, Math.PI * 0.75, Math.PI * (0.75 + 1.5 * rpm)); g.stroke();
-  g.fillStyle = '#fff'; g.font = 'bold 76px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.fillText(String(Math.round(Math.abs(me.v) * 43 * 3.6)), 128, 120); // velocità in scala 1:43
-  g.font = '600 26px system-ui,sans-serif'; g.fillStyle = '#9fb3c8'; g.fillText('km/h · ' + (me.vx < -0.02 ? 'R' : (me.gear || 1)) + 'ª', 128, 180);
+  const g = hubCanvas.getContext('2d'), C = 128, A0 = Math.PI * 0.75, SPAN = Math.PI * 1.5, MAX = 180;
+  g.clearRect(0, 0, 256, 256);
+  g.fillStyle = '#f3f1ea'; g.beginPath(); g.arc(C, C, 124, 0, 7); g.fill();
+  g.strokeStyle = '#9aa1ab'; g.lineWidth = 6; g.stroke();
+  // zona rossa e tacche
+  g.strokeStyle = '#e23b3b'; g.lineWidth = 8; g.beginPath(); g.arc(C, C, 104, A0 + SPAN * 0.83, A0 + SPAN); g.stroke();
+  g.fillStyle = '#1b1f27'; g.strokeStyle = '#1b1f27'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = 'bold 22px system-ui,sans-serif';
+  for (let v = 0; v <= MAX; v += 10) {
+    const a = A0 + SPAN * v / MAX, big = v % 30 === 0, r1 = big ? 90 : 97;
+    g.lineWidth = big ? 4 : 2; g.beginPath(); g.moveTo(C + Math.cos(a) * r1, C + Math.sin(a) * r1); g.lineTo(C + Math.cos(a) * 108, C + Math.sin(a) * 108); g.stroke();
+    if (big) g.fillText(String(v), C + Math.cos(a) * 72, C + Math.sin(a) * 72);
+  }
+  const kmh = Math.abs(me.v) * 43 * 3.6, a = A0 + SPAN * Math.min(1, kmh / MAX);
+  g.font = '600 18px system-ui,sans-serif'; g.fillStyle = '#6b7280'; g.fillText('km/h', C, C + 36);
+  g.font = 'bold 26px system-ui,sans-serif'; g.fillStyle = '#1b1f27'; g.fillText((me.vx < -0.02 ? 'R' : String(me.gear || 1)), C, C + 66);
+  // lancetta
+  g.strokeStyle = '#e23b3b'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(C - Math.cos(a) * 14, C - Math.sin(a) * 14); g.lineTo(C + Math.cos(a) * 98, C + Math.sin(a) * 98); g.stroke();
+  g.fillStyle = '#1b1f27'; g.beginPath(); g.arc(C, C, 12, 0, 7); g.fill();
   hubTex.needsUpdate = true;
+}
+// guanti: quando impugni il volante il controller sparisce e compare una mano guantata sul bordo
+function makeGlove(right) {
+  const g = new THREE.Group();
+  const palm = new THREE.Mesh(new RoundedBoxGeometry(0.07, 0.05, 0.026, 3, 0.011), M.glove); palm.position.set(0, -0.006, 0.03); g.add(palm);
+  for (let i = 0; i < 4; i++) {
+    const f = new THREE.Mesh(new THREE.TorusGeometry(0.02, 0.0085, 8, 16, Math.PI * 1.45), M.glove);
+    f.rotation.set(0, Math.PI / 2, Math.PI * 0.62); f.position.set(-0.024 + i * 0.016, 0, 0); f.scale.setScalar(1 - Math.abs(i - 1.5) * 0.06); g.add(f);
+  }
+  const th = new THREE.Mesh(new THREE.CapsuleGeometry(0.008, 0.026, 4, 8), M.glove); th.position.set(right ? -0.04 : 0.04, 0.012, 0.022); th.rotation.z = right ? 1.1 : -1.1; g.add(th);
+  const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.028, 0.03, 16), M.cuff); cuff.position.set(0, -0.045, 0.045); cuff.rotation.x = 0.4; g.add(cuff);
+  g.visible = false; wheelSpin.add(g); return g;
+}
+const gloves = { left: makeGlove(false), right: makeGlove(true) };
+function updateGloves() {
+  for (const side of ['left', 'right']) gloves[side].visible = false;
+  for (const info of ctrls) {
+    const side = info.src?.handedness, gl = gloves[side]; if (!gl) continue;
+    const held = !!info.hold && wheelSpin.visible && wheelRig.visible;
+    if (info.g.children[0]) info.g.children[0].visible = !held;
+    if (info.hm) info.hm.visible = !held;
+    if (!held) continue;
+    const phi = info.hold.a0 - info.hold.w0;
+    gl.position.set(Math.cos(phi) * WR, Math.sin(phi) * WR, 0); gl.rotation.set(0, 0, phi - Math.PI / 2); gl.visible = true;
+  }
 }
 function placeWheel() {
   if (!inXR()) { wheelRig.visible = false; return; }
@@ -1335,6 +1386,7 @@ renderer.setAnimationLoop((t, frame) => {
   const inp = readInput(dt);
   updateDrag(dt);
   if (wheelRig.visible) updatePedals(inp);
+  if (inXR()) updateGloves();
   if (S.mode === 'check' && S.check) { runCheck(inp); if (Math.floor(tn * 10) !== S.ckT) { S.ckT = Math.floor(tn * 10); drawPanel(); } }
   if (S.mode === 'count') {
     const left = 3 - (tn - S.countT), n = Math.ceil(left);
