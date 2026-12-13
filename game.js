@@ -5,12 +5,14 @@ import { XRControllerModelFactory } from 'three/addons/webxr/XRControllerModelFa
 import { XRHandModelFactory } from 'three/addons/webxr/XRHandModelFactory.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { CARS, tuned } from './physics.js?v=9';
-import { DS, W, LANE, WS, CAR_LEN, prepTrack, laneZones, newRacer, placeOnGrid, slotStep, autopilot, bumpOn } from './sim.js?v=9';
-import { START, analyze, canAdd, autoClose, sampleTrack, PRESETS, PIECE_NAMES } from './track.js?v=9';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { CARS, MAGNETS, tuned } from './physics.js?v=10';
+import { DS, W, LANE, WS, CAR_LEN, prepTrack, laneZones, newRacer, placeOnGrid, slotStep, autopilot, bumpOn, putBack } from './sim.js?v=10';
+import { dress, makeMaterials, spriteMaterial, boxUV } from './decor.js?v=10';
+import { START, analyze, canAdd, autoClose, sampleTrack, PRESETS, PIECE_NAMES } from './track.js?v=10';
 
 // ---------- versione (si alza a ogni pubblicazione, si vede in alto nel gioco) ----------
-const VERSION = 9;
+const VERSION = 10;
 
 // ---------- costanti di gioco ----------
 let LAPS = 6;
@@ -29,7 +31,7 @@ const S = {
   mode: 'build',          // build | check | count | race | done
   placing: false,         // in MR: scegli dove appoggiare la pista
   placed: false, onReal: false, surfY: TABLE_H,
-  presetI: 0, botI: 1, color: '', timeTrial: false, saved: [], speedLvl: 10, brakeLvl: 10, aid: true, occl: false, menu: '', trackName: '', checked: false, check: null,
+  presetI: 0, botI: 1, color: '', timeTrial: false, saved: [], speedLvl: 10, brakeLvl: 10, magnet: 1, handPut: false, aid: true, occl: false, menu: '', trackName: '', checked: false, check: null,
   countT: 0, raceT0: 0, fps: 0, rate: 0, rates: [],
   name: 'Pilota', solo: true, msg: '',
 };
@@ -158,7 +160,7 @@ const M = {
   chrome: new THREE.MeshStandardMaterial({ color: '#ffffff', metalness: 1, roughness: 0.12 }),
   plateA: new THREE.MeshStandardMaterial({ color: '#e8edf2', roughness: 0.45 }),
   plateB: new THREE.MeshStandardMaterial({ color: '#d7e0e8', roughness: 0.45 }),
-  road: new THREE.MeshStandardMaterial({ map: loadTex('track.jpg'), normalMap: loadTex('track_n.jpg', 0, false), normalScale: new THREE.Vector2(0.35, 0.35), roughness: 0.78, side: THREE.DoubleSide }),
+  road: new THREE.MeshStandardMaterial({ map: loadTex('track_a.jpg'), normalMap: loadTex('track_n.jpg', 0, false), normalScale: new THREE.Vector2(0.6, 0.6), roughnessMap: loadTex('track_rm.jpg', 0, false), metalnessMap: loadTex('track_rm.jpg', 0, false), roughness: 1, metalness: 1, side: THREE.DoubleSide }),
   curb: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, side: THREE.DoubleSide }),
   rail: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.35, side: THREE.DoubleSide }),
   checker: new THREE.MeshStandardMaterial({ map: checkerTex, roughness: 0.6 }),
@@ -171,17 +173,17 @@ const M = {
 };
 
 // ---------- costruzione della mesh del circuito ----------
-function ribbon(pts, closed, offA, offB, yA, yB, colorFn, vertical) {
+function ribbon(pts, closed, offA, offB, yA, yB, colorFn, vertical, vTile = 0.15, d0 = 0) {
   // striscia tra due offset laterali (o verticale tra due altezze)
   const n = pts.length, cnt = closed ? n + 1 : n;
   const pos = [], uv = [], col = [], idx = [];
-  let dist = 0;
+  let dist = d0;
   for (let i = 0; i < cnt; i++) {
     const p = pts[i % n];
     if (i > 0) { const q = pts[(i - 1) % n]; dist += Math.hypot(p.x - q.x, p.z - q.z); }
     const rx = -Math.sin(p.a), rz = Math.cos(p.a);
     pos.push(p.x + rx * offA, yA, p.z + rz * offA, p.x + rx * offB, yB, p.z + rz * offB);
-    uv.push(0, dist / 0.15, 1, dist / 0.15);
+    uv.push(0, dist / vTile, 1, dist / vTile);
     if (colorFn) { const c = colorFn(i % n, dist); col.push(c.r, c.g, c.b, c.r, c.g, c.b); }
     if (i < cnt - 1) { const a = i * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
   }
@@ -260,9 +262,9 @@ Object.assign(M, {
   braid: new THREE.MeshStandardMaterial({ color: '#c9ccd1', metalness: 1, roughness: 0.32, side: THREE.DoubleSide }),
   skirt: new THREE.MeshStandardMaterial({ color: '#1d1f23', roughness: 0.8, side: THREE.DoubleSide }),
   joint: new THREE.MeshStandardMaterial({ color: '#15171a', roughness: 0.9 }),
-  tableTop: new THREE.MeshStandardMaterial({ map: loadTex('osb.jpg'), roughness: 0.8 }),
-  tableLeg: new THREE.MeshStandardMaterial({ color: '#6b4a2e', roughness: 0.7 }),
-  sponda: new THREE.MeshStandardMaterial({ color: '#f2f2ef', roughness: 0.55 }),
+  tableTop: new THREE.MeshStandardMaterial({ map: loadTex('ground.jpg'), normalMap: loadTex('ground_n.jpg', 0, false), color: '#c9bda4', roughness: 0.95 }),
+  tableLeg: new THREE.MeshStandardMaterial({ map: loadTex('wood.jpg'), normalMap: loadTex('wood_n.jpg', 0, false), roughness: 0.8 }),
+  sponda: new THREE.MeshStandardMaterial({ map: loadTex('wood.jpg'), normalMap: loadTex('wood_n.jpg', 0, false), color: '#d9c7ad', roughness: 0.75 }),
   lcMark: new THREE.MeshStandardMaterial({ color: '#facc15', roughness: 0.5 }),
 });
 const TY = 0.009;                 // spessore dei pezzi di pista (9 mm)
@@ -293,24 +295,83 @@ function decorate() {
     return;
   }
 }
+const TILE = 0.1725;               // la texture della pista si ripete ogni mezzo rettilineo (345 mm / 2)
+const DM = makeMaterials(loadTex);
+const spriteTex = loadTex('sprites.png'); spriteTex.wrapS = spriteTex.wrapT = THREE.ClampToEdgeWrapping; spriteTex.anisotropy = 4;
+const sprMat = spriteMaterial(spriteTex);
+let ATLAS = [];
+fetch('./assets/sprites.json?v=' + VERSION).then(r => r.json()).then(j => { ATLAS = j; if (S.samples.length) buildTrackMesh(); }).catch(() => { });
+let dressInfo = null;
+// ---------- modelli 3D di Matteo (GLB) ----------
+// assets/modelli/elenco.json dice quali file usare per ogni tipo, es. { "house": ["casa_1.glb"], "church": ["chiesa.glb"] }.
+// Ogni modello viene portato alla misura giusta in scala 1:32 (altezza qui sotto), appoggiato a terra e unito per materiale.
+const MODEL_H = { house: 0.11, church: 0.24, marshal: 0.056, people: 0.056, bale: 0.012, tyres: 0.03, bush: 0.035, rock: 0.025, tree: 0.14 };
+const MODELS = {};
+function shrinkTex(t) {
+  const im = t?.image; if (!im || !(im.width > 1024 || im.height > 1024)) return t;
+  const k = 1024 / Math.max(im.width, im.height), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+  c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); t.image = c; t.needsUpdate = true; return t;
+}
+function prepModel(scene, type, extraScale = 1) {
+  scene.updateMatrixWorld(true);
+  const by = new Map(), box = new THREE.Box3();
+  scene.traverse(o => {
+    if (!o.isMesh) return;
+    const mats = Array.isArray(o.material) ? o.material : [o.material];
+    let g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
+    for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(k)) g.deleteAttribute(k);
+    if (!g.attributes.normal) g.computeVertexNormals();
+    if (!g.attributes.uv) g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(g.attributes.position.count * 2), 2));
+    g.applyMatrix4(o.matrixWorld);
+    const groups = g.groups.length && mats.length > 1 ? g.groups : [{ start: 0, count: g.attributes.position.count, materialIndex: 0 }];
+    for (const gr of groups) {
+      const m = mats[gr.materialIndex] || mats[0];
+      for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'aoMap']) if (m[k]) shrinkTex(m[k]);
+      const sub = groups.length > 1 ? new THREE.BufferGeometry() : g;
+      if (groups.length > 1) for (const k of Object.keys(g.attributes)) { const a = g.attributes[k]; sub.setAttribute(k, new THREE.BufferAttribute(a.array.slice(gr.start * a.itemSize, (gr.start + gr.count) * a.itemSize), a.itemSize)); }
+      if (!by.has(m)) by.set(m, []); by.get(m).push(sub);
+    }
+  });
+  const pieces = [];
+  for (const [mat, list] of by) { const geo = mergeGeometries(list); if (geo) { geo.computeBoundingBox(); box.union(geo.boundingBox); pieces.push({ geo, mat }); } }
+  if (!pieces.length) return null;
+  const size = box.getSize(new THREE.Vector3()), k = (MODEL_H[type] || 0.05) * extraScale / Math.max(1e-6, size.y);
+  const c = box.getCenter(new THREE.Vector3()), m = new THREE.Matrix4().makeScale(k, k, k).multiply(new THREE.Matrix4().makeTranslation(-c.x, -box.min.y, -c.z));
+  let tris = 0;
+  for (const p of pieces) { p.geo.applyMatrix4(m); p.geo.computeBoundingSphere(); tris += p.geo.attributes.position.count / 3; }
+  return { pieces, tris: Math.round(tris), type };
+}
+let modelRebuild = 0;
+fetch('./assets/modelli/elenco.json?v=' + VERSION).then(r => r.ok ? r.json() : {}).then(list => {
+  const gl = new GLTFLoader();
+  for (const [type, files] of Object.entries(list)) {
+    if (!MODEL_H[type] || !Array.isArray(files)) continue;
+    for (const f of files) {
+      const name = typeof f === 'string' ? f : f.file, sc = (typeof f === 'object' && f.scale) || 1;
+      gl.load('./assets/modelli/' + name + '?v=' + VERSION, g => {
+        const mod = prepModel(g.scene, type, sc); if (!mod) return;
+        (MODELS[type] ||= []).push(mod);
+        clearTimeout(modelRebuild); modelRebuild = setTimeout(() => { if (S.samples.length) buildTrackMesh(); }, 300);
+      }, undefined, () => console.warn('modello non caricato', name));
+    }
+  }
+}).catch(() => { });
 function buildTrackMesh() {
   trackMesh.clear();
   const a = analyze(S.seq), pts = S.samples, closed = S.closed, N = pts.length;
+  // area del tavolo: serve prima, per sapere dove mettere il paese
+  const b = a.box, cx = (b.x0 + b.x1) / 2, cz = (b.z0 + b.z1) / 2;
+  const tw = Math.max(1.0, b.x1 - b.x0 + MARGIN * 2), td = Math.max(0.8, b.z1 - b.z0 + MARGIN * 2);
+  S.bounds = { x0: cx - tw / 2 + 0.015, x1: cx + tw / 2 - 0.015, z0: cz - td / 2 + 0.015, z1: cz + td / 2 - 0.015, obs: [] };
   if (N > 1) {
-    const road = new THREE.Mesh(ribbon(pts, closed, -W / 2, W / 2, TY, TY), M.road); road.receiveShadow = true; trackMesh.add(road);
+    const road = new THREE.Mesh(ribbon(pts, closed, -W / 2, W / 2, TY, TY, null, false, TILE), M.road); road.receiveShadow = true; trackMesh.add(road);
     // fianchi dei pezzi
     for (const s of [-1, 1]) { const sk = new THREE.Mesh(ribbon(pts, closed, s * W / 2, s * W / 2, 0, TY, null, true), M.skirt); sk.castShadow = true; trackMesh.add(sk); }
-    // linee bianche ai bordi e tratteggio in mezzo, come sulle piste vere
-    const asph = new THREE.Color('#3b3e44');
-    for (const s of [-1, 1]) trackMesh.add(new THREE.Mesh(ribbon(pts, closed, s * (W / 2 - 0.013), s * (W / 2 - 0.009), TY + 0.0002, TY + 0.0002, () => cWhite), M.line));
-    trackMesh.add(new THREE.Mesh(ribbon(pts, closed, -0.003, 0.003, TY + 0.0002, TY + 0.0002, (i, d) => (Math.floor(d / 0.05) % 2 ? asph : cWhite)), M.line));
-    // scanalatura e trecce di rame/acciaio per ogni corsia
+    // scanalature diagonali e trecce dei cambi corsia (quelle diritte sono già nella texture)
     const laneStrips = (P, cl, d0, d1) => {
       trackMesh.add(new THREE.Mesh(ribbonOff(P, cl, d0, d1, -0.0025, 0.0025, TY + 0.0003), M.groove));
       for (const s of [-1, 1]) trackMesh.add(new THREE.Mesh(ribbonOff(P, cl, d0, d1, s * 0.0045, s * 0.0085, TY + 0.0004), M.braid));
     };
-    for (const d of [-LANE, LANE]) laneStrips(pts, closed, () => d);
-    // cambi corsia: scanalature diagonali che collegano le due corsie
     for (const z of S.zones) {
       const seg = []; for (let u = z.u0; u <= z.u1; u++) seg.push(pts[u % N]);
       const n = seg.length - 1;
@@ -332,8 +393,16 @@ function buildTrackMesh() {
       j.position.set(p.x, TY + 0.0001, p.z); j.rotation.y = -p.a; trackMesh.add(j);
     }
   }
-  decorate();
+  // il paese intorno alla pista (solo a circuito chiuso)
+  dressInfo = null;
+  if (closed && N > 40 && ATLAS.length) {
+    const t0 = performance.now();
+    const d = dress({ P: pts, W, box: { x0: S.bounds.x0 + 0.01, x1: S.bounds.x1 - 0.01, z0: S.bounds.z0 + 0.01, z1: S.bounds.z1 - 0.01 }, seed: S.seq, M: DM, atlas: ATLAS, sprMat, shadowMat: blobMat, models: MODELS });
+    trackMesh.add(d.group); S.bounds.obs = d.obstacles;
+    dressInfo = { ...d.counts, ms: Math.round(performance.now() - t0), d };
+  }
   batchStatic();
+  if (dressInfo) { if (dressInfo.d.sprites) trackMesh.add(dressInfo.d.sprites); if (dressInfo.d.shadows) trackMesh.add(dressInfo.d.shadows); }
   // linea del traguardo e portale contagiri
   if (N) {
     const p0 = pts[0];
@@ -349,11 +418,8 @@ function buildTrackMesh() {
     trackMesh.add(arrow);
   }
   // centra la pista sul tavolo e costruisci il tavolo delle misure giuste
-  const b = a.box, cx = (b.x0 + b.x1) / 2, cz = (b.z0 + b.z1) / 2;
   content.position.set(-cx, 0, -cz);
-  const tw = Math.max(1.0, b.x1 - b.x0 + MARGIN * 2), td = Math.max(0.8, b.z1 - b.z0 + MARGIN * 2);
   buildTable(tw, td);
-  S.bounds = { x0: cx - tw / 2 + 0.015, x1: cx + tw / 2 - 0.015, z0: cz - td / 2 + 0.015, z1: cz + td / 2 - 0.015 };
   shadowsDirty();
 }
 // striscia a distanza variabile dalla mezzeria (per corsie e cambi corsia)
@@ -367,17 +433,17 @@ function ribbonOff(P, closed, dFn, _u, o0, o1, y) {
 function buildTable(w, d) {
   tableG.clear(); S.table = { w, d };
   const th = 0.025, H = TABLE_H;
-  M.tableTop.map.repeat.set(w / 0.9, d / 0.9);
+  M.tableTop.map.repeat.set(w / 0.35, d / 0.35); M.tableTop.normalMap.repeat.copy(M.tableTop.map.repeat);
   const top = new THREE.Mesh(new RoundedBoxGeometry(w, th, d, 2, 0.004), M.tableTop); top.position.y = -th / 2; top.receiveShadow = true; top.castShadow = true; tableG.add(top);
-  const ap = new THREE.Mesh(new THREE.BoxGeometry(w - 0.12, 0.08, d - 0.12), M.tableLeg); ap.position.y = -th - 0.04; ap.castShadow = true; tableG.add(ap);
+  const ap = new THREE.Mesh(boxUV(new THREE.BoxGeometry(w - 0.12, 0.08, d - 0.12), 0.25), M.tableLeg); ap.position.y = -th - 0.04; ap.castShadow = true; tableG.add(ap);
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
-    const l = new THREE.Mesh(new THREE.BoxGeometry(0.06, H - th, 0.06), M.tableLeg);
+    const l = new THREE.Mesh(boxUV(new THREE.BoxGeometry(0.06, H - th, 0.06), 0.25), M.tableLeg);
     l.position.set(sx * (w / 2 - 0.08), -th - (H - th) / 2, sz * (d / 2 - 0.08)); l.castShadow = true; tableG.add(l);
   }
   // sponde: tavole bianche alte 7 cm tutt'intorno
   const sh = 0.07, st = 0.015;
   for (const [sx, sz, lx, lz] of [[0, -1, w, st], [0, 1, w, st], [-1, 0, st, d], [1, 0, st, d]]) {
-    const s = new THREE.Mesh(new THREE.BoxGeometry(lx, sh, lz), M.sponda);
+    const s = new THREE.Mesh(boxUV(new THREE.BoxGeometry(lx, sh, lz), 0.25), M.sponda);
     s.position.set(sx * (w / 2 - st / 2), sh / 2, sz * (d / 2 - st / 2)); s.castShadow = true; s.receiveShadow = true; tableG.add(s);
   }
   mergeByMaterial(tableG); for (const o of tableG.children) { o.castShadow = true; o.receiveShadow = true; }
@@ -430,6 +496,9 @@ const SHAPES = {
   bisonte: { len: 0.071, wid: 0.032, hi: 0.0195, clr: 0.002, wheel: 0.006, wb: 0.021, box: 0.3, prof: [[0, .62], [.1, .66], [.2, .7], [.3, 1], [.5, 1], [.6, .66], [.85, .6], [1, .45]], cab: [.22, .58], wing: false, stripe: true },
   freccia: { len: 0.073, wid: 0.031, hi: 0.015, clr: 0.0016, wheel: 0.0055, wb: 0.022, box: 0.5, prof: [[0, .62], [.1, .58], [.3, .8], [.45, 1], [.6, .95], [.72, .5], [.88, .36], [1, .22]], cab: [.38, .7], wing: true, stripe: false },
 };
+SHAPES.grifo = { ...SHAPES.bisonte, len: 0.072, wid: 0.033, hi: 0.018, box: 0.36, cab: [.26, .6], wing: true, stripe: false };
+SHAPES.lampo = { ...SHAPES.freccia, len: 0.07, wid: 0.03, hi: 0.0135, box: 0.55, cab: [.4, .66], wing: true, stripe: true };
+SHAPES.scuola = { ...SHAPES.saetta, hi: 0.0185, box: 0.35, stripe: true };
 function profAt(pr, t) { for (let i = 1; i < pr.length; i++) if (t <= pr[i][0]) { const [t0, h0] = pr[i - 1], [t1, h1] = pr[i], k = (t - t0) / (t1 - t0), s = k * k * (3 - 2 * k); return h0 + (h1 - h0) * s; } return pr[pr.length - 1][1]; }
 function carBodyGeo(sh, paint, glass, stripe) {
   const NS = 44, NR = 28, pos = [], col = [], idx = [], L = sh.len, W2 = sh.wid / 2;
@@ -569,7 +638,7 @@ function resetGrid() {
   placeMesh(myCar, me, 0); if (bot) placeMesh(bot.mesh, bot, 0);
 }
 // ---------- fisica slot ----------
-const specOf = c => tuned(CARS[c.car], c === me ? S.speedLvl : 10, c === me ? S.brakeLvl : 10);
+const specOf = c => tuned(CARS[c.car] || CARS.saetta, c === me ? S.speedLvl : 10, c === me ? S.brakeLvl : 10, c === me ? S.magnet : 1);
 function others(c) {
   const list = [];
   if (c !== me) list.push(me);
@@ -592,7 +661,7 @@ function onDeslot(c) {
   const mine = c === me;
   sparks(c.x, c.z, 14, 1.2); thump(mine ? 0.6 : 0.3, 200);
   c.deslots = (c.deslots || 0) + 1;
-  if (mine) { fx.impact = 1; flash('Fuori pista! Troppo veloce in curva: il commissario ti rimette in corsia'); }
+  if (mine) { fx.impact = 1; flash(S.handPut ? 'Fuori pista! Prendila con la mano e rimettila in corsia' : 'Fuori pista! Troppo veloce in curva: il commissario ti rimette in corsia'); }
 }
 function onLap(c) {
   const t = now();
@@ -666,6 +735,13 @@ const ACTIONS = {
   check: () => startCheck(),
   skip: () => endCheck(true),
   occl: () => { S.occl = !S.occl; savePrefs(); flash(S.occl ? 'Occlusione attiva: mani e mobili veri coprono la pista' : 'Occlusione spenta'); },
+  car: () => {
+    if (net.peer && (net.guest || remotes.size)) { flash('In una gara online l\'auto si sceglie nella schermata iniziale'); return; }
+    const ks = Object.keys(CARS); me.car = ks[(ks.indexOf(me.car) + 1) % ks.length]; try { localStorage.setItem('pt-car', me.car); } catch (e) { }
+    recolorMe(); renderCars(); const c = CARS[me.car]; flash(`${c.name}: ${c.desc}`);
+  },
+  magnet: () => { S.magnet = (S.magnet + 1) % 3; savePrefs(); flash(['Magnete forte: più tenuta in curva, un filo più lenta', 'Magnete normale', 'Magnete tolto: si guida di traverso, come i veri esperti'][S.magnet]); },
+  hand: () => { S.handPut = !S.handPut; savePrefs(); flash(S.handPut ? 'Dopo un\'uscita prendi l\'auto (grilletto, impugnatura o pizzico vicino all\'auto) e rimettila in corsia. Se non lo fai, arriva il commissario' : 'Dopo un\'uscita il commissario rimette subito l\'auto in corsia'); },
   aid: () => { S.aid = !S.aid; savePrefs(); flash(S.aid ? 'Spia di tenuta accesa: anello verde, giallo, rosso sotto la tua auto' : 'Spia di tenuta spenta'); },
 };
 function act(id) {
@@ -698,15 +774,15 @@ function buttons() {
   if (S.mode === 'check') return [B('skip', 'Salta')];
   if (S.menu === 'tracks' && canEdit()) return [...allTracks().map((t, i) => B('t:' + i, t[0] + (t[1] === S.seq ? ' ✓' : ''), t[1] === S.seq ? 'go' : '')), B('back', 'Indietro')];
   const upd = S.newVer ? [B('update', 'Aggiorna a ' + S.newVer, 'go')] : [];
-  const set = [B('speed', 'Velocità ' + S.speedLvl), B('brake', 'Freno ' + S.brakeLvl), B('aid', 'Spia tenuta: ' + (S.aid ? 'sì' : 'no'))];
+  const set = [B('speed', 'Velocità ' + S.speedLvl), B('brake', 'Freno ' + S.brakeLvl), B('magnet', 'Magnete: ' + MAGNETS[S.magnet][0]), B('hand', 'Rimetti: ' + (S.handPut ? 'a mano' : 'da solo')), B('aid', 'Spia tenuta: ' + (S.aid ? 'sì' : 'no'))];
   if (S.mode === 'build' && canEdit()) return [
-    ...upd, B('go', 'VIA!', 'go'), B('preset', 'Tracciati: ' + (S.trackName || '–')), B('move', 'Sposta tavolo'), ...(bot ? [B('bot', 'Robo: ' + BOT_LEVELS[S.botI][0])] : []),
+    ...upd, B('go', 'VIA!', 'go'), B('car', 'Auto: ' + CARS[me.car].name), B('preset', 'Tracciati: ' + (S.trackName || '–')), B('move', 'Sposta tavolo'), ...(bot ? [B('bot', 'Robo: ' + BOT_LEVELS[S.botI][0])] : []),
     ...set, B('check', 'Prova comandi'),
     B('S', 'Rettilineo'), B('X', 'Cambio corsia'), B('L', 'Curva sx'), B('R', 'Curva dx'), B('l', 'Curva larga sx'), B('r', 'Curva larga dx'),
     B('undo', 'Annulla'), B('close', 'Chiudi da solo'), B('save', 'Salva tracciato'), B('share', 'Codice pista'),
     ...(hasDepth() ? [B('occl', 'Occlusione: ' + (S.occl ? 'sì' : 'no'))] : []),
   ];
-  if (S.mode === 'done' && canEdit()) return [...upd, B('go', 'Rivincita', 'go'), B('build', 'Cambia pista'), ...set, B('move', 'Sposta tavolo')];
+  if (S.mode === 'done' && canEdit()) return [...upd, B('go', 'Rivincita', 'go'), B('car', 'Auto: ' + CARS[me.car].name), B('build', 'Cambia pista'), ...set, B('move', 'Sposta tavolo')];
   if (S.mode === 'count' || S.mode === 'race') return [B('lane', 'Cambio corsia'), ...set, ...(!net.guest ? [B('build', 'Ferma gara')] : [])];
   return [...set, B('move', 'Sposta tavolo')];
 }
@@ -1119,11 +1195,12 @@ function checkFit() {
 const keys = {};
 addEventListener('keydown', e => { keys[e.code] = true; if (e.code === 'Space' || e.code === 'KeyC') { e.preventDefault(); kb.lane = true; } });
 addEventListener('keyup', e => { keys[e.code] = false; });
-function savePrefs() { try { localStorage.setItem('pt-prefs', JSON.stringify({ aid: S.aid, occl: S.occl, speed: S.speedLvl, brake: S.brakeLvl })); } catch (e) { } }
+function savePrefs() { try { localStorage.setItem('pt-prefs', JSON.stringify({ aid: S.aid, occl: S.occl, speed: S.speedLvl, brake: S.brakeLvl, mag: S.magnet, hand: S.handPut })); } catch (e) { } }
 const hasDepth = () => { try { return inXR() && renderer.xr.hasDepthSensing(); } catch (e) { return false; } };
 try {
   const pr = JSON.parse(localStorage.getItem('pt-prefs') || '{}');
   if (typeof pr.aid === 'boolean') S.aid = pr.aid; if (typeof pr.occl === 'boolean') S.occl = pr.occl;
+  if (pr.mag >= 0 && pr.mag <= 2) S.magnet = pr.mag; if (typeof pr.hand === 'boolean') S.handPut = pr.hand;
   if (pr.speed >= 1 && pr.speed <= 10) S.speedLvl = pr.speed; if (pr.brake >= 1 && pr.brake <= 10) S.brakeLvl = pr.brake;
 } catch (e) { }
 
@@ -1210,6 +1287,62 @@ function readInput(dt) {
     }
   }
   return inp;
+}
+// ---------- rimettere l'auto in pista con le mani ----------
+// Dopo un'uscita: avvicina la mano all'auto e chiudi (grilletto, impugnatura o pizzico), portala sulla corsia e lascia.
+// Se la lasci a meno di 6 cm da una corsia si aggancia da sola; altrimenti cade sul tavolo e puoi riprovare.
+const grab = { info: null, mouse: false };
+const gv = new THREE.Vector3(), gv2 = new THREE.Vector3();
+const canGrab = () => S.handPut && S.mode === 'race' && !!me.off;
+function grabPoint(info, out) {
+  if (isHand(info)) {
+    const j = info.hand?.joints, ti = j?.['index-finger-tip'], tt = j?.['thumb-tip'];
+    if (!ti || !tt || !ti.visible) return null;
+    return ti.getWorldPosition(out).add(tt.getWorldPosition(gv2)).multiplyScalar(0.5);
+  }
+  return out.setFromMatrixPosition(info.g.matrixWorld);
+}
+function closedOf(info) {
+  if (isHand(info)) { const j = info.hand?.joints, ti = j?.['index-finger-tip'], tt = j?.['thumb-tip']; return !!(ti && tt && ti.visible && ti.position.distanceTo(tt.position) < 0.03); }
+  const gp = info.src?.gamepad; return !!(info.squeeze || (gp && (gp.buttons[0]?.value || 0) > 0.6));
+}
+function holdAt(world) {
+  const l = content.worldToLocal(gv2.copy(world));
+  Object.assign(me.off, { x: l.x, z: l.z, y: Math.max(0, l.y - 0.012), vx: 0, vz: 0, vy: 0, w: 0 }); me.off.roll *= 0.85;
+}
+function dropHeld(info) {
+  me.held = false; grab.info = null; grab.mouse = false;
+  if (putBack(me, S.samples, me.off.x, me.off.z)) { beep(880, 0.08); if (info) pulse(info, 0.5, 60); flash('Auto rimessa in corsia: via!'); }
+  else { me.off.t = Math.min(me.off.t, 3); flash('Avvicinala di più a una corsia per rimetterla in pista'); }
+}
+function updateGrab() {
+  me.manual = S.handPut;
+  if (!canGrab()) { if (me.held) { me.held = false; grab.info = null; grab.mouse = false; } return; }
+  if (!inXR()) return;
+  const car = myCar.getWorldPosition(gv);
+  for (const info of ctrls) {
+    if (!info.src) continue;
+    const p = grabPoint(info, new THREE.Vector3()), cl = closedOf(info);
+    if (grab.info === info) { if (cl && p) holdAt(p); else dropHeld(info); }
+    else if (!me.held && p && cl && !info.gWas && p.distanceTo(car) < 0.1) { grab.info = info; me.held = true; beep(520, 0.05); pulse(info, 0.4, 40); holdAt(p); }
+    info.gWas = cl;
+  }
+}
+// sullo schermo: clicca l'auto uscita e trascinala sulla corsia
+{
+  const el = renderer.domElement, rc = new THREE.Raycaster(), m2 = new THREE.Vector2(), plane = new THREE.Plane(), hit = new THREE.Vector3();
+  const setRay = e => { const r = el.getBoundingClientRect(); m2.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); rc.setFromCamera(m2, camera); };
+  el.addEventListener('pointerdown', e => {
+    if (inXR() || !canGrab()) return; setRay(e);
+    if (!rc.intersectObject(myCar, true).length) return;
+    grab.mouse = true; me.held = true; orbit.enabled = false; el.setPointerCapture(e.pointerId); beep(520, 0.05);
+  });
+  el.addEventListener('pointermove', e => {
+    if (!grab.mouse) return; setRay(e);
+    const y = trackRoot.localToWorld(gv.set(0, TY + 0.03, 0)).y; plane.set(new THREE.Vector3(0, 1, 0), -y);
+    if (rc.ray.intersectPlane(plane, hit)) holdAt(hit.setY(y + 0.012));
+  });
+  for (const ev of ['pointerup', 'pointercancel']) el.addEventListener(ev, () => { if (!grab.mouse) return; orbit.enabled = true; dropHeld(null); });
 }
 // schermo touch o mouse: barra verticale dell'acceleratore (trascini su e giù) e tasto cambio corsia
 const touch = { thr: 0, lane: false };
@@ -1332,11 +1465,12 @@ function renderColors() {
 }
 renderColors();
 function renderCars() {
-  const max = { vmax: 4.0, acc: 11, grip: 15.5 };
+  const max = { vmax: 4.0, acc: 11.5, grip: 16.5, brk: 14 };
   $('cars').innerHTML = Object.entries(CARS).map(([k, c]) => `<button class="car" data-car="${k}" aria-pressed="${k === me.car}"><b>${c.name}</b><small>${c.desc}</small>
     <span class="bar">Velocità<i style="--w:${Math.round(c.vmax / max.vmax * 100)}%"></i></span>
     <span class="bar">Spunto<i style="--w:${Math.round(c.acc / max.acc * 100)}%"></i></span>
-    <span class="bar">Tenuta<i style="--w:${Math.round(c.grip / max.grip * 100)}%"></i></span></button>`).join('');
+    <span class="bar">Tenuta<i style="--w:${Math.round(c.grip / max.grip * 100)}%"></i></span>
+    <span class="bar">Freno<i style="--w:${Math.round(c.brk / max.brk * 100)}%"></i></span></button>`).join('');
   for (const b of $('cars').querySelectorAll('button')) b.onclick = () => {
     me.car = b.dataset.car; try { localStorage.setItem('pt-car', me.car); } catch (e) { }
     renderCars(); recolorMe();
@@ -1438,6 +1572,7 @@ renderer.setAnimationLoop((t, frame) => {
     const f2 = new THREE.Vector3(0, 0, -1).applyQuaternion(cam.quaternion); trackRoot.rotation.y = Math.atan2(-f2.x, -f2.z);
     placeSun();
   }
+  updateGrab();
   const inp = readInput(dt);
   if (inp.lane && S.mode !== 'check') ACTIONS.lane();
   updatePistols(inp);
@@ -1502,7 +1637,7 @@ addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; cam
 sun.position.set(1.2, 2.6, 0.8);
 setTrack(S.seq);
 window.__game = {
-  S, me, ACTIONS, act, encodeTrack, decodeTrack, setTrack, bot: () => bot, remotesDbg: () => [...remotes.values()].map(r => ({ name: r.name, st: r.st && { u: r.st.u, l: r.st.l } })),
+  S, me, ACTIONS, act, encodeTrack, decodeTrack, setTrack, dressInfo: () => dressInfo && { ...dressInfo, d: undefined }, camera: () => camera, orbit: () => orbit, myCar: () => myCar, content: () => content, models: () => Object.fromEntries(Object.entries(MODELS).map(([k, v]) => [k, v.map(m => m.tris)])), bot: () => bot, remotesDbg: () => [...remotes.values()].map(r => ({ name: r.name, st: r.st && { u: r.st.u, l: r.st.l } })),
   calls: () => renderer.info.render.calls,
   depth: () => ({ has: hasDepth(), feats: renderer.xr.getSession()?.enabledFeatures || null, mesh: !!renderer.xr.getDepthSensingMesh?.() }),
   rate: () => ({ rate: S.rate, fps: S.fps, rates: S.rates }),

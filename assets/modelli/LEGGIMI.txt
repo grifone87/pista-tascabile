@@ -1,0 +1,24 @@
+Modelli 3D per Pista Tascabile (formato GLB)
+
+Metti qui i file .glb e scrivi in elenco.json quali usare per ogni tipo, per esempio:
+{
+  "house":   ["casa_1.glb", "casa_2.glb", "casa_3.glb"],
+  "church":  ["chiesa.glb"],
+  "marshal": ["commissario_1.glb"],
+  "people":  ["spettatore_1.glb", "spettatore_2.glb"],
+  "bale":    ["balla.glb"],
+  "tyres":   ["gomme.glb"],
+  "bush":    ["cespuglio_1.glb"],
+  "rock":    ["roccia_1.glb"],
+  "tree":    ["albero_1.glb"]
+}
+La misura non conta: il gioco porta ogni modello all'altezza giusta in scala 1:32
+(casa 11 cm, chiesa con campanile 24 cm, persone 5,6 cm, balla 1,2 cm, pila di gomme 3 cm,
+cespuglio 3,5 cm, roccia 2,5 cm, albero 14 cm) e lo appoggia sul tavolo.
+Per cambiare la misura di uno solo: { "file": "casa_1.glb", "scale": 1.3 }
+
+Per restare fluido sul visore:
+- casa o chiesa: al massimo 20.000 triangoli, persone e oggetti 5.000
+- texture al massimo 1024 x 1024 (quelle più grandi vengono rimpicciolite)
+- file al massimo 5 MB
+I tipi senza modello usano la versione semplice già nel gioco.

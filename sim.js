@@ -42,7 +42,14 @@ export function placeOnGrid(c, P, slot) {
 // Restituisce { lap, deslot, changed, blocked }
 export function slotStep(c, spec, thr, dt, P, Z, bounds, others = []) {
   const N = P.length, out = { lap: false, deslot: false, changed: false, blocked: false, wall: 0 };
-  if (c.off) { c.thr = 0; out.wall = offStep(c, dt, bounds); if (c.off.t > 1.6) marshal(c, P); pose(c, P); return out; }
+  if (c.off) {
+    c.thr = 0;
+    if (c.held) { c.off.t += dt; pose(c, P); return out; }          // in mano al giocatore: la muove lui
+    out.wall = offStep(c, dt, bounds);
+    // rientro automatico; con "rimetti a mano" il commissario aspetta di più (ma arriva comunque)
+    if (c.off.t > (c.manual ? 12 : 1.6)) marshal(c, P);
+    pose(c, P); return out;
+  }
   c.thr = thr;
   const sub = Math.max(1, Math.ceil(dt * 240)), h = dt / sub;
   for (let k = 0; k < sub; k++) {
@@ -111,6 +118,11 @@ function offStep(c, dt, b) {
     if (o.x > b.x1 - m && o.vx > 0) { hit = o.vx; o.x = b.x1 - m; o.vx *= -0.35; o.w *= -0.6; }
     if (o.z < b.z0 + m && o.vz < 0) { hit = -o.vz; o.z = b.z0 + m; o.vz *= -0.35; o.w *= -0.6; }
     if (o.z > b.z1 - m && o.vz > 0) { hit = o.vz; o.z = b.z1 - m; o.vz *= -0.35; o.w *= -0.6; }
+    // case, chiesa e alberi del paese: l'auto ci sbatte contro e rimbalza
+    if (b.obs && o.y < 0.08) for (const q of b.obs) {
+      const dx = o.x - q.x, dz = o.z - q.z, d = Math.hypot(dx, dz), R = q.r + 0.03;
+      if (d < R && d > 1e-6) { const nx = dx / d, nz = dz / d, vn = o.vx * nx + o.vz * nz; o.x = q.x + nx * R; o.z = q.z + nz * R; if (vn < 0) { hit = Math.max(hit, -vn); o.vx -= 1.35 * vn * nx; o.vz -= 1.35 * vn * nz; o.w *= -0.6; } }
+    }
   }
   o.vy -= G * dt; o.y += o.vy * dt;
   if (o.y <= 0) { // tocca il tavolo: rimbalzo e attrito
@@ -165,4 +177,24 @@ export function autopilot(c, spec, P, Z, skill = 0.92, others = []) {
   let thr = target / spec.vmax + (target - c.v) * 2.5;
   if (c.v > target + 0.04) thr = 0;
   return { thr: Math.max(0, Math.min(1, thr)), lane };
+}
+
+// rimettere l'auto in pista con le mani: la guida va nella corsia più vicina, non lontano da dove è uscita
+export function putBack(c, P, x, z, a) {
+  const N = P.length; let best = 1e9, bi = -1, bl = 0;
+  const reach = 90;   // campioni: circa 90 cm prima o dopo il punto di uscita
+  const u0 = Math.floor(c.u);
+  for (let k = -reach; k <= reach; k++) {
+    const i = ((u0 + k) % N + N) % N, p = P[i];
+    for (const lane of [0, 1]) {
+      const d = laneD(lane), gx = p.x - Math.sin(p.a) * d, gz = p.z + Math.cos(p.a) * d;
+      const e = (gx - x) ** 2 + (gz - z) ** 2; if (e < best) { best = e; bi = i; bl = lane; }
+    }
+  }
+  if (bi < 0 || Math.sqrt(best) > 0.06) return false;
+  // l'auto si appoggia sempre nel senso di marcia
+  let du = bi - u0; if (du > N / 2) du -= N; if (du < -N / 2) du += N;
+  c.u = u0 + du; if (c.u < 0) c.u += N;
+  c.lane = bl; c.d = laneD(bl); c.lc = null; c.off = null; c.held = false; c.v = 0; c.slide = 0; c.over = 0; c.marshalT = 0.4;
+  pose(c, P); return true;
 }
