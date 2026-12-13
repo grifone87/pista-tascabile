@@ -5,12 +5,12 @@ import { XRControllerModelFactory } from 'three/addons/webxr/XRControllerModelFa
 import { XRHandModelFactory } from 'three/addons/webxr/XRHandModelFactory.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { CARS, tuned } from './physics.js?v=8';
-import { DS, W, LANE, WS, CAR_LEN, prepTrack, laneZones, newRacer, placeOnGrid, slotStep, autopilot, bumpOn } from './sim.js?v=8';
-import { START, analyze, canAdd, autoClose, sampleTrack, PRESETS, PIECE_NAMES } from './track.js?v=8';
+import { CARS, tuned } from './physics.js?v=9';
+import { DS, W, LANE, WS, CAR_LEN, prepTrack, laneZones, newRacer, placeOnGrid, slotStep, autopilot, bumpOn } from './sim.js?v=9';
+import { START, analyze, canAdd, autoClose, sampleTrack, PRESETS, PIECE_NAMES } from './track.js?v=9';
 
 // ---------- versione (si alza a ogni pubblicazione, si vede in alto nel gioco) ----------
-const VERSION = 8;
+const VERSION = 9;
 
 // ---------- costanti di gioco ----------
 let LAPS = 6;
@@ -29,7 +29,7 @@ const S = {
   mode: 'build',          // build | check | count | race | done
   placing: false,         // in MR: scegli dove appoggiare la pista
   placed: false, onReal: false, surfY: TABLE_H,
-  presetI: 0, botI: 1, color: '', timeTrial: false, saved: [], speedLvl: 10, brakeLvl: 10, aid: true, occl: true, checked: false, check: null,
+  presetI: 0, botI: 1, color: '', timeTrial: false, saved: [], speedLvl: 10, brakeLvl: 10, aid: true, occl: false, menu: '', trackName: '', checked: false, check: null,
   countT: 0, raceT0: 0, fps: 0, rate: 0, rates: [],
   name: 'Pilota', solo: true, msg: '',
 };
@@ -86,7 +86,9 @@ const floorG = new THREE.Group(); floorG.position.y = FLOOR_Y; trackRoot.add(flo
 const shadowCatcher = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), new THREE.ShadowMaterial({ opacity: 0.35 }));
 shadowCatcher.rotation.x = -Math.PI / 2; shadowCatcher.receiveShadow = true;
 floorG.add(shadowCatcher);
-const deskFloor = new THREE.Mesh(new THREE.CircleGeometry(4, 64), new THREE.MeshStandardMaterial({ map: woodTexture(), roughness: 0.75 }));
+const texLoader = new THREE.TextureLoader();
+function loadTex(name, rep, srgb = true) { const t = texLoader.load('./assets/' + name + '?v=' + VERSION, () => shadowsDirty()); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; if (srgb) t.colorSpace = THREE.SRGBColorSpace; if (rep) t.repeat.set(rep, rep); return t; }
+const deskFloor = new THREE.Mesh(new THREE.CircleGeometry(4, 64), new THREE.MeshStandardMaterial({ map: loadTex('parquet.jpg', 4), roughness: 0.6 }));
 deskFloor.rotation.x = -Math.PI / 2; deskFloor.position.y = -0.001; deskFloor.receiveShadow = true;
 floorG.add(deskFloor);
 
@@ -156,7 +158,7 @@ const M = {
   chrome: new THREE.MeshStandardMaterial({ color: '#ffffff', metalness: 1, roughness: 0.12 }),
   plateA: new THREE.MeshStandardMaterial({ color: '#e8edf2', roughness: 0.45 }),
   plateB: new THREE.MeshStandardMaterial({ color: '#d7e0e8', roughness: 0.45 }),
-  road: new THREE.MeshStandardMaterial({ map: asphaltTex, bumpMap: asphaltTex, bumpScale: 0.6, roughness: 0.82, side: THREE.DoubleSide }),
+  road: new THREE.MeshStandardMaterial({ map: loadTex('track.jpg'), normalMap: loadTex('track_n.jpg', 0, false), normalScale: new THREE.Vector2(0.35, 0.35), roughness: 0.78, side: THREE.DoubleSide }),
   curb: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, side: THREE.DoubleSide }),
   rail: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.35, side: THREE.DoubleSide }),
   checker: new THREE.MeshStandardMaterial({ map: checkerTex, roughness: 0.6 }),
@@ -258,7 +260,7 @@ Object.assign(M, {
   braid: new THREE.MeshStandardMaterial({ color: '#c9ccd1', metalness: 1, roughness: 0.32, side: THREE.DoubleSide }),
   skirt: new THREE.MeshStandardMaterial({ color: '#1d1f23', roughness: 0.8, side: THREE.DoubleSide }),
   joint: new THREE.MeshStandardMaterial({ color: '#15171a', roughness: 0.9 }),
-  tableTop: new THREE.MeshStandardMaterial({ map: tableTex, roughness: 0.72 }),
+  tableTop: new THREE.MeshStandardMaterial({ map: loadTex('osb.jpg'), roughness: 0.8 }),
   tableLeg: new THREE.MeshStandardMaterial({ color: '#6b4a2e', roughness: 0.7 }),
   sponda: new THREE.MeshStandardMaterial({ color: '#f2f2ef', roughness: 0.55 }),
   lcMark: new THREE.MeshStandardMaterial({ color: '#facc15', roughness: 0.5 }),
@@ -365,7 +367,7 @@ function ribbonOff(P, closed, dFn, _u, o0, o1, y) {
 function buildTable(w, d) {
   tableG.clear(); S.table = { w, d };
   const th = 0.025, H = TABLE_H;
-  tableTex.repeat.set(w / 1.2, d / 1.2);
+  M.tableTop.map.repeat.set(w / 0.9, d / 0.9);
   const top = new THREE.Mesh(new RoundedBoxGeometry(w, th, d, 2, 0.004), M.tableTop); top.position.y = -th / 2; top.receiveShadow = true; top.castShadow = true; tableG.add(top);
   const ap = new THREE.Mesh(new THREE.BoxGeometry(w - 0.12, 0.08, d - 0.12), M.tableLeg); ap.position.y = -th - 0.04; ap.castShadow = true; tableG.add(ap);
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
@@ -378,6 +380,7 @@ function buildTable(w, d) {
     const s = new THREE.Mesh(new THREE.BoxGeometry(lx, sh, lz), M.sponda);
     s.position.set(sx * (w / 2 - st / 2), sh / 2, sz * (d / 2 - st / 2)); s.castShadow = true; s.receiveShadow = true; tableG.add(s);
   }
+  mergeByMaterial(tableG); for (const o of tableG.children) { o.castShadow = true; o.receiveShadow = true; }
   tableG.visible = !S.onReal;
 }
 const arrow = new THREE.Mesh(new THREE.ConeGeometry(0.03, 0.07, 24), new THREE.MeshStandardMaterial({ color: '#22d3ee', emissive: '#0891b2', emissiveIntensity: 0.6 }));
@@ -459,8 +462,16 @@ const cGlass = new THREE.Color('#0b1018');
 // unisce i pezzi di un gruppo con lo stesso materiale (meno chiamate di disegno: più fps sul Quest)
 function mergeByMaterial(grp) {
   const by = new Map();
-  for (const o of [...grp.children]) { if (!o.isMesh) continue; o.updateMatrix(); const gg = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone(); for (const k of Object.keys(gg.attributes)) if (!['position', 'normal'].includes(k)) gg.deleteAttribute(k); gg.applyMatrix4(o.matrix); if (!by.has(o.material)) by.set(o.material, []); by.get(o.material).push(gg); grp.remove(o); }
-  for (const [m, list] of by) grp.add(new THREE.Mesh(mergeGeometries(list), m));
+  for (const o of [...grp.children]) {
+    if (!o.isMesh) continue; o.updateMatrix();
+    const gg = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
+    for (const k of Object.keys(gg.attributes)) if (!['position', 'normal', 'uv'].includes(k)) gg.deleteAttribute(k);
+    if (!gg.attributes.uv) gg.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(gg.attributes.position.count * 2), 2));
+    gg.applyMatrix4(o.matrix);
+    if (!by.has(o.material)) by.set(o.material, { list: [], cast: false, recv: false });
+    const e = by.get(o.material); e.list.push(gg); e.cast ||= o.castShadow; e.recv ||= o.receiveShadow; grp.remove(o);
+  }
+  for (const [m, e] of by) { const mm = new THREE.Mesh(mergeGeometries(e.list), m); mm.castShadow = e.cast; mm.receiveShadow = e.recv; grp.add(mm); }
 }
 function makeCar(color, name, type = 'saetta', num = 1) {
   const sh = SHAPES[type] || SHAPES.saetta, L = sh.len / 2;
@@ -537,6 +548,7 @@ let myCar = makeCar(colorOf(0, S.color), null, me.car, 1); content.add(myCar);
 // ---------- circuito ----------
 function setTrack(seq, broadcast = true) {
   S.seq = seq;
+  S.trackName = (allTracks().find(t => t[1] === seq) || [seq.length ? 'Pista libera' : ''])[0];
   const a = analyze(seq);
   S.closed = a.closed && a.ok;
   S.samples = sampleTrack(seq, DS); S.N = S.samples.length;
@@ -631,7 +643,9 @@ const ACTIONS = {
   undo: () => { if (S.seq.length) setTrack(S.seq.slice(0, -1)); },
   close: () => { const c = autoClose(S.seq); if (c) setTrack(c); else flash('Non trovo una chiusura: togli qualche pezzo'); },
   clear: () => setTrack(''),
-  preset: () => { const all = allTracks(); S.presetI = (S.presetI + 1) % all.length; setTrack(all[S.presetI][1]); flash(`Tracciato: ${all[S.presetI][0]} · tavolo ${S.table.w.toFixed(1)} × ${S.table.d.toFixed(1)} m`); },
+  preset: () => { S.menu = 'tracks'; refreshUI(); },
+  back: () => { S.menu = ''; refreshUI(); },
+  share: () => { flash('Codice della pista: ' + encodeTrack(S.seq) + ' (scrivilo nel menu, "Codice pista")'); },
   save: () => {
     if (!S.closed) { flash('Chiudi il circuito prima di salvarlo'); return; }
     if (allTracks().some(t => t[1] === S.seq)) { flash('Questo tracciato è già tra i tuoi'); return; }
@@ -654,6 +668,13 @@ const ACTIONS = {
   occl: () => { S.occl = !S.occl; savePrefs(); flash(S.occl ? 'Occlusione attiva: mani e mobili veri coprono la pista' : 'Occlusione spenta'); },
   aid: () => { S.aid = !S.aid; savePrefs(); flash(S.aid ? 'Spia di tenuta accesa: anello verde, giallo, rosso sotto la tua auto' : 'Spia di tenuta spenta'); },
 };
+function act(id) {
+  if (id.startsWith('t:')) { const t = allTracks()[+id.slice(2)]; if (t) { S.presetI = +id.slice(2); S.menu = ''; setTrack(t[1]); flash(`Tracciato: ${t[0]} · ${S.L.toFixed(1)} m · tavolo ${S.table.w.toFixed(1)} × ${S.table.d.toFixed(1)} m`); } return; }
+  ACTIONS[id]?.();
+}
+// codice pista compatto da condividere: es. "XS3R6S2XSR6"
+function encodeTrack(seq) { return seq.replace(/(.)\1*/g, m => m[0] + (m.length > 1 ? m.length : '')); }
+function decodeTrack(code) { const s = String(code || '').replace(/\s/g, '').replace(/([SXLRlr])(\d*)/g, (m, p, n) => p.repeat(Math.min(40, +n || 1))); return /^[SXLRlr]*$/.test(s) ? s : ''; }
 function addPiece(p) {
   if (S.closed) { flash('Il circuito è già chiuso: premi Annulla per modificarlo'); return; }
   if (!canAdd(S.seq, p)) { flash('Lì il pezzo andrebbe sopra la pista'); return; }
@@ -675,13 +696,14 @@ function buttons() {
   const B = (id, label, kind = '') => ({ id, label, kind });
   if (S.placing) return [];
   if (S.mode === 'check') return [B('skip', 'Salta')];
+  if (S.menu === 'tracks' && canEdit()) return [...allTracks().map((t, i) => B('t:' + i, t[0] + (t[1] === S.seq ? ' ✓' : ''), t[1] === S.seq ? 'go' : '')), B('back', 'Indietro')];
   const upd = S.newVer ? [B('update', 'Aggiorna a ' + S.newVer, 'go')] : [];
   const set = [B('speed', 'Velocità ' + S.speedLvl), B('brake', 'Freno ' + S.brakeLvl), B('aid', 'Spia tenuta: ' + (S.aid ? 'sì' : 'no'))];
   if (S.mode === 'build' && canEdit()) return [
-    ...upd, B('go', 'VIA!', 'go'), B('preset', 'Tracciati'), B('move', 'Sposta tavolo'), ...(bot ? [B('bot', 'Robo: ' + BOT_LEVELS[S.botI][0])] : []),
+    ...upd, B('go', 'VIA!', 'go'), B('preset', 'Tracciati: ' + (S.trackName || '–')), B('move', 'Sposta tavolo'), ...(bot ? [B('bot', 'Robo: ' + BOT_LEVELS[S.botI][0])] : []),
     ...set, B('check', 'Prova comandi'),
     B('S', 'Rettilineo'), B('X', 'Cambio corsia'), B('L', 'Curva sx'), B('R', 'Curva dx'), B('l', 'Curva larga sx'), B('r', 'Curva larga dx'),
-    B('undo', 'Annulla'), B('close', 'Chiudi da solo'), B('save', 'Salva tracciato'),
+    B('undo', 'Annulla'), B('close', 'Chiudi da solo'), B('save', 'Salva tracciato'), B('share', 'Codice pista'),
     ...(hasDepth() ? [B('occl', 'Occlusione: ' + (S.occl ? 'sì' : 'no'))] : []),
   ];
   if (S.mode === 'done' && canEdit()) return [...upd, B('go', 'Rivincita', 'go'), B('build', 'Cambia pista'), ...set, B('move', 'Sposta tavolo')];
@@ -691,7 +713,7 @@ function buttons() {
 function statusText() {
   if (S.mode === 'check') return ['Prova dei comandi', 'Fai ogni passo: la gara parte solo con i comandi che rispondono'];
   if (S.placing) return ['Dove metto la pista?', 'Mira il pavimento (tavolo virtuale) o un tavolo vero e premi il grilletto'];
-  const hz = inXR() && S.fps ? ` · ${S.fps} fps` : '';
+  const hz = inXR() && S.fps ? ` · ${S.fps} fps (max visore ${S.rates[0] || '?'} Hz)` : '';
   if (S.mode === 'build') {
     if (net.guest) return ['In attesa dell\'host', `${remotes.size + 1} piloti nella stanza · stanza ${net.code}`];
     return [S.closed ? 'Circuito pronto' : 'Costruisci il circuito', `${S.seq.length} pezzi · ${S.L.toFixed(1)} m · tavolo ${S.table.w.toFixed(1)}×${S.table.d.toFixed(1)} m` + (net.code ? ` · stanza ${net.code}` : '') + hz];
@@ -711,9 +733,9 @@ function refreshUI() {
   const bt = $('btns'); bt.innerHTML = '';
   for (const x of buttons()) {
     const e = document.createElement('button'); e.textContent = x.label; if (x.kind) e.className = x.kind;
-    e.onclick = () => { audioOn(); ACTIONS[x.id](); }; bt.appendChild(e);
+    e.onclick = () => { audioOn(); act(x.id); }; bt.appendChild(e);
   }
-  drawPanel();
+  if (!inXR() || panel.visible) drawPanel();
 }
 const PW = 1024, PH = 760;
 const panelCanvas = document.createElement('canvas'); panelCanvas.width = PW; panelCanvas.height = PH;
@@ -726,7 +748,11 @@ panelBar.position.set(0, -0.44 * PH / PW / 2 - 0.025, 0.002); panel.add(panelBar
 const menuChip = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.006, 24).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ map: canvasTex(128, 128, (g) => { g.fillStyle = '#22d3ee'; g.beginPath(); g.arc(64, 64, 62, 0, 7); g.fill(); g.fillStyle = '#0b1220'; for (let i = 0; i < 3; i++) g.fillRect(34, 40 + i * 20, 60, 9); }) }));
 menuChip.visible = false; scene.add(menuChip);
 let panelRects = [], hoverId = null;
+let panelKey = '';
 function drawPanel() {
+  // ridisegna (e ricarica sulla scheda video) solo se qualcosa è cambiato
+  const key = JSON.stringify([statusText(), (now() - flashT < 3) ? S.msg : '', buttons(), hoverId, S.mode === 'check' && S.check ? [S.check.done, Math.round((S.check.inp?.thr || 0) * 20), !!S.check.okT, S.check.devText] : 0]);
+  if (key === panelKey) return; panelKey = key;
   const g = panelCanvas.getContext('2d');
   g.clearRect(0, 0, PW, PH);
   g.fillStyle = 'rgba(11,18,32,.92)'; g.beginPath(); g.roundRect(0, 0, PW, PH, 36); g.fill();
@@ -931,7 +957,7 @@ function onSelectStart(info) {
   if (tryDrag(info)) return;
   if (panel.visible) {
     const h = ctrlRay(info).intersectObject(panel)[0];
-    if (h) { const id = panelHit(h.uv); if (id) { ACTIONS[id](); beep(520, 0.05); pulse(info, 0.3); } return; }
+    if (h) { const id = panelHit(h.uv); if (id) { act(id); beep(520, 0.05); pulse(info, 0.3); } return; }
   }
   if (menuChip.visible && ctrlRay(info).intersectObject(menuChip)[0]) { togglePanel(); return; }
   if (S.placing) { placeTrack(); return; }
@@ -1041,8 +1067,8 @@ function monitorFps(tn) {
   fpsMon.n++; if (!fpsMon.t) fpsMon.t = tn;
   if (tn - fpsMon.t < 1) return;
   S.fps = Math.round(fpsMon.n / (tn - fpsMon.t)); fpsMon.n = 0; fpsMon.t = tn;
-  if (S.rate && S.fps < S.rate * 0.85 && !S.placing) fpsMon.low++; else fpsMon.low = 0;
-  if (fpsMon.low >= 3) {
+  if (S.rate && S.fps < S.rate * 0.8 && !S.placing && S.mode !== 'check') fpsMon.low++; else fpsMon.low = 0;
+  if (fpsMon.low >= 5) {
     fpsMon.low = 0;
     const ses = renderer.xr.getSession(), next = S.rates.find(r => r < S.rate);
     if (next && ses?.updateTargetFrameRate) ses.updateTargetFrameRate(next).then(() => { S.rate = next; flash('Visore a ' + next + ' Hz: più stabile'); }).catch(() => { });
@@ -1333,6 +1359,12 @@ $('bJoin').onclick = async () => {
   lobbyMsg('Mi collego…');
   try { await joinRoom(code); toReady('Sei nella stanza'); $('code').textContent = code; lobbyMsg(''); refreshUI(); } catch (e) { }
 };
+$('bCode').onclick = () => {
+  const seq = decodeTrack($('tcode').value), a = analyze(seq);
+  if (!seq || !a.closed || !a.ok) { lobbyMsg('Codice pista non valido: controlla le lettere'); return; }
+  if (net.guest) { lobbyMsg('La pista la sceglie chi ha creato la stanza'); return; }
+  setTrack(seq); lobbyMsg('Pista caricata: ' + S.L.toFixed(1) + ' m');
+};
 $('bXR').onclick = () => enterXR().catch(e => lobbyMsg('Impossibile avviare la realtà mista: ' + e.message));
 $('bScreen').onclick = () => { $('lobby').classList.add('hidden'); $('ui').classList.remove('hidden'); $('hud').classList.remove('hidden'); audioOn(); refreshUI(); };
 $('bXR2').onclick = $('bXR').onclick;
@@ -1421,7 +1453,7 @@ renderer.setAnimationLoop((t, frame) => {
     const [a, b] = statusText(); drawBoard(a, b.split(' · ').slice(0, 2).join(' · '), S.mode === 'done' ? '#22c55e' : '#22d3ee');
     if (Math.floor(tn * 4) !== S.uiT) { S.uiT = Math.floor(tn * 4); refreshUI(); }
   } else {
-    drawBoard('PISTA TASCABILE', S.closed ? 'Circuito pronto' : 'In costruzione', '#22d3ee');
+    drawBoard(S.trackName ? S.trackName.toUpperCase() : 'PISTA TASCABILE', S.closed ? S.L.toFixed(1) + ' m · ' + LAPS + ' giri' : 'In costruzione', '#22d3ee');
     if (Math.floor(tn * 2) !== S.uiT) { S.uiT = Math.floor(tn * 2); if (now() - flashT < 3.5) refreshUI(); }
   }
   placeMesh(myCar, me, dt);
@@ -1470,7 +1502,7 @@ addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; cam
 sun.position.set(1.2, 2.6, 0.8);
 setTrack(S.seq);
 window.__game = {
-  S, me, ACTIONS, setTrack, bot: () => bot, remotesDbg: () => [...remotes.values()].map(r => ({ name: r.name, st: r.st && { u: r.st.u, l: r.st.l } })),
+  S, me, ACTIONS, act, encodeTrack, decodeTrack, setTrack, bot: () => bot, remotesDbg: () => [...remotes.values()].map(r => ({ name: r.name, st: r.st && { u: r.st.u, l: r.st.l } })),
   calls: () => renderer.info.render.calls,
   depth: () => ({ has: hasDepth(), feats: renderer.xr.getSession()?.enabledFeatures || null, mesh: !!renderer.xr.getDepthSensingMesh?.() }),
   rate: () => ({ rate: S.rate, fps: S.fps, rates: S.rates }),
