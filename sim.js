@@ -36,7 +36,8 @@ export function stepRacer(c, spec, inp, dt, P) {
     c.vx = wx * ca + wz * sa; c.vy = -wx * sa + wz * ca; c.r *= 0.6;
     // muso verso la pista: evita di restare incastrati contro il muro
     let da = q.a - c.a; da = Math.atan2(Math.sin(da), Math.cos(da));
-    if (Math.abs(da) > 1.2 && c.vx > -0.05) c.a += da * 0.08;
+    // la macchina "scivola" lungo il muro e si riallinea alla pista: niente incastri
+    if (c.vx > -0.05) { const k = Math.abs(da) > 1.2 ? 0.12 : 0.18; c.a += da * k; }
   }
   c.v = c.vx;
   // giri: serve passare da metà pista prima di contare il traguardo
@@ -68,4 +69,53 @@ export function autopilot(c, spec, P, skill = 1, lane = 0) {
   }
   const dv = target - v;
   return { gas: dv > 0 ? Math.min(1, dv * 6 + 0.2) : 0, brake: dv < -0.04 ? Math.min(1, -dv * 5) : 0, steer };
+}
+
+// ---------- urti tra macchine ----------
+// ogni auto è approssimata da due cerchi (muso e coda); b può essere "fisso" (auto di un altro giocatore)
+const CR = 0.017, COFF = 0.018, IZ = 0.00052;
+const toWorld = c => { const ca = Math.cos(c.a), sa = Math.sin(c.a); return [c.vx * ca - c.vy * sa, c.vx * sa + c.vy * ca]; };
+const toBody = (c, wx, wz) => { const ca = Math.cos(c.a), sa = Math.sin(c.a); c.vx = wx * ca + wz * sa; c.vy = -wx * sa + wz * ca; };
+export function collideCars(a, b, bothDyn) {
+  if ((a.x - b.x) ** 2 + (a.z - b.z) ** 2 > 0.1 ** 2) return 0;
+  const circ = c => [-1, 1].map(s => [c.x + Math.cos(c.a) * COFF * s, c.z + Math.sin(c.a) * COFF * s]);
+  let best = null;
+  for (const p of circ(a)) for (const q of circ(b)) {
+    const dx = p[0] - q[0], dz = p[1] - q[1], d = Math.hypot(dx, dz) || 1e-6, pen = 2 * CR - d;
+    if (pen > 0 && (!best || pen > best.pen)) best = { pen, nx: dx / d, nz: dz / d, cx: (p[0] + q[0]) / 2, cz: (p[1] + q[1]) / 2 };
+  }
+  if (!best) return 0;
+  const { pen, nx, nz, cx, cz } = best, ka = bothDyn ? 0.5 : 1;
+  a.x += nx * pen * ka; a.z += nz * pen * ka;
+  if (bothDyn) { b.x -= nx * pen * 0.5; b.z -= nz * pen * 0.5; }
+  let [ax, az] = toWorld(a), [bx, bz] = toWorld(b);
+  const rel = (ax - bx) * nx + (az - bz) * nz;
+  if (rel >= 0) return 0;
+  const j = -(1 + 0.35) * rel / 2; // masse uguali
+  ax += nx * j; az += nz * j;
+  // attrito di contatto: le fiancate si "strusciano"
+  const tx = -nz, tz = nx, relT = (ax - bx) * tx + (az - bz) * tz;
+  ax -= tx * relT * 0.15; az -= tz * relT * 0.15;
+  toBody(a, ax, az);
+  // rotazione: un colpo fuori dal baricentro fa girare la macchina
+  const spin = c => ((cx - c.x) * nz - (cz - c.z) * nx);
+  a.r += spin(a) * j / IZ * 0.12;
+  if (bothDyn) {
+    bx -= nx * j; bz -= nz * j; bx += tx * relT * 0.15; bz += tz * relT * 0.15;
+    toBody(b, bx, bz); b.r -= spin(b) * j / IZ * 0.12;
+  }
+  return -rel;
+}
+
+// ---------- aiuti alla guida: controllo di trazione e di stabilità ----------
+export function assists(c, inp) {
+  const out = { ...inp };
+  const vx = Math.max(Math.abs(c.vx), 0.1);
+  const aR = Math.atan2(c.vy - 0.022 * c.r, vx); // deriva del posteriore
+  if (c.vx > 0.15 && Math.abs(aR) > 0.14) {
+    out.steer = Math.max(-1, Math.min(1, out.steer + Math.sign(aR) * (Math.abs(aR) - 0.14) * 4)); // controsterzo automatico
+    out.gas *= 0.45;                                          // meno gas quando il retro scappa
+  }
+  if ((c.slip || 0) > 0.14) out.gas *= 0.6;
+  return out;
 }
