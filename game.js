@@ -6,13 +6,13 @@ import { XRHandModelFactory } from 'three/addons/webxr/XRHandModelFactory.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { CARS, MAGNETS, tuned } from './physics.js?v=11';
-import { DS, W, LANE, WS, CAR_LEN, prepTrack, laneZones, newRacer, placeOnGrid, slotStep, autopilot, bumpOn, putBack } from './sim.js?v=11';
-import { dress, makeMaterials, sharedMaterials, spriteMaterial, boxUV } from './decor.js?v=11';
-import { START, analyze, canAdd, autoClose, sampleTrack, PRESETS, PIECE_NAMES } from './track.js?v=11';
+import { CARS, MAGNETS, tuned } from './physics.js?v=12';
+import { DS, W, LANE, WS, CAR_LEN, prepTrack, laneZones, newRacer, placeOnGrid, slotStep, autopilot, bumpOn, putBack } from './sim.js?v=12';
+import { dress, makeMaterials, sharedMaterials, spriteMaterial, boxUV } from './decor.js?v=12';
+import { START, analyze, canAdd, autoClose, sampleTrack, PRESETS, PIECE_NAMES } from './track.js?v=12';
 
 // ---------- versione (si alza a ogni pubblicazione, si vede in alto nel gioco) ----------
-const VERSION = 11;
+const VERSION = 12;
 
 // ---------- costanti di gioco ----------
 let LAPS = 6;
@@ -369,7 +369,9 @@ function prepModel(scene, type, extraScale = 1, real = 0) {
   if (!pieces.length) return null;
   // real: modello in metri veri, ridotto di quella scala (es. 64 per le case di sfondo); altrimenti altezza fissa per tipo
   const size = box.getSize(new THREE.Vector3()), k = real ? extraScale / real : (MODEL_H[type] || 0.05) * extraScale / Math.max(1e-6, size.y);
-  const c = box.getCenter(new THREE.Vector3()), m = new THREE.Matrix4().makeScale(k, k, k).multiply(new THREE.Matrix4().makeTranslation(-c.x, -box.min.y, -c.z));
+  // i modelli in metri veri (Blender) hanno il suolo a quota 0: si appoggiano lì, e le parti sotto (zoccoli, scale) finiscono nel terreno
+  const base = real && box.min.y < 0 && box.max.y > 0 ? 0 : box.min.y;
+  const c = box.getCenter(new THREE.Vector3()), m = new THREE.Matrix4().makeScale(k, k, k).multiply(new THREE.Matrix4().makeTranslation(-c.x, -base, -c.z));
   let tris = 0;
   for (const p of pieces) { p.geo.applyMatrix4(m); p.geo.computeBoundingSphere(); tris += p.geo.attributes.position.count / 3; }
   return { pieces, tris: Math.round(tris), type, rad: Math.hypot(size.x, size.z) * k / 2 + 0.008 };
@@ -773,7 +775,7 @@ const ACTIONS = {
   hide: () => { panel.visible = false; flash('Pannello chiuso: premi B o Y, o il tasto sul polso sinistro, per riaprirlo'); },
   check: () => startCheck(),
   skip: () => endCheck(true),
-  occl: () => { S.occl = !S.occl; savePrefs(); flash(S.occl ? 'Occlusione attiva: mani e mobili veri coprono la pista' : 'Occlusione spenta'); },
+  occl: () => { S.occl = !S.occl; savePrefs(); flash(S.occl ? (hasDepth() ? 'Occlusione attiva: mani e mobili veri coprono la pista' : 'Occlusione: vale dal prossimo ingresso nel visore') : 'Occlusione spenta'); },
   car: () => {
     if (net.peer && (net.guest || remotes.size)) { flash('In una gara online l\'auto si sceglie nella schermata iniziale'); return; }
     const ks = Object.keys(CARS); me.car = ks[(ks.indexOf(me.car) + 1) % ks.length]; try { localStorage.setItem('pt-car', me.car); } catch (e) { }
@@ -826,7 +828,7 @@ function buttons() {
     ...set, B('check', 'Prova comandi'),
     B('S', 'Rettilineo'), B('X', 'Cambio corsia'), B('L', 'Curva sx'), B('R', 'Curva dx'), B('l', 'Curva larga sx'), B('r', 'Curva larga dx'),
     B('undo', 'Annulla'), B('close', 'Chiudi da solo'), B('save', 'Salva tracciato'), B('share', 'Codice pista'),
-    ...(hasDepth() ? [B('occl', 'Occlusione: ' + (S.occl ? 'sì' : 'no'))] : []),
+    ...(typeof XRWebGLBinding !== 'undefined' ? [B('occl', 'Occlusione: ' + (S.occl ? 'sì' : 'no'))] : []),
   ];
   if (S.mode === 'done' && canEdit()) return [...upd, B('go', 'Rivincita', 'go'), B('car', 'Auto: ' + CARS[me.car].name), B('build', 'Cambia pista'), ...set, B('move', 'Sposta tavolo')];
   if (S.mode === 'count' || S.mode === 'race') return [B('lane', 'Cambio corsia'), ...set, ...(!net.guest ? [B('build', 'Ferma gara')] : [])];
@@ -1161,9 +1163,12 @@ function placeSun() {
 const depthOK = typeof XRWebGLBinding !== 'undefined' && !!XRWebGLBinding.prototype?.createProjectionLayer;
 async function enterXR() {
   audioOn();
+  // il sensore di profondità si chiede solo se l'occlusione è accesa: costa GPU e sposta il piano di taglio vicino
+  // (da vicino la pista spariva), quindi di base resta spento
+  const useDepth = depthOK && S.occl;
   const session = await navigator.xr.requestSession('immersive-ar', {
-    requiredFeatures: ['local-floor'], optionalFeatures: ['hit-test', 'hand-tracking', 'bounded-floor', 'plane-detection', 'mesh-detection', ...(depthOK ? ['depth-sensing'] : [])],
-    ...(depthOK ? { depthSensing: { usagePreference: ['gpu-optimized'], dataFormatPreference: [] } } : {}),
+    requiredFeatures: ['local-floor'], optionalFeatures: ['hit-test', 'hand-tracking', 'bounded-floor', 'plane-detection', 'mesh-detection', ...(useDepth ? ['depth-sensing'] : [])],
+    ...(useDepth ? { depthSensing: { usagePreference: ['gpu-optimized'], dataFormatPreference: [] } } : {}),
   });
   renderer.xr.setReferenceSpaceType('local-floor');
   await renderer.xr.setSession(session);
@@ -1676,7 +1681,7 @@ renderer.setAnimationLoop((t, frame) => {
     for (const r of remotes.values()) runEngine(r.mesh, r.vis, CARS[r.car]?.vmax || 3.5, r.vis.thr || 0, run);
   }
   // occlusione con la Depth API
-  if (inXR()) { const dm = renderer.xr.getDepthSensingMesh?.(); if (dm) { dm.visible = S.occl; if (!S.depthSaid) { S.depthSaid = true; flash('Occlusione attiva: mani e mobili veri coprono la pista'); } } }
+  if (inXR()) { const dm = renderer.xr.getDepthSensingMesh?.(); if (dm) { dm.visible = S.occl; if (S.occl && !S.depthSaid) { S.depthSaid = true; flash('Occlusione attiva: mani e mobili veri coprono la pista'); } } }
   // pulsantino sul polso sinistro
   menuChip.visible = false;
   if (inXR() && S.placed) for (const info of ctrls) if (info.src?.handedness === 'left') {
