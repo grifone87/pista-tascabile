@@ -4,9 +4,10 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { XRControllerModelFactory } from 'three/addons/webxr/XRControllerModelFactory.js';
 import { XRHandModelFactory } from 'three/addons/webxr/XRHandModelFactory.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { CARS } from './physics.js';
-import { stepRacer, autopilot, collideCars, assists, lateral } from './sim.js';
-import { T, START, analyze, canAdd, autoClose, sampleTrack, PRESETS } from './track.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { CARS } from './physics.js?v=4';
+import { stepRacer, autopilot, collideCars, assists, lateral } from './sim.js?v=4';
+import { T, START, analyze, canAdd, autoClose, sampleTrack, PRESETS } from './track.js?v=4';
 
 // ---------- costanti di gioco ----------
 const W = 0.15, DS = 0.01;
@@ -40,6 +41,9 @@ renderer.toneMappingExposure = 1.05;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.xr.enabled = true;
+// come nelle demo WebXR più curate: risoluzione un po' più alta al centro, meno ai bordi
+renderer.xr.setFramebufferScaleFactor(1.2);
+renderer.xr.setFoveation(0.5);
 $('scene').appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
@@ -228,6 +232,23 @@ function decorate(a) {
     gs.position.set(p0.x - rx * (W / 2 + 0.05), 0.012, p0.z - rz * (W / 2 + 0.05)); trackMesh.add(gs);
   }
 }
+// unisce i pezzi fermi con lo stesso materiale: molte meno chiamate di disegno, più fluido sul Quest
+function batchStatic() {
+  trackMesh.updateMatrixWorld(true);
+  const inv = new THREE.Matrix4().copy(trackMesh.matrixWorld).invert(), groups = new Map(), drop = [];
+  trackMesh.traverse(o => {
+    if (!o.isMesh || o.isInstancedMesh || Array.isArray(o.material)) return;
+    const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
+    for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'uv', 'color'].includes(k)) g.deleteAttribute(k);
+    g.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld));
+    const key = o.material.uuid + '|' + Object.keys(g.attributes).sort().join(',');
+    if (!groups.has(key)) groups.set(key, { mat: o.material, list: [], shadow: o.castShadow }); groups.get(key).list.push(g); drop.push(o);
+  });
+  for (const o of drop) o.parent.remove(o);
+  for (const { mat, list, shadow } of groups.values()) {
+    const m = new THREE.Mesh(mergeGeometries(list), mat); m.castShadow = shadow; m.receiveShadow = true; trackMesh.add(m);
+  }
+}
 function buildTrackMesh() {
   trackMesh.clear();
   const a = analyze(S.seq);
@@ -253,6 +274,7 @@ function buildTrackMesh() {
     }
   }
   decorate(a);
+  batchStatic();
   // linea di partenza + portale
   if (pts.length) {
     const p0 = pts[0];
@@ -1139,6 +1161,22 @@ $('bLobby').onclick = () => { $('lobby').classList.remove('hidden'); $('ui').cla
   else $('bScreen').textContent = 'Gioca sullo schermo';
 })();
 
+// ---------- installazione come app (Home del Quest, telefono, computer) ----------
+let installEv = null;
+try { navigator.serviceWorker?.register('./sw.js'); } catch (e) { }
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEv = e; });
+const standalone = matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches;
+if (standalone) $('instBox').classList.add('hidden');
+addEventListener('appinstalled', () => { $('instBox').classList.add('hidden'); lobbyMsg('Installato: lo trovi tra le app'); });
+$('bInstall').onclick = async () => {
+  if (installEv) { installEv.prompt(); const r = await installEv.userChoice; installEv = null; if (r.outcome === 'accepted') lobbyMsg('Fatto! Lo trovi tra le app'); return; }
+  const quest = /OculusBrowser|Quest/i.test(navigator.userAgent), h = $('instHelp');
+  h.textContent = quest
+    ? 'Nel browser del Quest apri il menu con i tre puntini in alto a destra e scegli "Installa app" (o "Aggiungi alla libreria"). Se non c\'è, aggiungi la pagina ai Preferiti: la ritrovi nella pagina iniziale del browser.'
+    : 'Nel menu del browser scegli "Installa app" o "Aggiungi a schermata Home". Su iPhone: Condividi, poi "Aggiungi alla schermata Home".';
+  h.classList.remove('hidden');
+};
+
 // ---------- ciclo principale ----------
 let last = now();
 renderer.setAnimationLoop((t, frame) => {
@@ -1235,6 +1273,7 @@ window.__game = {
   S, me, ACTIONS, setTrack,
   wheelPoint(ang) { wheelRig.updateMatrixWorld(); return wheelRig.localToWorld(new THREE.Vector3(Math.cos(ang) * WR, Math.sin(ang) * WR, 0)).toArray(); },
   wheel: () => ({ vis: wheelRig.visible, angle: +W_.angle.toFixed(2), hands: W_.hands, steer: +me.steer.toFixed(2) }),
+  calls: () => renderer.info.render.calls,
   closeup() { const w = new THREE.Vector3(); myCar.getWorldPosition(w); orbit.target.copy(w); camera.position.set(w.x + 0.12, w.y + 0.07, w.z + 0.12); orbit.update(); },
   debug: () => ({ reticle: reticle.visible, hit: !!hitSource, planes: planeMeshes.size, root: trackRoot.position.toArray().map(v => +v.toFixed(2)), panel: panel.visible ? panel.position.toArray().map(v => +v.toFixed(2)) : null }),
   aimAt(id) { // per i test: punta il controller destro al pulsante id del pannello

@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>Pista Tascabile</title>
 <meta name="description" content="Gioco di macchinine in realtà mista per Meta Quest: costruisci un circuito nella tua stanza e sfida gli amici online.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f1a2b">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -93,6 +97,10 @@ h2{font:800 22px/1.1 'Baloo 2',sans-serif;margin:0 0 10px}
    <p id="noxr" class="hidden" style="color:var(--mute)">Questo dispositivo non supporta la realtà mista: puoi giocare sullo schermo. Sul Quest apri questa pagina nel browser del visore.</p>
   </div>
   <div id="lmsg" role="status"></div>
+  <div class="box" id="instBox" style="margin-top:16px"><h2>Mettilo nella Home</h2>
+   <p style="color:var(--mute);margin:0 0 12px">Così lo apri come un'app, senza cercare il link.</p>
+   <button id="bInstall" class="big">Aggiungi alla Home</button>
+   <p id="instHelp" class="hidden" style="color:var(--mute);margin:12px 0 0"></p></div>
   <div class="how"><b>Comandi sul Quest</b> (li cambi dal pannello con "Comandi"):<br>
 <b>Volante</b>: afferra il volante con i due grip e giralo; grilletto destro gas, grilletto sinistro freno e retromarcia. Con le mani: pizzica il volante con due mani per andare, lascialo per frenare.<br>
 <b>Levetta</b>: sterzi con la levetta, grilletto destro gas, sinistro o grip freno. <b>Facile</b>: spingi la levetta nella direzione in cui vuoi andare, la macchina gira da sola.<br>
@@ -102,6 +110,6 @@ A = rimetti in pista, B o Y = apri e chiudi il pannello. Il pannello si sposta a
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
-<script type="module" src="./game.js"></script>
+<script type="module" src="./game.js?v=4"></script>
 </body>
 </html>
