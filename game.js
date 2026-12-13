@@ -5,9 +5,9 @@ import { XRControllerModelFactory } from 'three/addons/webxr/XRControllerModelFa
 import { XRHandModelFactory } from 'three/addons/webxr/XRHandModelFactory.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { CARS } from './physics.js?v=4';
-import { stepRacer, autopilot, collideCars, assists, lateral } from './sim.js?v=4';
-import { T, START, analyze, canAdd, autoClose, sampleTrack, PRESETS } from './track.js?v=4';
+import { CARS } from './physics.js?v=5';
+import { stepRacer, autopilot, collideCars, assists, lateral } from './sim.js?v=5';
+import { T, START, analyze, canAdd, autoClose, sampleTrack, PRESETS } from './track.js?v=5';
 
 // ---------- costanti di gioco ----------
 const W = 0.15, DS = 0.01;
@@ -23,7 +23,7 @@ const S = {
   mode: 'build',          // build | count | race | done
   placing: false,         // in MR: scegli dove appoggiare la pista
   placed: false,
-  scaleI: 1, presetI: 0, botI: 1, ctrl: 'volante', assist: true,
+  scaleI: 1, presetI: 0, botI: 1, ctrl: 'volante', assist: true, occl: true, view: 'stanza', checked: false, check: null,
   countT: 0, raceT0: 0,
   name: 'Pilota', solo: true, msg: '',
 };
@@ -505,12 +505,16 @@ const ACTIONS = {
   preset: () => { S.presetI = (S.presetI + 1) % PRESETS.length; setTrack(PRESETS[S.presetI][1]); flash('Modello: ' + PRESETS[S.presetI][0]); },
   go: () => startRace(true),
   build: () => { S.mode = 'build'; wheelRig.visible = false; if (net.isHost) net.broadcast({ t: 'mode', m: 'build' }); setTrack(S.seq, false); },
-  move: () => { if (inXR()) { S.placing = true; reticle.visible = false; refreshUI(); } },
+  move: () => { if (S.view !== 'stanza') setView('stanza'); if (inXR()) { S.placing = true; reticle.visible = false; refreshUI(); } },
   bot: () => { S.botI = (S.botI + 1) % BOT_LEVELS.length; flash('Robo: livello ' + BOT_LEVELS[S.botI][0]); },
   scale: () => { S.scaleSet = true; S.scaleI = (S.scaleI + 1) % SCALES.length; trackRoot.scale.setScalar(SCALES[S.scaleI]); flash('Scala ' + SCALES[S.scaleI] + '×'); },
   reset: () => resetCarOnTrack(),
   close: () => { panel.visible = false; flash('Pannello chiuso: premi Y o B, o il tasto sul polso sinistro, per riaprirlo'); },
-  ctrl: () => { const m = ['volante', 'levetta', 'facile']; S.ctrl = m[(m.indexOf(S.ctrl) + 1) % 3]; savePrefs(); flash(CTRL_HELP[S.ctrl]); if (S.mode !== 'build') placeWheel(); },
+  ctrl: () => { const m = ['volante', 'levetta', 'facile']; S.ctrl = m[(m.indexOf(S.ctrl) + 1) % 3]; savePrefs(); flash(CTRL_HELP[S.ctrl]); if (S.mode !== 'build') placeWheel(); if (S.mode === 'check') startCheck(); },
+  view: () => setView(VIEWS[(VIEWS.indexOf(S.view) + 1) % VIEWS.length]),
+  check: () => startCheck(),
+  skip: () => endCheck(true),
+  occl: () => { S.occl = !S.occl; savePrefs(); flash(S.occl ? 'Occlusione attiva: mani e mobili veri coprono la pista' : 'Occlusione spenta'); },
   assist: () => { S.assist = !S.assist; savePrefs(); flash(S.assist ? 'Aiuti alla guida attivi' : 'Aiuti alla guida spenti: guida pura'); },
 };
 function addPiece(p) {
@@ -536,17 +540,19 @@ function flash(m) { S.msg = m; flashT = now(); refreshUI(); }
 function buttons() {
   const B = (id, label, kind = '') => ({ id, label, kind });
   if (S.placing) return [B('scale', 'Scala ' + SCALES[S.scaleI] + '×')];
+  if (S.mode === 'check') return [B('skip', 'Salta'), B('ctrl', 'Comandi: ' + S.ctrl), B('view', 'Vista: ' + S.view)];
   if (S.mode === 'build' && canEdit()) return [
     B('S', 'Rettilineo'), B('L', 'Curva sinistra'), B('R', 'Curva destra'),
     B('undo', 'Annulla'), B('close', 'Chiudi da solo'), B('preset', 'Modelli'),
     B('move', 'Sposta pista'), B('scale', 'Scala ' + SCALES[S.scaleI] + '×'), B('go', 'VIA!', 'go'),
-    ...(bot ? [B('bot', 'Robo: ' + BOT_LEVELS[S.botI][0])] : []), B('ctrl', 'Comandi: ' + S.ctrl), B('assist', 'Aiuti: ' + (S.assist ? 'sì' : 'no')),
+    ...(bot ? [B('bot', 'Robo: ' + BOT_LEVELS[S.botI][0])] : []), B('ctrl', 'Comandi: ' + S.ctrl), B('assist', 'Aiuti: ' + (S.assist ? 'sì' : 'no')), B('view', 'Vista: ' + S.view), B('check', 'Prova comandi'), ...(hasDepth() ? [B('occl', 'Occlusione: ' + (S.occl ? 'sì' : 'no'))] : []),
   ];
-  if (S.mode === 'done' && canEdit()) return [B('go', 'Rivincita', 'go'), B('build', 'Modifica pista'), B('move', 'Sposta pista')];
-  if (S.mode === 'count' || S.mode === 'race') return [B('reset', 'Rimetti in pista'), B('ctrl', 'Comandi: ' + S.ctrl), B('assist', 'Aiuti: ' + (S.assist ? 'sì' : 'no')), ...(canEdit() || (!net.guest && S.mode !== 'build') ? [B('build', 'Ferma gara')] : [])];
+  if (S.mode === 'done' && canEdit()) return [B('go', 'Rivincita', 'go'), B('build', 'Modifica pista'), B('view', 'Vista: ' + S.view), B('move', 'Sposta pista')];
+  if (S.mode === 'count' || S.mode === 'race') return [B('reset', 'Rimetti in pista'), B('view', 'Vista: ' + S.view), B('ctrl', 'Comandi: ' + S.ctrl), B('assist', 'Aiuti: ' + (S.assist ? 'sì' : 'no')), ...(canEdit() || (!net.guest && S.mode !== 'build') ? [B('build', 'Ferma gara')] : [])];
   return [B('move', 'Sposta pista'), B('scale', 'Scala ' + SCALES[S.scaleI] + '×')];
 }
 function statusText() {
+  if (S.mode === 'check') return ['Prova dei comandi', 'Fai ogni passo: la gara parte solo con i comandi che rispondono'];
   if (S.placing) return ['Guarda il pavimento o un tavolo', 'Premi il grilletto (o pizzica) per appoggiare la pista'];
   if (S.mode === 'build') {
     if (net.guest) return ['In attesa dell\'host', `${remotes.size + 1} piloti nella stanza · stanza ${net.code}`];
@@ -570,7 +576,7 @@ function refreshUI() {
   }
   drawPanel();
 }
-const PW = 1024, PH = 600;
+const PW = 1024, PH = 760;
 const panelCanvas = document.createElement('canvas'); panelCanvas.width = PW; panelCanvas.height = PH;
 const panelTex = new THREE.CanvasTexture(panelCanvas); panelTex.colorSpace = THREE.SRGBColorSpace;
 const panel = new THREE.Mesh(new THREE.PlaneGeometry(0.44, 0.44 * PH / PW), new THREE.MeshBasicMaterial({ map: panelTex, transparent: true, toneMapped: false }));
@@ -596,18 +602,66 @@ function drawPanel() {
   g.fillStyle = hoverId === 'close' ? '#ef4444' : '#24324a'; g.beginPath(); g.roundRect(PW - 110, 24, 80, 80, 20); g.fill();
   g.strokeStyle = '#fff'; g.lineWidth = 8; g.beginPath(); g.moveTo(PW - 88, 46); g.lineTo(PW - 52, 82); g.moveTo(PW - 52, 46); g.lineTo(PW - 88, 82); g.stroke();
   panelRects.push({ id: 'close', x: PW - 110, y: 24, w: 80, h: 80 });
-  const bs = buttons(), cols = 3, gap = 18, bw = (PW - 80 - gap * 2) / cols, bh = 110;
+  let top = 200;
+  if (S.mode === 'check' && S.check) top = drawCheck(g);
+  const bs = buttons(), cols = 4, gap = 14, bw = (PW - 80 - gap * (cols - 1)) / cols, bh = 96;
   bs.forEach((x, i) => {
-    const cx = 40 + (i % cols) * (bw + gap), cy = 200 + Math.floor(i / cols) * (bh + gap);
+    const cx = 40 + (i % cols) * (bw + gap), cy = top + Math.floor(i / cols) * (bh + gap);
     g.fillStyle = x.kind === 'go' ? '#22c55e' : (hoverId === x.id ? '#3b82f6' : '#24324a');
     g.beginPath(); g.roundRect(cx, cy, bw, bh, 22); g.fill();
     if (hoverId === x.id) { g.strokeStyle = '#fff'; g.lineWidth = 5; g.stroke(); }
-    g.fillStyle = '#fff'; g.font = 'bold 38px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText(x.label, cx + bw / 2, cy + bh / 2);
+    g.fillStyle = '#fff'; g.font = 'bold 31px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(x.label, cx + bw / 2, cy + bh / 2, bw - 16);
     g.textAlign = 'left'; g.textBaseline = 'alphabetic';
     panelRects.push({ id: x.id, x: cx, y: cy, w: bw, h: bh });
   });
   panelTex.needsUpdate = true;
+}
+const CHECK_STEPS = [['dev', 'Comandi riconosciuti'], ['right', 'Gira tutto a destra'], ['left', 'Gira tutto a sinistra'], ['gas', 'Premi il gas (grilletto destro)'], ['brake', 'Premi il freno (grilletto sinistro)']];
+function drawCheck(g) {
+  const c = S.check, inp = c.inp || { gas: 0, brake: 0, steer: 0 };
+  CHECK_STEPS.forEach(([id, label], i) => {
+    const y = 190 + i * 62, ok = c.done[id];
+    g.fillStyle = ok ? '#22c55e' : '#24324a'; g.beginPath(); g.arc(66, y + 24, 22, 0, 7); g.fill();
+    if (ok) { g.strokeStyle = '#fff'; g.lineWidth = 6; g.beginPath(); g.moveTo(55, y + 24); g.lineTo(63, y + 33); g.lineTo(79, y + 14); g.stroke(); }
+    g.fillStyle = ok ? '#bbf7d0' : '#fff'; g.font = '600 32px system-ui,sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle';
+    g.fillText(id === 'dev' && c.devText ? label + ': ' + c.devText : (id === 'gas' && S.ctrl === 'volante' && c.hands ? 'Due mani sul volante = gas' : id === 'brake' && c.hands ? 'Lascia il volante = freno' : label), 104, y + 26, 560);
+  });
+  // indicatori dal vivo
+  const bx = 690, bw = 290;
+  const bar = (y, label, v, col, center) => {
+    g.fillStyle = '#9fb3c8'; g.font = '600 24px system-ui,sans-serif'; g.textAlign = 'left'; g.fillText(label, bx, y);
+    g.fillStyle = '#24324a'; g.beginPath(); g.roundRect(bx, y + 14, bw, 26, 13); g.fill();
+    g.fillStyle = col;
+    if (center) { const w = Math.abs(v) * bw / 2; g.fillRect(v > 0 ? bx + bw / 2 : bx + bw / 2 - w, y + 14, w, 26); g.fillStyle = '#fff'; g.fillRect(bx + bw / 2 - 2, y + 10, 4, 34); }
+    else { g.beginPath(); g.roundRect(bx, y + 14, Math.max(0.001, v) * bw, 26, 13); g.fill(); }
+  };
+  bar(210, 'Sterzo', inp.steer, '#22d3ee', true); bar(290, 'Gas', inp.gas, '#22c55e'); bar(370, 'Freno', inp.brake, '#ef4444');
+  if (c.okT) { g.fillStyle = '#22c55e'; g.font = 'bold 34px system-ui,sans-serif'; g.fillText('Tutto a posto!', bx, 450); }
+  return 520;
+}
+function startCheck() {
+  S.mode = 'check'; S.check = { done: {}, inp: null, okT: 0 }; placeWheel(); if (inXR() && !panel.visible) openPanelHere(); refreshUI();
+}
+function endCheck(skipped) {
+  S.mode = 'build'; S.checked = true; S.check = null; wheelRig.visible = false;
+  flash(skipped ? 'Prova saltata: la rifai quando vuoi con "Prova comandi"' : 'Comandi a posto! Premi VIA'); if (!skipped) beep(990, 0.2);
+  setTrack(S.seq, false);
+}
+function runCheck(inp) {
+  const c = S.check; c.inp = inp;
+  const ctl = ctrls.filter(i => i.src && !i.src.hand && i.src.gamepad).length, hands = ctrls.filter(i => i.src?.hand).length;
+  c.hands = hands > 0 && !ctl;
+  c.devText = ctl ? ctl + ' controller' : hands ? hands + (hands > 1 ? ' mani' : ' mano') : inXR() ? '' : 'tastiera';
+  const d = c.done, was = Object.keys(d).length;
+  if (c.devText) d.dev = true;
+  if (inp.steer > 0.6) d.right = true;
+  if (inp.steer < -0.6) d.left = true;
+  if (inp.gas > 0.8) d.gas = true;
+  if (inp.brake > 0.5) d.brake = true;
+  if (Object.keys(d).length > was) { beep(760, 0.07); for (const i of ctrls) pulse(i, 0.4); }
+  if (Object.keys(d).length === CHECK_STEPS.length && !c.okT) c.okT = now();
+  if (c.okT && now() - c.okT > 1.5) endCheck(false);
 }
 function panelHit(uv) {
   const px = uv.x * PW, py = (1 - uv.y) * PH;
@@ -691,7 +745,7 @@ function emit(x, y, z, vx, vy, vz, life, size, grow, r, g, b, a, grav) {
   Object.assign(q, { x, y, z, vx, vy, vz, life, max: life, size, grow, r, g, b, a, grav });
 }
 function smoke(c) { const ca = Math.cos(c.a), sa = Math.sin(c.a); for (const s of [-1, 1]) emit(c.x - ca * 0.022 - sa * s * 0.016, 0.018, c.z - sa * 0.022 + ca * s * 0.016, (Math.random() - .5) * .03, 0.03, (Math.random() - .5) * .03, 0.9, 0.012, 0.05, .85, .85, .88, 0.35, 0); }
-function sparks(x, z, n, power) { for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, sp = (0.15 + Math.random() * 0.4) * power; emit(x, 0.02, z, Math.cos(a) * sp, 0.15 + Math.random() * 0.3 * power, Math.sin(a) * sp, 0.25 + Math.random() * 0.2, 0.004, 0, 1, 0.75 + Math.random() * 0.25, 0.3, 1, 2.5); } }
+function sparks(x, z, n, power) { for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, sp = (0.15 + Math.random() * 0.4) * power; emit(x, 0.02, z, Math.cos(a) * sp, 0.15 + Math.random() * 0.3 * power, Math.sin(a) * sp, 0.25 + Math.random() * 0.2, 0.0022, 0, 1, 0.75 + Math.random() * 0.25, 0.3, 1, 2.5); } }
 function updateParticles(dt) {
   for (let i = 0; i < PN; i++) {
     const q = parts[i];
@@ -703,7 +757,7 @@ function updateParticles(dt) {
       pA[i] = q.a * k; pS[i] = q.size + q.grow * (1 - k);
     } else pA[i] = 0;
   }
-  pMat.uniforms.uScale.value = (inXR() ? 1000 : renderer.domElement.height * 0.9) * SCALES[S.scaleI];
+  pMat.uniforms.uScale.value = (inXR() ? 1000 : renderer.domElement.height * 0.9) * trackRoot.scale.x;
   for (const at of ['position', 'color', 'alpha', 'size']) pGeo.attributes[at].needsUpdate = true;
 }
 
@@ -808,11 +862,16 @@ function placeTrack() {
   panel.visible = true;
   sun.position.copy(pos).add(new THREE.Vector3(0.8, 2.2, 0.6)); sun.target.position.copy(pos);
   beep(740, 0.1); checkFit(pos); refreshUI();
+  if (!S.checked) startCheck();
 }
+// la Depth API in Three.js passa dai livelli WebXR: la chiediamo solo dove ci sono (Quest sì), altrimenti il gioco parte senza
+const depthOK = typeof XRWebGLBinding !== 'undefined' && !!XRWebGLBinding.prototype?.createProjectionLayer;
 async function enterXR() {
   audioOn();
   const session = await navigator.xr.requestSession('immersive-ar', {
-    requiredFeatures: ['local-floor'], optionalFeatures: ['hit-test', 'hand-tracking', 'bounded-floor', 'plane-detection', 'mesh-detection'],
+    requiredFeatures: ['local-floor'], optionalFeatures: ['hit-test', 'hand-tracking', 'bounded-floor', 'plane-detection', 'mesh-detection', ...(depthOK ? ['depth-sensing'] : [])],
+    // Depth API del Quest 3: mani, gambe e mobili veri coprono pista e macchine (se il visore la concede)
+    ...(depthOK ? { depthSensing: { usagePreference: ['gpu-optimized'], dataFormatPreference: [] } } : {}),
   });
   renderer.xr.setReferenceSpaceType('local-floor');
   await renderer.xr.setSession(session);
@@ -823,7 +882,7 @@ async function enterXR() {
     hitSource = await session.requestHitTestSource({ space: vs });
   } catch (e) { hitSource = null; }
   session.addEventListener('end', () => {
-    hitSource = null; wheelRig.visible = false; for (const m of planeMeshes.values()) scene.remove(m); planeMeshes.clear(); scene.background = deskBg; deskFloor.visible = true; $('ui').classList.remove('hidden'); $('hud').classList.remove('hidden');
+    if (S.view !== 'stanza') setView('stanza'); S.room = null; hitSource = null; wheelRig.visible = false; for (const m of planeMeshes.values()) scene.remove(m); planeMeshes.clear(); scene.background = deskBg; deskFloor.visible = true; $('ui').classList.remove('hidden'); $('hud').classList.remove('hidden');
     trackRoot.position.set(0, 0, 0); trackRoot.rotation.set(0, 0, 0); panel.visible = false; S.placing = false;
     sun.position.set(0.8, 2.2, 0.6); sun.target.position.set(0, 0, 0); refreshUI();
   });
@@ -881,8 +940,9 @@ const CTRL_HELP = {
   levetta: 'Levetta: sterzi con la levetta, grilletto destro gas, sinistro freno',
   facile: 'Facile: spingi la levetta dove vuoi andare, la macchina gira da sola',
 };
-function savePrefs() { try { localStorage.setItem('pt-prefs', JSON.stringify({ ctrl: S.ctrl, assist: S.assist })); } catch (e) { } }
-try { const pr = JSON.parse(localStorage.getItem('pt-prefs') || '{}'); if (CTRL_HELP[pr.ctrl]) S.ctrl = pr.ctrl; if (typeof pr.assist === 'boolean') S.assist = pr.assist; } catch (e) { }
+function savePrefs() { try { localStorage.setItem('pt-prefs', JSON.stringify({ ctrl: S.ctrl, assist: S.assist, occl: S.occl })); } catch (e) { } }
+const hasDepth = () => { try { return inXR() && renderer.xr.hasDepthSensing(); } catch (e) { return false; } };
+try { const pr = JSON.parse(localStorage.getItem('pt-prefs') || '{}'); if (CTRL_HELP[pr.ctrl]) S.ctrl = pr.ctrl; if (typeof pr.assist === 'boolean') S.assist = pr.assist; if (typeof pr.occl === 'boolean') S.occl = pr.occl; } catch (e) { }
 
 // ---------- volante virtuale ----------
 const wheelRig = new THREE.Group(), wheelSpin = new THREE.Group(); wheelRig.add(wheelSpin); wheelRig.visible = false; scene.add(wheelRig);
@@ -896,6 +956,25 @@ const WR = 0.15;
     const sp = new THREE.Mesh(new THREE.BoxGeometry(WR, 0.022, 0.008), new THREE.MeshStandardMaterial({ color: '#c9ced6', metalness: 0.8, roughness: 0.3 }));
     sp.position.set(Math.cos(a) * WR / 2, Math.sin(a) * WR / 2, 0); sp.rotation.z = a; wheelSpin.add(sp);
   }
+}
+// pedaliera: freno a sinistra, gas a destra, si abbassano con i grilletti
+const pedals = {};
+{
+  const base = new THREE.Mesh(new RoundedBoxGeometry(0.2, 0.012, 0.11, 2, 0.004), new THREE.MeshStandardMaterial({ color: '#202329', roughness: 0.7 }));
+  base.position.set(0, -0.215, 0.05); base.rotation.x = 0.5; wheelRig.add(base);
+  for (const [id, x, w, col, label] of [['brake', -0.05, 0.06, '#ef4444', 'FRENO'], ['gas', 0.055, 0.042, '#22c55e', 'GAS']]) {
+    const piv = new THREE.Group(); piv.position.set(x, -0.235, 0.03); wheelRig.add(piv);
+    const plate = new THREE.Mesh(new RoundedBoxGeometry(w, 0.008, 0.085, 2, 0.003), new THREE.MeshStandardMaterial({ color: '#c9ced6', metalness: 0.85, roughness: 0.3 }));
+    plate.position.set(0, 0.004, 0.045); piv.add(plate);
+    for (let k = 0; k < 4; k++) { const r = new THREE.Mesh(new THREE.BoxGeometry(w * 0.8, 0.002, 0.006), new THREE.MeshStandardMaterial({ color: '#15171b' })); r.position.set(0, 0.0085, 0.015 + k * 0.018); piv.add(r); }
+    const glow = new THREE.Mesh(new THREE.BoxGeometry(w * 0.9, 0.0015, 0.008), new THREE.MeshBasicMaterial({ color: col })); glow.position.set(0, 0.009, 0.085); piv.add(glow);
+    const tag = new THREE.Mesh(new THREE.PlaneGeometry(0.06, 0.015), new THREE.MeshBasicMaterial({ map: canvasTex(256, 64, g => { g.fillStyle = col; g.font = 'bold 44px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(label, 128, 34); }), transparent: true, toneMapped: false }));
+    tag.position.set(x, -0.175, 0.07); tag.rotation.x = -0.3; wheelRig.add(tag);
+    piv.rotation.x = 0.55; pedals[id] = { piv, glow };
+  }
+}
+function updatePedals(inp) {
+  for (const id of ['gas', 'brake']) { const v = inp[id] || 0, pd = pedals[id]; pd.piv.rotation.x = 0.55 - v * 0.45; pd.glow.material.color.setScalar(1).lerp(new THREE.Color(id === 'gas' ? '#22c55e' : '#ef4444'), 0.4 + v * 0.6); }
 }
 const hubCanvas = document.createElement('canvas'); hubCanvas.width = hubCanvas.height = 256;
 const hubTex = new THREE.CanvasTexture(hubCanvas); hubTex.colorSpace = THREE.SRGBColorSpace;
@@ -913,10 +992,11 @@ function drawHub() {
   hubTex.needsUpdate = true;
 }
 function placeWheel() {
-  if (!inXR() || S.ctrl !== 'volante') { wheelRig.visible = false; return; }
+  if (!inXR()) { wheelRig.visible = false; return; }
+  wheelSpin.visible = S.ctrl === 'volante'; // con levetta/facile restano pedali e contachilometri
   const cam = renderer.xr.getCamera(), head = new THREE.Vector3().setFromMatrixPosition(cam.matrixWorld);
   const f = new THREE.Vector3(0, 0, -1).applyQuaternion(cam.quaternion).setY(0).normalize();
-  wheelRig.position.copy(head).addScaledVector(f, 0.36); wheelRig.position.y = head.y - 0.36;
+  wheelRig.position.copy(head).addScaledVector(f, 0.4); wheelRig.position.y = head.y - 0.3;
   wheelRig.lookAt(head.x, wheelRig.position.y + 0.25, head.z); // inclinato come in macchina
   wheelRig.visible = true; W_.angle = 0;
 }
@@ -928,7 +1008,7 @@ function handAngle(info) {
 }
 function updateWheel(dt) {
   let sum = 0, n = 0;
-  if (!wheelRig.visible) { W_.hands = 0; return null; }
+  if (!wheelRig.visible || !wheelSpin.visible) { W_.hands = 0; return null; }
   for (const info of ctrls) {
     if (!info.src) { info.hold = null; continue; }
     const want = isHand(info) ? info.pinch : info.squeeze;
@@ -946,6 +1026,48 @@ function updateWheel(dt) {
   else W_.angle *= Math.exp(-dt * 7); // ritorno al centro
   wheelSpin.rotation.z = W_.angle;
   return n ? -W_.angle / 2.1 : null;
+}
+
+// ---------- viste: stanza (plastico), inseguimento (dietro l'auto), abitacolo (dentro l'auto) ----------
+const VIEWS = ['stanza', 'inseguimento', 'abitacolo'];
+const YAX = new THREE.Vector3(0, 1, 0);
+function setView(v) {
+  if (S.view === 'stanza' && v !== 'stanza') S.room = { p: trackRoot.position.clone(), r: trackRoot.rotation.y, s: trackRoot.scale.x };
+  S.view = v;
+  myCar.body.visible = v !== 'abitacolo'; // dentro l'auto vedi strada, volante e cruscotto
+  if (v !== 'stanza' && inXR() && panel.visible && (S.mode === 'race' || S.mode === 'count')) { panel.visible = false; }
+  if (v === 'stanza') {
+    if (S.room) { trackRoot.position.copy(S.room.p); trackRoot.rotation.set(0, S.room.r, 0); trackRoot.scale.setScalar(S.room.s); }
+    camera.near = 0.01; camera.updateProjectionMatrix(); orbit.enabled = true;
+  } else if (inXR()) {
+    const cam = renderer.xr.getCamera();
+    S.head0 = new THREE.Vector3().setFromMatrixPosition(cam.matrixWorld);
+    const f = new THREE.Vector3(0, 0, -1).applyQuaternion(cam.quaternion).setY(0).normalize();
+    S.f0 = f; S.phi = Math.atan2(-f.z, f.x); S.vtheta = S.phi + me.a;
+  } else { orbit.enabled = false; camera.near = 0.002; camera.updateProjectionMatrix(); }
+  flash({ stanza: 'Vista stanza: la pista è un plastico', inseguimento: 'Vista inseguimento: sei dietro la tua macchina', abitacolo: 'Vista abitacolo: sei dentro la macchina' }[v]);
+}
+const vTmp = new THREE.Vector3(), vDir = new THREE.Vector3();
+function updateView(dt) {
+  if (S.view === 'stanza' || !S.N) return;
+  if (inXR()) {
+    const big = S.view === 'abitacolo', s = big ? 25 : 10;
+    const target = S.phi + me.a;
+    let d = target - S.vtheta; d = Math.atan2(Math.sin(d), Math.cos(d));
+    S.vtheta += big ? d : d * Math.min(1, dt * 3);
+    trackRoot.scale.setScalar(s); trackRoot.rotation.set(0, S.vtheta, 0);
+    vTmp.set(content.position.x + me.x, 0, content.position.z + me.z).multiplyScalar(s).applyAxisAngle(YAX, S.vtheta);
+    const ahead = big ? 0.006 * s : 0.95;
+    trackRoot.position.copy(S.head0).addScaledVector(S.f0, ahead).sub(vTmp);
+    trackRoot.position.y = S.head0.y - (big ? (0.0125 + 0.026) * s : 0.95);
+    myCar.getWorldPosition(vTmp); sun.target.position.copy(vTmp); sun.position.copy(vTmp).add(vDir.set(0.8, 2.2, 0.6));
+  } else {
+    myCar.updateMatrixWorld(); myCar.getWorldPosition(vTmp);
+    vDir.set(Math.cos(me.a), 0, Math.sin(me.a)).applyQuaternion(trackRoot.quaternion);
+    const k = Math.min(1, dt * 6);
+    if (S.view === 'inseguimento') { camera.position.lerp(vTmp.clone().addScaledVector(vDir, -0.22).add(new THREE.Vector3(0, 0.09, 0)), k); camera.lookAt(vTmp.clone().addScaledVector(vDir, 0.15)); }
+    else { camera.position.copy(vTmp).addScaledVector(vDir, -0.004).add(new THREE.Vector3(0, 0.024, 0)); camera.lookAt(vTmp.clone().addScaledVector(vDir, 1).add(new THREE.Vector3(0, 0.01, 0))); }
+  }
 }
 
 // ---------- vibrazioni ----------
@@ -989,6 +1111,8 @@ function readInput(dt) {
       if (gp.buttons[4]?.pressed && !info.aWas) ACTIONS.reset();
       info.aWas = !!gp.buttons[4]?.pressed;
       if (gp.buttons[5]?.pressed && !info.bWas) togglePanel();
+      if (gp.buttons[3]?.pressed && !info.sWas) ACTIONS.view();
+      info.sWas = !!gp.buttons[3]?.pressed;
       info.bWas = !!gp.buttons[5]?.pressed;
     }
     const wheel = updateWheel(dt);
@@ -1089,7 +1213,7 @@ function addRemote(id, name, slot, car) {
   refreshUI();
 }
 function dropRemote(id) { const r = remotes.get(id); if (r) { content.remove(r.mesh); remotes.delete(id); refreshUI(); } }
-function recolorMe() { content.remove(myCar); myCar = makeCar(COLORS[me.slot % 6], null, me.car, me.slot + 1); content.add(myCar); resetGrid(); }
+function recolorMe() { content.remove(myCar); myCar = makeCar(COLORS[me.slot % 6], null, me.car, me.slot + 1); content.add(myCar); myCar.body.visible = S.view !== 'abitacolo'; resetGrid(); }
 let netT = 0;
 function netTick(t) {
   if (!net.peer || t - netT < 1 / 15) return; netT = t;
@@ -1210,6 +1334,8 @@ renderer.setAnimationLoop((t, frame) => {
   // macchina
   const inp = readInput(dt);
   updateDrag(dt);
+  if (wheelRig.visible) updatePedals(inp);
+  if (S.mode === 'check' && S.check) { runCheck(inp); if (Math.floor(tn * 10) !== S.ckT) { S.ckT = Math.floor(tn * 10); drawPanel(); } }
   if (S.mode === 'count') {
     const left = 3 - (tn - S.countT), n = Math.ceil(left);
     if (n !== S.lastN) { S.lastN = n; if (n > 0) beep(440, 0.15); }
@@ -1242,6 +1368,9 @@ renderer.setAnimationLoop((t, frame) => {
     if (bot) runEngine(bot.mesh, bot, CARS[bot.car].vmax, Math.max(0, bot.ax || 0) / 2, run);
     for (const r of remotes.values()) runEngine(r.mesh, r.vis, CARS[r.car]?.vmax || 1, Math.max(0, r.vis.ax || 0) / 2, run);
   }
+  updateView(dt);
+  // occlusione con la Depth API: solo nella vista stanza (nelle viste grandi la stanza coprirebbe la strada)
+  if (inXR()) { const dm = renderer.xr.getDepthSensingMesh?.(); if (dm) { dm.visible = S.occl && S.view === 'stanza'; if (!S.depthSaid) { S.depthSaid = true; flash('Occlusione attiva: mani e mobili veri coprono la pista'); } } }
   if (wheelRig.visible && tn - hubT > 0.1) { hubT = tn; drawHub(); }
   // pulsantino sul polso sinistro
   menuChip.visible = false;
@@ -1261,7 +1390,7 @@ renderer.setAnimationLoop((t, frame) => {
     }
     if (h !== hoverId) { hoverId = h; drawPanel(); }
   }
-  if (!inXR()) orbit.update();
+  if (!inXR() && S.view === 'stanza') orbit.update();
   renderer.render(scene, camera);
 });
 addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
@@ -1274,6 +1403,9 @@ window.__game = {
   wheelPoint(ang) { wheelRig.updateMatrixWorld(); return wheelRig.localToWorld(new THREE.Vector3(Math.cos(ang) * WR, Math.sin(ang) * WR, 0)).toArray(); },
   wheel: () => ({ vis: wheelRig.visible, angle: +W_.angle.toFixed(2), hands: W_.hands, steer: +me.steer.toFixed(2) }),
   calls: () => renderer.info.render.calls,
+  depth: () => ({ has: hasDepth(), feats: renderer.xr.getSession()?.enabledFeatures || null, mesh: !!renderer.xr.getDepthSensingMesh?.() }),
+  pedal: id => +(0.55 - pedals[id].piv.rotation.x).toFixed(2),
+  debugScale: () => +trackRoot.scale.x.toFixed(1),
   closeup() { const w = new THREE.Vector3(); myCar.getWorldPosition(w); orbit.target.copy(w); camera.position.set(w.x + 0.12, w.y + 0.07, w.z + 0.12); orbit.update(); },
   debug: () => ({ reticle: reticle.visible, hit: !!hitSource, planes: planeMeshes.size, root: trackRoot.position.toArray().map(v => +v.toFixed(2)), panel: panel.visible ? panel.position.toArray().map(v => +v.toFixed(2)) : null }),
   aimAt(id) { // per i test: punta il controller destro al pulsante id del pannello
