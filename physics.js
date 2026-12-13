@@ -2,8 +2,8 @@
 // trasferimento di carico in frenata/accelerazione, sovrasterzo di potenza.
 export const CARS = {
   saetta:  { name: 'Saetta',  desc: 'Leggera e agile, tiene la strada', acc: 2.2, vmax: 0.95, muF: 3.7, muR: 3.9, C: 46, steer: 0.6, brk: 3.4 },
-  bisonte: { name: 'Bisonte', desc: 'Tanta potenza, poca aderenza: derapa', acc: 3.0, vmax: 1.05, muF: 3.4, muR: 2.5, C: 38, steer: 0.62, brk: 2.9 },
-  freccia: { name: 'Freccia', desc: 'La più veloce in rettilineo, va frenata', acc: 1.9, vmax: 1.22, muF: 3.1, muR: 3.4, C: 40, steer: 0.5, brk: 3.2 },
+  bisonte: { name: 'Bisonte', desc: 'Tanta potenza, poca aderenza: derapa', acc: 3.0, vmax: 1.08, muF: 3.6, muR: 2.6, C: 38, steer: 0.62, brk: 2.9 },
+  freccia: { name: 'Freccia', desc: 'La più veloce in rettilineo, va frenata', acc: 2.15, vmax: 1.22, muF: 3.35, muR: 3.5, C: 40, steer: 0.5, brk: 3.2 },
 };
 const LF = 0.022, LR = 0.022, L = LF + LR, IZ = 0.00052, HCG = 0.25; // HCG: quota baricentro / passo
 export function carStep(c, spec, inp, dt, gripMul) {

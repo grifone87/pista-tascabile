@@ -3,11 +3,14 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { XRControllerModelFactory } from 'three/addons/webxr/XRControllerModelFactory.js';
 import { XRHandModelFactory } from 'three/addons/webxr/XRHandModelFactory.js';
-import { CARS, carStep } from './physics.js';
+import { CARS } from './physics.js';
+import { stepRacer, autopilot } from './sim.js';
 import { T, START, analyze, canAdd, autoClose, sampleTrack, PRESETS } from './track.js';
 
 // ---------- costanti di gioco ----------
-const W = 0.15, LAPS = 3, DS = 0.01;
+const W = 0.15, DS = 0.01;
+let LAPS = 3;
+const BOT_LEVELS = [['facile', 0.8], ['normale', 0.9], ['difficile', 1]];
 const COLORS = ['#ff4b2b', '#1f8bff', '#ffc21a', '#22c55e', '#a855f7', '#ff5fa8'];
 const SCALES = [0.6, 1, 1.6];
 const $ = id => document.getElementById(id);
@@ -18,7 +21,7 @@ const S = {
   mode: 'build',          // build | count | race | done
   placing: false,         // in MR: scegli dove appoggiare la pista
   placed: false,
-  scaleI: 1, presetI: 0,
+  scaleI: 1, presetI: 0, botI: 1,
   countT: 0, raceT0: 0,
   name: 'Pilota', solo: true, msg: '',
 };
@@ -308,6 +311,7 @@ function setTrack(seq, broadcast = true) {
   const a = analyze(seq);
   S.closed = a.closed;
   S.samples = sampleTrack(seq, DS); S.N = S.samples.length;
+  LAPS = Math.max(3, Math.min(8, Math.round(24 / (S.N * DS / 0.75))));
   buildTrackMesh();
   resetGrid(); clearSkids();
   if (broadcast && net.isHost) net.broadcast({ t: 'track', seq });
@@ -324,50 +328,17 @@ function resetGrid() {
   const g = gridPos(me.slot);
   Object.assign(me, { x: g.x, z: g.z, a: g.a, v: 0, vx: 0, vy: 0, r: 0, ax: 0, ay: 0, slip: 0, idx: g.idx, laps: -1, half: true, fin: 0, steer: 0 });
   placeMesh(myCar, me, 0);
-  if (bot) { bot.s = gridPos(1); bot.dist = (bot.s.idx - S.N) * DS; bot.v = 0; bot.fin = 0; }
+  if (bot) { const b = gridPos(1); Object.assign(bot, { x: b.x, z: b.z, a: b.a, v: 0, vx: 0, vy: 0, r: 0, ax: 0, ay: 0, slip: 0, steer: 0, idx: b.idx, laps: -1, half: true, fin: 0 }); placeMesh(bot.mesh, bot, 0); }
 }
 
 // ---------- fisica ----------
-function nearest(x, z, from) {
-  const P = S.samples, N = S.N; let best = from, bd = 1e9;
-  const scan = (i) => { const p = P[(i + N) % N]; const d = (p.x - x) ** 2 + (p.z - z) ** 2; if (d < bd) { bd = d; best = (i + N) % N; } };
-  for (let k = -40; k <= 40; k++) scan(from + k);
-  if (bd > 0.02) for (let i = 0; i < N; i++) scan(i);
-  return best;
-}
 let haptic = 0;
 function updateCar(c, inp, dt) {
-  const P = S.samples, N = S.N;
-  if (!N || !S.closed) return;
-  const p = P[c.idx];
-  const lat = (c.x - p.x) * -Math.sin(p.a) + (c.z - p.z) * Math.cos(p.a);
-  const grip = Math.abs(lat) > W / 2 - 0.01 ? 0.8 : 1; // sui cordoli si scivola un po'
-  carStep(c, CARS[c.car], inp, dt, grip);
-  c.braking = inp.brake > 0.5;
+  if (!S.N || !S.closed) return;
+  const o = stepRacer(c, CARS[c.car], inp, dt, S.samples);
+  if (o.wall) { haptic = Math.min(1, 0.3 + o.wall * 2); if (o.wall > 0.15) beep(120, 0.06); }
   addSkids(c);
-  // barriere: urto con perdita di velocità e rimbalzo
-  const prev = c.idx; c.idx = nearest(c.x, c.z, c.idx);
-  const q = P[c.idx], rx = -Math.sin(q.a), rz = Math.cos(q.a);
-  const l2 = (c.x - q.x) * rx + (c.z - q.z) * rz, lim = W / 2 + 0.012;
-  if (Math.abs(l2) > lim) {
-    const s = Math.sign(l2);
-    c.x = q.x + rx * s * lim; c.z = q.z + rz * s * lim;
-    // velocità nel mondo, togli la componente verso il muro
-    const ca = Math.cos(c.a), sa = Math.sin(c.a);
-    let wx = c.vx * ca - c.vy * sa, wz = c.vx * sa + c.vy * ca;
-    const vn = wx * rx * s + wz * rz * s;
-    if (vn > 0) { wx -= rx * s * vn * 1.3; wz -= rz * s * vn * 1.3; haptic = Math.min(1, 0.3 + vn * 2); if (vn > 0.15) beep(120, 0.06); }
-    wx *= 0.93; wz *= 0.93;
-    c.vx = wx * ca + wz * sa; c.vy = -wx * sa + wz * ca; c.r *= 0.6;
-  }
-  c.v = c.vx;
-  lapLogic(c, prev);
-}
-function lapLogic(c, prev) {
-  const N = S.N;
-  if (c.idx > N * 0.4 && c.idx < N * 0.6) c.half = true;
-  if (prev > N * 0.8 && c.idx < N * 0.2) { if (c.half) { c.laps++; c.half = false; onLap(c); } }
-  else if (prev < N * 0.2 && c.idx > N * 0.8) { if (!c.half) { c.laps--; c.half = true; } }
+  if (o.lap) onLap(c);
 }
 function onLap(c) {
   if (c === me) {
@@ -379,27 +350,19 @@ const now = () => performance.now() / 1000;
 
 // ---------- avversario guidato dal computer (solo in singolo) ----------
 function makeBot() {
-  bot = { mesh: makeCar(COLORS[1], 'Robo', 'bisonte'), v: 0, fin: 0 };
+  bot = { mesh: makeCar(COLORS[1], 'Robo', 'bisonte'), car: 'bisonte', fin: 0 };
   content.add(bot.mesh); resetGrid();
 }
 function updateBot(dt) {
-  if (!bot || !S.N) return;
-  const racing = S.mode === 'race' || S.mode === 'done';
-  const N = S.N, L = N * DS;
-  if (racing && !bot.fin) {
-    const i = ((Math.floor(bot.dist / DS) % N) + N) % N;
-    let curve = 0; for (let k = 0; k < 18; k++) curve = Math.max(curve, Math.abs(S.samples[(i + k) % N].c));
-    const target = curve ? 0.5 : 0.82;
-    bot.v += Math.sign(target - bot.v) * Math.min(Math.abs(target - bot.v), 1.4 * dt);
-    bot.dist += bot.v * dt;
-    if (bot.dist >= L * LAPS) bot.fin = now() - S.raceT0;
-  } else if (!racing) bot.v = 0;
-  const i = ((Math.floor(bot.dist / DS) % N) + N) % N, p = S.samples[i], lat = W / 4;
-  bot.state = { x: p.x - Math.sin(p.a) * lat, z: p.z + Math.cos(p.a) * lat, a: p.a, v: bot.v, steer: p.c * 0.6 };
-  bot.laps = Math.floor(bot.dist / L); bot.idx = i;
-  placeMesh(bot.mesh, bot.state, dt);
+  if (!bot || !S.N || !S.closed) return;
+  if (S.mode === 'race' || (S.mode === 'done' && !bot.fin)) {
+    const inp = autopilot(bot, CARS[bot.car], S.samples, BOT_LEVELS[S.botI][1], 0);
+    const o = stepRacer(bot, CARS[bot.car], inp, dt, S.samples);
+    addSkids(bot);
+    if (o.lap && bot.laps >= LAPS && !bot.fin) bot.fin = now() - S.raceT0;
+  } else if (S.mode === 'done') { bot.vx *= 0.95; bot.v = bot.vx; bot.x += Math.cos(bot.a) * bot.v * dt; bot.z += Math.sin(bot.a) * bot.v * dt; }
+  placeMesh(bot.mesh, bot, dt);
 }
-
 // ---------- classifica ----------
 function racers() {
   const list = [{ name: S.name + ' (tu)', color: COLORS[me.slot % 6], laps: me.laps, idx: me.idx, fin: me.fin, me: true }];
@@ -420,7 +383,8 @@ const ACTIONS = {
   go: () => startRace(true),
   build: () => { S.mode = 'build'; if (net.isHost) net.broadcast({ t: 'mode', m: 'build' }); setTrack(S.seq, false); },
   move: () => { if (inXR()) { S.placing = true; reticle.visible = false; refreshUI(); } },
-  scale: () => { S.scaleI = (S.scaleI + 1) % SCALES.length; trackRoot.scale.setScalar(SCALES[S.scaleI]); flash('Scala ' + SCALES[S.scaleI] + '×'); },
+  bot: () => { S.botI = (S.botI + 1) % BOT_LEVELS.length; flash('Robo: livello ' + BOT_LEVELS[S.botI][0]); },
+  scale: () => { S.scaleSet = true; S.scaleI = (S.scaleI + 1) % SCALES.length; trackRoot.scale.setScalar(SCALES[S.scaleI]); flash('Scala ' + SCALES[S.scaleI] + '×'); },
   reset: () => resetCarOnTrack(),
 };
 function addPiece(p) {
@@ -450,6 +414,7 @@ function buttons() {
     B('S', 'Rettilineo'), B('L', 'Curva sinistra'), B('R', 'Curva destra'),
     B('undo', 'Annulla'), B('close', 'Chiudi da solo'), B('preset', 'Modelli'),
     B('move', 'Sposta pista'), B('scale', 'Scala ' + SCALES[S.scaleI] + '×'), B('go', 'VIA!', 'go'),
+    ...(bot ? [B('bot', 'Robo: ' + BOT_LEVELS[S.botI][0])] : []),
   ];
   if (S.mode === 'done' && canEdit()) return [B('go', 'Rivincita', 'go'), B('build', 'Modifica pista'), B('move', 'Sposta pista')];
   if (S.mode === 'count' || S.mode === 'race') return [B('reset', 'Rimetti in pista'), B('move', 'Sposta pista'), ...(canEdit() || (!net.guest && S.mode !== 'build') ? [B('build', 'Ferma gara')] : [])];
@@ -586,6 +551,8 @@ function placeTrack() {
   if (reticle.visible) pos.setFromMatrixPosition(reticle.matrix);
   else pos.copy(head).addScaledVector(fwd, 0.9).setY(0); // senza hit-test: sul pavimento davanti a te
   trackRoot.position.copy(pos);
+  // sul pavimento la pista viene più grande, sul tavolo resta da tavolo (se non hai scelto tu la scala)
+  if (!S.scaleSet) { S.scaleI = pos.y < 0.2 ? 2 : 1; trackRoot.scale.setScalar(SCALES[S.scaleI]); }
   trackRoot.rotation.y = Math.atan2(-fwd.x, -fwd.z);
   S.placing = false; S.placed = true; reticle.visible = false;
   // pannello: tra te e la pista, ad altezza comoda
@@ -908,4 +875,19 @@ addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; cam
 // avvio
 sun.position.set(0.8, 2.2, 0.6);
 setTrack(S.seq);
-window.__game = { S, me, ACTIONS, setTrack };
+window.__game = {
+  S, me, ACTIONS, setTrack,
+  debug: () => ({ reticle: reticle.visible, hit: !!hitSource, planes: planeMeshes.size, root: trackRoot.position.toArray().map(v => +v.toFixed(2)), panel: panel.visible ? panel.position.toArray().map(v => +v.toFixed(2)) : null }),
+  aimAt(id) { // per i test: punta il controller destro al pulsante id del pannello
+    const r = panelRects.find(q => q.id === id); if (!r || !window.__xr) return null;
+    panel.updateMatrixWorld();
+    const pw = 0.44, ph = 0.44 * PH / PW;
+    const local = new THREE.Vector3(((r.x + r.w / 2) / PW - 0.5) * pw, (0.5 - (r.y + r.h / 2) / PH) * ph, 0);
+    const world = panel.localToWorld(local);
+    const from = new THREE.Vector3(0.15, 1.2, 0); // vicino alla testa
+    from.copy(world).add(new THREE.Vector3(0, 0.1, 0.35).applyQuaternion(panel.quaternion));
+    const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, -1), world.clone().sub(from).normalize());
+    const c = window.__xr.controllers.right; c.position.set(from.x, from.y, from.z); c.quaternion.set(q.x, q.y, q.z, q.w);
+    return { world: world.toArray().map(v => +v.toFixed(2)) };
+  },
+};
