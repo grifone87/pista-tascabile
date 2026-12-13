@@ -3,6 +3,8 @@
 import * as THREE from 'three';
 
 // numeri pseudo-casuali ripetibili: stessa pista = stesso paesaggio per tutti i giocatori
+// materiale leggero per il visore: Lambert (niente riflessi calcolati), con texture e rilievo
+export const lam = (o) => { const { roughness, metalness, ...r } = o; return new THREE.MeshLambertMaterial(r); };
 export function rng(seed) { let s = 0; for (const ch of String(seed)) s = (s * 31 + ch.charCodeAt(0)) >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
 
 // coordinate di texture "a muro": la texture ha la stessa grandezza su ogni faccia
@@ -30,12 +32,16 @@ function tri(a, b, c, tile) {
 }
 
 export function makeMaterials(loadTex) {
-  const std = (o) => new THREE.MeshStandardMaterial(o);
+  const std = lam;
   return {
     plaster: std({ map: loadTex('plaster.jpg'), normalMap: loadTex('plaster_n.jpg', 0, false), normalScale: new THREE.Vector2(0.8, 0.8), roughness: 0.95 }),
     stone: std({ map: loadTex('stone.jpg'), normalMap: loadTex('stone_n.jpg', 0, false), roughness: 0.95 }),
     coppi: std({ map: loadTex('coppi.jpg'), normalMap: loadTex('coppi_n.jpg', 0, false), normalScale: new THREE.Vector2(1.2, 1.2), roughness: 0.8, side: THREE.DoubleSide }),
     straw: std({ map: loadTex('straw.jpg'), color: '#f3d58a', roughness: 1 }),
+    leafC: std({ map: loadTex('foglie_cipresso.png'), alphaTest: 0.5, side: THREE.DoubleSide }),
+    leafO: std({ map: loadTex('foglie_ulivo.png'), alphaTest: 0.5, side: THREE.DoubleSide }),
+    leafP: std({ map: loadTex('foglie_pino.png'), alphaTest: 0.5, side: THREE.DoubleSide }),
+    bark: std({ map: loadTex('wood.jpg'), color: '#8a6e58' }),
     shutter: std({ color: '#3d6b4f', roughness: 0.7 }),
     door: std({ color: '#5b3a22', roughness: 0.8 }),
     dark: std({ color: '#1b1714', roughness: 1 }),
@@ -48,6 +54,22 @@ export function makeMaterials(loadTex) {
     rail: std({ color: '#c9cdd2', metalness: 0.85, roughness: 0.35 }),
     concrete: std({ color: '#b9b6ae', roughness: 0.9 }),
     bronze: std({ color: '#8a6d3b', metalness: 0.6, roughness: 0.4 }),
+  };
+}
+// materiali dei modelli fatti in Blender: per nome, condivisi con il gioco (stesse texture, una sola copia in memoria)
+export function sharedMaterials(M, loadTex) {
+  const std = lam;
+  const tint = (base, color) => { const m = base.clone(); m.color = new THREE.Color(color); return m; };
+  const wood = std({ map: loadTex('wood.jpg'), normalMap: loadTex('wood_n.jpg', 0, false), roughness: 0.8 });
+  return {
+    intonaco: M.plaster, intonaco_rosa: tint(M.plaster, '#ffdcc7'), intonaco_giallo: tint(M.plaster, '#ffeeb3'),
+    pietra: M.stone, coppi: M.coppi, legno: wood,
+    persiane: tint(wood, '#527d5e'), persiane_marroni: tint(wood, '#8c5c33'),
+    vetro_scuro: new THREE.MeshStandardMaterial({ color: '#0d0f12', roughness: 0.15, metalness: 0.3 }), ferro: std({ color: '#151515' }), bronzo: M.bronze,
+    paglia: M.straw, spago: std({ color: '#8c6b40', roughness: 0.9 }),
+    gomma: M.tyre, gomma_rossa: M.tyreR, gomma_bianca: M.tyreW,
+    fogliame_cipresso: M.leafC, fogliame_ulivo: M.leafO, fogliame_pino: M.leafP, corteccia: M.bark,
+    foglia_cipresso_0: std({ color: '#1c3a1a' }), foglia_ulivo_0: std({ color: '#4a5634' }), foglia_pino_0: std({ color: '#21401c' }),
   };
 }
 
@@ -188,7 +210,7 @@ function spriteGeo(list) {
 
 // ---------- disposizione sul tavolo ----------
 // P: campioni della pista (x,z,a,c), W: larghezza pista, box: area del tavolo dentro le sponde
-export function dress({ P, W, box, seed, M, atlas, sprMat, shadowMat, models = {} }) {
+export function dress({ P, W, box, seed, M, atlas, sprMat, shadowMat, models = {}, user = [], auto = true }) {
   const r = rng(seed), parts = [], spr = [], shadows = [], obs = [], inst = [];
   // modelli 3D di Matteo (GLB): se c'è quello di un tipo, prende il posto della versione semplice
   const pick = t => { const l = models[t]; return l && l.length ? l[Math.floor(r() * l.length)] : null; };
@@ -220,7 +242,7 @@ export function dress({ P, W, box, seed, M, atlas, sprMat, shadowMat, models = {
   };
   const put = (obj, x, z, rot, solid = true) => {
     const m = new THREE.Matrix4().makeRotationY(rot).setPosition(x, 0, z);
-    const mod = obj.type && pick(obj.type);
+    const mod = obj.mod;
     if (mod) inst.push({ mod, m });
     else for (const [g, mat] of obj.parts) parts.push([g.applyMatrix4(m), mat]);
     mark(x, z, obj.rad); if (solid) obs.push({ x, z, r: obj.rad * 0.8 });
@@ -235,12 +257,39 @@ export function dress({ P, W, box, seed, M, atlas, sprMat, shadowMat, models = {
     let n = 0;
     for (const [x, z] of cand) {
       if (n >= maxN) break;
-      const o = make(); if (!free(x, z, o.rad, clear + o.rad * 0)) continue;
+      const o = make(); const mod = o.type && pick(o.type); if (mod) { o.mod = mod; o.rad = mod.rad; }
+      if (!free(x, z, o.rad, clear)) continue;
       const rot = faceTrack ? -facing(x, z) + Math.PI / 2 + (r() < 0.5 ? 0 : Math.PI) : r() * 6.28;
       put(o, x, z, faceTrack ? Math.round(rot / (Math.PI / 2)) * (Math.PI / 2) : rot); n++;
     }
     return n;
   };
+  // 0) oggetti messi a mano dai giocatori: vanno per primi, il resto si sistema intorno
+  const people = atlas.filter(s => s.k === 'p'), marsh = atlas.filter(s => s.k === 'm'), bush = atlas.filter(s => s.k === 'b'), rock = atlas.filter(s => s.k === 'r');
+  const baleG = [];
+  const nth = (l, v) => l && l.length ? l[Math.abs(v | 0) % l.length] : null;
+  for (const it of user) {
+    const rr = rng(String(it.v)), m = new THREE.Matrix4().makeRotationY(it.r || 0).setPosition(it.x, 0, it.z);
+    const mod = nth(models[it.k], it.v);
+    if (it.k === 'house' || it.k === 'church' || it.k === 'tree') {
+      if (mod) { inst.push({ mod, m }); mark(it.x, it.z, mod.rad); obs.push({ x: it.x, z: it.z, r: mod.rad * 0.8 }); continue; }
+      const o = it.k === 'house' ? house(M, rr) : it.k === 'church' ? church(M, rr) : (it.v % 2 ? olive(M, rr) : cypress(M, rr));
+      for (const [g, mat] of o.parts) parts.push([g.applyMatrix4(m), mat]); mark(it.x, it.z, o.rad); obs.push({ x: it.x, z: it.z, r: o.rad * 0.8 });
+    } else if (it.k === 'bale') {
+      if (mod) inst.push({ mod, m }); else { baleG.push(bale().applyMatrix4(m)); baleG.push(bale().applyMatrix4(new THREE.Matrix4().makeRotationY(it.r || 0).setPosition(it.x + 0.002, 0.011, it.z))); }
+      mark(it.x, it.z, 0.02);
+    } else if (it.k === 'tyres') {
+      if (mod) inst.push({ mod, m }); else for (const [g, mat] of tyres(M, 3, it.v % 2)) parts.push([g.applyMatrix4(m), mat]);
+      mark(it.x, it.z, 0.02);
+    } else {
+      const list = it.k === 'marshal' ? marsh : it.k === 'people' ? people : it.k === 'rock' ? rock : bush;
+      const sp = nth(list, it.v); if (!sp) continue;
+      if (mod) inst.push({ mod, m }); else spr.push({ ...sp, x: it.x, z: it.z, y: 0, flip: !!(it.v & 1) });
+      if (it.k === 'marshal' || it.k === 'people') shadow(it.x, it.z, sp.w * 0.9, sp.w * 0.5);
+      mark(it.x, it.z, 0.012);
+    }
+  }
+  if (!auto) cand.length = 0;
   // 1) chiesa e case, lontane dal bordo pista
   place(() => ({ ...church(M, r), type: 'church' }), 0.06, 1, true);
   place(() => ({ ...house(M, r), type: 'house' }), 0.05, 7, true);
@@ -248,7 +297,6 @@ export function dress({ P, W, box, seed, M, atlas, sprMat, shadowMat, models = {
   place(() => ({ ...cypress(M, r), type: 'tree' }), 0.03, 10, false);
   place(() => ({ ...olive(M, r), type: 'tree' }), 0.035, 8, false);
   // 3) bordo curve: balle di paglia all'esterno, gomme agli ingressi, commissari con le bandiere
-  const people = atlas.filter(s => s.k === 'p'), marsh = atlas.filter(s => s.k === 'm'), bush = atlas.filter(s => s.k === 'b'), rock = atlas.filter(s => s.k === 'r');
   const addSpr = (s, x, z, y = 0) => {
     const mod = pick(s.k === 'm' ? 'marshal' : 'people');
     if (mod) inst.push({ mod, m: new THREE.Matrix4().makeRotationY(r() * 6.28).setPosition(x, y, z) });
@@ -257,8 +305,7 @@ export function dress({ P, W, box, seed, M, atlas, sprMat, shadowMat, models = {
   };
   let run = null; const runs = [];
   for (let i = 0; i < N; i++) { const p = P[i]; if (p.c) { if (!run || run.c !== p.c) { run = { c: p.c, i0: i, i1: i }; runs.push(run); } else run.i1 = i; } else run = null; }
-  const baleG = [];
-  for (const rn of runs) {
+  for (const rn of (auto ? runs : [])) {
     const out = -Math.sign(rn.c);           // lato esterno della curva
     const len = rn.i1 - rn.i0;
     for (let i = rn.i0; i <= rn.i1; i += 4) {
@@ -282,7 +329,7 @@ export function dress({ P, W, box, seed, M, atlas, sprMat, shadowMat, models = {
   }
   if (baleG.length) parts.push([mergeAll(baleG), M.straw]);
   // 4) pubblico lungo i rettilinei, a gruppi
-  for (let i = 0; i < N; i += 30) {
+  for (let i = 0; i < (auto ? N : 0); i += 30) {
     const p = P[i]; if (p.c) continue;
     for (const side of [-1, 1]) {
       if (r() < 0.45) continue;
@@ -306,6 +353,7 @@ export function dress({ P, W, box, seed, M, atlas, sprMat, shadowMat, models = {
     if (bmod) { inst.push({ mod: bmod, m: new THREE.Matrix4().makeRotationY(r() * 6.28).scale(new THREE.Vector3(sc, sc, sc)).setPosition(jx, 0, jz) }); mark(jx, jz, s.w * 0.35); nb++; continue; }
     spr.push({ ...s, w: s.w * sc, h: s.h * sc, x: jx, z: jz, flip: r() < 0.5 }); mark(jx, jz, s.w * 0.35); nb++;
   }
+  for (const { mod, m } of inst) for (const { geo, mat } of mod.pieces) parts.push([geo.clone().applyMatrix4(m), mat]);
   // geometrie unite per materiale: poche chiamate di disegno
   const group = new THREE.Group(), by = new Map();
   for (const [g, mat] of parts) { if (!by.has(mat)) by.set(mat, []); by.get(mat).push(g); }
@@ -314,12 +362,6 @@ export function dress({ P, W, box, seed, M, atlas, sprMat, shadowMat, models = {
   if (sprites) { sprites.frustumCulled = false; sprites.renderOrder = 1; }
   const sh = shadows.length ? new THREE.Mesh(mergeAll(shadows), shadowMat) : null;
   if (sh) sh.renderOrder = 1;
-  // modelli GLB: una InstancedMesh per ogni pezzo del modello (tutte le copie in una sola chiamata di disegno)
-  const byMod = new Map(); for (const it of inst) { if (!byMod.has(it.mod)) byMod.set(it.mod, []); byMod.get(it.mod).push(it.m); }
-  for (const [mod, list] of byMod) for (const { geo, mat } of mod.pieces) {
-    const im = new THREE.InstancedMesh(geo, mat, list.length); list.forEach((m, i) => im.setMatrixAt(i, m));
-    im.castShadow = true; im.receiveShadow = true; im.computeBoundingSphere(); group.add(im);
-  }
   return { group, sprites, shadows: sh, obstacles: obs, counts: { models: inst.length, parts: parts.length, sprites: spr.length, people: spr.filter(s => s.k === 'p' || s.k === 'm').length } };
 }
 // unione semplice (tutte non indicizzate, solo posizione/normale/uv)

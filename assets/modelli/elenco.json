@@ -1,1 +1,108 @@
-{}
+{
+ "house": [
+  {
+   "file": "casa_01.glb",
+   "real": 64
+  },
+  {
+   "file": "casa_02.glb",
+   "real": 64
+  },
+  {
+   "file": "casa_03.glb",
+   "real": 64
+  },
+  {
+   "file": "casa_04.glb",
+   "real": 64
+  },
+  {
+   "file": "casa_05.glb",
+   "real": 64
+  },
+  {
+   "file": "casa_06.glb",
+   "real": 64
+  },
+  {
+   "file": "casa_07.glb",
+   "real": 64
+  },
+  {
+   "file": "casa_08.glb",
+   "real": 64
+  },
+  {
+   "file": "casa_09.glb",
+   "real": 64
+  },
+  {
+   "file": "casa_10.glb",
+   "real": 64
+  },
+  {
+   "file": "casa_11.glb",
+   "real": 64
+  },
+  {
+   "file": "casa_12.glb",
+   "real": 64
+  }
+ ],
+ "church": [
+  {
+   "file": "chiesa_01.glb",
+   "real": 64
+  }
+ ],
+ "bale": [
+  {
+   "file": "balla.glb",
+   "real": 32
+  }
+ ],
+ "tyres": [
+  {
+   "file": "gomme.glb",
+   "real": 32
+  },
+  {
+   "file": "gomme_bianco_rosse.glb",
+   "real": 32
+  }
+ ],
+ "tree": [
+  {
+   "file": "cipresso_01.glb",
+   "real": 64
+  },
+  {
+   "file": "cipresso_02.glb",
+   "real": 64
+  },
+  {
+   "file": "cipresso_03.glb",
+   "real": 64
+  },
+  {
+   "file": "ulivo_01.glb",
+   "real": 64
+  },
+  {
+   "file": "ulivo_02.glb",
+   "real": 64
+  },
+  {
+   "file": "ulivo_03.glb",
+   "real": 64
+  },
+  {
+   "file": "pino_01.glb",
+   "real": 64
+  },
+  {
+   "file": "pino_02.glb",
+   "real": 64
+  }
+ ]
+}

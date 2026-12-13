@@ -6,13 +6,13 @@ import { XRHandModelFactory } from 'three/addons/webxr/XRHandModelFactory.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { CARS, MAGNETS, tuned } from './physics.js?v=10';
-import { DS, W, LANE, WS, CAR_LEN, prepTrack, laneZones, newRacer, placeOnGrid, slotStep, autopilot, bumpOn, putBack } from './sim.js?v=10';
-import { dress, makeMaterials, spriteMaterial, boxUV } from './decor.js?v=10';
-import { START, analyze, canAdd, autoClose, sampleTrack, PRESETS, PIECE_NAMES } from './track.js?v=10';
+import { CARS, MAGNETS, tuned } from './physics.js?v=11';
+import { DS, W, LANE, WS, CAR_LEN, prepTrack, laneZones, newRacer, placeOnGrid, slotStep, autopilot, bumpOn, putBack } from './sim.js?v=11';
+import { dress, makeMaterials, sharedMaterials, spriteMaterial, boxUV } from './decor.js?v=11';
+import { START, analyze, canAdd, autoClose, sampleTrack, PRESETS, PIECE_NAMES } from './track.js?v=11';
 
 // ---------- versione (si alza a ogni pubblicazione, si vede in alto nel gioco) ----------
-const VERSION = 10;
+const VERSION = 11;
 
 // ---------- costanti di gioco ----------
 let LAPS = 6;
@@ -31,7 +31,7 @@ const S = {
   mode: 'build',          // build | check | count | race | done
   placing: false,         // in MR: scegli dove appoggiare la pista
   placed: false, onReal: false, surfY: TABLE_H,
-  presetI: 0, botI: 1, color: '', timeTrial: false, saved: [], speedLvl: 10, brakeLvl: 10, magnet: 1, handPut: false, aid: true, occl: false, menu: '', trackName: '', checked: false, check: null,
+  presetI: 0, botI: 1, color: '', timeTrial: false, saved: [], speedLvl: 10, brakeLvl: 10, quality: 2, qAuto: true, magnet: 1, handPut: false, aid: true, occl: false, menu: '', trackName: '', checked: false, check: null,
   countT: 0, raceT0: 0, fps: 0, rate: 0, rates: [],
   name: 'Pilota', solo: true, msg: '',
 };
@@ -47,14 +47,14 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.type = THREE.PCFShadowMap;   // ombre morbide costano troppo sul visore
 // le ombre del plastico si calcolano solo quando cambia qualcosa (le auto hanno un'ombra morbida propria): più fotogrammi
 renderer.shadowMap.autoUpdate = false;
 const shadowsDirty = () => { renderer.shadowMap.needsUpdate = true; };
 renderer.xr.enabled = true;
 // risoluzione nativa e foveazione: lascia margine per i 120 Hz
 renderer.xr.setFramebufferScaleFactor(1.0);
-renderer.xr.setFoveation(0.6);
+renderer.xr.setFoveation(1.0);   // bordi della vista a risoluzione ridotta: molto più fluido, non si nota
 $('scene').appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
@@ -72,7 +72,7 @@ orbit.minDistance = 0.25; orbit.maxDistance = 6;
 scene.add(new THREE.HemisphereLight('#ffffff', '#6a5a48', 0.6));
 const sun = new THREE.DirectionalLight('#fff6e8', 2.4);
 sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.mapSize.set(1024, 1024);
 sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.01;
 const sc = sun.shadow.camera; sc.left = sc.bottom = -2.4; sc.right = sc.top = 2.4; sc.near = 0.1; sc.far = 8;
 scene.add(sun, sun.target);
@@ -242,8 +242,10 @@ function grandstand(len) {
 function batchStatic() {
   trackMesh.updateMatrixWorld(true);
   const inv = new THREE.Matrix4().copy(trackMesh.matrixWorld).invert(), groups = new Map(), drop = [];
+  const skip = dressInfo?.d?.group; // il paese è già unito per materiale e deve restare separato per poterlo spegnere
   trackMesh.traverse(o => {
     if (!o.isMesh || o.isInstancedMesh || Array.isArray(o.material)) return;
+    for (let p = o; p; p = p.parent) if (p === skip) return;
     const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
     for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'uv', 'color'].includes(k)) g.deleteAttribute(k);
     g.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld));
@@ -262,9 +264,9 @@ Object.assign(M, {
   braid: new THREE.MeshStandardMaterial({ color: '#c9ccd1', metalness: 1, roughness: 0.32, side: THREE.DoubleSide }),
   skirt: new THREE.MeshStandardMaterial({ color: '#1d1f23', roughness: 0.8, side: THREE.DoubleSide }),
   joint: new THREE.MeshStandardMaterial({ color: '#15171a', roughness: 0.9 }),
-  tableTop: new THREE.MeshStandardMaterial({ map: loadTex('ground.jpg'), normalMap: loadTex('ground_n.jpg', 0, false), color: '#c9bda4', roughness: 0.95 }),
-  tableLeg: new THREE.MeshStandardMaterial({ map: loadTex('wood.jpg'), normalMap: loadTex('wood_n.jpg', 0, false), roughness: 0.8 }),
-  sponda: new THREE.MeshStandardMaterial({ map: loadTex('wood.jpg'), normalMap: loadTex('wood_n.jpg', 0, false), color: '#d9c7ad', roughness: 0.75 }),
+  tableTop: new THREE.MeshLambertMaterial({ map: loadTex('ground.jpg'), normalMap: loadTex('ground_n.jpg', 0, false), color: '#c9bda4' }),
+  tableLeg: new THREE.MeshLambertMaterial({ map: loadTex('wood.jpg') }),
+  sponda: new THREE.MeshLambertMaterial({ map: loadTex('wood.jpg'), normalMap: loadTex('wood_n.jpg', 0, false), color: '#d9c7ad' }),
   lcMark: new THREE.MeshStandardMaterial({ color: '#facc15', roughness: 0.5 }),
 });
 const TY = 0.009;                 // spessore dei pezzi di pista (9 mm)
@@ -296,12 +298,42 @@ function decorate() {
   }
 }
 const TILE = 0.1725;               // la texture della pista si ripete ogni mezzo rettilineo (345 mm / 2)
-const DM = makeMaterials(loadTex);
+const DM = makeMaterials(loadTex), SHARED = sharedMaterials(DM, loadTex);
 const spriteTex = loadTex('sprites.png'); spriteTex.wrapS = spriteTex.wrapT = THREE.ClampToEdgeWrapping; spriteTex.anisotropy = 4;
 const sprMat = spriteMaterial(spriteTex);
 let ATLAS = [];
 fetch('./assets/sprites.json?v=' + VERSION).then(r => r.json()).then(j => { ATLAS = j; if (S.samples.length) buildTrackMesh(); }).catch(() => { });
 let dressInfo = null;
+// ---------- arredo a mano: case, figure e oggetti messi dove vuoi (salvati con il tracciato, condivisi online) ----------
+const DECOR_KINDS = [['house', 'Casa'], ['church', 'Chiesa'], ['tree', 'Albero'], ['marshal', 'Commissario'], ['people', 'Pubblico'], ['bale', 'Balle di paglia'], ['tyres', 'Gomme'], ['bush', 'Cespuglio'], ['rock', 'Roccia']];
+S.decorMap = {}; S.edit = { tool: 'house', held: -1, last: -1 };
+try { S.decorMap = JSON.parse(localStorage.getItem('pt-decor') || '{}') || {}; } catch (e) { }
+function decorOf(seq = S.seq) { return S.decorMap[seq] || { auto: true, items: [] }; }
+function setDecor(d, broadcast = true) {
+  S.decorMap[S.seq] = d; try { localStorage.setItem('pt-decor', JSON.stringify(S.decorMap)); } catch (e) { }
+  buildTrackMesh();
+  if (broadcast && net.isHost) net.broadcast({ t: 'decor', seq: S.seq, decor: d });
+}
+function decorAt(x, z) {
+  // x, z in coordinate della pista: aggiungi, sposta o togli secondo lo strumento scelto
+  const d = JSON.parse(JSON.stringify(decorOf())), b = S.bounds, ed = S.edit;
+  if (!b || x < b.x0 + 0.02 || x > b.x1 - 0.02 || z < b.z0 + 0.02 || z > b.z1 - 0.02) { flash('Fuori dal tavolo'); return; }
+  let near = -1, nd = 0.07; d.items.forEach((it, i) => { const q = Math.hypot(it.x - x, it.z - z); if (q < nd) { nd = q; near = i; } });
+  let onTrack = false, ang = 0, best = 9;
+  for (let i = 0; i < S.N; i += 4) { const p = S.samples[i], q = Math.hypot(p.x - x, p.z - z); if (q < best) { best = q; ang = Math.atan2(p.z - z, p.x - x); } }
+  onTrack = best < W / 2 + 0.012;
+  if (ed.tool === 'del') { if (near < 0) { flash('Tocca un oggetto messo a mano per toglierlo'); return; } d.items.splice(near, 1); beep(380, 0.06); setDecor(d); return; }
+  if (ed.tool === 'move') {
+    if (ed.held < 0) { if (near < 0) { flash('Tocca un oggetto messo a mano per prenderlo'); return; } ed.held = near; ed.last = near; beep(520, 0.05); flash('Preso: ora tocca dove metterlo'); return; }
+    if (onTrack) { flash('Non sulla pista: scegli un punto del terreno'); return; }
+    const it = d.items[ed.held]; if (it) { it.x = x; it.z = z; } ed.held = -1; beep(700, 0.05); setDecor(d); return;
+  }
+  if (onTrack) { flash('Non sulla pista: scegli un punto del terreno'); return; }
+  const v = Math.floor(Math.random() * 1000);
+  d.items.push({ k: ed.tool, v, x: +x.toFixed(4), z: +z.toFixed(4), r: +(-ang + Math.PI / 2).toFixed(3) });
+  ed.last = d.items.length - 1; beep(700, 0.05); setDecor(d);
+}
+
 // ---------- modelli 3D di Matteo (GLB) ----------
 // assets/modelli/elenco.json dice quali file usare per ogni tipo, es. { "house": ["casa_1.glb"], "church": ["chiesa.glb"] }.
 // Ogni modello viene portato alla misura giusta in scala 1:32 (altezza qui sotto), appoggiato a terra e unito per materiale.
@@ -312,7 +344,7 @@ function shrinkTex(t) {
   const k = 1024 / Math.max(im.width, im.height), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
   c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); t.image = c; t.needsUpdate = true; return t;
 }
-function prepModel(scene, type, extraScale = 1) {
+function prepModel(scene, type, extraScale = 1, real = 0) {
   scene.updateMatrixWorld(true);
   const by = new Map(), box = new THREE.Box3();
   scene.traverse(o => {
@@ -325,8 +357,8 @@ function prepModel(scene, type, extraScale = 1) {
     g.applyMatrix4(o.matrixWorld);
     const groups = g.groups.length && mats.length > 1 ? g.groups : [{ start: 0, count: g.attributes.position.count, materialIndex: 0 }];
     for (const gr of groups) {
-      const m = mats[gr.materialIndex] || mats[0];
-      for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'aoMap']) if (m[k]) shrinkTex(m[k]);
+      const m0 = mats[gr.materialIndex] || mats[0], m = SHARED[m0.name] || m0;
+      if (m === m0) for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'aoMap']) if (m[k]) shrinkTex(m[k]);
       const sub = groups.length > 1 ? new THREE.BufferGeometry() : g;
       if (groups.length > 1) for (const k of Object.keys(g.attributes)) { const a = g.attributes[k]; sub.setAttribute(k, new THREE.BufferAttribute(a.array.slice(gr.start * a.itemSize, (gr.start + gr.count) * a.itemSize), a.itemSize)); }
       if (!by.has(m)) by.set(m, []); by.get(m).push(sub);
@@ -335,11 +367,12 @@ function prepModel(scene, type, extraScale = 1) {
   const pieces = [];
   for (const [mat, list] of by) { const geo = mergeGeometries(list); if (geo) { geo.computeBoundingBox(); box.union(geo.boundingBox); pieces.push({ geo, mat }); } }
   if (!pieces.length) return null;
-  const size = box.getSize(new THREE.Vector3()), k = (MODEL_H[type] || 0.05) * extraScale / Math.max(1e-6, size.y);
+  // real: modello in metri veri, ridotto di quella scala (es. 64 per le case di sfondo); altrimenti altezza fissa per tipo
+  const size = box.getSize(new THREE.Vector3()), k = real ? extraScale / real : (MODEL_H[type] || 0.05) * extraScale / Math.max(1e-6, size.y);
   const c = box.getCenter(new THREE.Vector3()), m = new THREE.Matrix4().makeScale(k, k, k).multiply(new THREE.Matrix4().makeTranslation(-c.x, -box.min.y, -c.z));
   let tris = 0;
   for (const p of pieces) { p.geo.applyMatrix4(m); p.geo.computeBoundingSphere(); tris += p.geo.attributes.position.count / 3; }
-  return { pieces, tris: Math.round(tris), type };
+  return { pieces, tris: Math.round(tris), type, rad: Math.hypot(size.x, size.z) * k / 2 + 0.008 };
 }
 let modelRebuild = 0;
 fetch('./assets/modelli/elenco.json?v=' + VERSION).then(r => r.ok ? r.json() : {}).then(list => {
@@ -347,9 +380,9 @@ fetch('./assets/modelli/elenco.json?v=' + VERSION).then(r => r.ok ? r.json() : {
   for (const [type, files] of Object.entries(list)) {
     if (!MODEL_H[type] || !Array.isArray(files)) continue;
     for (const f of files) {
-      const name = typeof f === 'string' ? f : f.file, sc = (typeof f === 'object' && f.scale) || 1;
+      const name = typeof f === 'string' ? f : f.file, sc = (typeof f === 'object' && f.scale) || 1, real = (typeof f === 'object' && f.real) || 0;
       gl.load('./assets/modelli/' + name + '?v=' + VERSION, g => {
-        const mod = prepModel(g.scene, type, sc); if (!mod) return;
+        const mod = prepModel(g.scene, type, sc, real); if (!mod) return;
         (MODELS[type] ||= []).push(mod);
         clearTimeout(modelRebuild); modelRebuild = setTimeout(() => { if (S.samples.length) buildTrackMesh(); }, 300);
       }, undefined, () => console.warn('modello non caricato', name));
@@ -397,12 +430,12 @@ function buildTrackMesh() {
   dressInfo = null;
   if (closed && N > 40 && ATLAS.length) {
     const t0 = performance.now();
-    const d = dress({ P: pts, W, box: { x0: S.bounds.x0 + 0.01, x1: S.bounds.x1 - 0.01, z0: S.bounds.z0 + 0.01, z1: S.bounds.z1 - 0.01 }, seed: S.seq, M: DM, atlas: ATLAS, sprMat, shadowMat: blobMat, models: MODELS });
+    const d = dress({ P: pts, W, box: { x0: S.bounds.x0 + 0.01, x1: S.bounds.x1 - 0.01, z0: S.bounds.z0 + 0.01, z1: S.bounds.z1 - 0.01 }, seed: S.seq, M: DM, atlas: ATLAS, sprMat, shadowMat: blobMat, models: MODELS, user: decorOf().items, auto: decorOf().auto });
     trackMesh.add(d.group); S.bounds.obs = d.obstacles;
     dressInfo = { ...d.counts, ms: Math.round(performance.now() - t0), d };
   }
   batchStatic();
-  if (dressInfo) { if (dressInfo.d.sprites) trackMesh.add(dressInfo.d.sprites); if (dressInfo.d.shadows) trackMesh.add(dressInfo.d.shadows); }
+  if (dressInfo) { if (dressInfo.d.sprites) trackMesh.add(dressInfo.d.sprites); if (dressInfo.d.shadows) trackMesh.add(dressInfo.d.shadows); applyQuality(); }
   // linea del traguardo e portale contagiri
   if (N) {
     const p0 = pts[0];
@@ -626,7 +659,7 @@ function setTrack(seq, broadcast = true) {
   LAPS = Math.max(5, Math.min(15, Math.round(30 * 1.9 / Math.max(1, S.L))));
   buildTrackMesh();
   resetGrid();
-  if (broadcast && net.isHost) net.broadcast({ t: 'track', seq });
+  if (broadcast && net.isHost) net.broadcast({ t: 'track', seq, decor: decorOf(seq) });
   refreshUI();
 }
 function gridState(slot) { const c = newRacer(); if (S.N > 1) placeOnGrid(c, S.samples, slot); return c; }
@@ -714,6 +747,12 @@ const ACTIONS = {
   clear: () => setTrack(''),
   preset: () => { S.menu = 'tracks'; refreshUI(); },
   back: () => { S.menu = ''; refreshUI(); },
+  decor: () => { S.menu = 'decor'; S.edit.held = -1; flash(inXR() ? 'Scegli un oggetto e punta il tavolo col grilletto' : 'Scegli un oggetto e clicca sul tavolo'); refreshUI(); },
+  dmove: () => { S.edit.tool = 'move'; S.edit.held = -1; refreshUI(); },
+  ddel: () => { S.edit.tool = 'del'; refreshUI(); },
+  drot: () => { const d = JSON.parse(JSON.stringify(decorOf())), it = d.items[S.edit.last]; if (!it) { flash('Prima metti o sposta un oggetto'); return; } it.r = +((it.r || 0) + Math.PI / 4).toFixed(3); setDecor(d); },
+  dauto: () => { const d = { ...decorOf() }; d.auto = !d.auto; setDecor(d); flash(d.auto ? 'Paesaggio automatico acceso: il resto del tavolo si riempie da solo' : 'Paesaggio automatico spento: sul tavolo solo quello che metti tu'); },
+  dclear: () => { setDecor({ ...decorOf(), items: [] }); S.edit.last = -1; flash('Tolti tutti gli oggetti messi a mano'); },
   share: () => { flash('Codice della pista: ' + encodeTrack(S.seq) + ' (scrivilo nel menu, "Codice pista")'); },
   save: () => {
     if (!S.closed) { flash('Chiudi il circuito prima di salvarlo'); return; }
@@ -741,10 +780,12 @@ const ACTIONS = {
     recolorMe(); renderCars(); const c = CARS[me.car]; flash(`${c.name}: ${c.desc}`);
   },
   magnet: () => { S.magnet = (S.magnet + 1) % 3; savePrefs(); flash(['Magnete forte: più tenuta in curva, un filo più lenta', 'Magnete normale', 'Magnete tolto: si guida di traverso, come i veri esperti'][S.magnet]); },
+  gfx: () => { if (S.qAuto) { S.qAuto = false; S.quality = 2; } else if (S.quality > 0) S.quality--; else S.qAuto = true; applyQuality(); flash('Grafica: ' + (S.qAuto ? 'automatica (si alleggerisce da sola se il visore rallenta)' : QNAMES[S.quality])); },
   hand: () => { S.handPut = !S.handPut; savePrefs(); flash(S.handPut ? 'Dopo un\'uscita prendi l\'auto (grilletto, impugnatura o pizzico vicino all\'auto) e rimettila in corsia. Se non lo fai, arriva il commissario' : 'Dopo un\'uscita il commissario rimette subito l\'auto in corsia'); },
   aid: () => { S.aid = !S.aid; savePrefs(); flash(S.aid ? 'Spia di tenuta accesa: anello verde, giallo, rosso sotto la tua auto' : 'Spia di tenuta spenta'); },
 };
 function act(id) {
+  if (id.startsWith('d:')) { S.edit.tool = id.slice(2); S.edit.held = -1; refreshUI(); return; }
   if (id.startsWith('t:')) { const t = allTracks()[+id.slice(2)]; if (t) { S.presetI = +id.slice(2); S.menu = ''; setTrack(t[1]); flash(`Tracciato: ${t[0]} · ${S.L.toFixed(1)} m · tavolo ${S.table.w.toFixed(1)} × ${S.table.d.toFixed(1)} m`); } return; }
   ACTIONS[id]?.();
 }
@@ -772,11 +813,16 @@ function buttons() {
   const B = (id, label, kind = '') => ({ id, label, kind });
   if (S.placing) return [];
   if (S.mode === 'check') return [B('skip', 'Salta')];
+  if (S.menu === 'decor' && canEdit()) {
+    const ed = S.edit, dd = decorOf();
+    return [...DECOR_KINDS.map(([k, l]) => B('d:' + k, l, ed.tool === k ? 'go' : '')), B('dmove', ed.held >= 0 ? 'Sposta: tocca dove' : 'Sposta', ed.tool === 'move' ? 'go' : ''), B('drot', 'Ruota'), B('ddel', 'Togli', ed.tool === 'del' ? 'go' : ''),
+      B('dauto', 'Paesaggio automatico: ' + (dd.auto ? 'sì' : 'no')), B('dclear', 'Togli tutto'), B('back', 'Fine')];
+  }
   if (S.menu === 'tracks' && canEdit()) return [...allTracks().map((t, i) => B('t:' + i, t[0] + (t[1] === S.seq ? ' ✓' : ''), t[1] === S.seq ? 'go' : '')), B('back', 'Indietro')];
   const upd = S.newVer ? [B('update', 'Aggiorna a ' + S.newVer, 'go')] : [];
-  const set = [B('speed', 'Velocità ' + S.speedLvl), B('brake', 'Freno ' + S.brakeLvl), B('magnet', 'Magnete: ' + MAGNETS[S.magnet][0]), B('hand', 'Rimetti: ' + (S.handPut ? 'a mano' : 'da solo')), B('aid', 'Spia tenuta: ' + (S.aid ? 'sì' : 'no'))];
+  const set = [B('speed', 'Velocità ' + S.speedLvl), B('brake', 'Freno ' + S.brakeLvl), B('magnet', 'Magnete: ' + MAGNETS[S.magnet][0]), B('hand', 'Rimetti: ' + (S.handPut ? 'a mano' : 'da solo')), B('aid', 'Spia tenuta: ' + (S.aid ? 'sì' : 'no')), B('gfx', 'Grafica: ' + (S.qAuto ? 'auto' : QNAMES[S.quality]))];
   if (S.mode === 'build' && canEdit()) return [
-    ...upd, B('go', 'VIA!', 'go'), B('car', 'Auto: ' + CARS[me.car].name), B('preset', 'Tracciati: ' + (S.trackName || '–')), B('move', 'Sposta tavolo'), ...(bot ? [B('bot', 'Robo: ' + BOT_LEVELS[S.botI][0])] : []),
+    ...upd, B('go', 'VIA!', 'go'), B('car', 'Auto: ' + CARS[me.car].name), B('preset', 'Tracciati: ' + (S.trackName || '–')), ...(S.closed ? [B('decor', 'Arreda il tavolo')] : []), B('move', 'Sposta tavolo'), ...(bot ? [B('bot', 'Robo: ' + BOT_LEVELS[S.botI][0])] : []),
     ...set, B('check', 'Prova comandi'),
     B('S', 'Rettilineo'), B('X', 'Cambio corsia'), B('L', 'Curva sx'), B('R', 'Curva dx'), B('l', 'Curva larga sx'), B('r', 'Curva larga dx'),
     B('undo', 'Annulla'), B('close', 'Chiudi da solo'), B('save', 'Salva tracciato'), B('share', 'Codice pista'),
@@ -789,7 +835,7 @@ function buttons() {
 function statusText() {
   if (S.mode === 'check') return ['Prova dei comandi', 'Fai ogni passo: la gara parte solo con i comandi che rispondono'];
   if (S.placing) return ['Dove metto la pista?', 'Mira il pavimento (tavolo virtuale) o un tavolo vero e premi il grilletto'];
-  const hz = inXR() && S.fps ? ` · ${S.fps} fps (max visore ${S.rates[0] || '?'} Hz)` : '';
+  const hz = inXR() && S.fps ? ` · ${S.fps} fps su ${S.rate || '?'} Hz · ${S.load.calls} disegni · ${S.load.tris}k triangoli · grafica ${QNAMES[S.quality]}` : '';
   if (S.mode === 'build') {
     if (net.guest) return ['In attesa dell\'host', `${remotes.size + 1} piloti nella stanza · stanza ${net.code}`];
     return [S.closed ? 'Circuito pronto' : 'Costruisci il circuito', `${S.seq.length} pezzi · ${S.L.toFixed(1)} m · tavolo ${S.table.w.toFixed(1)}×${S.table.d.toFixed(1)} m` + (net.code ? ` · stanza ${net.code}` : '') + hz];
@@ -1036,6 +1082,11 @@ function onSelectStart(info) {
     if (h) { const id = panelHit(h.uv); if (id) { act(id); beep(520, 0.05); pulse(info, 0.3); } return; }
   }
   if (menuChip.visible && ctrlRay(info).intersectObject(menuChip)[0]) { togglePanel(); return; }
+  if (S.menu === 'decor' && S.mode === 'build' && !S.placing) {
+    const r = ctrlRay(info), pl = new THREE.Plane(new THREE.Vector3(0, 1, 0), -trackRoot.localToWorld(new THREE.Vector3(0, TY, 0)).y), hp = new THREE.Vector3();
+    if (r.ray.intersectPlane(pl, hp)) { const l = content.worldToLocal(hp); decorAt(l.x, l.z); pulse(info, 0.3); }
+    return;
+  }
   if (S.placing) { placeTrack(); return; }
   if (!panel.visible && S.placed && S.mode !== 'race' && S.mode !== 'count') { openPanelHere(); return; }
 }
@@ -1135,11 +1186,15 @@ async function enterXR() {
 function setBestRate(session) {
   const rates = [...(session.supportedFrameRates || [])].filter(r => r <= 120).sort((a, b) => b - a);
   S.rates = rates; S.rate = Math.round(session.frameRate || 0);
-  if (rates.length && session.updateTargetFrameRate) session.updateTargetFrameRate(rates[0]).then(() => { S.rate = rates[0]; flash('Visore a ' + rates[0] + ' Hz'); }).catch(() => { });
+  // obiettivo fisso 90 Hz: 120 lascia solo 8 ms per fotogramma e con il paese fa scattare
+  const want = rates.find(r => r <= 90) || rates[rates.length - 1];
+  if (want && session.updateTargetFrameRate) session.updateTargetFrameRate(want).then(() => { S.rate = want; flash('Visore a ' + want + ' Hz'); }).catch(() => { });
 }
 // se il visore non tiene la frequenza scelta, scende a quella sotto: meglio fluido e costante che a scatti
 const fpsMon = { t: 0, n: 0, low: 0 };
+S.load = { calls: 0, tris: 0 };
 function monitorFps(tn) {
+  S.load.calls = renderer.info.render.calls; S.load.tris = Math.round(renderer.info.render.triangles / 1000);
   fpsMon.n++; if (!fpsMon.t) fpsMon.t = tn;
   if (tn - fpsMon.t < 1) return;
   S.fps = Math.round(fpsMon.n / (tn - fpsMon.t)); fpsMon.n = 0; fpsMon.t = tn;
@@ -1147,8 +1202,19 @@ function monitorFps(tn) {
   if (fpsMon.low >= 5) {
     fpsMon.low = 0;
     const ses = renderer.xr.getSession(), next = S.rates.find(r => r < S.rate);
-    if (next && ses?.updateTargetFrameRate) ses.updateTargetFrameRate(next).then(() => { S.rate = next; flash('Visore a ' + next + ' Hz: più stabile'); }).catch(() => { });
+    // prima si scende a 90 Hz (costa meno della grafica), poi si alleggerisce la scena, solo alla fine si scende sotto 90
+    if (S.rate > 90 && next && ses?.updateTargetFrameRate) ses.updateTargetFrameRate(next).then(() => { S.rate = next; flash('Visore a ' + next + ' Hz: più stabile'); }).catch(() => { });
+    else if (S.qAuto && S.quality > 0) { S.quality--; applyQuality(); flash('Grafica ' + QNAMES[S.quality] + ': più fluido'); }
+    else if (next && ses?.updateTargetFrameRate) ses.updateTargetFrameRate(next).then(() => { S.rate = next; flash('Visore a ' + next + ' Hz: più stabile'); }).catch(() => { });
   }
+}
+// ---------- qualità grafica: alta (tutto), media (senza ombre), bassa (solo pista e tavolo) ----------
+const QNAMES = ['bassa', 'media', 'alta'];
+function applyQuality() {
+  const sh = S.quality >= 2;
+  if (renderer.shadowMap.enabled !== sh) { renderer.shadowMap.enabled = sh; scene.traverse(o => { if (o.material) for (const m of [].concat(o.material)) m.needsUpdate = true; }); shadowsDirty(); }
+  const d = dressInfo?.d, vis = S.quality >= 1;
+  if (d) { d.group.visible = vis; if (d.sprites) d.sprites.visible = vis; if (d.shadows) d.shadows.visible = vis; }
 }
 // ---------- mappa della stanza: piani rilevati dal Quest (pavimento, tavoli) ----------
 const planeMeshes = new Map();
@@ -1322,7 +1388,7 @@ function updateGrab() {
   const car = myCar.getWorldPosition(gv);
   for (const info of ctrls) {
     if (!info.src) continue;
-    const p = grabPoint(info, new THREE.Vector3()), cl = closedOf(info);
+    const p = grabPoint(info, info.gp || (info.gp = new THREE.Vector3())), cl = closedOf(info);
     if (grab.info === info) { if (cl && p) holdAt(p); else dropHeld(info); }
     else if (!me.held && p && cl && !info.gWas && p.distanceTo(car) < 0.1) { grab.info = info; me.held = true; beep(520, 0.05); pulse(info, 0.4, 40); holdAt(p); }
     info.gWas = cl;
@@ -1380,7 +1446,7 @@ function onHostData(c, d) {
     const used = new Set([0, ...[...remotes.values()].map(r => r.slot)]);
     let slot = 1; while (used.has(slot)) slot++;
     addRemote(c.peer, String(d.name || 'Pilota').slice(0, 14), slot, CARS[d.car] ? d.car : 'saetta', d.color);
-    c.send({ t: 'welcome', id: c.peer, slot, seq: S.seq, mode: S.mode === 'build' || S.mode === 'done' ? 'build' : 'build' });
+    c.send({ t: 'welcome', id: c.peer, slot, seq: S.seq, decor: decorOf(), mode: S.mode === 'build' || S.mode === 'done' ? 'build' : 'build' });
     sendLobby(); flash(d.name + ' è entrato');
   } else if (d.t === 'st') { const r = remotes.get(c.peer); if (r) r.st = d; }
 }
@@ -1402,14 +1468,15 @@ function joinRoom(code) {
   });
 }
 function onGuestData(d, res) {
-  if (d.t === 'welcome') { net.myId = d.id; me.slot = d.slot; recolorMe(); setTrack(d.seq, false); res && res(); }
+  if (d.t === 'welcome') { net.myId = d.id; me.slot = d.slot; recolorMe(); if (d.decor) S.decorMap[d.seq] = d.decor; setTrack(d.seq, false); res && res(); }
   else if (d.t === 'lobby') {
     const ids = new Set();
     for (const p of d.players) if (p.id !== net.myId) { ids.add(p.id); if (!remotes.has(p.id)) addRemote(p.id, p.name, p.slot, CARS[p.car] ? p.car : 'saetta', p.color); }
     for (const id of [...remotes.keys()]) if (!ids.has(id)) dropRemote(id);
     updateLobbyList(d.players); refreshUI();
   }
-  else if (d.t === 'track') setTrack(d.seq, false);
+  else if (d.t === 'track') { if (d.decor) S.decorMap[d.seq] = d.decor; setTrack(d.seq, false); }
+  else if (d.t === 'decor') { if (d.decor && d.seq === S.seq) { S.decorMap[d.seq] = d.decor; buildTrackMesh(); } }
   else if (d.t === 'go') startRace(false);
   else if (d.t === 'mode') { S.mode = d.m; setTrack(S.seq, false); }
   else if (d.t === 'all') for (const [id, st] of Object.entries(d.s)) { if (id !== net.myId && remotes.has(id)) remotes.get(id).st = st; }
@@ -1614,7 +1681,7 @@ renderer.setAnimationLoop((t, frame) => {
   menuChip.visible = false;
   if (inXR() && S.placed) for (const info of ctrls) if (info.src?.handedness === 'left') {
     const obj = info.src.hand ? info.c : info.g; obj.updateMatrixWorld();
-    menuChip.position.setFromMatrixPosition(obj.matrixWorld).add(new THREE.Vector3(0, 0.06, 0));
+    menuChip.position.setFromMatrixPosition(obj.matrixWorld); menuChip.position.y += 0.06;
     menuChip.lookAt(tv.setFromMatrixPosition(renderer.xr.getCamera().matrixWorld)); menuChip.visible = true;
   }
   // evidenzia i pulsanti puntati
@@ -1638,7 +1705,7 @@ sun.position.set(1.2, 2.6, 0.8);
 setTrack(S.seq);
 window.__game = {
   S, me, ACTIONS, act, encodeTrack, decodeTrack, setTrack, dressInfo: () => dressInfo && { ...dressInfo, d: undefined }, camera: () => camera, orbit: () => orbit, myCar: () => myCar, content: () => content, models: () => Object.fromEntries(Object.entries(MODELS).map(([k, v]) => [k, v.map(m => m.tris)])), bot: () => bot, remotesDbg: () => [...remotes.values()].map(r => ({ name: r.name, st: r.st && { u: r.st.u, l: r.st.l } })),
-  calls: () => renderer.info.render.calls,
+  calls: () => renderer.info.render.calls, info: () => ({ ...renderer.info.render, mem: { ...renderer.info.memory } }),
   depth: () => ({ has: hasDepth(), feats: renderer.xr.getSession()?.enabledFeatures || null, mesh: !!renderer.xr.getDepthSensingMesh?.() }),
   rate: () => ({ rate: S.rate, fps: S.fps, rates: S.rates }),
   aid: () => (aidRing.visible ? aidRing.material.color.getHexString() : null),
