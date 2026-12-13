@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>Pista Tascabile</title>
-<meta name="description" content="Gioco di macchinine in realtà mista per Meta Quest: costruisci un circuito nella tua stanza e sfida gli amici online.">
+<meta name="description" content="Pista slot 1:32 digitale in realtà mista per Meta Quest, a misure vere su un tavolo virtuale: allenati e sfida gli amici online.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0f1a2b">
 <link rel="icon" href="icon-192.png">
@@ -36,6 +36,7 @@ h2{font:800 22px/1.1 'Baloo 2',sans-serif;margin:0 0 10px}
 @media(max-width:620px){.cars{grid-template-columns:1fr}}
 .car{text-align:left;background:#0b1424;border:2px solid #2e4263;padding:12px;border-radius:16px;display:block;width:100%}
 .car[aria-pressed=true]{border-color:var(--sky);background:#10243a}
+.sw{width:40px;height:40px;min-height:40px;border-radius:50%;padding:0;border:3px solid transparent}.sw[aria-pressed=true]{border-color:#fff}
 .car b{font:800 20px 'Baloo 2',sans-serif;display:block}
 .car small{color:var(--mute);display:block;min-height:2.6em;font-size:14px;line-height:1.3}
 .bar{display:grid;grid-template-columns:5.5em 1fr;gap:6px;align-items:center;font-size:13px;color:var(--mute);margin-top:4px}
@@ -46,15 +47,16 @@ h2{font:800 22px/1.1 'Baloo 2',sans-serif;margin:0 0 10px}
 #plist li::before{content:'';display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);margin-right:8px;vertical-align:-1px}
 #lmsg{color:#fde68a;min-height:1.5em;margin-top:10px;font-weight:700}
 .how{color:var(--mute);font-size:15px;margin-top:22px}.how b{color:var(--ink)}
-#ui{position:fixed;left:0;right:0;bottom:0;padding:12px;z-index:3;pointer-events:none}
+#ui{position:fixed;left:0;right:0;bottom:0;padding:12px 130px 12px 12px;z-index:3;pointer-events:none}
 #hud{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:10px;z-index:3;pointer-events:none}
 #hud .p{background:rgba(11,18,32,.82);border-radius:16px;padding:10px 16px;pointer-events:auto}
 #st1{font:800 24px/1.1 'Baloo 2',sans-serif}#st2{color:var(--mute);font-size:14px}#msg{color:#fde68a;font-weight:700;font-size:14px}
 #btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;pointer-events:auto;max-width:900px;margin:0 auto}
-#touch{display:none;justify-content:space-between;margin-top:10px;pointer-events:auto}
-#touch div{display:flex;gap:10px}
-#touch button{width:74px;height:74px;border-radius:50%;font-size:26px;background:rgba(36,50,74,.85);user-select:none;-webkit-user-select:none}
-@media(pointer:coarse){#touch{display:flex}}
+#touch{position:fixed;right:16px;bottom:16px;display:flex;align-items:flex-end;gap:12px;pointer-events:auto}
+#thrBar{position:relative;width:78px;height:240px;border-radius:39px;background:rgba(36,50,74,.85);overflow:hidden;touch-action:none;cursor:ns-resize;user-select:none;-webkit-user-select:none}
+#thrBar i{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(0deg,#22c55e,#facc15 70%,#ef4444)}
+#thrBar span{position:absolute;inset:auto 0 10px;text-align:center;font-weight:800;font-size:12px;color:#fff}
+#tlane{border-radius:20px;background:rgba(36,50,74,.9);min-height:64px}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
@@ -64,7 +66,7 @@ h2{font:800 22px/1.1 'Baloo 2',sans-serif;margin:0 0 10px}
 <div id="hud" class="hidden"><div class="p"><div id="st1">Pista Tascabile</div><div class="ver" style="color:var(--sky);font-size:12px;font-weight:700"></div><div id="st2"></div><div id="msg"></div></div><div class="p"><button id="bXR2" class="go">Entra in realtà mista</button> <button id="bLobby">Menu</button></div></div>
 <div id="ui" class="hidden">
   <div id="btns"></div>
-  <div id="touch"><div><button id="tl" aria-label="Sinistra">◀</button><button id="tr" aria-label="Destra">▶</button></div><div><button id="tb" aria-label="Freno">■</button><button id="tg" class="go" aria-label="Gas">▲</button></div></div>
+  <div id="touch"><button id="tlane">Cambio corsia</button><div id="thrBar" role="slider" aria-label="Acceleratore"><i></i><span>GAS</span></div></div>
 </div>
 
 <div id="lobby">
@@ -77,11 +79,12 @@ h2{font:800 22px/1.1 'Baloo 2',sans-serif;margin:0 0 10px}
     <h2>1. Il tuo nome e la tua macchina</h2>
     <input id="name" maxlength="14" placeholder="Il tuo nome" autocomplete="nickname">
     <div class="cars" id="cars" style="margin-top:12px"></div>
+    <div class="row" style="margin-top:12px;align-items:center"><span style="color:var(--mute)">Colore:</span><div id="colors" class="row" style="gap:8px"></div></div>
    </div>
    <div class="box">
     <h2>2. Gioca da solo</h2>
-    <p style="color:var(--mute);margin:0 0 12px">Contro Robo, il pilota del computer.</p>
-    <button id="bSolo" class="big red">Gioca da solo</button>
+    <p style="color:var(--mute);margin:0 0 12px">Gara contro Robo, il pilota del computer, oppure prova a tempo per battere il tuo record sul giro.</p>
+    <div class="row"><button id="bSolo" class="big red">Contro Robo</button><button id="bTime" class="big">Prova a tempo</button></div>
    </div>
    <div class="box">
     <h2>2. Gioca con gli amici</h2>
@@ -101,15 +104,16 @@ h2{font:800 22px/1.1 'Baloo 2',sans-serif;margin:0 0 10px}
    <p style="color:var(--mute);margin:0 0 12px">Così lo apri come un'app, senza cercare il link.</p>
    <button id="bInstall" class="big">Aggiungi alla Home</button>
    <p id="instHelp" class="hidden" style="color:var(--mute);margin:12px 0 0"></p></div>
-  <div class="how"><b>Comandi sul Quest</b> (li cambi dal pannello con "Comandi"):<br>
-<b>Volante</b>: afferra il volante con i due grip e giralo; grilletto destro gas, grilletto sinistro freno e retromarcia. Con le mani: pizzica il volante con due mani per andare, lascialo per frenare.<br>
-<b>Levetta</b>: sterzi con la levetta, grilletto destro gas, sinistro o grip freno. <b>Facile</b>: spingi la levetta nella direzione in cui vuoi andare, la macchina gira da sola.<br>
-A = rimetti in pista, B o Y = apri e chiudi il pannello. Il pannello si sposta afferrando la barra sotto (o col grip puntandolo) e si chiude con la X.<br>
-<b>Sul computer:</b> frecce o WASD, R per rimetterti in pista.</div>
+  <div class="how"><b>Come una pista slot vera, a misure vere</b> (pezzi da 34,5 cm, auto 1:32 da 15 cm, su un tavolo con le sponde).<br>
+<b>Sul Quest</b>: il grilletto è l'acceleratore. Più lo premi, più l'auto corre. Quando lo lasci, il motore frena da solo. L'auto segue la sua corsia: se entri in curva troppo veloce esce di pista, e il commissario la rimette in corsia.<br>
+<b>A o X</b> prenota il cambio corsia: avviene sul prossimo pezzo con le frecce gialle. <b>B o Y</b> apre e chiude il pannello. Per spostare il pannello afferri la barra sotto, per chiuderlo premi la X.<br>
+<b>Solo mani</b>: avvicini pollice e indice della mano destra per accelerare, pizzichi con la sinistra per cambiare corsia.<br>
+<b>Velocità e Freno</b> si regolano da 1 a 10, come sulle centraline digitali. Per imparare parti da velocità 5.<br>
+<b>Sul computer</b>: tieni premuto freccia su o W (con Maiusc al massimo arrivi a metà), spazio per il cambio corsia. Oppure trascini la barra GAS.</div>
  </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
-<script type="module" src="./game.js?v=7"></script>
+<script type="module" src="./game.js?v=8"></script>
 </body>
 </html>

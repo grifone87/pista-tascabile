@@ -1,54 +1,17 @@
-// Modello "bicicletta" con pneumatici: angoli di deriva, cerchio d'aderenza,
-// trasferimento di carico in frenata/accelerazione, sovrasterzo di potenza.
+// Auto da slot 1:32, valori a grandezza vera (metri, secondi). Riferimento: auto digitali 1:32
+// lunghe circa 15 cm e pesanti 70-90 g, motore elettrico con magnete posteriore.
+//   acc  spunto del motore (m/s² da fermo a grilletto pieno)
+//   vmax velocità a grilletto pieno con velocità 10 (m/s; 3,5 m/s = circa 400 km/h "in scala")
+//   grip accelerazione laterale prima di uscire dalla guida (gomme + magnete, m/s²)
+//   brk  freno motore quando lasci il grilletto (m/s² con freno 10)
+//   slide quanto la coda si allarga vicino al limite
+// Auto e nomi originali.
 export const CARS = {
-  saetta:  { name: 'Saetta',  desc: 'Leggera e agile, tiene la strada', acc: 2.2, vmax: 0.95, muF: 3.7, muR: 3.9, C: 46, steer: 0.6, brk: 3.4 },
-  bisonte: { name: 'Bisonte', desc: 'Tanta potenza, poca aderenza: derapa', acc: 3.0, vmax: 1.08, muF: 3.6, muR: 2.6, C: 38, steer: 0.62, brk: 2.9 },
-  freccia: { name: 'Freccia', desc: 'La più veloce in rettilineo, va frenata', acc: 2.15, vmax: 1.22, muF: 3.35, muR: 3.5, C: 40, steer: 0.5, brk: 3.2 },
+  saetta:  { name: 'Saetta',  desc: 'Magnete forte: tiene bene in curva, meno veloce', acc: 8.5, vmax: 3.3, grip: 15.5, brk: 11, slide: 0.3, mass: 78 },
+  bisonte: { name: 'Bisonte', desc: 'Motore potente, magnete leggero: la coda scappa', acc: 11, vmax: 3.6, grip: 12.5, brk: 10, slide: 0.55, mass: 92 },
+  freccia: { name: 'Freccia', desc: 'La più veloce in rettilineo, va frenata prima',   acc: 8, vmax: 4.0, grip: 13.8, brk: 12, slide: 0.4, mass: 71 },
 };
-const LF = 0.022, LR = 0.022, L = LF + LR, IZ = 0.00052, HCG = 0.25; // HCG: quota baricentro / passo
-export function carStep(c, spec, inp, dt, gripMul) {
-  // c: {vx, vy, r, a, x, z, steer, ax, ay, slip}
-  const sub = Math.max(1, Math.ceil(dt / (1 / 480))), h = dt / sub;
-  // sterzo progressivo: meno angolo ad alta velocità
-  const target = inp.steer * spec.steer / (1 + Math.max(0, c.vx) * 1.1);
-  c.steer += (target - c.steer) * Math.min(1, dt * 10);
-  let slipMax = 0;
-  for (let k = 0; k < sub; k++) {
-    const vx = c.vx, vy = c.vy, r = c.r, d = c.steer;
-    // forza longitudinale (sulle ruote posteriori)
-    let Fx = 0;
-    if (inp.gas > 0) Fx += inp.gas * spec.acc * Math.max(0, 1 - Math.max(0, vx) / spec.vmax);
-    if (inp.brake > 0) Fx += vx > 0.03 ? -spec.brk * inp.brake : -0.9 * inp.brake * (vx > -0.3 ? 1 : 0);
-    if (!inp.gas && !inp.brake) Fx -= Math.sign(vx) * Math.min(Math.abs(vx) / h, 0.45);
-    Fx -= vx * Math.abs(vx) * 0.25;
-    // trasferimento di carico
-    const wf = THREE_clamp(0.5 - HCG * (c.ax || 0) / 6, 0.25, 0.75), wr = 1 - wf;
-    const fMaxF = spec.muF * wf * 2 * gripMul, fMaxR = spec.muR * wr * 2 * gripMul;
-    // cerchio d'aderenza posteriore: la trazione "ruba" aderenza laterale
-    const FxR = THREE_clamp(Fx, -fMaxR, fMaxR);
-    const latR = Math.sqrt(Math.max(0, fMaxR * fMaxR - FxR * FxR));
-    const avx = Math.max(Math.abs(vx), 0.1), sv = vx >= 0 ? 1 : -1;
-    const aF = Math.atan2(vy + LF * r, avx) - d * sv;
-    const aR = Math.atan2(vy - LR * r, avx);
-    let Fyf = THREE_clamp(-spec.C * aF * wf * 2, -fMaxF, fMaxF);
-    let Fyr = THREE_clamp(-spec.C * aR * wr * 2, -latR, latR);
-    slipMax = Math.max(slipMax, Math.abs(aR) * (Math.abs(vx) > 0.15 ? 1 : 0), Math.abs(Fx) > fMaxR * 0.98 && Math.abs(vx) < 0.4 ? 0.3 : 0);
-    let ax = FxR - Fyf * Math.sin(d) + vy * r;
-    let ay = Fyf * Math.cos(d) + Fyr - vx * r;
-    const rd = (LF * Fyf * Math.cos(d) - LR * Fyr) / IZ;
-    c.vx += ax * h; c.vy += ay * h; c.r += rd * h;
-    // a bassa velocità: modello cinematico (niente instabilità da fermo)
-    const kin = Math.max(0, 1 - Math.abs(c.vx) / 0.15);
-    if (kin > 0) { c.r += ((c.vx * Math.tan(d) / L) - c.r) * kin; c.vy *= 1 - kin; }
-    // aiuto alla stabilità: oltre ~30° di derapata smorza l'imbardata (niente testacoda continui)
-    const beta = Math.atan2(c.vy, Math.max(Math.abs(c.vx), 0.05));
-    if (Math.abs(beta) > 0.5) { c.r *= 0.985; c.vy *= 0.995; }
-    c.ax = FxR; c.ay = Fyf + Fyr;
-    c.a += c.r * h;
-    const ca = Math.cos(c.a), sa = Math.sin(c.a);
-    c.x += (c.vx * ca - c.vy * sa) * h; c.z += (c.vx * sa + c.vy * ca) * h;
-  }
-  c.slip = slipMax;
-  c.v = c.vx;
+// Come sulle centraline digitali: velocità e freno regolabili da 1 a 10 per ogni auto
+export function tuned(spec, speed = 10, brake = 10) {
+  return { ...spec, vmax: spec.vmax * (0.5 + 0.05 * speed), acc: spec.acc * (0.6 + 0.04 * speed), brk: spec.brk * (0.3 + 0.07 * brake) };
 }
-function THREE_clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
