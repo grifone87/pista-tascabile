@@ -5,9 +5,12 @@ import { XRControllerModelFactory } from 'three/addons/webxr/XRControllerModelFa
 import { XRHandModelFactory } from 'three/addons/webxr/XRHandModelFactory.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { CARS } from './physics.js?v=6';
-import { stepRacer, autopilot, collideCars, assists, lateral } from './sim.js?v=6';
-import { T, START, analyze, canAdd, autoClose, sampleTrack, PRESETS } from './track.js?v=6';
+import { CARS } from './physics.js?v=7';
+import { stepRacer, autopilot, collideCars, assists, lateral } from './sim.js?v=7';
+import { T, START, analyze, canAdd, autoClose, sampleTrack, PRESETS } from './track.js?v=7';
+
+// ---------- versione (si alza a ogni pubblicazione, si vede in alto nel gioco) ----------
+const VERSION = 7;
 
 // ---------- costanti di gioco ----------
 const W = 0.15, DS = 0.01;
@@ -16,6 +19,7 @@ const BOT_LEVELS = [['facile', 0.8], ['normale', 0.9], ['difficile', 1]];
 const COLORS = ['#ff4b2b', '#1f8bff', '#ffc21a', '#22c55e', '#a855f7', '#ff5fa8'];
 const SCALES = [0.6, 1, 1.6];
 const $ = id => document.getElementById(id);
+for (const el of document.querySelectorAll('.ver')) el.textContent = 'versione ' + VERSION;
 
 // ---------- stato ----------
 const S = {
@@ -607,7 +611,8 @@ function drawPanel() {
   g.fillStyle = 'rgba(11,18,32,.92)'; g.beginPath(); g.roundRect(0, 0, PW, PH, 36); g.fill();
   const [a, b] = statusText();
   g.fillStyle = '#fff'; g.font = 'bold 54px system-ui,sans-serif'; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
-  g.fillText(a, 40, 82);
+  g.fillText(a, 40, 82, PW - 330);
+  g.fillStyle = '#22d3ee'; g.font = 'bold 30px system-ui,sans-serif'; g.textAlign = 'right'; g.fillText('versione ' + VERSION, PW - 130, 76); g.textAlign = 'left';
   g.fillStyle = '#9fb3c8'; g.font = '30px system-ui,sans-serif'; g.fillText(b.slice(0, 60), 40, 128);
   const m = (now() - flashT < 3) ? S.msg : '';
   if (m) { g.fillStyle = '#fde68a'; g.font = '600 30px system-ui,sans-serif'; g.fillText(m, 40, 170); }

@@ -61,7 +61,7 @@ h2{font:800 22px/1.1 'Baloo 2',sans-serif;margin:0 0 10px}
 <body>
 <div id="scene"></div>
 
-<div id="hud" class="hidden"><div class="p"><div id="st1">Pista Tascabile</div><div id="st2"></div><div id="msg"></div></div><div class="p"><button id="bXR2" class="go">Entra in realtà mista</button> <button id="bLobby">Menu</button></div></div>
+<div id="hud" class="hidden"><div class="p"><div id="st1">Pista Tascabile</div><div class="ver" style="color:var(--sky);font-size:12px;font-weight:700"></div><div id="st2"></div><div id="msg"></div></div><div class="p"><button id="bXR2" class="go">Entra in realtà mista</button> <button id="bLobby">Menu</button></div></div>
 <div id="ui" class="hidden">
   <div id="btns"></div>
   <div id="touch"><div><button id="tl" aria-label="Sinistra">◀</button><button id="tr" aria-label="Destra">▶</button></div><div><button id="tb" aria-label="Freno">■</button><button id="tg" class="go" aria-label="Gas">▲</button></div></div>
@@ -69,7 +69,7 @@ h2{font:800 22px/1.1 'Baloo 2',sans-serif;margin:0 0 10px}
 
 <div id="lobby">
  <div class="wrap">
-  <h1>Pista <span>Tascabile</span></h1>
+  <h1>Pista <span>Tascabile</span> <small class="ver" style="font:800 20px Nunito,sans-serif;color:var(--sky);vertical-align:middle"></small></h1>
   <p class="lead">Monta un circuito di macchinine sul pavimento o sul tavolo di casa, scegli la tua auto e sfida gli amici online, ognuno nella sua stanza.</p>
 
   <div id="step1" class="grid">
@@ -110,6 +110,6 @@ A = rimetti in pista, B o Y = apri e chiudi il pannello. Il pannello si sposta a
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
-<script type="module" src="./game.js?v=6"></script>
+<script type="module" src="./game.js?v=7"></script>
 </body>
 </html>
