@@ -103,9 +103,16 @@ LOGO = ('<svg class="logo" viewBox="0 0 64 64" aria-hidden="true">'
         '</svg>')
 
 
+def loc(nome, lg):
+    """Se esiste l'immagine nella lingua (nome-en-1600.webp) usa quella."""
+    if lg != "it" and os.path.exists(os.path.join(SITO, "assets", "img", f"{nome}-{lg}-1600.webp")):
+        return f"{nome}-{lg}"
+    return nome
+
+
 def figura(nome, alt, cls="", grande=True, carica="lazy"):
-    return (f'<img class="{cls}" src="../assets/img/{nome}-1600.webp?i=2" '
-            f'srcset="../assets/img/{nome}-800.webp?i=2 800w, ../assets/img/{nome}-1600.webp?i=2 1600w" '
+    return (f'<img class="{cls}" src="../assets/img/{nome}-1600.webp?i=3" '
+            f'srcset="../assets/img/{nome}-800.webp?i=3 800w, ../assets/img/{nome}-1600.webp?i=3 1600w" '
             f'sizes="{"(max-width: 900px) 100vw, 60vw" if grande else "(max-width: 700px) 100vw, 33vw"}" '
             f'alt="{esc(alt)}" loading="{carica}" decoding="async">')
 
@@ -181,8 +188,8 @@ def piede(lg):
 
 
 # ---------- pagina principale ----------
-VETRINA = [("v1", "auto-gialla"), ("v2", "costruttore"), ("v3", "telemetria"), ("v4", "telefono-alto")]
-GALLERIA = ["pista-esse", "rettilineo", "auto-blu", "paese", "pista-lunga", "abitacolo", "telefono-menu"]
+VETRINA = [("v1", "auto-gialla"), ("v2", "costruttore"), ("v3", "telemetria"), ("v4", "telefono-inseguimento")]
+GALLERIA = ["pista-esse", "rettilineo", "auto-blu", "telefono-basso", "pista-lunga", "abitacolo", "telefono-menu"]
 ICONE = {
     "f1": '<circle cx="16" cy="16" r="12"/><circle cx="16" cy="17" r="3"/><path d="M4.5 14c4-1.5 7.5-2 11.5-2s7.5.5 11.5 2M16 20v8"/>',
     "f2": '<path d="M10 18V8a2 2 0 0 1 4 0v8m0-2V6a2 2 0 0 1 4 0v10m0-6a2 2 0 0 1 4 0v8c0 5-3 9-8 9s-7-2-9-6l-3-5a2 2 0 0 1 3-2l3 3"/>',
@@ -233,7 +240,7 @@ def pagina_home(lg):
         punti = "".join(f"<li>{SPUNTA}{esc(x)}</li>" for x in t(f"{v}_punti", lg))
         p.append(f"""
   <article class="riga contenitore{' inversa' if k % 2 else ''}">
-    <figure class="riga-img"><a href="../assets/img/{img}-1600.webp" data-galleria="v" data-didascalia="{esc(t('img_' + img, lg))}">{figura(img, t('img_' + img, lg))}</a></figure>
+    <figure class="riga-img"><a href="../assets/img/{loc(img, lg)}-1600.webp?i=3" data-galleria="v" data-didascalia="{esc(t('img_' + img, lg))}">{figura(loc(img, lg), t('img_' + img, lg))}</a></figure>
     <div class="riga-testo">
       <p class="occhiello">{esc(t(v + '_occhiello', lg))}</p>
       <h2>{esc(t(v + '_titolo', lg))}</h2>
@@ -252,7 +259,7 @@ def pagina_home(lg):
   <ul class="contenitore carte">{carte}</ul>
 </section>""")
     gal = "".join(
-        f'<a class="g{i}" href="../assets/img/{g}-1600.webp" data-galleria="g" data-didascalia="{esc(t("img_" + g, lg))}">{figura(g, t("img_" + g, lg), "", False)}<span>{esc(t("img_" + g, lg))}</span></a>'
+        f'<a class="g{i}" href="../assets/img/{loc(g, lg)}-1600.webp?i=3" data-galleria="g" data-didascalia="{esc(t("img_" + g, lg))}">{figura(loc(g, lg), t("img_" + g, lg), "", False)}<span>{esc(t("img_" + g, lg))}</span></a>'
         for i, g in enumerate(GALLERIA))
     p.append(f"""
 <section class="sezione scura" id="immagini">
@@ -267,7 +274,7 @@ def pagina_home(lg):
     def piattaforma(cl, tt, sub, punti, img):
         li = "".join(f"<li>{SPUNTA}{esc(x)}</li>" for x in t(punti, lg))
         return f"""<article class="pia {cl}">
-      <div class="pia-img">{figura(img, t('img_' + img, lg), '', False)}</div>
+      <div class="pia-img">{figura(loc(img, lg), t('img_' + img, lg), '', False)}</div>
       <div class="pia-testo"><p class="occhiello">{esc(t(sub, lg))}</p><h3>{esc(t(tt, lg))}</h3><ul class="spunte">{li}</ul></div>
     </article>"""
     p.append(f"""
@@ -278,7 +285,7 @@ def pagina_home(lg):
   </div>
   <div class="contenitore pias">
     {piattaforma('quest', 'quest_t', 'quest_sub', 'quest_punti', 'chinato')}
-    {piattaforma('tel', 'tel_t', 'tel_sub', 'tel_punti', 'telefono-inseguimento')}
+    {piattaforma('tel', 'tel_t', 'tel_sub', 'tel_punti', 'telefono-alto')}
   </div>
 </section>""")
 

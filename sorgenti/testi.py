@@ -142,6 +142,7 @@ T = {
  "img_telefono-inseguimento": ("Sul telefono: vista inseguimento", "On the phone: chase view", "Auf dem Handy: Verfolgeransicht"),
  "img_abitacolo": ("Vista abitacolo", "Cockpit view", "Cockpit-Ansicht"),
  "img_telefono-menu": ("Sul telefono: scegli la pista", "On the phone: pick your track", "Auf dem Handy: Strecke wählen"),
+ "img_telefono-basso": ("Sul telefono: telecamera bassa dietro l'auto", "On the phone: low camera behind the car", "Auf dem Handy: tiefe Kamera hinter dem Auto"),
  "img_paese": ("Il borgo attorno alla pista", "The village around the track", "Das Dorf rund um die Strecke"),
 
  # --- piattaforme ---
