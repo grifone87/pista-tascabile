@@ -186,7 +186,7 @@ GALLERIA = ["pista-esse", "rettilineo", "auto-blu", "paese", "pista-lunga", "abi
 ICONE = {
     "f1": '<circle cx="16" cy="16" r="12"/><circle cx="16" cy="17" r="3"/><path d="M4.5 14c4-1.5 7.5-2 11.5-2s7.5.5 11.5 2M16 20v8"/>',
     "f2": '<path d="M10 18V8a2 2 0 0 1 4 0v8m0-2V6a2 2 0 0 1 4 0v10m0-6a2 2 0 0 1 4 0v8c0 5-3 9-8 9s-7-2-9-6l-3-5a2 2 0 0 1 3-2l3 3"/>',
-    "f3": '<path d="M5 12v8h5l7 6V6l-7 6z"/><path d="M21 11c2 2 2 8 0 10M24 8c4 4 4 12 0 16"/>',
+    "f3": '<path d="M4 12a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-5l-2-3h-4l-2 3H7a3 3 0 0 1-3-3z"/><circle cx="11" cy="16" r="2.5"/><circle cx="21" cy="16" r="2.5"/>',
     "f4": '<rect x="6" y="4" width="20" height="24" rx="3"/><path d="M6 12h20M6 20h20"/>',
     "f5": '<circle cx="14" cy="14" r="8"/><path d="M20 20l7 7M11 14h6M14 11v6"/>',
     "f6": '<path d="M4 20l3-7c1-2 2-3 4-3h10c2 0 3 1 4 3l3 7v4H4z"/><circle cx="10" cy="24" r="2.5"/><circle cx="22" cy="24" r="2.5"/>',
