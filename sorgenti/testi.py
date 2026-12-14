@@ -141,7 +141,7 @@ T = {
  "img_telefono-alto": ("Sul telefono: vista dall'alto", "On the phone: top view", "Auf dem Handy: Draufsicht"),
  "img_telefono-inseguimento": ("Sul telefono: vista inseguimento", "On the phone: chase view", "Auf dem Handy: Verfolgeransicht"),
  "img_abitacolo": ("Vista abitacolo", "Cockpit view", "Cockpit-Ansicht"),
- "img_telefono-menu": ("Sul telefono: il menu di gara", "On the phone: race menu", "Auf dem Handy: Rennmenü"),
+ "img_telefono-menu": ("Sul telefono: scegli la pista", "On the phone: pick your track", "Auf dem Handy: Strecke wählen"),
  "img_paese": ("Il borgo attorno alla pista", "The village around the track", "Das Dorf rund um die Strecke"),
 
  # --- piattaforme ---

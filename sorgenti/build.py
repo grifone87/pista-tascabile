@@ -104,8 +104,8 @@ LOGO = ('<svg class="logo" viewBox="0 0 64 64" aria-hidden="true">'
 
 
 def figura(nome, alt, cls="", grande=True, carica="lazy"):
-    return (f'<img class="{cls}" src="../assets/img/{nome}-1600.webp" '
-            f'srcset="../assets/img/{nome}-800.webp 800w, ../assets/img/{nome}-1600.webp 1600w" '
+    return (f'<img class="{cls}" src="../assets/img/{nome}-1600.webp?i=2" '
+            f'srcset="../assets/img/{nome}-800.webp?i=2 800w, ../assets/img/{nome}-1600.webp?i=2 1600w" '
             f'sizes="{"(max-width: 900px) 100vw, 60vw" if grande else "(max-width: 700px) 100vw, 33vw"}" '
             f'alt="{esc(alt)}" loading="{carica}" decoding="async">')
 
