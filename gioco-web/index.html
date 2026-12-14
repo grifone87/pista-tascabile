@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Pista Tascabile</title>
+<meta name="description" content="Pista slot 1:32 digitale in realtà mista per Meta Quest, a misure vere su un tavolo virtuale: allenati e sfida gli amici online.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f1a2b">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1a2b;--ink:#f3f6fb;--mute:#9fb3c8;--card:#18263c;--acc:#ff4b2b;--go:#22c55e;--sky:#22d3ee}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif}
+#scene{position:fixed;inset:0}
+.hidden{display:none!important}
+button{font:700 16px Nunito,system-ui,sans-serif;color:#fff;background:#24324a;border:0;border-radius:14px;padding:12px 18px;min-height:48px;cursor:pointer;touch-action:manipulation}
+button:hover{background:#2e4263}button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+button.go{background:var(--go)}button.big{font-size:19px;padding:16px 22px;min-height:58px}
+button.red{background:var(--acc)}
+input{font:700 18px Nunito,sans-serif;padding:12px 14px;border-radius:12px;border:2px solid #2e4263;background:#0b1424;color:#fff;min-height:50px;width:100%}
+input:focus{outline:none;border-color:var(--sky)}
+h1{font:800 clamp(40px,7vw,64px)/1 'Baloo 2',system-ui,sans-serif;margin:0;letter-spacing:-.5px}
+h1 span{color:var(--acc)}
+h2{font:800 22px/1.1 'Baloo 2',sans-serif;margin:0 0 10px}
+#lobby{position:fixed;inset:0;overflow:auto;background:radial-gradient(1200px 600px at 80% -10%,#24406b 0,transparent 60%),linear-gradient(180deg,rgba(15,26,43,.88),rgba(15,26,43,.97));z-index:5}
+.wrap{max-width:980px;margin:0 auto;padding:clamp(18px,4vw,44px) 18px 40px}
+.lead{color:var(--mute);font-size:18px;margin:10px 0 26px;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.box{background:var(--card);border-radius:20px;padding:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.cars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:620px){.cars{grid-template-columns:1fr}}
+.car{text-align:left;background:#0b1424;border:2px solid #2e4263;padding:12px;border-radius:16px;display:block;width:100%}
+.car[aria-pressed=true]{border-color:var(--sky);background:#10243a}
+.sw{width:40px;height:40px;min-height:40px;border-radius:50%;padding:0;border:3px solid transparent}.sw[aria-pressed=true]{border-color:#fff}
+.car b{font:800 20px 'Baloo 2',sans-serif;display:block}
+.car small{color:var(--mute);display:block;min-height:2.6em;font-size:14px;line-height:1.3}
+.bar{display:grid;grid-template-columns:5.5em 1fr;gap:6px;align-items:center;font-size:13px;color:var(--mute);margin-top:4px}
+.bar i{display:block;height:7px;border-radius:4px;background:#24324a;overflow:hidden}.bar i::after{content:'';display:block;height:100%;width:var(--w);background:var(--sky)}
+#code{font:800 54px/1 'Baloo 2',monospace;letter-spacing:6px;color:var(--sky)}
+#plist{list-style:none;padding:0;margin:8px 0 0;display:flex;gap:8px;flex-wrap:wrap}
+#plist li{background:#0b1424;border-radius:999px;padding:6px 14px 6px 10px;font-weight:700}
+#plist li::before{content:'';display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);margin-right:8px;vertical-align:-1px}
+#lmsg{color:#fde68a;min-height:1.5em;margin-top:10px;font-weight:700}
+.how{color:var(--mute);font-size:15px;margin-top:22px}.how b{color:var(--ink)}
+#ui{position:fixed;left:0;right:0;bottom:0;padding:12px 130px 12px 12px;z-index:3;pointer-events:none}
+#hud{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:10px;z-index:3;pointer-events:none}
+#hud .p{background:rgba(11,18,32,.82);border-radius:16px;padding:10px 16px;pointer-events:auto}
+#st1{font:800 24px/1.1 'Baloo 2',sans-serif}#st2{color:var(--mute);font-size:14px}#msg{color:#fde68a;font-weight:700;font-size:14px}
+#btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;pointer-events:auto;max-width:900px;margin:0 auto}
+#touch{position:fixed;right:16px;bottom:16px;display:flex;align-items:flex-end;gap:12px;pointer-events:auto}
+#thrBar{position:relative;width:78px;height:240px;border-radius:39px;background:rgba(36,50,74,.85);overflow:hidden;touch-action:none;cursor:ns-resize;user-select:none;-webkit-user-select:none}
+#thrBar i{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(0deg,#22c55e,#facc15 70%,#ef4444)}
+#thrBar span{position:absolute;inset:auto 0 10px;text-align:center;font-weight:800;font-size:12px;color:#fff}
+#tlane{border-radius:20px;background:rgba(36,50,74,.9);min-height:64px}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="scene"></div>
+
+<div id="hud" class="hidden"><div class="p"><div id="st1">Pista Tascabile</div><div class="ver" style="color:var(--sky);font-size:12px;font-weight:700"></div><div id="st2"></div><div id="msg"></div></div><div class="p"><button id="bXR2" class="go">Entra in realtà mista</button> <button id="bLobby">Menu</button></div></div>
+<div id="ui" class="hidden">
+  <div id="btns"></div>
+  <div id="touch"><button id="tlane">Cambio corsia</button><div id="thrBar" role="slider" aria-label="Acceleratore"><i></i><span>GAS</span></div></div>
+</div>
+
+<div id="lobby">
+ <div class="wrap">
+  <h1>Pista <span>Tascabile</span> <small class="ver" style="font:800 20px Nunito,sans-serif;color:var(--sky);vertical-align:middle"></small></h1>
+  <p class="lead">Monta un circuito di macchinine sul pavimento o sul tavolo di casa, scegli la tua auto e sfida gli amici online, ognuno nella sua stanza.</p>
+
+  <div id="step1" class="grid">
+   <div class="box" style="grid-column:1/-1">
+    <h2>1. Il tuo nome e la tua macchina</h2>
+    <input id="name" maxlength="14" placeholder="Il tuo nome" autocomplete="nickname">
+    <div class="cars" id="cars" style="margin-top:12px"></div>
+    <div class="row" style="margin-top:12px;align-items:center"><span style="color:var(--mute)">Colore:</span><div id="colors" class="row" style="gap:8px"></div></div>
+   </div>
+   <div class="box">
+    <h2>2. Gioca da solo</h2>
+    <p style="color:var(--mute);margin:0 0 12px">Gara contro Robo, il pilota del computer, oppure prova a tempo per battere il tuo record sul giro.</p>
+    <div class="row"><button id="bSolo" class="big red">Contro Robo</button><button id="bTime" class="big">Prova a tempo</button></div>
+   </div>
+   <div class="box">
+    <h2>2. Gioca con gli amici</h2>
+    <div class="row"><button id="bHost" class="big go">Crea stanza</button></div>
+    <div class="row" style="margin-top:12px;flex-wrap:nowrap"><input id="jcode" maxlength="4" placeholder="CODICE" style="text-transform:uppercase;letter-spacing:4px;flex:1"><button id="bJoin" class="big">Entra</button></div>
+   </div>
+  </div>
+
+  <div id="step2" class="box hidden">
+   <h2 id="rtitle">Pronto</h2>
+   <div id="roomBox"><p style="color:var(--mute);margin:0">Codice della stanza, da dare agli amici:</p><div id="code">----</div><ul id="plist"></ul></div>
+   <div class="row" style="margin-top:12px;flex-wrap:nowrap"><input id="tcode" maxlength="80" placeholder="Codice pista di un amico (facoltativo)" style="flex:1"><button id="bCode">Carica</button></div>
+   <div class="row" style="margin-top:16px"><button id="bXR" class="big go">Entra in realtà mista</button><button id="bScreen" class="big">Gioca su questo schermo</button></div>
+   <p id="noxr" class="hidden" style="color:var(--mute)">Questo dispositivo non supporta la realtà mista: puoi giocare sullo schermo. Sul Quest apri questa pagina nel browser del visore.</p>
+  </div>
+  <div id="lmsg" role="status"></div>
+  <div class="box" id="instBox" style="margin-top:16px"><h2>Mettilo nella Home</h2>
+   <p style="color:var(--mute);margin:0 0 12px">Così lo apri come un'app, senza cercare il link.</p>
+   <button id="bInstall" class="big">Aggiungi alla Home</button>
+   <p id="instHelp" class="hidden" style="color:var(--mute);margin:12px 0 0"></p></div>
+  <div class="how"><b>Come una pista slot vera, a misure vere</b> (pezzi da 34,5 cm, auto 1:32 da 15 cm, su un tavolo con le sponde).<br>
+<b>Sul Quest</b>: il grilletto è l'acceleratore. Più lo premi, più l'auto corre. Quando lo lasci, il motore frena da solo. L'auto segue la sua corsia: se entri in curva troppo veloce esce di pista, e il commissario la rimette in corsia.<br>
+<b>A o X</b> prenota il cambio corsia: avviene sul prossimo pezzo con le frecce gialle. <b>B o Y</b> apre e chiude il pannello. Per spostare il pannello afferri la barra sotto, per chiuderlo premi la X.<br>
+<b>Solo mani</b>: avvicini pollice e indice della mano destra per accelerare, pizzichi con la sinistra per cambiare corsia.<br>
+<b>Velocità e Freno</b> si regolano da 1 a 10, come sulle centraline digitali. Per imparare parti da velocità 5.<br>
+<b>Sul computer</b>: tieni premuto freccia su o W (con Maiusc al massimo arrivi a metà), spazio per il cambio corsia. Oppure trascini la barra GAS.</div>
+ </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script type="module" src="./game.js?v=12"></script>
+</body>
+</html>
