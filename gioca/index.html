@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no">
+<title>Pista Tascabile · gioca nel browser</title>
+<style>
+  html,body{margin:0;height:100%;background:#0d1117;overflow:hidden;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#e6edf3}
+  #c{position:fixed;inset:0;width:100vw;height:100vh;display:block;background:#0d1117}
+  #carica{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0d1117}
+  #carica h1{margin:0;font-size:28px;letter-spacing:.5px;color:#ff6a2b}
+  #barra{width:min(70vw,420px);height:10px;border-radius:6px;background:#21262d;overflow:hidden}
+  #pieno{height:100%;width:0;background:linear-gradient(90deg,#ff6a2b,#ffb02b)}
+  #testo{font-size:14px;color:#9da7b3}
+  #crediti{position:fixed;left:8px;bottom:6px;font-size:11px;color:#9da7b3;opacity:.8;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="-1"></canvas>
+<div id="carica"><h1>Pista Tascabile</h1><div id="barra"><div id="pieno"></div></div><div id="testo">Preparo la pista… (circa 130 MB la prima volta)</div></div>
+<div id="crediti">Sestri Levante: © OpenStreetMap contributors (ODbL) · TINITALY/01 INGV (CC BY 4.0) · LiDAR 1 m MASE (CC BY 4.0)</div>
+<script>
+// Il file dei dati è diviso in parti sotto i 100 MB (limite di GitHub): le scarico, le riunisco e le passo a Unity.
+const B="Build", PARTI=[["Web.data.parte_aa",94371840],["Web.data.parte_ab",22816417]];
+const pieno=document.getElementById('pieno'), testo=document.getElementById('testo');
+function barra(f,t){pieno.style.width=(100*f).toFixed(1)+'%'; if(t) testo.textContent=t;}
+async function scarica(){
+  const tot=PARTI.reduce((a,p)=>a+p[1],0); let preso=0; const pezzi=[];
+  for(const [nome] of PARTI){
+    const r=await fetch(B+'/'+nome); if(!r.ok) throw new Error(nome+' '+r.status);
+    const rd=r.body.getReader(); const buf=[];
+    for(;;){const {done,value}=await rd.read(); if(done)break; buf.push(value); preso+=value.length; barra(0.8*preso/tot,'Scarico la pista… '+Math.round(preso/1048576)+' / '+Math.round(tot/1048576)+' MB');}
+    pezzi.push(new Blob(buf));
+  }
+  return URL.createObjectURL(new Blob(pezzi));
+}
+(async()=>{
+  try{
+    const dati=await scarica();
+    const s=document.createElement('script'); s.src=B+'/Web.loader.js';
+    s.onload=()=>createUnityInstance(document.getElementById('c'),{
+      dataUrl:dati, frameworkUrl:B+'/Web.framework.js.unityweb', codeUrl:B+'/Web.wasm.unityweb',
+      streamingAssetsUrl:'StreamingAssets', companyName:'Pista Tascabile', productName:'Pista Tascabile', productVersion:'0.38',
+      matchWebGLToCanvasSize:true, devicePixelRatio:Math.min(window.devicePixelRatio||1,2)
+    },p=>barra(0.8+0.2*p,'Avvio il gioco…')).then(()=>{document.getElementById('carica').remove();})
+     .catch(e=>{testo.textContent='Il browser non riesce ad avviare il gioco: '+e;});
+    document.body.appendChild(s);
+  }catch(e){testo.textContent='Scaricamento non riuscito: '+e;}
+})();
+</script>
+</body>
+</html>
