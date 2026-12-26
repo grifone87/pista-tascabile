@@ -1,0 +1,81 @@
+name: "Dopo il deploy: motori di ricerca e database"
+
+# Il deploy dei file lo fa Plesk (integrazione Git del pannello, ramo main).
+# Questo lavoro aggiunge i due passi che vengono dopo:
+#
+# 1. avvisa i motori di ricerca che usano IndexNow (Bing e altri) delle pagine
+#    fisse del sito, quando cambiano. Per gli articoli l'avviso parte dal sito
+#    stesso al momento della pubblicazione;
+# 2. se i secret SSH sono configurati, lancia subito cli/post-deploy.php sul
+#    server (migration e task del database) senza aspettare il cron.
+#    Senza secret il passo si salta da solo.
+#
+# Istruzioni: docs/infrastruttura.md
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "it/**"
+      - "en/**"
+      - "de/**"
+      - "sitemap.xml"
+      - "cli/**"
+  workflow_dispatch:
+
+concurrency:
+  group: dopo-il-deploy
+  cancel-in-progress: false
+
+jobs:
+  dopo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            sitemap.xml
+            cms/indexnow.txt
+          sparse-checkout-cone-mode: false
+
+      - name: Attendi che Plesk completi il deploy
+        run: sleep "${{ vars.DEPLOY_DELAY_SECONDS || 90 }}"
+
+      - name: Database (solo se SSH e' configurato)
+        env:
+          SSH_HOST: ${{ secrets.DEPLOY_SSH_HOST }}
+          SSH_USER: ${{ secrets.DEPLOY_SSH_USER }}
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.DEPLOY_SSH_KNOWN_HOSTS }}
+          SSH_PORT: ${{ vars.DEPLOY_SSH_PORT }}
+          REMOTE_PATH: ${{ vars.DEPLOY_REMOTE_PATH }}
+          PHP_BIN: ${{ vars.DEPLOY_PHP_BIN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${SSH_HOST}" ] || [ -z "${SSH_USER}" ] || [ -z "${SSH_KEY}" ] || [ -z "${SSH_KNOWN_HOSTS}" ]; then
+            echo "::notice::SSH non configurato: passo saltato. Il database si aggiorna con il cron o aprendo l'area riservata."
+            exit 0
+          fi
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "${SSH_KEY}" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "${SSH_KNOWN_HOSTS}" > ~/.ssh/known_hosts && chmod 600 ~/.ssh/known_hosts
+          ssh -i ~/.ssh/deploy_key -p "${SSH_PORT:-22}" -o BatchMode=yes "${SSH_USER}@${SSH_HOST}" \
+            "cd '${REMOTE_PATH:-httpdocs}' && '${PHP_BIN:-php}' cli/post-deploy.php --quiet"
+
+      - name: Avvisa i motori di ricerca (IndexNow)
+        run: |
+          set -euo pipefail
+          key="$(tr -d '[:space:]' < cms/indexnow.txt)"
+          python3 - "$key" <<'PY' > corpo.json
+          import json, re, sys
+          urls = re.findall(r"<loc>([^<]+)</loc>", open("sitemap.xml", encoding="utf-8").read())
+          host = re.match(r"https://([^/]+)/", urls[0]).group(1)
+          print(json.dumps({"host": host, "key": sys.argv[1], "keyLocation": f"https://{host}/{sys.argv[1]}.txt", "urlList": urls}))
+          PY
+          code="$(curl -sS -o risposta.txt -w '%{http_code}' -X POST 'https://api.indexnow.org/indexnow' \
+            -H 'Content-Type: application/json; charset=utf-8' --data @corpo.json || true)"
+          echo "IndexNow ha risposto ${code}: $(head -c 300 risposta.txt)"
+          case "${code}" in
+            200|202) ;;
+            *) echo "::warning::IndexNow non ha accettato l'avviso (codice ${code}). Il sito resta online: riprova al prossimo push." ;;
+          esac

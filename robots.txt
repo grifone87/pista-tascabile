@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /gioco-web/
+Disallow: /adminV1/
 Sitemap: https://italyslotcar.com/sitemap.xml
+Sitemap: https://italyslotcar.com/sitemap-articoli.php

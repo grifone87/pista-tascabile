@@ -1,0 +1,61 @@
+<?php
+declare(strict_types=1);
+require __DIR__ . '/_comune.php';
+$utente = Accesso::richiedi();
+
+$db = db();
+$messaggi = [];
+if ($db !== null) {
+    // come il cron: porta il database allo stato del repository (migration e task mancanti)
+    $r = Aggiorna::esegui($db);
+    foreach ($r['fatti'] as $f) {
+        $messaggi[] = adm_avviso('Eseguito: ' . $f);
+    }
+    foreach ($r['errori'] as $f) {
+        $messaggi[] = adm_avviso('Errore: ' . $f, 'errore');
+    }
+}
+$art = articoli();
+$pronto = $art !== null && $art->pronto();
+
+echo adm_testa('Riepilogo', $utente, 'index.php');
+echo '<h1>Riepilogo</h1>' . implode('', $messaggi);
+if ($db === null) {
+    echo adm_avviso('Il database non è configurato o non risponde: controlla config/locale.php sul server.', 'errore');
+}
+$conta = fn(string $sql) => $pronto ? (int)$db->valore($sql) : 0;
+?>
+<div class="carte">
+  <div class="carta"><b><?= $conta("SELECT COUNT(*) FROM articoli WHERE stato = 'pubblicato'") ?></b><span>articoli pubblicati</span></div>
+  <div class="carta"><b><?= $conta("SELECT COUNT(*) FROM articoli WHERE stato <> 'pubblicato'") ?></b><span>bozze</span></div>
+  <div class="carta"><b><?= $conta('SELECT COALESCE(SUM(viste), 0) FROM articoli') ?></b><span>letture contate dal sito</span></div>
+  <div class="carta"><b><?= $conta('SELECT COUNT(*) FROM indexnow_pings') ?></b><span>avvisi ai motori di ricerca</span></div>
+</div>
+
+<h2>Stato dei collegamenti</h2>
+<div class="tabella"><table>
+  <tr><td>Database</td><td><span class="stato <?= $pronto ? 'si' : 'no' ?>"><?= $pronto ? 'collegato' : 'non pronto' ?></span></td><td class="aiuto">Articoli, registro dei task e degli avvisi.</td></tr>
+  <tr><td>Accesso</td><td><span class="stato si">attivo</span></td><td class="aiuto">Firebase, <?= count(Accesso::ammessi()) ?> account autorizzati. La sessione dura 2 ore.</td></tr>
+  <tr><td>IndexNow</td><td><span class="stato <?= cfg('indexnow') !== '' ? 'si' : 'no' ?>"><?= cfg('indexnow') !== '' ? 'attivo' : 'manca la chiave' ?></span></td><td class="aiuto">A ogni pubblicazione il sito avvisa Bing e gli altri motori che usano IndexNow. Google legge la mappa del sito.</td></tr>
+  <tr><td>Mappa del sito</td><td><span class="stato si">attiva</span></td><td class="aiuto"><a href="/sitemap.xml">sitemap.xml</a> (pagine fisse) e <a href="/sitemap-articoli.php">sitemap-articoli.php</a> (articoli).</td></tr>
+  <tr><td>Search Console</td><td><span class="stato forse">fuori dal sito</span></td><td class="aiuto">I dati arrivano ogni giorno nel ramo <code>seo-data</code> del repository (GitHub Action). Registro degli esperimenti: <code>docs/seo-log.md</code>.</td></tr>
+</table></div>
+
+<?php if ($pronto): ?>
+<h2>Ultimi avvisi ai motori di ricerca</h2>
+<div class="tabella"><table><tr><th>Quando</th><th>Pagina</th><th>Risposta</th></tr>
+<?php $righe = $db->righe('SELECT * FROM indexnow_pings ORDER BY id DESC LIMIT 8');
+foreach ($righe as $p): ?>
+  <tr><td><?= e($p['quando']) ?></td><td><?= e($p['url']) ?></td><td><span class="stato <?= in_array((int)$p['codice'], [200, 202], true) ? 'si' : 'no' ?>"><?= (int)$p['codice'] ?></span></td></tr>
+<?php endforeach; if (!$righe): ?><tr><td colspan="3" class="aiuto">Ancora nessuno.</td></tr><?php endif; ?>
+</table></div>
+
+<h2>Task applicati al database</h2>
+<div class="tabella"><table><tr><th>Quando</th><th>Task</th><th>Esito</th></tr>
+<?php $righe = $db->righe('SELECT * FROM deploy_tasks ORDER BY eseguito_il DESC LIMIT 8');
+foreach ($righe as $p): ?>
+  <tr><td><?= e($p['eseguito_il']) ?></td><td><?= e($p['nome']) ?></td><td><?= e($p['esito']) ?></td></tr>
+<?php endforeach; if (!$righe): ?><tr><td colspan="3" class="aiuto">Ancora nessuno.</td></tr><?php endif; ?>
+</table></div>
+<?php endif; ?>
+<?= adm_piede() ?>

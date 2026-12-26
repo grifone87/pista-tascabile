@@ -1,0 +1,34 @@
+/* Pagine degli articoli (servite da cms/). Usa le variabili di sito.css. */
+.briciole ol{list-style:none;display:flex;flex-wrap:wrap;gap:.2em .6em;padding:0;margin:0 0 1.4em;font-size:.86rem;color:var(--tenue)}
+.briciole li+li::before{content:"/";margin-right:.6em;opacity:.5}
+.briciole a{color:var(--tenue);text-decoration:none}.briciole a:hover{color:var(--ambra)}
+.briciole span{color:var(--testo)}
+.art h1,.art-elenco h1{margin-top:0;text-wrap:balance}
+.art-meta{font-size:.9rem;color:var(--tenue);margin:.9em 0 0}
+.art-sommario{font-size:1.2rem;line-height:1.55;color:var(--testo)!important;margin-top:1.1em}
+.art-copertina{margin:2em 0 0}.art-copertina img,.art-corpo img{width:100%;height:auto;border-radius:16px;display:block;border:1px solid var(--linea)}
+.art-corpo{margin-top:2em;font-size:1.06rem;line-height:1.75}
+.art-corpo h2{scroll-margin-top:90px}
+.art-corpo h3{font-size:1.25rem;margin-top:1.6em;text-transform:uppercase;scroll-margin-top:90px}
+.art-corpo h4{font-size:1.05rem;margin-top:1.4em}
+.art-corpo ul,.art-corpo ol{padding-left:1.3em}.art-corpo li{margin:.35em 0}
+.art-corpo figure{margin:2em 0}.art-corpo figcaption{font-size:.86rem;color:var(--tenue);margin-top:.6em;text-align:center}
+.art-corpo blockquote{margin:1.8em 0;padding:.4em 0 .4em 1.2em;border-left:4px solid var(--arancio)}
+.art-corpo blockquote p{color:var(--testo);font-size:1.12rem}
+.art-bozza{background:rgba(255,194,61,.12);border:1px solid rgba(255,194,61,.5);color:var(--ambra)!important;padding:.7em 1em;border-radius:10px;font-weight:600}
+.art-invito{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:3.2em 0 0;padding:28px 30px;border-radius:20px;background:var(--asfalto2);border:1px solid var(--linea)}
+.art-invito h2{margin:0;font-size:1.7rem}.art-invito p{margin:.3em 0 0;color:var(--tenue)}
+.testo .art-invito a.btn{color:#120800;text-decoration:none}
+.art-altri{margin-top:3.2em}
+.art-intro{font-size:1.12rem;max-width:62ch}
+.art-vuoto{margin:2.4em 0;padding:2em;border:1px dashed var(--linea);border-radius:16px;text-align:center}
+.griglia-art{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px;margin-top:2em}
+.scheda-art{background:var(--asfalto);border:1px solid var(--linea);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.scheda-img img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;height:auto}
+.scheda-testo{padding:18px 20px 22px}
+.scheda-data{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--arancio)!important;font-weight:700;margin:0}
+.testo .scheda-art h2{font-size:1.35rem;margin:.4em 0 .5em;line-height:1.15}
+.testo .scheda-art h2 a{color:var(--testo);text-decoration:none}.testo .scheda-art h2 a:hover{color:var(--ambra)}
+.scheda-testo p{font-size:.95rem;margin:0}
+.art-pagine{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:2.4em;font-size:.95rem;color:var(--tenue)}
+@media (max-width:600px){.art-invito{padding:22px 20px}.art-invito .btn{width:100%;justify-content:center}}

@@ -1,0 +1,77 @@
+name: "Search Console: export giornaliero"
+
+# Scarica ogni giorno i dati di Google Search Console e li salva nel ramo `seo-data`
+# (non va su main, quindi niente deploy e niente file pubblici sul sito).
+#
+# Secret richiesto (Settings -> Secrets and variables -> Actions):
+#   GSC_SERVICE_ACCOUNT_JSON  contenuto del file JSON dell'account di servizio
+# Facoltativo:
+#   GSC_SITE_URL              es. sc-domain:italyslotcar.com (altrimenti rilevata da sola)
+#
+# Finche' il secret manca il lavoro si chiude subito senza errori.
+# Istruzioni: docs/search-console-api.md
+
+on:
+  schedule:
+    - cron: "23 5 * * *"   # ogni giorno alle 05:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gsc-export
+  cancel-in-progress: false
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    env:
+      GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+      GSC_SITE_URL: ${{ secrets.GSC_SITE_URL }}
+    steps:
+      - name: Secret presente?
+        id: pronto
+        run: |
+          if [ -z "${GSC_SERVICE_ACCOUNT_JSON}" ]; then
+            echo "::notice::GSC_SERVICE_ACCOUNT_JSON non configurato: passo saltato. Vedi docs/search-console-api.md"
+            echo "si=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "si=si" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.pronto.outputs.si == 'si'
+
+      - uses: actions/setup-python@v5
+        if: steps.pronto.outputs.si == 'si'
+        with:
+          python-version: "3.12"
+
+      - name: Scarica i dati
+        if: steps.pronto.outputs.si == 'si'
+        run: |
+          set -euo pipefail
+          pip install --quiet google-auth requests
+          git fetch origin seo-data:seo-data 2>/dev/null || true
+          if git rev-parse --verify seo-data >/dev/null 2>&1; then
+            git worktree add ../seo-data seo-data
+          else
+            git worktree add --orphan -b seo-data ../seo-data
+          fi
+          python .github/scripts/gsc_export.py ../seo-data/gsc
+
+      - name: Salva nel ramo seo-data
+        if: steps.pronto.outputs.si == 'si'
+        working-directory: ../seo-data
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nessun cambiamento."
+            exit 0
+          fi
+          git commit -q -m "Search Console: export $(date -u +%F)"
+          git push origin seo-data

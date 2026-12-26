@@ -478,6 +478,26 @@ location.replace(l+'/'+location.hash);})();
 """
 
 
+SEZIONE = {"it": "articoli", "en": "articles", "de": "artikel"}
+
+
+def parti_cms():
+    """Testata e piede con indirizzi assoluti, per le pagine degli articoli servite da PHP (cms/)."""
+    import re
+    fuori = {}
+    for lg in LINGUE:
+        def assoluti(h, lg=lg):
+            h = h.replace('="../', '="/')
+            return re.sub(r'(href|src)="(?!/|https?:|#|mailto:)([^"]*)"', lambda m: f'{m.group(1)}="/{lg}/{m.group(2).lstrip("./")}"', h)
+        fuori[lg] = {
+            "barra": assoluti(barra(lg, "__PAGINA__", home=False)),
+            "piede": assoluti(piede(lg)),
+            "nome": t("nome", lg),
+            "gioca": t("ico_ora", lg),
+        }
+    return {"url": URL, "versione": CFG["versione"], "lingue": LINGUE, "sezione": SEZIONE, "parti": fuori}
+
+
 def main():
     for lg in LINGUE:
         os.makedirs(os.path.join(SITO, lg), exist_ok=True)
@@ -501,7 +521,9 @@ def main():
             '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
             + "\n".join(righe) + "\n</urlset>\n")
         open(os.path.join(SITO, "robots.txt"), "w", encoding="utf-8").write(
-            f"User-agent: *\nAllow: /\nDisallow: /gioco-web/\nSitemap: {URL}/sitemap.xml\n")
+            f"User-agent: *\nAllow: /\nDisallow: /gioco-web/\nDisallow: /adminV1/\nSitemap: {URL}/sitemap.xml\nSitemap: {URL}/sitemap-articoli.php\n")
+    os.makedirs(os.path.join(SITO, "cms"), exist_ok=True)
+    json.dump(parti_cms(), open(os.path.join(SITO, "cms", "parti.json"), "w", encoding="utf-8"), ensure_ascii=False)
     print("ok:", ", ".join(LINGUE))
 
 

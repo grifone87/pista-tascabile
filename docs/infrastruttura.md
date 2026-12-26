@@ -1,0 +1,82 @@
+# Infrastruttura di italyslotcar.com
+
+Stessa impostazione di duepassisestrilevante.it (tranne Cloudflare, per ora): pagine
+fisse generate, articoli in un database gestiti da un'area riservata, avviso ai motori
+di ricerca a ogni pubblicazione, dati di Search Console scaricati ogni giorno e un
+registro degli esperimenti SEO.
+
+```
+chat -> commit + push su main -> Plesk copia i file -> cron applica i task al database -> sito aggiornato
+                                                     -> GitHub Action avvisa i motori di ricerca
+```
+
+## Cosa c'e' e dove
+
+| Pezzo | Dove | Note |
+|---|---|---|
+| Pagine fisse (home, Sestri Levante, privacy) | `sorgenti/build.py` -> `it/ en/ de/` | HTML statico, tre lingue |
+| Gioco nel browser | `gioca/` | lo aggiorna il lavoro sul gioco; qui non si tocca |
+| Articoli (pagine pubbliche) | `it/articoli/`, `en/articles/`, `de/artikel/` -> `cms/fronte.php` | PHP + database |
+| Area riservata | `adminV1/` | accesso con Google tramite Firebase |
+| Codice comune | `cms/` | non raggiungibile dal web |
+| Dati riservati | `config/locale.php` | solo sul server, mai nel repository |
+| Database: struttura e contenuti da git | `cli/migrations/`, `cli/tasks/`, `cli/post-deploy.php` | come su Due Passi |
+| Mappe del sito | `sitemap.xml` (pagine fisse), `sitemap-articoli.php` (articoli) | tutte e due in `robots.txt` |
+| IndexNow | `<chiave>.txt` nella radice, `cms/Ping.php`, `.github/workflows/dopo-il-deploy.yml` | la chiave e' pubblica per definizione |
+| Search Console | `.github/workflows/gsc-export.yml` -> ramo `seo-data` | vedi `search-console-api.md` |
+| Registro SEO | `docs/seo-log.md` | un intervento = una pagina, verifica a 28 giorni |
+| Regole per gli articoli | `docs/on-page-seo.md` | |
+
+Il repository e' **pubblico**: per questo nessuna password, chiave privata o indirizzo
+email sta nei file. Tutto cio' che e' riservato vive in `config/locale.php` sul server
+oppure nei Secret di GitHub.
+
+## Cosa serve sul server (una volta sola)
+
+1. **PHP 8.1 o piu' recente** attivo per il dominio (Plesk -> Domini -> italyslotcar.com -> PHP),
+   con le estensioni `pdo_mysql`, `curl`, `openssl`, `mbstring`.
+2. **Database**: Plesk -> Database -> Aggiungi database. Annota nome, utente e password.
+3. **File dei dati riservati**: Plesk -> File -> `httpdocs/config/`, copia `locale.esempio.php`
+   in `locale.php` e compila database, progetto Firebase ed elenco di chi puo' entrare.
+4. **Firebase** (Console -> Authentication):
+   - Metodo di accesso -> attiva **Google**;
+   - Impostazioni -> Domini autorizzati -> aggiungi `italyslotcar.com`.
+5. **Cron**: Plesk -> Operazioni pianificate -> Aggiungi, ogni 5 minuti:
+   `/opt/plesk/php/8.3/bin/php httpdocs/cli/post-deploy.php --quiet`
+   (stesso comando usato su Due Passi; il percorso di PHP dipende dalla versione scelta).
+6. Apri `https://italyslotcar.com/adminV1/` ed entra con Google.
+
+Il cron crea le tabelle e pubblica gli articoli messi in `cli/tasks/`. Anche senza
+cron, le stesse operazioni partono ogni volta che si apre il Riepilogo dell'area riservata.
+
+## Pubblicare un articolo
+
+- **Dall'area riservata**: Nuovo articolo -> scrivi -> Pubblica. Il sito avvisa subito i motori
+  di ricerca e l'articolo entra nella mappa del sito. Le traduzioni si collegano con lo
+  stesso "gruppo" (il pannello lo propone da solo con "Aggiungi EN / DE").
+- **Da git** (quello che fa Claude dalla chat): un file in `cli/tasks/AAAA_MM_GG_nome.php`
+  che ritorna una funzione; vedi `cli/tasks/2026_12_26_guida_curve.php`. Ogni task gira una
+  volta sola: per correggere un articolo gia' online si usa il pannello o un task nuovo.
+
+Il testo e' in Markdown ridotto (titoli, elenchi, grassetto, link, immagini). L'HTML libero
+non e' ammesso: viene mostrato come testo. Le immagini sono file del sito sotto `/assets/`:
+per aggiungerne una nuova va messa nel repository.
+
+## Sicurezza
+
+- Entra solo un account Google con email verificata e presente nell'elenco `admin`.
+  Elenco vuoto = non entra nessuno.
+- Il token di Firebase viene verificato sul server (firma, progetto, scadenza); la sessione
+  dura 2 ore, il cookie vale solo per `/adminV1/`, ogni modifica richiede un codice anti-CSRF.
+- `cms/`, `cli/`, `config/`, `docs/` sono chiuse al web da `.htaccess`.
+- Se il database non risponde, le pagine degli articoli mostrano "in arrivo" e il resto del
+  sito, gioco compreso, non ne risente.
+
+## Non ancora replicato da Due Passi
+
+- **Cloudflare**: rimandato per scelta.
+- **Generazione degli articoli con l'AI e coda di pubblicazione**: serve una chiave API a
+  pagamento; si aggiunge quando la sezione articoli e' avviata.
+- **Google Analytics / Tag Manager**: richiede il banner dei cookie e un aggiornamento della
+  privacy; per ora si misura con Search Console e con le letture contate dal sito.
+- **Caricamento di immagini dal pannello**: per ora le immagini passano da git.

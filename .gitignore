@@ -1,0 +1,6 @@
+# Dati riservati: esistono solo sul server
+config/locale.php
+
+__pycache__/
+*.pyc
+.DS_Store
