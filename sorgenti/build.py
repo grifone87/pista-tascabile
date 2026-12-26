@@ -172,6 +172,9 @@ def dati_gioco(lg):
     return "".join(f'\n  <script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (d, faq))
 
 
+SEZIONE = {"it": "articoli", "en": "articles", "de": "artikel"}
+GUIDE = {"it": "Guide", "en": "Guides", "de": "Guides"}
+GUIDE_LUNGO = {"it": "Guide e novità", "en": "Guides and news", "de": "Guides und Neuigkeiten"}
 CORRENTE = ' aria-current="true"'
 GIOCA = CFG.get("gioco_web") or "index.html#scarica"
 
@@ -181,6 +184,7 @@ def barra(lg, pagina, home=True):
     voci = [("vetrina", "nav_italia"), ("caratteristiche", "nav_caratteristiche"), ("immagini", "nav_immagini"),
             ("piattaforme", "nav_piattaforme"), ("domande", "nav_faq")]
     link = "".join(f'<a href="{pre}#{a}">{esc(t(k, lg))}</a>' for a, k in voci)
+    link += f'<a href="{SEZIONE[lg]}/">{esc(GUIDE[lg])}</a>'
     lingue = "".join(
         f'<a href="../{l}/{pagina}" hreflang="{l}" lang="{l}"{CORRENTE if l == lg else ""}>{l.upper()}</a>'
         for l in LINGUE)
@@ -210,6 +214,7 @@ def piede(lg):
     </div>
     <div class="piede-link">
       <a href="{t('ses_file', lg)}">{esc(t('nav_luoghi', lg))}</a>
+      <a href="{SEZIONE[lg]}/">{esc(GUIDE_LUNGO[lg])}</a>
       <a href="privacy.html">{esc(t('privacy', lg))}</a>
       <span class="lingue-piede">{" · ".join(f'<a href="../{l}/index.html" lang="{l}">{NOMI_LINGUA[l]}</a>' for l in LINGUE)}</span>
       <small>© 2026 {esc(t('nome', lg))} · {esc(t('dl_versione', lg))} {CFG['versione']} · {esc(t('piede_meta', lg))}</small>
@@ -478,7 +483,6 @@ location.replace(l+'/'+location.hash);})();
 """
 
 
-SEZIONE = {"it": "articoli", "en": "articles", "de": "artikel"}
 
 
 def parti_cms():
