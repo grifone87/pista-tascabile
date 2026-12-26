@@ -287,9 +287,9 @@ T.update({
  "v1_testo": ("La prima pista è un paese vero della Liguria. La pianta delle vie viene dalle mappe, le case e gli alberi dal rilievo aereo, la scala è 1:32 senza deformazioni. Corri sulla strada vera tra la Baia delle Favole e la Baia del Silenzio, e riconosci le piazze e la basilica.",
               "The first track is a real town in Liguria. The street plan comes from maps, the houses and trees from aerial survey data, and the scale is 1:32 with nothing bent to fit. You race the real road between the Bay of Fables and the Bay of Silence, and you recognise the squares and the basilica.",
               "Die erste Strecke ist ein echter Ort in Ligurien. Der Straßenplan stammt aus Karten, Häuser und Bäume aus Luftvermessungsdaten, der Maßstab ist 1:32 ohne Verzerrung. Du fährst auf der echten Straße zwischen der Märchenbucht und der Bucht der Stille und erkennst die Plätze und die Basilika wieder."),
- "v1_punti": (["La pista è la strada vera del paese", "Case, distanze e proporzioni reali", "Lungomare, spiaggia, piazze e persone", "Prossima tappa: Pisa"],
-              ["The track is the town's real road", "Real houses, distances and proportions", "Seafront, beach, squares and people", "Next stop: Pisa"],
-              ["Die Bahn ist die echte Straße des Ortes", "Echte Häuser, Abstände und Proportionen", "Promenade, Strand, Plätze und Menschen", "Nächster Halt: Pisa"]),
+ "v1_punti": (["La pista è la strada vera del paese", "Case, distanze e proporzioni reali", "Lungomare, spiaggia, piazze e persone", "Seconda tappa: Pisa"],
+              ["The track is the town's real road", "Real houses, distances and proportions", "Seafront, beach, squares and people", "Second stop: Pisa"],
+              ["Die Bahn ist die echte Straße des Ortes", "Echte Häuser, Abstände und Proportionen", "Promenade, Strand, Plätze und Menschen", "Zweiter Halt: Pisa"]),
  "v2_occhiello": ("Fisica", "Physics", "Physik"),
  "v2_titolo": ("La coda parte. Sta a te tenerla.", "The tail steps out. Holding it is up to you.", "Das Heck bricht aus. Halten musst du es."),
  "v2_testo": ("La gomma ha un picco di aderenza e poi cala, come quella vera. Entra forte e l'auto scoda: controsterzi e la tieni, oppure esageri e voli fuori, tra il fumo e i rimbalzi. Con la tastiera scegli quanto aiuto vuoi sul gas, da nessuno a pieno.",
@@ -348,7 +348,7 @@ T.update({
           "Bau deine eigene Strecke aus Teilen in Originalgröße, mit Steigungen, Gefälle und Brücken, und speichere sie."),
 
  # in arrivo
- "arr_occhiello": ("In arrivo", "Coming next", "Demnächst"),
+ "arr_occhiello": ("Novità della versione 46", "New in version 46", "Neu in Version 46"),
  "arr_titolo": ("Il viaggio continua.", "The journey continues.", "Die Reise geht weiter."),
  "arr1_t": ("Pisa", "Pisa", "Pisa"),
  "arr1_d": ("La seconda città: 1353 metri di vie vere, dalle mura alle porte medievali.",
@@ -358,7 +358,7 @@ T.update({
  "arr2_d": ("La scodata tenuta bene carica una spinta da spendere subito. Usala male e sei fuori.",
             "A well-held slide charges a boost to spend right away. Use it badly and you're off.",
             "Ein sauber gehaltener Drift lädt einen Schub, den du sofort einsetzt. Falsch genutzt, und du bist draußen."),
- "arr3_t": ("Altre città italiane", "More Italian cities", "Weitere italienische Städte"),
+ "arr3_t": ("In arrivo: altre città italiane", "Coming next: more Italian cities", "Demnächst: weitere italienische Städte"),
  "arr3_d": ("Solo luoghi che si possono ricostruire fedelmente: case, distanze e monumenti al loro posto.",
             "Only places that can be rebuilt faithfully: houses, distances and landmarks where they belong.",
             "Nur Orte, die sich originalgetreu nachbauen lassen: Häuser, Abstände und Bauwerke an ihrem Platz."),
@@ -380,7 +380,7 @@ T.update({
  "img_mare-tv": ("Regia TV sul mare", "TV direction by the sea", "TV-Regie am Meer"),
  "img_sestri-basilica": ("La basilica di Sestri Levante", "The basilica of Sestri Levante", "Die Basilika von Sestri Levante"),
  "img_sestri-rotonda": ("La rotonda sul lungomare di Sestri", "The roundabout on the Sestri seafront", "Der Kreisverkehr an der Promenade von Sestri"),
- "img_pisa-strada": ("Pisa, in arrivo", "Pisa, coming next", "Pisa, demnächst"),
+ "img_pisa-strada": ("Pisa, la seconda città", "Pisa, the second city", "Pisa, die zweite Stadt"),
 
  # piattaforme
  "pia_titolo": ("Un gioco, tre modi di correre.", "One game, three ways to race.", "Ein Spiel, drei Arten zu fahren."),
@@ -462,9 +462,9 @@ T.update({
  "v1_testo": ("La prima pista è un paese vero della Liguria. La pianta delle vie viene dalle mappe ed è in scala 1:32 senza deformazioni; case e alberi nascono dal rilievo aereo. Corri sulla strada vera tra la Baia delle Favole e la Baia del Silenzio, e riconosci le piazze e la basilica.",
               "The first track is a real town in Liguria. The street plan comes from maps and is at 1:32 scale with nothing bent to fit; houses and trees are built from aerial survey data. You race the real road between the Bay of Fables and the Bay of Silence, and you recognise the squares and the basilica.",
               "Die erste Strecke ist ein echter Ort in Ligurien. Der Straßenplan stammt aus Karten und ist im Maßstab 1:32 ohne Verzerrung; Häuser und Bäume entstehen aus Luftvermessungsdaten. Du fährst auf der echten Straße zwischen der Märchenbucht und der Bucht der Stille und erkennst die Plätze und die Basilika wieder."),
- "v1_punti": (["La pista è la strada vera del paese", "Vie, piazze e distanze reali", "Lungomare, spiaggia e gente a passeggio", "Prossima tappa: Pisa"],
-              ["The track is the town's real road", "Real streets, squares and distances", "Seafront, beach and people strolling", "Next stop: Pisa"],
-              ["Die Bahn ist die echte Straße des Ortes", "Echte Straßen, Plätze und Abstände", "Promenade, Strand und Spaziergänger", "Nächster Halt: Pisa"]),
+ "v1_punti": (["La pista è la strada vera del paese", "Vie, piazze e distanze reali", "Lungomare, spiaggia e gente a passeggio", "Seconda tappa: Pisa"],
+              ["The track is the town's real road", "Real streets, squares and distances", "Seafront, beach and people strolling", "Second stop: Pisa"],
+              ["Die Bahn ist die echte Straße des Ortes", "Echte Straßen, Plätze und Abstände", "Promenade, Strand und Spaziergänger", "Zweiter Halt: Pisa"]),
  "v1_link": ("Scopri la pista di Sestri Levante", "Discover the Sestri Levante track", "Die Strecke von Sestri Levante entdecken"),
 
  # pagina del luogo: Sestri Levante

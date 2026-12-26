@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /gioco-web/
-Sitemap: https://keen-kapitsa.188-213-165-26.plesk.page/sitemap.xml
+Sitemap: https://italyslotcar.com/sitemap.xml
