@@ -111,14 +111,25 @@ def loc(nome, lg):
 
 
 def figura(nome, alt, cls="", grande=True, carica="lazy"):
-    return (f'<img class="{cls}" src="../assets/img/{nome}-1600.webp?i=3" '
-            f'srcset="../assets/img/{nome}-800.webp?i=3 800w, ../assets/img/{nome}-1600.webp?i=3 1600w" '
+    return (f'<img class="{cls}" src="../assets/img/{nome}-1600.webp?i=4" '
+            f'srcset="../assets/img/{nome}-800.webp?i=4 800w, ../assets/img/{nome}-1600.webp?i=4 1600w" '
             f'sizes="{"(max-width: 900px) 100vw, 60vw" if grande else "(max-width: 700px) 100vw, 33vw"}" '
             f'alt="{esc(alt)}" loading="{carica}" decoding="async">')
 
 
-def head(lg, titolo, descr, pagina):
-    alt = "\n".join(f'  <link rel="alternate" hreflang="{l}" href="../{l}/{pagina}">' for l in LINGUE)
+URL = CFG.get("url_sito", "").rstrip("/")
+OG_LOCALE = {"it": "it_IT", "en": "en_US", "de": "de_DE"}
+
+
+def ass(percorso):
+    """Indirizzo assoluto se config.json ha url_sito, altrimenti relativo alla pagina."""
+    return f"{URL}/{percorso}" if URL else f"../{percorso}"
+
+
+def head(lg, titolo, descr, pagina, extra=""):
+    pg = "" if pagina == "index.html" else pagina
+    alt = "\n".join(f'  <link rel="alternate" hreflang="{l}" href="{ass(l + "/" + pg)}">' for l in LINGUE)
+    canon = f'\n  <link rel="canonical" href="{URL}/{lg}/{pg}">\n  <meta property="og:url" content="{URL}/{lg}/{pg}">' if URL else ""
     return f"""<!DOCTYPE html>
 <html lang="{lg}">
 <head>
@@ -126,27 +137,48 @@ def head(lg, titolo, descr, pagina):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{esc(titolo)}</title>
   <meta name="description" content="{esc(descr)}">
-  <meta name="theme-color" content="#0f1113">
+  <meta name="theme-color" content="#0f1113">{canon}
 {alt}
-  <link rel="alternate" hreflang="x-default" href="../">
+  <link rel="alternate" hreflang="x-default" href="{ass('en/' + pg)}">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{esc(t('nome', lg))}">
+  <meta property="og:locale" content="{OG_LOCALE[lg]}">
   <meta property="og:title" content="{esc(titolo)}">
   <meta property="og:description" content="{esc(descr)}">
-  <meta property="og:image" content="../assets/img/og.jpg">
+  <meta property="og:image" content="{ass('assets/img/og.jpg')}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/sito.css?v={CFG['versione']}">
-  <script>try{{localStorage.setItem('lingua','{lg}')}}catch(e){{}}</script>
+  <script>try{{localStorage.setItem('lingua','{lg}')}}catch(e){{}}</script>{extra}
 </head>"""
 
 
+def dati_gioco(lg):
+    d = {"@context": "https://schema.org", "@type": "VideoGame", "name": t("nome", lg),
+         "alternateName": [x for x in T["nome"] if x != t("nome", lg)],
+         "description": t("descrizione", lg), "genre": ["Racing", "Simulation"],
+         "gamePlatform": ["Web browser", "Android", "Meta Quest 3"], "applicationCategory": "Game",
+         "operatingSystem": "Web, Android", "inLanguage": LINGUE, "softwareVersion": CFG["versione"],
+         "playMode": ["SinglePlayer", "MultiPlayer"],
+         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}
+    if URL:
+        d["url"] = f"{URL}/{lg}/"
+        d["image"] = f"{URL}/assets/img/og.jpg"
+    faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t("faq", lg)]}
+    return "".join(f'\n  <script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (d, faq))
+
+
 CORRENTE = ' aria-current="true"'
+GIOCA = CFG.get("gioco_web") or "index.html#scarica"
 
 
 def barra(lg, pagina, home=True):
     pre = "" if home else "index.html"
-    voci = [("gioco", "nav_gioco"), ("vetrina", "nav_caratteristiche"), ("immagini", "nav_immagini"),
+    voci = [("vetrina", "nav_italia"), ("caratteristiche", "nav_caratteristiche"), ("immagini", "nav_immagini"),
             ("piattaforme", "nav_piattaforme"), ("domande", "nav_faq")]
     link = "".join(f'<a href="{pre}#{a}">{esc(t(k, lg))}</a>' for a, k in voci)
     lingue = "".join(
@@ -159,7 +191,7 @@ def barra(lg, pagina, home=True):
     <nav class="voci" aria-label="menu">{link}</nav>
     <div class="destra">
       <div class="lingue" role="group" aria-label="{esc(t('lingua', lg))}">{lingue}</div>
-      <a class="btn btn-piccolo" href="{pre}#scarica">{esc(t('nav_scarica', lg))}</a>
+      <a class="btn btn-piccolo" href="{GIOCA}">{esc(t('ico_ora', lg))}</a>
       <button class="hamburger" aria-label="menu" aria-expanded="false"><span></span><span></span></button>
     </div>
   </div>
@@ -174,8 +206,10 @@ def piede(lg):
     <div>
       <a class="marchio" href="index.html#top">{LOGO}<span>{esc(t('nome', lg))}</span></a>
       <p>{esc(t('piede_testo', lg))}</p>
+      <p class="fonti">{esc(t('piede_fonti', lg))}</p>
     </div>
     <div class="piede-link">
+      <a href="{t('ses_file', lg)}">{esc(t('nav_luoghi', lg))}</a>
       <a href="privacy.html">{esc(t('privacy', lg))}</a>
       <span class="lingue-piede">{" · ".join(f'<a href="../{l}/index.html" lang="{l}">{NOMI_LINGUA[l]}</a>' for l in LINGUE)}</span>
       <small>© 2026 {esc(t('nome', lg))} · {esc(t('dl_versione', lg))} {CFG['versione']} · {esc(t('piede_meta', lg))}</small>
@@ -188,38 +222,49 @@ def piede(lg):
 
 
 # ---------- pagina principale ----------
-VETRINA = [("v1", "auto-gialla"), ("v2", "costruttore"), ("v3", "telemetria"), ("v4", "telefono-inseguimento")]
-GALLERIA = ["pista-esse", "rettilineo", "auto-blu", "telefono-basso", "pista-lunga", "abitacolo", "telefono-menu"]
+VETRINA = [("v1", "sestri-baia"), ("v2", "sestri-tv"), ("v3", "sestri-mappa"), ("v4", "mare-colline"), ("v5", "mare-alto")]
+GALLERIA = ["sestri-lungomare", "sestri-tramonto", "mare-gara", "sestri-basilica", "mare-tv", "mare-abitacolo", "sestri-rotonda"]
 ICONE = {
-    "f1": '<circle cx="16" cy="16" r="12"/><circle cx="16" cy="17" r="3"/><path d="M4.5 14c4-1.5 7.5-2 11.5-2s7.5.5 11.5 2M16 20v8"/>',
-    "f2": '<path d="M10 18V8a2 2 0 0 1 4 0v8m0-2V6a2 2 0 0 1 4 0v10m0-6a2 2 0 0 1 4 0v8c0 5-3 9-8 9s-7-2-9-6l-3-5a2 2 0 0 1 3-2l3 3"/>',
-    "f3": '<path d="M4 12a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-5l-2-3h-4l-2 3H7a3 3 0 0 1-3-3z"/><circle cx="11" cy="16" r="2.5"/><circle cx="21" cy="16" r="2.5"/>',
+    "f1": '<path d="M9 5h14v7a7 7 0 0 1-14 0z"/><path d="M9 7H5c0 4 2 6 5 6M23 7h4c0 4-2 6-5 6M16 19v5M11 27h10"/>',
+    "f2": '<path d="M20 5a6 6 0 0 0-5.600 8.200L5 22.600 9.400 27l9.400-9.400A6 6 0 0 0 27 12l-4 4-4-1-1-4 4-4a6 6 0 0 0-2-2z"/>',
+    "f3": '<circle cx="16" cy="18" r="10"/><path d="M16 18l5-5M13 4h6M16 4v4"/>',
     "f4": '<rect x="6" y="4" width="20" height="24" rx="3"/><path d="M6 12h20M6 20h20"/>',
-    "f5": '<circle cx="14" cy="14" r="8"/><path d="M20 20l7 7M11 14h6M14 11v6"/>',
-    "f6": '<path d="M4 20l3-7c1-2 2-3 4-3h10c2 0 3 1 4 3l3 7v4H4z"/><circle cx="10" cy="24" r="2.5"/><circle cx="22" cy="24" r="2.5"/>',
+    "f5": '<path d="M4 12a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-5l-2-3h-4l-2 3H7a3 3 0 0 1-3-3z"/><circle cx="11" cy="16" r="2.500"/><circle cx="21" cy="16" r="2.500"/>',
+    "f6": '<path d="M4 24c5 0 5-14 12-14s7 14 12 14"/><path d="M4 28h24M10 20v8M22 20v8"/>',
 }
+PLAY = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l11 6-11 6z" fill="currentColor"/></svg>'
+I_WEB = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="17" rx="2.500"/><path d="M11 28h10M16 23v5M3 11h26"/></svg>'
+I_TEL = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="3" width="14" height="26" rx="3"/><path d="M14 25h4"/></svg>'
+I_QUEST = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-5l-2-3h-4l-2 3H7a3 3 0 0 1-3-3z"/></svg>'
+I_ONLINE = '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M4 16h24M16 4c4 3.500 4 20.500 0 24M16 4c-4 3.500-4 20.500 0 24"/></svg>'
 SPUNTA = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 
 def pagina_home(lg):
     p = []
-    p.append(head(lg, t("titolo_pagina", lg), t("descrizione", lg), "index.html"))
+    p.append(head(lg, t("titolo_pagina", lg), t("descrizione", lg), "index.html", dati_gioco(lg)))
     p.append('<body id="top">')
     p.append(barra(lg, "index.html"))
     stats = "".join(f'<div class="stat"><b>{t(f"stat{n}_n", lg)}</b><span>{esc(t(f"stat{n}_t", lg))}</span></div>' for n in range(1, 5))
     p.append(f"""
 <main>
 <section class="hero">
-  {figura('pista-esse', t('img_pista-esse', lg), 'hero-img', True, 'eager')}
+  {figura('sestri-alto', t('img_sestri-alto', lg), 'hero-img', True, 'eager')}
   <div class="hero-velo"></div>
   <div class="contenitore hero-in">
     <p class="occhiello">{esc(t('hero_occhiello', lg))}</p>
     <h1><span class="hero-nome">{esc(t('nome', lg))}</span>{t('hero_titolo', lg)}</h1>
     <p class="hero-testo">{esc(t('hero_testo', lg))}</p>
     <div class="azioni">
-      <a class="btn" href="#scarica">{esc(t('cta_scarica', lg))}</a>
+      <a class="btn btn-grande" href="{GIOCA}">{PLAY}{esc(t('cta_gioca', lg))}</a>
       <a class="btn btn-vuoto" href="#immagini">{esc(t('cta_immagini', lg))}</a>
     </div>
+    <ul class="dove">
+      <li class="si"><a href="{GIOCA}">{I_WEB}<span><b>{esc(t('ico_web', lg))}</b>{esc(t('ico_ora', lg))}</span></a></li>
+      <li>{I_TEL}<span><b>{esc(t('ico_tel', lg))}</b>{esc(t('dl_presto', lg))}</span></li>
+      <li>{I_QUEST}<span><b>{esc(t('ico_quest', lg))}</b>{esc(t('dl_presto', lg))}</span></li>
+      <li class="si"><a href="{GIOCA}">{I_ONLINE}<span><b>Online</b>{esc(t('ico_online', lg))}</span></a></li>
+    </ul>
   </div>
   <div class="corsie" aria-hidden="true"><i></i><i></i></div>
 </section>
@@ -240,12 +285,12 @@ def pagina_home(lg):
         punti = "".join(f"<li>{SPUNTA}{esc(x)}</li>" for x in t(f"{v}_punti", lg))
         p.append(f"""
   <article class="riga contenitore{' inversa' if k % 2 else ''}">
-    <figure class="riga-img"><a href="../assets/img/{loc(img, lg)}-1600.webp?i=3" data-galleria="v" data-didascalia="{esc(t('img_' + img, lg))}">{figura(loc(img, lg), t('img_' + img, lg))}</a></figure>
+    <figure class="riga-img"><a href="../assets/img/{loc(img, lg)}-1600.webp?i=4" data-galleria="v" data-didascalia="{esc(t('img_' + img, lg))}">{figura(loc(img, lg), t('img_' + img, lg))}</a></figure>
     <div class="riga-testo">
       <p class="occhiello">{esc(t(v + '_occhiello', lg))}</p>
       <h2>{esc(t(v + '_titolo', lg))}</h2>
       <p>{esc(t(v + '_testo', lg))}</p>
-      <ul class="spunte">{punti}</ul>
+      <ul class="spunte">{punti}</ul>{f'<p class="leggi"><a href="{t("ses_file", lg)}">{esc(t("v1_link", lg))} →</a></p>' if v == "v1" else ""}
     </div>
   </article>""")
     carte = "".join(f'<li class="carta"><svg viewBox="0 0 32 32" aria-hidden="true">{ICONE[f]}</svg><h3>{esc(t(f + "_t", lg))}</h3><p>{esc(t(f + "_d", lg))}</p></li>' for f in ICONE)
@@ -257,9 +302,19 @@ def pagina_home(lg):
     <h2>{esc(t('car_titolo', lg))}</h2>
   </div>
   <ul class="contenitore carte">{carte}</ul>
+</section>
+<section class="sezione arrivo" id="in-arrivo">
+  <div class="contenitore arrivo-in">
+    <figure>{figura('pisa-strada', t('img_pisa-strada', lg))}</figure>
+    <div>
+      <p class="occhiello">{esc(t('arr_occhiello', lg))}</p>
+      <h2>{esc(t('arr_titolo', lg))}</h2>
+      <dl>{"".join(f'<dt>{esc(t(f"arr{n}_t", lg))}</dt><dd>{esc(t(f"arr{n}_d", lg))}</dd>' for n in (1, 2, 3))}</dl>
+    </div>
+  </div>
 </section>""")
     gal = "".join(
-        f'<a class="g{i}" href="../assets/img/{loc(g, lg)}-1600.webp?i=3" data-galleria="g" data-didascalia="{esc(t("img_" + g, lg))}">{figura(loc(g, lg), t("img_" + g, lg), "", False)}<span>{esc(t("img_" + g, lg))}</span></a>'
+        f'<a class="g{i}" href="../assets/img/{loc(g, lg)}-1600.webp?i=4" data-galleria="g" data-didascalia="{esc(t("img_" + g, lg))}">{figura(loc(g, lg), t("img_" + g, lg), "", False)}<span>{esc(t("img_" + g, lg))}</span></a>'
         for i, g in enumerate(GALLERIA))
     p.append(f"""
 <section class="sezione scura" id="immagini">
@@ -284,8 +339,9 @@ def pagina_home(lg):
     <h2>{esc(t('pia_titolo', lg))}</h2>
   </div>
   <div class="contenitore pias">
-    {piattaforma('quest', 'quest_t', 'quest_sub', 'quest_punti', 'chinato')}
-    {piattaforma('tel', 'tel_t', 'tel_sub', 'tel_punti', 'telefono-alto')}
+    {piattaforma('web', 'web_t', 'web_sub', 'web_punti', 'sestri-tv')}
+    {piattaforma('tel', 'tel_t', 'tel_sub', 'tel_punti', 'mare-tv')}
+    {piattaforma('quest', 'quest_t', 'quest_sub', 'quest_punti', 'mare-abitacolo')}
   </div>
 </section>""")
 
@@ -301,8 +357,10 @@ def pagina_home(lg):
     # pulsante "Gioca nel browser": compare solo se config.json ha gioco_web
     web = ""
     if CFG.get("gioco_web"):
-        web = (f'<div class="contenitore web-gioca"><div><h3>{esc(t("dl_web", lg))}</h3><p>{esc(t("dl_web_nota", lg))}</p></div>'
-               f'<a class="btn btn-vuoto" href="{esc(CFG["gioco_web"])}">{esc(t("dl_web_btn", lg))}</a></div>')
+        web = (f'<div class="contenitore web-gioca">{I_WEB}<div><h3>{esc(t("dl_web", lg))}</h3><p>{esc(t("dl_web_nota", lg).format(v=CFG["versione"]))}</p></div>'
+               f'<a class="btn btn-grande" href="{esc(CFG["gioco_web"])}">{PLAY}{esc(t("cta_gioca", lg))}</a></div>')
+    inst_q = f"<details><summary>{esc(t('inst_titolo', lg))}</summary><ol>{passi_q}</ol></details>" if aperto else ""
+    inst_t = f"<details><summary>{esc(t('inst_titolo', lg))}</summary><ol>{passi_t}</ol></details>" if aperto else ""
     nota = "" if aperto else f'<p class="nota">{esc(t("dl_nota_presto", lg))}</p>'
     p.append(f"""
 <section class="sezione scarica" id="scarica">
@@ -312,25 +370,32 @@ def pagina_home(lg):
     <h2>{esc(t('dl_titolo', lg))}</h2>
     <p class="guida">{esc(t('dl_testo', lg))}</p>
   </div>
+  {web}
   <div class="contenitore dls">
     <div class="dl">
       <svg viewBox="0 0 48 32" aria-hidden="true"><path d="M6 6h36a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H32l-4-5h-8l-4 5H6a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z"/></svg>
       <h3>{esc(t('dl_quest', lg))}</h3>
       {bottone(CFG['apk_quest'], CFG['dimensione_quest'])}
-      <details><summary>{esc(t('inst_titolo', lg))}</summary><ol>{passi_q}</ol></details>
+      {inst_q}
     </div>
     <div class="dl">
       <svg viewBox="0 0 48 32" aria-hidden="true"><rect x="16" y="1" width="16" height="30" rx="3"/><path d="M22 27h4"/></svg>
       <h3>{esc(t('dl_tel', lg))}</h3>
       {bottone(CFG['apk_telefono'], CFG['dimensione_telefono'])}
-      <details><summary>{esc(t('inst_titolo', lg))}</summary><ol>{passi_t}</ol></details>
+      {inst_t}
     </div>
   </div>
-  {web}
   <div class="contenitore stretto centro">{nota}</div>
 </section>""")
     domande = "".join(f"<details><summary>{esc(d)}</summary><p>{esc(r)}</p></details>" for d, r in t("faq", lg))
     p.append(f"""
+<section class="sezione scura chi" id="chi">
+  <div class="contenitore stretto centro">
+    <p class="occhiello">{esc(t('chi_occhiello', lg))}</p>
+    <h2>{esc(t('chi_titolo', lg))}</h2>
+    <p class="guida">{esc(t('chi_testo', lg))}</p>
+  </div>
+</section>
 <section class="sezione" id="domande">
   <div class="contenitore stretto">
     <p class="occhiello centro">{esc(t('faq_occhiello', lg))}</p>
@@ -349,6 +414,45 @@ def pagina_privacy(lg):
          f'<main class="contenitore stretto testo"><a class="indietro" href="index.html">← {esc(t("torna", lg))}</a>',
          privacy_html(lg), "</main>", piede(lg)]
     return "\n".join(p)
+
+
+def pagina_sestri(lg):
+    f = t("ses_file", lg)
+    luogo = {"@context": "https://schema.org", "@type": "Article", "headline": t("ses_h1", lg),
+             "description": t("ses_descr", lg), "inLanguage": lg, "dateModified": CFG["data"],
+             "about": {"@type": "Place", "name": "Sestri Levante", "address": {"@type": "PostalAddress", "addressRegion": "Liguria", "addressCountry": "IT"}}}
+    if URL:
+        luogo["image"] = f"{URL}/assets/img/sestri-alto-1600.webp"
+        luogo["mainEntityOfPage"] = f"{URL}/{lg}/{f}"
+    extra = f'\n  <script type="application/ld+json">{json.dumps(luogo, ensure_ascii=False)}</script>'
+    blocchi = "".join(f"""
+  <article class="riga contenitore{' inversa' if k % 2 else ''}">
+    <figure class="riga-img"><a href="../assets/img/{loc(img, lg)}-1600.webp?i=4" data-galleria="s" data-didascalia="{esc(t('img_' + img, lg))}">{figura(loc(img, lg), t('img_' + img, lg))}</a></figure>
+    <div class="riga-testo"><h2>{esc(t(f'ses_s{k + 1}_t', lg))}</h2><p>{esc(t(f'ses_s{k + 1}_d', lg))}</p></div>
+  </article>""" for k, img in enumerate(["sestri-mappa", "sestri-basilica", "sestri-lungomare"]))
+    return "\n".join([head(lg, t("ses_titolo_pagina", lg), t("ses_descr", lg), f, extra), '<body id="top">', barra(lg, f, home=False), f"""
+<main>
+<section class="hero hero-basso">
+  {figura('sestri-baia', t('img_sestri-baia', lg), 'hero-img', True, 'eager')}
+  <div class="hero-velo"></div>
+  <div class="contenitore hero-in">
+    <p class="occhiello">{esc(t('ses_occhiello', lg))}</p>
+    <h1>{esc(t('ses_h1', lg))}</h1>
+    <p class="hero-testo">{esc(t('ses_intro', lg))}</p>
+    <div class="azioni"><a class="btn btn-grande" href="{GIOCA}">{PLAY}{esc(t('cta_gioca', lg))}</a></div>
+  </div>
+</section>
+<section class="sezione scura">{blocchi}
+</section>
+<section class="sezione">
+  <div class="contenitore stretto centro">
+    <h2>{esc(t('ses_cta_t', lg))}</h2>
+    <p class="guida">{esc(t('ses_cta_d', lg))}</p>
+    <div class="azioni centrate"><a class="btn btn-grande" href="{GIOCA}">{PLAY}{esc(t('cta_gioca', lg))}</a><a class="btn btn-vuoto" href="index.html">{esc(t('torna', lg))}</a></div>
+    <p class="fonti">{esc(t('piede_fonti', lg))}</p>
+  </div>
+</section>
+</main>""", piede(lg)])
 
 
 RADICE = """<!DOCTYPE html>
@@ -379,11 +483,25 @@ def main():
         os.makedirs(os.path.join(SITO, lg), exist_ok=True)
         open(os.path.join(SITO, lg, "index.html"), "w", encoding="utf-8").write(pagina_home(lg))
         open(os.path.join(SITO, lg, "privacy.html"), "w", encoding="utf-8").write(pagina_privacy(lg))
+        open(os.path.join(SITO, lg, t("ses_file", lg)), "w", encoding="utf-8").write(pagina_sestri(lg))
     open(os.path.join(SITO, "index.html"), "w", encoding="utf-8").write(RADICE)
     open(os.path.join(SITO, "assets", "logo.svg"), "w", encoding="utf-8").write(
         LOGO.replace('class="logo" ', 'xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true"', ""))
     json.dump({"versione": CFG["versione"], "data": CFG["data"]},
               open(os.path.join(SITO, "versione.json"), "w"), ensure_ascii=False)
+    if URL:
+        pagine = ["", "sestri-levante.html", "privacy.html"]
+        righe = []
+        for pg in pagine:
+            for lg in LINGUE:
+                alt = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{URL}/{l}/{pg}"/>' for l in LINGUE)
+                righe.append(f"<url><loc>{URL}/{lg}/{pg}</loc><lastmod>{CFG['data']}</lastmod>{alt}</url>")
+        righe.append(f"<url><loc>{URL}/gioca/</loc><lastmod>{CFG['data']}</lastmod></url>")
+        open(os.path.join(SITO, "sitemap.xml"), "w", encoding="utf-8").write(
+            '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+            + "\n".join(righe) + "\n</urlset>\n")
+        open(os.path.join(SITO, "robots.txt"), "w", encoding="utf-8").write(
+            f"User-agent: *\nAllow: /\nDisallow: /gioco-web/\nSitemap: {URL}/sitemap.xml\n")
     print("ok:", ", ".join(LINGUE))
 
 
