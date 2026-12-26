@@ -24,7 +24,7 @@
 <div id="crediti">Sestri Levante: © OpenStreetMap contributors (ODbL) · TINITALY/01 INGV (CC BY 4.0) · LiDAR 1 m MASE (CC BY 4.0)</div>
 <script>
 // Il file dei dati è diviso in parti sotto i 100 MB (limite di GitHub): le scarico, le riunisco e le passo a Unity.
-const B="Build", PARTI=[["Web.data.parte_aa",94371840],["Web.data.parte_ab",22963395]];
+const B="Build", PARTI=[["Web.data.parte_aa",94371840],["Web.data.parte_ab",22964408]];
 const pieno=document.getElementById('pieno'), testo=document.getElementById('testo');
 function barra(f,t){pieno.style.width=(100*f).toFixed(1)+'%'; if(t) testo.textContent=t;}
 async function scarica(){
@@ -43,7 +43,7 @@ async function scarica(){
     const s=document.createElement('script'); s.src=B+'/Web.loader.js';
     s.onload=()=>createUnityInstance(document.getElementById('c'),{
       dataUrl:dati, frameworkUrl:B+'/Web.framework.js.unityweb', codeUrl:B+'/Web.wasm.unityweb',
-      streamingAssetsUrl:'StreamingAssets', companyName:'Pista Tascabile', productName:'Pista Tascabile', productVersion:'0.42',
+      streamingAssetsUrl:'StreamingAssets', companyName:'Pista Tascabile', productName:'Pista Tascabile', productVersion:'0.43',
       matchWebGLToCanvasSize:true, devicePixelRatio:Math.min(window.devicePixelRatio||1,2)
     },p=>barra(0.8+0.2*p,'Avvio il gioco…')).then(()=>{const k=document.getElementById('carica'); k.style.opacity=0; setTimeout(()=>k.remove(),600);})
      .catch(e=>{testo.textContent='Il browser non riesce ad avviare il gioco: '+e;});
