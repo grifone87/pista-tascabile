@@ -348,7 +348,7 @@ T.update({
           "Bau deine eigene Strecke aus Teilen in Originalgröße, mit Steigungen, Gefälle und Brücken, und speichere sie."),
 
  # in arrivo
- "arr_occhiello": ("Novità della versione 46", "New in version 46", "Neu in Version 46"),
+ "arr_occhiello": ("Novità", "What’s new", "Neu"),
  "arr_titolo": ("Il viaggio continua.", "The journey continues.", "Die Reise geht weiter."),
  "arr1_t": ("Pisa", "Pisa", "Pisa"),
  "arr1_d": ("La seconda città: 1353 metri di vie vere, dalle mura alle porte medievali.",
