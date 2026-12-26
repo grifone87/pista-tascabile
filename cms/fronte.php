@@ -21,6 +21,30 @@ if ($resto === 'index.php') {
 $art = articoli();
 $pronto = $art !== null && $art->pronto();
 
+// Rete di sicurezza se il cron non gira: quando nel repository ci sono task non ancora
+// applicati al database, la prima visita all'elenco li applica (uno alla volta, con blocco).
+if ($resto === '' && db() !== null) {
+    try {
+        $nFile = count(glob(CMS_RADICE . '/cli/tasks/*.php') ?: []);
+        $nFatti = $pronto && db()->tabellaEsiste('deploy_tasks') ? (int)db()->valore("SELECT COUNT(*) FROM deploy_tasks WHERE tipo = 'task'") : -1;
+        if ($nFatti < $nFile) {
+            $blocco = @fopen(sys_get_temp_dir() . '/pt_aggiorna_' . md5(__DIR__) . '.lock', 'c');
+            if ($blocco && flock($blocco, LOCK_EX | LOCK_NB)) {
+                require_once __DIR__ . '/Aggiorna.php';
+                @set_time_limit(60);
+                $esito = Aggiorna::esegui(db());
+                foreach ($esito['errori'] as $er) {
+                    error_log('[cms] task: ' . $er);
+                }
+                flock($blocco, LOCK_UN);
+                $pronto = $art !== null && $art->pronto();
+            }
+        }
+    } catch (Throwable $ex) {
+        error_log('[cms] aggiornamento non riuscito: ' . $ex->getMessage());
+    }
+}
+
 if ($resto === '') {
     // l'indirizzo dell'elenco finisce sempre con la barra
     if ($pos !== false && !str_ends_with($percorso, '/')) {
