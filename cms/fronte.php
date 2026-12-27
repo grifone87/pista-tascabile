@@ -67,12 +67,18 @@ if ($a === null) {
     echo Pagine::nonTrovato($lingua);
     exit;
 }
+// Lettura: la segnala il browser di una persona dopo qualche secondo sulla pagina (vedi Pagine::articolo).
+// Bot, motori di ricerca e controlli automatici non eseguono lo script, quindi non contano.
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (($_SERVER['HTTP_X_LETTURA'] ?? '') === '1' && !preg_match('/bot|crawl|spider|slurp|preview|monitor|curl|wget|headless/i', $_SERVER['HTTP_USER_AGENT'] ?? 'bot')) {
+        $art->contaVista((int)$a['id']);
+    }
+    http_response_code(204);
+    exit;
+}
 if (!str_ends_with($percorso, '/')) {
     header('Location: ' . url_articolo($lingua, $a['slug']), true, 301);
     exit;
 }
 header('Last-Modified: ' . gmdate('D, d M Y H:i:s', strtotime($a['aggiornato_il'])) . ' GMT');
 echo Pagine::articolo($a, $art);
-if (!preg_match('/bot|crawl|spider|slurp|preview|monitor|curl|wget/i', $_SERVER['HTTP_USER_AGENT'] ?? 'bot')) {
-    $art->contaVista((int)$a['id']);
-}

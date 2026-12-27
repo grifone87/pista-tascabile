@@ -27,7 +27,8 @@ function adm_testa(string $titolo, ?array $utente = null, string $attiva = ''): 
 
 function adm_piede(): string
 {
-    return '</main></body></html>';
+    // segna questo browser come "redazione": le sue visite agli articoli non contano come letture
+    return '</main><script>try{localStorage.setItem("pt_redazione","1")}catch(e){}</script></body></html>';
 }
 
 function adm_avviso(string $testo, string $tipo = 'ok'): string

@@ -207,6 +207,12 @@ final class Pagine
             $h .= '<section class="art-altri"><h2>' . e(tx('altri', $lg)) . '</h2><div class="griglia-art">' . implode('', array_map([self::class, 'scheda'], $altri)) . '</div></section>';
         }
         $h .= '<p class="leggi"><a href="' . e(url_articolo($lg)) . '">← ' . e(tx('tutti', $lg)) . '</a></p></main>';
+        if (!$anteprima) {
+            // conta la lettura: una volta per visita, dopo 8 secondi con la pagina in vista, mai per chi usa l'area riservata
+            $h .= '<script>(function(){var k="letto' . (int)$a['id'] . '";try{if(sessionStorage.getItem(k)||localStorage.getItem("pt_redazione"))return;}catch(e){return;}'
+                . 'setTimeout(function(){if(document.visibilityState!=="visible")return;try{sessionStorage.setItem(k,"1");}catch(e){}'
+                . 'fetch(location.pathname,{method:"POST",headers:{"X-Lettura":"1"},keepalive:true});},8000);})();</script>';
+        }
         return $h . self::piede($lg);
     }
 
