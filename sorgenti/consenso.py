@@ -2,7 +2,7 @@
 
 Regole seguite (linee guida del Garante del 2021): niente parte prima della scelta; "Rifiuta" e "Accetta" hanno
 lo stesso peso; nessun consenso dedotto dallo scorrere; la scelta si può cambiare sempre dal piede della pagina;
-si richiede di nuovo dopo sei mesi. Tutto resta spento finché config.json non ha "ga4": id di misura G-... oppure id del tag Google GTM-... (27/12: Matteo ha dato GTM-5DFCRP3S).
+si richiede di nuovo dopo sei mesi. Tutto resta spento finché config.json non ha "ga4": id di misura G-... oppure id del tag Google GTM-... (27/12: in uso l'ID di misurazione del flusso, G-6K1RYKFKPG; il tag GTM-5DFCRP3S da solo non diceva a quale flusso mandare i dati).
 Scrive assets/js/consenso.js e dà a build.py la sezione "Cookie" della privacy.
 """
 import json
@@ -87,7 +87,7 @@ SENZA = {
     "de": "Derzeit nutzt die Website keine Besuchsmessung durch Dritte.",
 }
 CON = {
-    "it": """**Misure di visita (Google Analytics 4).** Solo se premi "Accetta" nel riquadro che compare alla prima visita, il sito carica il tag di Google (Google Tag Manager) con Google Analytics 4, servizi di Google Ireland Limited. Serve a sapere quante persone visitano le pagine, da quale paese e tipo di dispositivo, e da dove arrivano. La base è il tuo consenso (articolo 6, paragrafo 1, lettera a del GDPR). Finché non accetti, il servizio non viene caricato e non salva nessun cookie. "Rifiuta" vale quanto "Accetta" e il sito funziona allo stesso modo.
+    "it": """**Misure di visita (Google Analytics 4).** Solo se premi "Accetta" nel riquadro che compare alla prima visita, il sito carica il tag di Google con Google Analytics 4, servizi di Google Ireland Limited. Serve a sapere quante persone visitano le pagine, da quale paese e tipo di dispositivo, e da dove arrivano. La base è il tuo consenso (articolo 6, paragrafo 1, lettera a del GDPR). Finché non accetti, il servizio non viene caricato e non salva nessun cookie. "Rifiuta" vale quanto "Accetta" e il sito funziona allo stesso modo.
 
 - Cookie usati: `_ga` e `_ga_<numero>`, durata fino a 2 anni.
 - I consensi per la pubblicità e per la personalizzazione degli annunci restano sempre negati; Google non riceve da noi né nome né email.
@@ -96,7 +96,7 @@ CON = {
 - Per cambiare idea in qualsiasi momento: "Preferenze cookie" in fondo a ogni pagina. La domanda torna comunque dopo sei mesi.
 
 Le misure riguardano le pagine del sito. Il gioco non usa Google Analytics.""",
-    "en": """**Visit measurement (Google Analytics 4).** Only if you press "Accept" in the box shown on your first visit does the site load the Google tag (Google Tag Manager) with Google Analytics 4, services of Google Ireland Limited. It tells us how many people visit the pages, from which country and kind of device, and where they come from. The legal basis is your consent (Article 6(1)(a) GDPR). Until you accept, the service is not loaded and stores no cookie. "Reject" carries the same weight as "Accept" and the site works the same way.
+    "en": """**Visit measurement (Google Analytics 4).** Only if you press "Accept" in the box shown on your first visit does the site load the Google tag with Google Analytics 4, services of Google Ireland Limited. It tells us how many people visit the pages, from which country and kind of device, and where they come from. The legal basis is your consent (Article 6(1)(a) GDPR). Until you accept, the service is not loaded and stores no cookie. "Reject" carries the same weight as "Accept" and the site works the same way.
 
 - Cookies used: `_ga` and `_ga_<number>`, lasting up to 2 years.
 - Consent for advertising and for ad personalisation always stays denied; Google receives neither your name nor your email from us.
@@ -105,7 +105,7 @@ Le misure riguardano le pagine del sito. Il gioco non usa Google Analytics.""",
 - To change your mind at any time: "Cookie preferences" at the bottom of every page. The question comes back after six months in any case.
 
 Measurement covers the pages of the site. The game does not use Google Analytics.""",
-    "de": """**Besuchsmessung (Google Analytics 4).** Nur wenn du im Fenster beim ersten Besuch auf "Akzeptieren" drückst, lädt die Website das Google-Tag (Google Tag Manager) mit Google Analytics 4, Dienste der Google Ireland Limited. Er zeigt uns, wie viele Menschen die Seiten besuchen, aus welchem Land und mit welcher Art von Gerät, und woher sie kommen. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Solange du nicht zustimmst, wird der Dienst nicht geladen und setzt kein Cookie. "Ablehnen" wiegt genauso viel wie "Akzeptieren", und die Website funktioniert genauso.
+    "de": """**Besuchsmessung (Google Analytics 4).** Nur wenn du im Fenster beim ersten Besuch auf "Akzeptieren" drückst, lädt die Website das Google-Tag mit Google Analytics 4, Dienste der Google Ireland Limited. Er zeigt uns, wie viele Menschen die Seiten besuchen, aus welchem Land und mit welcher Art von Gerät, und woher sie kommen. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Solange du nicht zustimmst, wird der Dienst nicht geladen und setzt kein Cookie. "Ablehnen" wiegt genauso viel wie "Akzeptieren", und die Website funktioniert genauso.
 
 - Verwendete Cookies: `_ga` und `_ga_<Nummer>`, Laufzeit bis zu 2 Jahre.
 - Die Einwilligungen für Werbung und personalisierte Anzeigen bleiben immer verweigert; Google erhält von uns weder Namen noch E-Mail.
