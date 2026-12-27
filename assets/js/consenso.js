@@ -1,6 +1,6 @@
 // Italy Slot Car · consenso ai cookie di misura. Generato da sorgenti/consenso.py: non modificare a mano.
 (function(){
-  var ID="",T={"it": {"t": "Possiamo contare le visite?", "d": "Usiamo Google Analytics per capire quali pagine servono, solo se accetti. Senza il tuo sì non parte niente e il sito funziona uguale.", "si": "Accetta", "no": "Rifiuta", "p": "Privacy e cookie", "pref": "Preferenze cookie"}, "en": {"t": "May we count visits?", "d": "We use Google Analytics to learn which pages are useful, only if you accept. Without your yes nothing starts and the site works the same.", "si": "Accept", "no": "Reject", "p": "Privacy and cookies", "pref": "Cookie preferences"}, "de": {"t": "Dürfen wir Besuche zählen?", "d": "Wir nutzen Google Analytics, um zu sehen, welche Seiten nützlich sind, nur wenn du zustimmst. Ohne dein Ja startet nichts und die Seite funktioniert genauso.", "si": "Akzeptieren", "no": "Ablehnen", "p": "Datenschutz und Cookies", "pref": "Cookie-Einstellungen"}},K='pt_consenso',MESI6=180*864e5;
+  var ID="GTM-5DFCRP3S",T={"it": {"t": "Possiamo contare le visite?", "d": "Usiamo Google Analytics per capire quali pagine servono, solo se accetti. Senza il tuo sì non parte niente e il sito funziona uguale.", "si": "Accetta", "no": "Rifiuta", "p": "Privacy e cookie", "pref": "Preferenze cookie"}, "en": {"t": "May we count visits?", "d": "We use Google Analytics to learn which pages are useful, only if you accept. Without your yes nothing starts and the site works the same.", "si": "Accept", "no": "Reject", "p": "Privacy and cookies", "pref": "Cookie preferences"}, "de": {"t": "Dürfen wir Besuche zählen?", "d": "Wir nutzen Google Analytics, um zu sehen, welche Seiten nützlich sind, nur wenn du zustimmst. Ohne dein Ja startet nichts und die Seite funktioniert genauso.", "si": "Akzeptieren", "no": "Ablehnen", "p": "Datenschutz und Cookies", "pref": "Cookie-Einstellungen"}},K='pt_consenso',MESI6=180*864e5;
   if(!ID)return;
   var lg=(document.documentElement.lang||'it').slice(0,2);var t=T[lg]||T.it;
   window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;
@@ -9,8 +9,10 @@
   function scrivi(v){try{localStorage.setItem(K,JSON.stringify({v:v,q:Date.now()}))}catch(e){}}
   var partito=false;
   function parti(){if(partito)return;partito=true;gtag('consent','update',{analytics_storage:'granted'});
-    var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(ID);document.head.appendChild(s);
-    gtag('js',new Date());gtag('config',ID,{cookie_expires:34128000,allow_google_signals:false,allow_ad_personalization_signals:false})}
+    // id "GTM-...": il tag Google con il suo contenitore (come lo dà la pagina "Configurare un tag Google"); id "G-...": solo Analytics
+    var gtm=ID.indexOf('GTM-')===0;
+    var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/'+(gtm?'gtm.js':'gtag/js')+'?id='+encodeURIComponent(ID);document.head.appendChild(s);
+    gtag('js',new Date());if(!gtm)gtag('config',ID,{allow_google_signals:false,allow_ad_personalization_signals:false})}
   function togli(){document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n.indexOf('_ga')===0){
     var h=location.hostname;[h,'.'+h,'.'+h.split('.').slice(-2).join('.')].forEach(function(d){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain='+d});
     document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'}})}
