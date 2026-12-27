@@ -15,6 +15,11 @@ QUI = os.path.dirname(os.path.abspath(__file__))
 DATI = json.load(open(os.path.join(QUI, "piste.json"), encoding="utf-8"))
 LINGUE = ["it", "en", "de"]
 CARTELLA = {"it": "piste", "en": "tracks", "de": "strecken"}
+FILE = {"it": "pista-slot-car-{}", "en": "{}-slot-car-track", "de": "slotcar-strecke-{}"}
+# reindirizzamento dai primi indirizzi (senza la parola cercata), usati per poche ore il 27/12/2026
+VECCHI = {"it": r"RewriteRule ^(?!index\.html$)(?!pista-slot-car-)([a-z0-9-]+)\.html$ /it/piste/pista-slot-car-$1.html [R=301,L]",
+          "en": r"RewriteRule ^(?!index\.html$)([a-z0-9-]+)(?<!-slot-car-track)\.html$ /en/tracks/$1-slot-car-track.html [R=301,L]",
+          "de": r"RewriteRule ^(?!index\.html$)(?!slotcar-strecke-)([a-z0-9-]+)\.html$ /de/strecken/slotcar-strecke-$1.html [R=301,L]"}
 RETT, R1, R2, A30, LARGA = 0.345, 0.30, 0.50, math.pi / 6, 0.198
 
 
@@ -125,7 +130,7 @@ def svg(x0, z0, w, h, d, px, pz, ang, classe, k):
 # ---------- testi ----------
 TX = {
     "sezione": ("Piste", "Tracks", "Strecken"),
-    "titolo_elenco": ("Tutte le piste di Pista Tascabile: mappe, lunghezze e difficoltà", "All Pocket Track tracks: maps, lengths and difficulty", "Alle Strecken von Taschenbahn: Pläne, Längen und Schwierigkeit"),
+    "titolo_elenco": ("Piste slot car di Pista Tascabile: mappe, lunghezze e difficoltà", "Pocket Track slot car tracks: maps, lengths and difficulty", "Slotcar-Strecken von Taschenbahn: Pläne, Längen und Schwierigkeit"),
     "descr_elenco": ("Le {n} piste di Pista Tascabile in scala 1:32: due città vere, {m} piste del mondo e 5 piste scuola. Mappa, lunghezza e difficoltà di ognuna.",
                      "All {n} Pocket Track tracks at 1:32 scale: two real cities, {m} world tracks and 5 school tracks. Map, length and difficulty for each.",
                      "Alle {n} Strecken von Taschenbahn im Maßstab 1:32: zwei echte Städte, {m} Strecken der Welt und 5 Schulstrecken. Plan, Länge und Schwierigkeit."),
@@ -162,7 +167,7 @@ TX = {
               "Difficulty is estimated from the shape: how many tight corners, how many changes of direction, how long the lap is.",
               "Die Schwierigkeit ist aus der Form geschätzt: wie viele enge Kurven, wie viele Richtungswechsel, wie lang die Runde ist."),
     "stima_c": ("La difficoltà delle città è una nostra valutazione: vie strette e giro lungo.", "The difficulty of the cities is our own judgement: narrow streets and a long lap.", "Die Schwierigkeit der Städte ist unsere Einschätzung: enge Straßen und eine lange Runde."),
-    "titolo_pista": ("Pista {nome}: mappa, lunghezza e difficoltà", "{nome} track: map, length and difficulty", "Strecke {nome}: Plan, Länge und Schwierigkeit"),
+    "titolo_pista": ("Pista slot car {nome}: mappa, lunghezza e difficoltà", "{nome} slot car track: map, length and difficulty", "Slotcar-Strecke {nome}: Plan, Länge und Schwierigkeit"),
     "descr_pista": ("La pista {nome} di Pista Tascabile: {m} metri in scala 1:32, difficoltà {d}. Mappa del tracciato, curve, rettilineo più lungo e come guidarla.",
                     "The {nome} track in Pocket Track: {m} metres at 1:32 scale, difficulty {d}. Layout map, corners, longest straight and how to drive it.",
                     "Die Strecke {nome} in Taschenbahn: {m} Meter im Maßstab 1:32, Schwierigkeit {d}. Streckenplan, Kurven, längste Gerade und Fahrtipps."),
@@ -272,7 +277,8 @@ def genera(B):
     n = len(piste)
     mondo = sum(1 for p in piste if p["gruppo"] == "mondo")
     for p in piste:
-        p["slug"] = [slug(x.replace(" - ", " ")) for x in p["nomi"]]
+        p["base"] = [slug(x.replace(" - ", " ")) for x in p["nomi"]]  # nome corto: lo usa /gioca/?pista=
+        p["slug"] = [FILE[l].format(p["base"][q]) for q, l in enumerate(LINGUE)]  # indirizzo con la parola cercata
     indirizzi = []
 
     def assoluti(h, lg):
@@ -317,6 +323,10 @@ def genera(B):
         i = LINGUE.index(lg)
         cart = os.path.join(SITO, lg, CARTELLA[lg])
         os.makedirs(cart, exist_ok=True)
+        for vecchio in os.listdir(cart):
+            if vecchio.endswith(".html"):
+                os.remove(os.path.join(cart, vecchio))
+        open(os.path.join(cart, ".htaccess"), "w", encoding="utf-8").write("RewriteEngine On\n" + VECCHI[lg] + "\n")
         # ---- elenco ----
         perc = {l: f"/{l}/{CARTELLA[l]}/" for l in LINGUE}
         bh, bv = briciole(lg)
@@ -382,7 +392,7 @@ def genera(B):
   <figure class="pista-mappa" aria-label="{esc(tx("alt_mappa", lg).format(nome=nome))}">{p["mappa"]}</figure>
   <div class="pista-lato">
     <dl class="pista-numeri">{"".join(f"<div><dt>{esc(a)}</dt><dd>{b}</dd></div>" for a, b in dati)}</dl>
-    <a class="btn btn-grande" href="/gioca/?pista={p["slug"][0]}">{B.PLAY}{esc(tx("gioca", lg))}</a>
+    <a class="btn btn-grande" href="/gioca/?pista={p["base"][0]}">{B.PLAY}{esc(tx("gioca", lg))}</a>
     <p class="pista-nota">{esc(tx("gioca_nota", lg).format(nome=nome))}</p>
   </div>
 </div>
