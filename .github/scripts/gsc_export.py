@@ -47,8 +47,11 @@ def proprieta(s):
     for sito in sorted(siti, key=lambda x: not x.startswith("sc-domain:")):
         if SITO in sito:
             return sito
-    sys.exit(f"Nessuna proprieta' {SITO} visibile all'account di servizio. Visibili: {siti or 'nessuna'}. "
-             "Aggiungi l'email dell'account in Search Console -> Impostazioni -> Utenti e autorizzazioni.")
+    # Non e' un errore del lavoro: l'account non e' ancora utente della proprieta' (dal 2026 Search Console
+    # rifiuta per giorni gli account di servizio nuovi). Si esce puliti e si riprova al giro di domani.
+    print(f"::notice::Nessuna proprieta' {SITO} visibile all'account di servizio (visibili: {siti or 'nessuna'}). "
+          "Aggiungi l'email dell'account in Search Console -> Impostazioni -> Utenti e autorizzazioni. Riprovo domani.")
+    sys.exit(0)
 
 
 def interroga(s, sito, inizio, fine, dimensioni, limite=5000):
