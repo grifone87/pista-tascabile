@@ -258,7 +258,7 @@ function scegli(k) {
 function libera() { scelta = null; g.classList.remove('scelta'); $('#sch').classList.add('via'); $('#via').hidden = false; $('#modi').style.display = ''; $('#testa').style.opacity = 1; mira(); }
 $('#chiudi').onclick = libera; $('#b2').onclick = () => INFO[scelta].nuova ? libera() : carica(scelta, 'libera'); $('#b1').onclick = () => INFO[scelta].nuova ? libera() : carica(scelta, modo);
 function altro(i) { document.querySelectorAll('#rail button').forEach((b, j) => b.setAttribute('aria-current', j === i)); const v = VOCI[i], x = $('#altro'), pr = v[0] === 'profilo'; x.hidden = !i || pr; profilo(pr ? undefined : null); if (i) { x.querySelector('h2').textContent = v[1]; x.querySelector('p').textContent = v[2]; } }
-document.querySelectorAll('#rail button').forEach(b => b.onclick = () => { const i = +b.dataset.k; if (scelta) libera(); if (i && GIOCO) { manda({ tipo: 'pagina', k: VOCI[i][0] }); return; } altro(i); }); $('#altro button').onclick = () => altro(0);
+document.querySelectorAll('#rail button').forEach(b => b.onclick = () => { const i = +b.dataset.k; if (scelta) libera(); if (i) { if (GIOCO) manda({ tipo: 'pagina', k: VOCI[i][0] }); else { const a = $('#avviso'); a.textContent = 'Il gioco si sta ancora caricando: tra poco si apre.'; a.hidden = false; clearTimeout(a._t); a._t = setTimeout(() => { a.hidden = true; }, 2600); } return; } altro(i); }); $('#altro button').onclick = () => altro(0);
 
 // ---------- profilo giocatore (disegno). Tutti i numeri qui sotto sono ESEMPI per mostrare il disegno: nel gioco arrivano dai dati veri del giocatore.
 // Idee dai libri: progresso sempre visibile e un solo "prossimo passo" (Schell), si vede che cosa si sta imparando (Koster), traguardo scelto da chi gioca e confronto con se stessi (Flow). Niente premi a sorpresa.
@@ -328,7 +328,7 @@ function modoSchermo(i) { [0, 1, 2].forEach(j => $('#d' + j).setAttribute('aria-
 let ta; function avvisa(t, ms = 3600) { const a = $('#avviso'); a.textContent = t; a.hidden = false; clearTimeout(ta); ta = setTimeout(() => a.hidden = true, ms); }
 $('#arriva').onclick = () => { if (scelta) libera(); altro(0); torino = !torino; W.traccia(torino); mioS = W.posti[qui] + .012; viaggio = null; $('#arriva').textContent = torino ? 'Togli Torino' : 'Prova: arriva Torino'; svela = svelaDa = torino ? W.posti.sirmione : 1; if (fermo.matches) svela = 1; W.svela(svela); W.min.torino.userData.sc = 0; scritte(); nuovaDa = T; if (torino) avvisa('Nuova città: la pista si allunga fino a Torino'); };
 
-function misura() { const w = g.clientWidth, h = g.clientHeight; W.r.setPixelRatio(Math.min(devicePixelRatio, 2)); W.r.setSize(w, h, false); mira(); }
+function misura() { const w = g.clientWidth, h = g.clientHeight; if (!w || !h) return; W.r.setPixelRatio(Math.min(devicePixelRatio, 2)); W.r.setSize(w, h, false); mira(); }
 const RO = new ResizeObserver(() => { misura(); scritte(); }); RO.observe(g);
 let prima = performance.now(), T = 0;
 function passo(dt) {
@@ -358,7 +358,7 @@ window.addEventListener('message', e => { const m = e.data || {};
   else if (m.tipo === 'gioco') { GIOCO = true; CARICO = 1; $('#scarico').hidden = true; }
   else if (m.tipo === 'errore') { const s = $('#scarico'); s.hidden = false; s.textContent = m.t; }
   else if (m.tipo === 'stato') { try { applica(JSON.parse(m.s)); } catch (x) { console.error(x); } }
-  else if (m.tipo === 'torna') { $('#car').classList.remove('on'); g.classList.remove('corre'); $('#pin').style.opacity = 1; corsa = null; scritte(); libera(); }
+  else if (m.tipo === 'torna') { misura(); $('#car').classList.remove('on'); g.classList.remove('corre'); $('#pin').style.opacity = 1; corsa = null; scritte(); libera(); }
 });
 manda({ tipo: 'mappa' });
 W.r.setAnimationLoop(() => { const n = performance.now(), dt = Math.min(.05, (n - prima) / 1000); prima = n; passo(dt); });
