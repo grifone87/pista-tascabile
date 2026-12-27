@@ -36,6 +36,10 @@ TX = {
 }
 DATE = {"2026-12-26": ("26 dicembre 2026", "26 December 2026", "26. Dezember 2026"), "2026-12-27": ("27 dicembre 2026", "27 December 2026", "27. Dezember 2026")}
 VERSIONI = [
+    {"n": "0.58", "data": "2026-12-27", "punti": [
+        ("Il primo giro guidato si fa nella città che scegli, non più su una pista di prova. Chi sa già guidare lo salta con un tasto.", "The guided first lap now takes place in the city you choose, no longer on a practice track. If you already know how to drive, one button skips it.", "Die geführte erste Runde findet jetzt in der Stadt statt, die du wählst, nicht mehr auf einer Übungsbahn. Wer schon fahren kann, überspringt sie mit einer Taste."),
+        ("Durante il caricamento compaiono curiosità vere sulla città.", "While the game loads you see true facts about the city.", "Beim Laden erscheinen echte Fakten über die Stadt."),
+    ]},
     {"n": "0.57", "data": "2026-12-27", "punti": [
         ("Corro per la mia città: scegli una città e ogni giro pulito le porta un punto nella classifica del mese.", "Race for your city: pick a city and every clean lap brings it a point in the monthly ranking.", "Fahre für deine Stadt: Wähle eine Stadt, und jede saubere Runde bringt ihr einen Punkt in der Monatswertung."),
         ("Impresa comune della settimana: i giri puliti di tutti si sommano verso un traguardo.", "Weekly team goal: everyone's clean laps add up towards one target.", "Gemeinsames Wochenziel: Die sauberen Runden aller zählen auf ein Ziel hin."),
