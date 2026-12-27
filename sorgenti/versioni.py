@@ -36,6 +36,15 @@ TX = {
 }
 DATE = {"2026-12-26": ("26 dicembre 2026", "26 December 2026", "26. Dezember 2026"), "2026-12-27": ("27 dicembre 2026", "27 December 2026", "27. Dezember 2026")}
 VERSIONI = [
+    {"n": "0.56", "data": "2026-12-27", "punti": [
+        ("Salite e discese vere a Pisa, Verona, Roma, Bologna, Sirmione, Noto e Assisi: le strade seguono le quote reali.", "Real climbs and descents in Pisa, Verona, Rome, Bologna, Sirmione, Noto and Assisi: the streets follow the real elevations.", "Echte Steigungen und Gefälle in Pisa, Verona, Rom, Bologna, Sirmione, Noto und Assisi: Die Straßen folgen den echten Höhen."),
+        ("L'auto sente la pendenza: in salita spinge meno, sui dossi si alleggerisce.", "The car feels the slope: it pulls less uphill and goes light over crests.", "Das Auto spürt die Neigung: Bergauf zieht es weniger, über Kuppen wird es leicht."),
+        ("In queste sette città le classifiche ripartono da zero. Sestri Levante tiene i suoi tempi.", "In these seven cities the leaderboards restart from zero. Sestri Levante keeps its times.", "In diesen sieben Städten beginnen die Bestenlisten bei null. Sestri Levante behält seine Zeiten."),
+        ("Il gioco si chiama Italy Slot Car in tutte le sue scritte.", "The game is now called Italy Slot Car everywhere in its texts.", "Das Spiel heißt jetzt überall Italy Slot Car."),
+    ]},
+    {"n": "0.55", "data": "2026-12-27", "punti": [
+        ("Gioco più fluido in tutte le città, anche con il pubblico lungo le strade.", "Smoother play in every city, even with crowds along the streets.", "Flüssigeres Spiel in allen Städten, auch mit Publikum an den Straßen."),
+    ]},
     {"n": "0.54", "data": "2026-12-27", "punti": [
         ("Musica e suoni anche nel browser.", "Music and sound in the browser too.", "Musik und Sound jetzt auch im Browser."),
         ("Le 25 auto sono state rifatte da zero: forme nuove, livree e sponsor inventati.", "All 25 cars have been rebuilt from scratch: new shapes, with invented liveries and sponsors.", "Alle 25 Autos wurden von Grund auf neu gebaut: neue Formen, mit erfundenen Lackierungen und Sponsoren."),

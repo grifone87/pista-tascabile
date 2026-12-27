@@ -19,6 +19,13 @@ final class Gara
 
     /** Dalla 0.51 i tempi delle città stanno in record/{pista}-nos-pari (assetto uguale per tutti), come Cloud.Chiave nel gioco. */
     private const PARI = '-pari';
+    /** Dalla 0.56 le città con le salite vere scrivono in una chiave che finisce in "-vere"; Sestri non cambia. */
+    private const SENZA_VERE = ['sestri-levante-nos'];
+
+    private static function chiaveGioco(string $chiave): string
+    {
+        return $chiave . self::PARI . (in_array($chiave, self::SENZA_VERE, true) ? '' : '-vere');
+    }
 
     /** Piste e auto del gioco, scritte da sorgenti/build.py in cms/piste.json. */
     public static function dati(): array
@@ -143,7 +150,7 @@ final class Gara
         $multi = curl_multi_init();
         $maniglie = [];
         foreach (self::dati()['piste'] as $p) {
-            $c = curl_init($base . rawurlencode($p['chiave'] . self::PARI) . '/tempi?orderBy=tempo&pageSize=' . self::QUANTI);
+            $c = curl_init($base . rawurlencode(self::chiaveGioco($p['chiave'])) . '/tempi?orderBy=tempo&pageSize=' . self::QUANTI);
             curl_setopt_array($c, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 10, CURLOPT_CONNECTTIMEOUT => 4,
                 CURLOPT_HTTPHEADER => ['Authorization: Bearer ' . $gettone]]);
             curl_multi_add_handle($multi, $c);
@@ -164,7 +171,7 @@ final class Gara
             curl_close($c);
             if ($cod !== 200) {
                 // una pista non letta: si riprova da sola, poi si tengono i tempi di prima. Mai farla passare per vuota.
-                [$cod, $j] = self::http('GET', $base . rawurlencode($chiave . self::PARI) . '/tempi?orderBy=tempo&pageSize=' . self::QUANTI, null, ['Authorization: Bearer ' . $gettone]);
+                [$cod, $j] = self::http('GET', $base . rawurlencode(self::chiaveGioco($chiave)) . '/tempi?orderBy=tempo&pageSize=' . self::QUANTI, null, ['Authorization: Bearer ' . $gettone]);
                 if ($cod !== 200) {
                     if ($vecchi === null) {
                         error_log('[gara] classifica non letta: ' . $chiave . ' ' . $cod);
