@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Menu mappa d'Italia</title>
+<meta name="claude:search" content="Anteprima interattiva del menu principale di un gioco di pista elettrica slot car: l'Italia in rilievo con una pista che collega otto città. Si sceglie una città, si guarda la scheda e si prova la schermata di caricamento. Mappa 3D colorata, luce del tramonto, prototipo di menu di gioco.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+@font-face{font-family:Nunito;font-weight:700;src:url(lib/Nunito-Bold.ttf);font-display:swap}
+@font-face{font-family:Nunito;font-weight:800;src:url(lib/Nunito-ExtraBold.ttf);font-display:swap}
+:root{color-scheme:dark;--p:rgba(20,22,30,.9);--p2:#2c3140;--a:#db5712;--a2:#ff8a3c;--t:#fff;--g:#c3c9d6}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#101218;color:var(--t);font:700 16px/1.4 Nunito,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+h1,h2,p{margin:0}
+[hidden]{display:none!important}
+/* barra dell'anteprima: non fa parte del gioco */
+#barra{display:flex;align-items:center;gap:8px;padding:6px max(12px,env(safe-area-inset-right)) 6px max(12px,env(safe-area-inset-left));background:#101218;overflow-x:auto;flex:none;scrollbar-width:none}
+#barra span{color:#a4abb9;font-size:14px;white-space:nowrap;margin-right:auto;padding-right:10px}
+#barra button{min-height:44px;padding:0 14px;border-radius:22px;background:#232733;font-size:14px;white-space:nowrap;flex:none}
+@media(max-width:700px){#barra span{display:none}#d1{display:none}}
+#barra button[aria-pressed=true]{background:#eef0f5;color:#14161e}
+#sala{flex:1;min-height:0;display:grid;place-items:center;background:#0b0c11}
+#g{position:relative;width:100%;height:100%;overflow:hidden;container:g/size;background:#2f93a8}
+#g.tel{width:min(100%,calc((100dvh - 90px)*20/9));height:auto;aspect-ratio:20/9;border-radius:34px;box-shadow:0 0 0 9px #1f222b,0 0 0 11px #3b404d}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+.box{background:var(--p);border-radius:26px}
+/* colonna delle icone */
+#rail{position:absolute;left:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;padding:12px 8px;border-radius:44px;z-index:5}
+#rail button{display:grid;justify-items:center;gap:3px;width:72px;font-size:13px;color:var(--g);line-height:1.1;padding:2px 0 4px}
+#rail i{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--p2);transition:transform .18s,background .2s}
+#rail button:hover i{transform:scale(1.07)}#rail button:active i{transform:scale(.92)}
+#rail [aria-current=true] i{background:var(--a);color:#fff}#rail [aria-current=true]{color:#fff}
+svg.ic{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* testata */
+#testa{position:absolute;left:124px;top:18px;z-index:4;text-shadow:0 2px 10px rgba(5,40,55,.55);pointer-events:none}
+#testa h1{font-weight:800;font-size:clamp(22px,3.1cqw,38px);line-height:1;letter-spacing:-.01em}
+#testa p{font-size:clamp(14px,1.35cqw,17px);margin-top:5px}
+#modi{position:absolute;top:18px;left:50%;transform:translateX(-50%);display:flex;padding:5px;border-radius:30px;z-index:5}
+#modi button{position:relative;z-index:1;min-height:44px;padding:0 18px;border-radius:24px;font-size:16px}
+#modi b{position:absolute;top:5px;bottom:5px;left:0;border-radius:24px;background:var(--a);transition:transform .32s cubic-bezier(.3,1.3,.5,1),width .3s}
+/* segnaposto delle città */
+#pin{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2;transition:opacity .25s}
+.c{position:absolute;left:0;top:0;pointer-events:none;opacity:0;display:grid;justify-items:center;min-height:44px;padding:0 13px;align-content:center;border-radius:18px;background:var(--p);font-weight:800;font-size:16px;line-height:1.1;white-space:nowrap;will-change:transform}
+.c::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:rgba(20,22,30,.9)}
+.c small{font-weight:700;font-size:13px;color:var(--g)}
+.c.su1{opacity:1;transition:opacity .18s}.c.sp,.c.su{background:var(--a)}.c.sp::after,.c.su::after{border-top-color:var(--a)}.c.sp small,.c.su small{color:#fff}
+.c.nuova{background:#fff;color:#14161e}.c.nuova small{color:#9c3b06}.c.nuova::after{border-top-color:#fff}
+/* in basso: si riparte con un tocco */
+#via{position:absolute;left:124px;bottom:18px;display:flex;align-items:center;gap:16px;padding:12px 12px 12px 20px;z-index:4;max-width:calc(100% - 36px)}
+#via p{font-size:14px;color:var(--g);line-height:1.25}#via strong{display:block;font-weight:800;font-size:19px;color:#fff}
+.vai{background:var(--a);border-radius:20px;min-height:56px;padding:0 28px;font-weight:800;font-size:22px;transition:transform .12s}
+.vai:hover{background:#ea6218}.vai:active,.gri:active{transform:scale(.96)}
+.gri{background:var(--p2);border-radius:20px;min-height:56px;padding:0 18px;font-size:16px;transition:transform .12s}
+.gri:hover{background:#3a4154}
+/* scheda della città */
+#sch{position:absolute;right:18px;top:18px;bottom:18px;width:min(400px,40cqw);z-index:6;display:flex;flex-direction:column;overflow:hidden;transition:transform .42s cubic-bezier(.2,1.05,.4,1),opacity .25s,visibility .4s}
+#sch.via{transform:translateX(112%);opacity:0;visibility:hidden}
+#foto{position:relative;flex:1 1 210px;min-height:96px;background:#7fa9b5 center/cover}
+#foto h2{position:absolute;left:20px;bottom:12px;font-weight:800;font-size:34px;line-height:1;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+#foto::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(10,12,18,.72))}#foto h2{z-index:1}#foto{container:foto/size}.sag{position:absolute;inset:0;z-index:1;background:linear-gradient(#57b7c4,#2f93a8 70%,#27808f);display:grid;place-items:end center;padding:30px 4% 8px}.sag{overflow:hidden}.sag img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%;animation:entra .7s cubic-bezier(.3,1.2,.5,1) both,dondola 3.2s ease-in-out .7s infinite alternate;filter:drop-shadow(0 8px 10px rgba(6,40,50,.45))}@container foto (max-height:120px){.sag{display:none}}
+#cred{position:absolute;left:12px;top:9px;z-index:1;font-size:10.5px;line-height:1.2;color:rgba(255,255,255,.9);text-shadow:0 1px 4px #000,0 0 2px #000;max-width:calc(100% - 84px)}
+#chiudi{position:absolute;right:12px;top:12px;width:48px;height:48px;border-radius:18px;background:var(--p);display:grid;place-items:center;z-index:2}
+#corpo{padding:14px 20px 18px;display:grid;gap:12px;flex:none}
+#riga{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center}
+#giro{width:96px;height:78px}
+#riga p{font-size:15px;color:var(--g);line-height:1.35}#riga strong{color:#fff;font-weight:800;font-size:18px;display:block}
+#cosa{font-size:15px;line-height:1.4;color:#e6e9f0;display:grid;gap:8px}
+.pr{display:flex;align-items:center;gap:12px;background:var(--p2);border-radius:16px;padding:8px 14px;text-align:left;min-height:52px;width:100%;line-height:1.2}
+.pr span{flex:1}.pr small{display:block;color:var(--g);font-size:13px}.pr b{width:26px;height:26px;border-radius:50%;border:3px dashed #8e96a8;flex:none}
+#tasti{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}
+/* caricamento */
+#car{position:absolute;inset:0;z-index:20;overflow:hidden;background:#17313b;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+#car.on{opacity:1;visibility:visible}
+#car>div.im{position:absolute;inset:-1px;background:radial-gradient(120% 90% at 50% 30%,#63c0cc,#2f93a8 55%,#1d6f80);display:grid;place-items:start center;padding:max(7cqh,44px) 5cqw 0}#car>div.im img{display:block;max-width:100%;max-height:min(58cqh,calc(100cqh - 250px));filter:drop-shadow(0 16px 18px rgba(6,40,50,.5))}
+#car.on>div.im img{animation:entra .9s cubic-bezier(.3,1.2,.5,1) both,dondola 2.6s ease-in-out .9s infinite alternate;transform-origin:50% 100%}
+@keyframes dondola{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}@keyframes entra{0%{transform:translateY(60%) rotate(-9deg) scale(.7);opacity:0}60%{transform:translateY(-3%) rotate(3deg) scale(1.03);opacity:1}100%{transform:none}}
+@keyframes zoom{from{transform:scale(.9) rotate(-1.2deg)}to{transform:scale(1)}}
+#car::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 38%,rgba(9,14,20,.84))}
+#car .giu{position:absolute;left:max(4cqw,18px);right:max(4cqw,18px);bottom:max(4.2cqh,16px);z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 28px;align-items:end}
+#car h2{font-weight:800;font-size:clamp(44px,10.5cqw,140px);line-height:.86;letter-spacing:-.025em;text-shadow:0 4px 30px rgba(0,0,0,.4)}
+#car p{font-size:clamp(15px,1.7cqw,21px);line-height:1.35;max-width:52ch;margin-top:12px}
+#car svg{width:clamp(120px,21cqw,280px);height:clamp(90px,30cqh,220px);overflow:visible;filter:drop-shadow(0 3px 8px rgba(0,0,0,.5))}
+#strada{grid-column:1/-1;position:relative;height:34px;margin-top:12px;border-radius:9px;background:#23262d;box-shadow:inset 0 2px 0 #f3f1e8,inset 0 -2px 0 #f3f1e8}
+#strada::before,#strada::after{content:"";position:absolute;left:0;right:0;height:3px;top:9px;background:#07080a;box-shadow:0 -2px 0 #aeb4bf,0 2px 0 #aeb4bf}#strada::after{top:22px}
+#pieno{position:absolute;left:0;top:9px;height:3px;width:0;background:var(--a2);box-shadow:0 0 12px var(--a2);z-index:1}
+#macchina{position:absolute;top:-1px;left:0;width:52px;height:24px;z-index:2;margin-left:-46px}
+#perc{position:absolute;right:max(4cqw,18px);top:max(4cqh,16px);z-index:2;font-weight:800;font-size:clamp(22px,2.6cqw,36px);text-shadow:0 2px 12px rgba(0,0,0,.6)}
+#luci{position:absolute;inset:0;z-index:4;display:grid;place-items:center;align-content:center;gap:20px;background:rgba(9,12,18,.42)}
+#luci>div{display:flex;gap:14px;padding:16px 22px;border-radius:40px;background:#14161e}#luci i{width:clamp(34px,6cqw,62px);aspect-ratio:1;border-radius:50%;background:#33202a}#luci i.r{background:#ff3626;box-shadow:0 0 34px #ff3626}#luci i.v{background:#35e06b;box-shadow:0 0 34px #35e06b}
+#car #fonte{position:absolute;left:max(4cqw,18px);top:max(4cqh,16px);font-size:13px;z-index:2;text-shadow:0 1px 6px #000;max-width:58%;margin:0;line-height:1.3}
+/* profilo giocatore */
+#prof{position:absolute;left:124px;right:18px;top:18px;bottom:18px;max-width:1000px;z-index:6;display:flex;flex-direction:column;overflow:hidden}
+#g:has(#prof:not([hidden])) #modi,#g:has(#prof:not([hidden])) #testa,#g:has(#prof:not([hidden])) #via,#g:has(#prof:not([hidden])) #avviso{visibility:hidden}
+#prof header{display:flex;align-items:center;gap:14px;padding:16px 18px 12px;flex:none}
+#prof .av{width:72px;height:72px;border-radius:50%;background:#2c3140 center/175% no-repeat;flex:none;box-shadow:0 0 0 3px var(--a)}
+#prof .chi{flex:1}#prof h2{font-weight:800;font-size:28px;line-height:1.05}#prof .chi p{color:var(--g);font-size:14px;margin-top:2px}
+#prof .xp{height:10px;border-radius:5px;background:var(--p2);margin-top:7px;max-width:340px;overflow:hidden}#prof .xp i{display:block;height:100%;background:var(--a2);border-radius:5px;transition:width .6s cubic-bezier(.3,1,.4,1)}
+#prof .gett{background:var(--p2);border-radius:16px;padding:6px 14px;text-align:center;line-height:1.15;font-weight:800;font-size:19px;flex:none}#prof .gett small{display:block;font-weight:700;font-size:12px;color:var(--g)}
+#prof .x{width:48px;height:48px;border-radius:18px;background:var(--p2);display:grid;place-items:center;flex:none}
+#prof .prova{display:flex;align-items:center;gap:6px;padding:0 18px 10px;font-size:13px;color:var(--g);flex:none;flex-wrap:wrap}
+#prof .prova button{min-height:44px;padding:0 14px;border-radius:22px;background:var(--p2);font-size:14px;color:#fff}#prof .prova button[aria-pressed=true]{background:#eef0f5;color:#14161e}
+#prof .pg{flex:1;min-height:0;overflow:auto;padding:0 18px 16px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-content:start}
+#prof .q{background:rgba(44,49,64,.72);border-radius:20px;padding:14px;display:grid;gap:10px;align-content:start}
+#prof h3{margin:0;font-weight:800;font-size:18px;line-height:1.15}#prof h3 small{display:block;font-weight:700;font-size:13px;color:var(--g);margin-top:2px}
+#prof .col{display:grid;gap:14px;align-content:start}
+#pass{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px}
+#pass button{display:grid;gap:2px;justify-items:center;font-size:12.5px;line-height:1.15;color:var(--g);text-align:center;padding:2px 0;min-height:44px;border-radius:12px}
+#pass img{width:100%;aspect-ratio:1644/1072;object-fit:contain;transition:transform .2s cubic-bezier(.3,1.4,.5,1);transform-origin:50% 100%}
+#pass button:hover img{transform:rotate(-3deg) scale(1.06)}#pass .no img{filter:grayscale(1) brightness(.6) contrast(.8);opacity:.75}
+#pass b{font-weight:800;color:#fff;display:flex;align-items:center;gap:5px}#pass b i,.med{width:13px;height:13px;border-radius:50%;display:inline-block;flex:none;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}
+.m3{background:#f2c230}.m2{background:#c9d0da}.m1{background:#cd7f45}.m0{background:transparent;border:2px dashed #8e96a8;box-shadow:none!important}
+#prof .pat{display:flex;flex-wrap:wrap;gap:6px}#prof .pat span{padding:6px 11px;border-radius:14px;background:var(--p2);font-size:13px;color:var(--g)}#prof .pat .ok{background:#3d5a45;color:#fff}#prof .pat .ora{background:var(--a);color:#fff;font-weight:800}
+#prof .tr{display:flex;gap:12px;align-items:center}#prof .tr p{flex:1;font-size:15px;line-height:1.3}#prof .tr strong{display:block;font-weight:800;font-size:17px}
+#prof .ring{width:58px;height:58px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:15px;background:conic-gradient(var(--a2) calc(var(--f)*1%),var(--p2) 0)}#prof .ring::before{content:"";grid-area:1/1;width:44px;height:44px;border-radius:50%;background:#262a36}#prof .ring span{grid-area:1/1;z-index:1}
+#prof .st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#prof .st div{background:var(--p2);border-radius:14px;padding:8px 10px;font-size:12.5px;line-height:1.2;color:var(--g)}#prof .st b{display:block;font-weight:800;font-size:20px;color:#fff}
+#prof .am{display:grid;gap:6px}#prof .am div{display:flex;align-items:center;gap:10px;font-size:15px;min-height:44px;background:var(--p2);border-radius:14px;padding:4px 6px 4px 12px}#prof .am span{flex:1}#prof .am i{width:10px;height:10px;border-radius:50%;background:#35e06b;flex:none}#prof .am i.off{background:#6b7386}
+#prof .am button,#prof .mini{min-height:44px;padding:0 14px;border-radius:14px;background:#3a4154;font-size:14px;font-weight:800}
+#prof ul{margin:0;padding:0;list-style:none;display:grid;gap:7px;font-size:15px;line-height:1.3}#prof li{display:flex;gap:9px}#prof li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--a2);margin-top:6px;flex:none}
+#prof .due{display:grid;grid-template-columns:1fr 1fr;gap:8px}#prof .due .vai{font-size:17px;min-height:52px;padding:0 10px}#prof .due .gri{min-height:52px;font-size:15px;padding:0 10px}
+#prof .conto{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--g);align-items:center}#prof .conto button{min-height:44px;color:#fff;text-decoration:underline;font-size:13px}
+#prof .es{grid-column:1/-1;font-size:12.5px;color:#f0c9a8}
+@container g (max-height:470px){#prof{left:88px;right:10px;top:8px;bottom:8px}#prof header{padding:8px 12px 6px}#prof .av{width:48px;height:48px}#prof h2{font-size:21px}#prof .prova{padding:0 12px 6px}#prof .pg{padding:0 12px 10px}}
+@container g (max-width:700px){#prof{left:10px;right:10px;top:10px;bottom:100px}#prof .pg{grid-template-columns:1fr}#prof .av{width:54px;height:54px}#prof h2{font-size:22px}#prof .gett{font-size:16px;padding:5px 10px}#prof .xp{max-width:none}#prof header{gap:10px;padding:12px 12px 8px}#prof .prova,#prof .pg{padding-left:12px;padding-right:12px}}
+#g.vr #prof{left:calc(5cqw + 108px);right:6cqw;top:8cqh;bottom:9cqh}
+/* pannello per le altre voci */
+#altro{position:absolute;left:124px;top:50%;transform:translateY(-50%);width:min(380px,60cqw);padding:22px;z-index:6;display:grid;gap:12px}
+#altro h2{font-size:26px;font-weight:800;line-height:1.1}#altro p{color:#e2e5ec;font-size:16px}
+#avviso{position:absolute;left:50%;top:86px;transform:translateX(-50%);padding:12px 22px;font-size:17px;z-index:7;text-align:center;width:max-content;max-width:calc(100% - 36px)}
+#attesa{position:absolute;inset:0;z-index:30;display:grid;place-items:center;background:#1d7488;font-size:20px;transition:opacity .5s}
+/* visore: pannelli fermi nella stanza */
+#g.vr #rail{left:5cqw;transform:translateY(-50%) perspective(900px) rotateY(16deg)}#g.vr #sch{right:5cqw;top:8cqh;bottom:9cqh;transform:perspective(1100px) rotateY(-13deg)}#g.vr #sch.via{transform:perspective(1100px) rotateY(-13deg) scale(.92)}
+#g.vr #via{left:calc(5cqw + 108px);bottom:5cqh}#g.vr #testa{left:calc(5cqw + 108px)}#g.vr #car{inset:9cqh 14cqw;border-radius:30px;box-shadow:0 30px 80px rgba(0,0,0,.5)}#g.vr #car.on>div.im img{animation:none}#g.vr #altro{left:calc(5cqw + 108px)}
+#g.corre #sch,#g.corre #rail,#g.corre #modi,#g.corre #testa,#g.corre #via{visibility:hidden;opacity:0}
+/* schermi bassi (telefono in orizzontale) */
+@container g (max-height:470px){
+ #rail{left:10px;padding:6px 4px;gap:0;border-radius:34px}#rail button{width:64px;font-size:0;padding:3px 0;min-height:48px}#rail i{width:44px;height:44px}
+ #testa{left:88px;top:12px}#testa p{display:none}#modi{top:8px;left:auto;right:10px;transform:none}#modi button{padding:0 14px;font-size:15px}
+ #sch{top:8px;bottom:8px;right:10px;width:min(360px,46cqw)}#foto{min-height:54px;flex-basis:54px}#foto h2{font-size:25px;left:16px;bottom:8px}#corpo{padding:8px 14px 10px;gap:7px}#riga{grid-template-columns:74px minmax(0,1fr)}#giro{width:74px;height:50px}#riga p{font-size:13px;line-height:1.25}#riga strong{font-size:16px}#cosa{font-size:14px;line-height:1.3;gap:5px}.vai,.gri{min-height:46px;font-size:18px;padding:0 16px}.gri{font-size:15px}.pr{min-height:44px;padding:3px 12px}#chiudi{width:44px;height:44px;right:7px;top:7px}
+ #via{left:88px!important;bottom:10px!important;padding:8px 8px 8px 16px}#altro{left:88px;padding:16px}.c{font-size:14px;padding:0 10px;min-height:38px}.c small{font-size:12px}
+ #car p{margin-top:6px}#strada{margin-top:6px}#avviso{top:62px}
+}
+/* schermi stretti (telefono in verticale) */
+@container g (max-width:700px){
+ #rail{left:10px;right:10px;top:auto;bottom:10px;transform:none!important;flex-direction:row;justify-content:space-around;padding:8px 4px 6px;border-radius:30px;gap:0}#rail button{width:auto;flex:1;font-size:12px;padding:0}#rail i{width:42px;height:42px}
+ #testa{left:16px!important;top:12px}#testa p{display:none}#testa h1{font-size:24px}#modi{top:46px;left:10px;right:10px;transform:none}#modi button{flex:1;padding:0 4px;font-size:15px}
+ #via{left:10px!important;right:10px;bottom:100px!important;justify-content:space-between;max-width:none}#sch{left:10px;right:10px!important;top:auto!important;bottom:10px!important;width:auto;max-height:68cqh;transform:none!important}#sch.via{transform:translateY(112%)!important}#foto{flex-basis:130px}
+ #g.scelta #rail{visibility:hidden}
+ .c{font-size:14px;padding:0 9px;min-height:40px;border-radius:15px}.c small{font-size:12px}
+ #altro{left:10px!important;right:10px;width:auto;top:auto;bottom:100px;transform:none}#avviso{top:108px}
+ #car .giu{grid-template-columns:1fr}#car svg{grid-row:1;height:120px;width:170px}#g.vr #car{inset:14cqh 4cqw}#car #fonte{max-width:66%}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#barra{display:none!important}
+#scarico{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);padding:8px 16px;font-size:14px;z-index:6;white-space:nowrap}
+#fontimappa{position:absolute;right:8px;bottom:4px;font-size:10px;color:rgba(255,255,255,.75);text-shadow:0 1px 3px rgba(0,0,0,.6);z-index:4;pointer-events:auto}
+#fontimappa a{color:inherit}
+#crediti{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,92vw);max-height:82vh;overflow:auto;padding:18px 22px;z-index:9;font-size:13px;line-height:1.45}
+#crediti a{color:inherit}
+#crediti ul{padding-left:18px}
+#chiudicrediti{position:absolute;right:10px;top:8px;background:none;border:0;font-size:18px;cursor:pointer;color:inherit}
+</style>
+</head>
+<body>
+<div id="barra"><span>Anteprima del disegno, non è ancora nel gioco</span><button id="d0" aria-pressed="true">Schermo intero</button><button id="d1" aria-pressed="false">Telefono</button><button id="d2" aria-pressed="false">Visore</button><button id="arriva">Prova: arriva Torino</button></div>
+<div id="sala"><div id="g">
+  <canvas id="cv" aria-label="Mappa d'Italia in rilievo con la pista che collega le città"></canvas>
+  <div id="pin"></div>
+  <div id="testa"><h1>Italy Slot Car</h1><p>Scegli la città dove correre</p></div>
+  <div id="modi" class="box" role="group" aria-label="Cosa vuoi fare"><b></b></div>
+  <nav id="rail" class="box" aria-label="Menu"></nav>
+  <div id="via" class="box"><p id="viat"></p><button class="vai" id="viab">GARA!</button></div>
+  <section id="sch" class="box via" aria-live="polite">
+    <div id="foto"><button id="chiudi" aria-label="Torna alla mappa"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2></h2><div class="sag"><img alt=""></div><small id="cred"></small></div>
+    <div id="corpo"><div id="riga"><svg id="giro" aria-hidden="true"></svg><p></p></div><div id="cosa"></div><div id="tasti"><button class="gri" id="b2"></button><button class="vai" id="b1"></button></div></div>
+  </section>
+  <section id="prof" class="box" aria-label="Profilo del giocatore" hidden>
+    <header><div class="av"></div><div class="chi"><h2></h2><p></p><div class="xp" role="img"><i></i></div></div><div class="gett"></div><button class="x" aria-label="Torna alla mappa"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+    <div class="prova"><span>Anteprima, guarda il profilo di:</span><button data-p="0" aria-pressed="false">Ospite</button><button data-p="1" aria-pressed="true">Iscritto</button></div>
+    <div class="pg"></div>
+  </section>
+  <section id="altro" class="box" hidden><h2></h2><p></p><button class="gri">Torna alla mappa</button></section>
+  <div id="avviso" class="box" role="status" hidden></div>
+  <section id="car" aria-label="Caricamento"><div class="im"><img alt=""></div><p id="fonte" style="margin:0">Vista dal modello del gioco. Dati: © OpenStreetMap contributors, rilievo LiDAR MASE (CC BY 4.0)</p><div id="perc">0%</div>
+    <div class="giu"><div><h2></h2><p></p></div><svg aria-hidden="true"></svg><div id="strada"><div id="pieno"></div><svg id="macchina" viewBox="0 0 52 24" aria-hidden="true" style="width:52px;height:24px;overflow:visible;filter:none"><rect x="6" y="1" width="8" height="22" rx="2" fill="#111"/><rect x="36" y="1" width="8" height="22" rx="2" fill="#111"/><path d="M2 6q0-3 4-3h30q14 1 14 9t-14 9H6q-4 0-4-3z" fill="#d8281e"/><path d="M2 9h48q1 3 0 6H2z" fill="#fff"/><path d="M17 5h13q5 0 5 7t-5 7H17q-3-7 0-14z" fill="#151a22"/><rect x="-1" y="2" width="4" height="20" rx="1.5" fill="#151a22"/></svg></div></div>
+    <div id="luci" hidden><div><i></i><i></i><i></i></div><button class="vai" id="fine" hidden>Torna alla mappa</button></div>
+  </section>
+  <div id="scarico" class="box" role="status" hidden></div>
+  <div id="fontimappa">Coste: Natural Earth · Rilievo: Mapzen Terrain Tiles (AWS) · Città: © OpenStreetMap contributors · <a href="#" id="apricrediti">Crediti</a></div>
+  <div id="crediti" class="box" role="dialog" aria-label="Crediti" hidden><button id="chiudicrediti" aria-label="Chiudi">✕</button><h3>Crediti</h3><p>Pianta delle città: © OpenStreetMap contributors (<a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener">ODbL</a>) · Rilievo: TINITALY/01, INGV (CC BY 4.0) · Edifici e terreno: LiDAR 1 m, MASE (CC BY 4.0)</p><p>Mappa d’Italia: coste Natural Earth (pubblico dominio) · rilievo <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">Mapzen Terrain Tiles</a> su AWS · three.js (MIT) · Nunito (OFL)</p><h4>Foto delle città</h4><p>Foto da Wikimedia Commons, ritoccate da noi in stile cartone. Le versioni ritoccate restano con la stessa licenza.</p><ul id="listafoto"></ul></div>
+  <div id="attesa">Monto la pista…</div>
+</div></div>
+<script type="module">
+import { creaMondo, CITTA, THREE } from './mondo.js';
+const $ = s => document.querySelector(s), g = $('#g'), fermo = matchMedia('(prefers-reduced-motion:reduce)');
+let GIOCO = false, CARICO = 0, STATO = {};   // v53: il gioco Unity sotto la mappa
+const manda = m => { if (parent !== window) parent.postMessage(m, '*'); };
+const INFO = {
+  sestri: { n: 'Sestri Levante', r: 'Liguria', f: 'Una lingua di terra fra due baie: si corre sul lungomare, con la spiaggia di fianco.', s: ['Primi giri', 'Cambio corsia'], g: 'Allievo' },
+  pisa: { n: 'Pisa', r: 'Toscana', f: 'La Torre pende di circa 4 gradi. La strada le passa ai piedi: la tua auto, invece, deve restare dritta.', s: ['Giro veloce'], g: 'Allievo' },
+  roma: { n: 'Roma', r: 'Lazio', f: 'Piazza Navona ha la forma dello stadio di Domiziano, dove si gareggiava già quasi duemila anni fa.', s: ['Costanza', 'Sorpasso'], g: 'Pilota' },
+  noto: { n: 'Noto', r: 'Sicilia', f: 'Rasa al suolo dal terremoto del 1693 e ricostruita tutta in pietra color miele.', s: ['Esse pulita', 'Assetto fisso'], g: 'Pilota ed Esperto' },
+  assisi: { n: 'Assisi', r: 'Umbria', f: 'La basilica di San Francesco guarda la valle dal Duecento. Il giro le passa davanti alla facciata.', s: ['Gomme dure'], g: 'Esperto' },
+  bologna: { n: 'Bologna', r: 'Emilia-Romagna', f: 'La torre degli Asinelli è alta 97 metri: nel plastico in scala 1:32 supera i tre metri.', s: ['Grande giro', 'Rimonta da ultimo'], g: 'Esperto e Collaudatore' },
+  verona: { n: 'Verona', r: 'Veneto', f: "L'Arena ha circa duemila anni e si usa ancora. Il giro la costeggia su piazza Bra.", s: ['Giro perfetto'], g: 'Collaudatore' },
+  sirmione: { n: 'Sirmione', r: 'Lombardia', f: 'Una penisola sottile nel lago di Garda, con un castello che ha il porto dentro le mura.', s: ['Gran fondo'], g: 'Collaudatore' },
+  torino: { n: 'Torino', r: 'Piemonte', f: '', s: [], g: '', nuova: true },
+};
+// foto vere da Wikimedia Commons ritoccate nel nostro stile: autore, licenza, pagina (obbligo di credito)
+const FOTO = {"sestri": ["Raffaele pagani", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Sestri_Levante_-_baia_del_silenzio.jpg"], "pisa": ["MHoser", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:The_Duomo_and_Tower_of_Pisa_at_sunrise.jpg"], "roma": ["Myrabella", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Piazza_Navona_1.jpg"], "verona": ["Claconvr", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Arena-XE3F2406a.jpg"], "bologna": ["Fabio Ciminelli", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Torri_di_Bologna,_Bologna.jpg"], "sirmione": ["Ivan 63", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Castello_Scaligero_di_Sirmione.jpg"], "noto": ["trolvag", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Il_Duomo_de_San_Nicol%C3%B2,_Noto_SR,_Sicily,_Italy_-_panoramio.jpg"], "assisi": ["trolvag", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Basilica_of_San_Francesco_d%27Assisi,_Assisi,_Province_of_Perugia,_Umbria,_Italy_-_panoramio.jpg"], "torino": ["Abbrey82", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Mole_Antonelliana_di_sera.jpg"]};
+const FUOCO = { pisa: 90, firenze: 74, napoli: 28, sirmione: 34, roma: 64, milano: 62, taormina: 56 };   // dove guardare quando la scheda taglia la foto (percento da sinistra)
+const credito = k => FOTO[k] ? `Foto: ${FOTO[k][0]}, ${FOTO[k][1]}, Wikimedia Commons. Ritoccata.` : '';
+let SFIDA = 'verona'; const MODI = [['gara', 'Gara'], ['scuola', 'Scuola'], ['sfida', 'Sfida'], ['online', 'Online']], DIFF = ['facile', 'media', 'impegnativa'];
+const IC = { mappa: '<path d="M9 4L3 6.5v13L9 17l6 2.5 6-2.5V4l-6 2.5zM9 4v13M15 6.500v13"/>', garage: '<path d="M4 16v-3l2-5q.6-1 2-1h8q1.400 0 2 1l2 5v3zM4 13h16"/><circle cx="7.500" cy="17" r="1.800"/><circle cx="16.500" cy="17" r="1.800"/>', mia: '<path d="M8 7h5a5 5 0 010 10H8A5 5 0 018 7zM18.500 3v6M15.500 6h6"/>', profilo: '<circle cx="12" cy="8" r="4"/><path d="M4.500 20q1-6 7.500-6t7.500 6"/>', opzioni: '<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/>' };
+const VOCI = [['mappa', 'Italia'], ['garage', 'Garage', 'Come oggi: scegli e prepari l\'auto. Aprendolo dalla scheda di una città, "Scegli" riporta a quella città.'], ['mia', 'La mia pista', 'Il costruttore resta qui, fuori dalla mappa: monti i pezzi sul tavolo, salvi la pista e ci corri. Sulla mappa ci sono solo le città.'], ['profilo', 'Profilo', 'Come oggi: livello, patente, medaglie e tempi.'], ['opzioni', 'Opzioni', 'Come oggi: volumi, lingua, grafica, comandi.']];
+$('#rail').innerHTML = VOCI.map(([k, n], i) => `<button data-k="${i}" aria-label="${n}" aria-current="${!i}"><i><svg class="ic" viewBox="0 0 24 24">${IC[k]}</svg></i>${n}</button>`).join('');
+$('#modi').insertAdjacentHTML('beforeend', MODI.map(([k, n]) => `<button data-m="${k}" aria-pressed="false">${n}</button>`).join(''));
+
+const prendi = async (u) => { const r = await fetch(u); if (!r.ok) throw Error(u); return r.json(); };
+let W, GIRI;
+try { const [D, G] = await Promise.all([prendi('mappa.json'), prendi('giri.json')]); GIRI = {}; for (const k in G) GIRI[k.split('-')[0]] = G[k]; W = await creaMondo($('#cv'), D, matchMedia('(pointer:coarse)').matches); }
+catch (e) { console.error(e); $('#attesa').textContent = 'La mappa 3D non parte su questo dispositivo. Prova con un altro browser.'; throw e; }
+const io = await W.auto('grifo'), altre = [{ G: await W.auto('classica'), s: .3, l: -.42, v: .0165 }, { G: await W.auto('pepe'), s: .72, l: .42, v: .0145 }];
+let modo = 'gara', scelta = null, vr = false, torino = false, mioS = W.posti.sestri + .012, viaggio = null, svela = fermo.matches ? 1 : 0, svelaDa = 0, qui = 'sestri';
+
+// ---------- segnaposto
+// i nomi non stanno fissi: compare quello della città sotto il puntatore (mouse, dito, raggio del visore) e quello della città dove passa un'auto
+let sopra = null, nuovaDa = 0; const pin = {}; for (const k in INFO) { const b = document.createElement('button'); b.className = 'c'; b.onclick = () => scegli(k); b.onfocus = () => { if (b.matches(':focus-visible')) sopra = k; }; b.onblur = () => { if (sopra === k) sopra = null; }; $('#pin').append(b); pin[k] = b; }
+const km = k => GIRI[k] ? String(Math.round(GIRI[k].m)) + ' m in scala 1:32' : '';
+function scritte() {
+  for (const k in INFO) { const i = INFO[k]; let s = '', su = false;
+    if (i.nuova) s = 'nuova'; else if (modo === 'scuola') s = i.s.length === 1 ? '1 prova' : i.s.length + ' prove'; else if (modo === 'sfida') { su = k === SFIDA; s = su ? 'questa settimana' : ''; } else if (modo === 'online') s = 'stanze';
+    pin[k].innerHTML = i.n + (s ? `<small>${s}</small>` : ''); pin[k].className = 'c' + (su ? ' su' : '') + (i.nuova ? ' nuova' : '') + (pin[k].classList.contains('su1') ? ' su1' : ''); pin[k].hidden = i.nuova && !torino; }
+  const bs = [...document.querySelectorAll('#modi button')], x = bs.find(b => b.dataset.m === modo), b = $('#modi b'); bs.forEach(q => q.setAttribute('aria-pressed', q === x)); b.style.width = x.offsetWidth + 'px'; b.style.transform = `translateX(${x.offsetLeft}px)`;
+  const T = { gara: ['Scegli la città dove correre', `Riparti da<strong>${INFO[qui].n}</strong>${STATO.auto || 'Grifo'}, un avversario`, 'GARA!'], scuola: ['Le 12 prove seguono la pista, da Sestri a Sirmione', `La prossima prova<strong>${prossima().n}</strong>${INFO[prossima().c]?.n || ''}${STATO.patente ? ', patente ' + STATO.patente : ''}`, 'PROVA!'], sfida: ['Una città a settimana, uguale per tutti', `Sfida della settimana<strong>${INFO[SFIDA].n}</strong>${STATO.sfidaGiri || 3} giri da soli${STATO.sfidaAuto ? ' con la ' + STATO.sfidaAuto : ''}, fino a domenica`, 'SFIDA!'], online: ['Scegli la città e trova una stanza', `Gioca con un amico<strong>${INFO[qui].n}</strong>Crea la stanza e manda il codice`, 'CREA'] }[modo];
+  $('#testa p').textContent = T[0]; $('#viat').innerHTML = T[1]; $('#viab').textContent = T[2];
+}
+document.querySelectorAll('#modi button').forEach(b => b.onclick = () => { modo = b.dataset.m; altro(0); scritte(); if (scelta) riempi(scelta); });
+$('#viab').onclick = () => { const k = modo === 'sfida' ? SFIDA : modo === 'scuola' ? prossima().c : qui; scegli(k); };
+
+// ---------- giro disegnato
+function disegna(svg, k, ombra) { const p = GIRI[k]?.p; if (!p) { svg.innerHTML = ''; return null; } let a = 1e9, b = 1e9, c = -1e9, d = -1e9, s = ''; for (let i = 0; i < p.length; i += 2) { a = Math.min(a, p[i]); c = Math.max(c, p[i]); b = Math.min(b, p[i + 1]); d = Math.max(d, p[i + 1]); s += (i ? 'L' : 'M') + p[i] + ' ' + p[i + 1]; } const m = Math.max(c - a, d - b) * .06, w = Math.max(c - a, d - b) / 30; svg.setAttribute('viewBox', `${a - m} ${b - m} ${c - a + 2 * m} ${d - b + 2 * m}`);
+  svg.innerHTML = `<path d="${s}Z" fill="none" stroke="${ombra ? 'rgba(255,255,255,.42)' : '#596174'}" stroke-width="${w}" stroke-linejoin="round"/><path class="su" d="${s}Z" fill="none" stroke="#ff8a3c" stroke-width="${w * 1.1}" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="${ombra ? 0 : .12} 1"/><circle r="${w * 1.7}" fill="#fff"/>`; const P = svg.querySelector('.su'); return { P, C: svg.querySelector('circle'), L: P.getTotalLength(), set(f) { const q = P.getPointAtLength(this.L * f); this.C.setAttribute('cx', q.x); this.C.setAttribute('cy', q.y); } }; }
+let giro = null;
+function riempi(k) {
+  const i = INFO[k], q = GIRI[k]; $('#foto').style.backgroundImage = FOTO[k] ? `url(img/${k}-800.webp)` : ''; $('#cred').textContent = credito(k); $('#foto').style.backgroundPosition = (FUOCO[k] || 50) + '% center'; $('#foto h2').textContent = i.n; $('.sag img').src = FOTO[k] ? `img/${k}-s.webp` : ''; { const im = $('.sag img'); im.style.animation = 'none'; im.offsetWidth; im.style.animation = ''; } giro = disegna($('#giro'), k); $('#riga').hidden = !q;
+  if (q) $('#riga p').innerHTML = `<strong>${i.r}</strong>Giro di ${km(k)}, ${Math.round(q.m * 32).toLocaleString('it')} m dal vero. Difficoltà ${DIFF[q.diff]}.`;
+  const C = { gara: [`<p>${STATO.auto || 'Grifo'}, un avversario. Il tuo giro migliore: ancora da fare.</p><p>Assetto uguale per tutti: conta solo come guidi.</p>`, 'GARA!', 'Prove libere'], scuola: [i.s.map(s => `<div class="pr"><span>${s}<small>Medaglia da prendere</small></span><b></b></div>`).join('') + `<p>Patente ${i.g}</p>`, 'PROVA!', 'Allenati'], sfida: [k === SFIDA ? `<p>${STATO.sfidaGiri || 3} giri da soli, stessa auto e stesso assetto per tutti. Chiude domenica a mezzanotte.</p><p>Il tuo tempo: ancora da fare.</p>` : `<p>La sfida di questa settimana è a ${INFO[SFIDA].n}. Qui puoi allenarti: prima o poi tocca anche a questa città.</p>`, k === SFIDA ? 'SFIDA!' : 'GARA!', 'Allenati'], online: ['<p>Crea una stanza e manda il codice agli amici, oppure entra in una stanza aperta su questa città.</p>', 'CREA', 'Entra'] }[modo];
+  if (i.nuova) { C[0] = '<p>Esempio di città che si aggiunge: la pista si allunga da sola fin qui e la prima volta la mappa te la fa vedere mentre si monta. Torino è nella lista di riserva, non è ancora decisa.</p>'; C[1] = 'Ho capito'; C[2] = 'Mappa'; }
+  $('#cosa').innerHTML = C[0]; $('#b1').textContent = C[1]; $('#b2').textContent = C[2];
+}
+function scegli(k) {
+  if (scelta === k) return; scelta = k; sopra = null; cv.style.cursor = ''; g.classList.add('scelta'); altro(0); riempi(k); $('#sch').classList.remove('via'); $('#via').hidden = true; $('#modi').style.display = g.clientWidth < 1100 ? 'none' : ''; $('#avviso').hidden = true; $('#testa').style.opacity = 0;
+  const a = mioS, b = W.posti[k] + .012; let d = (b - a) % 1; if (d > .5) d -= 1; if (d < -.5) d += 1; viaggio = { a, d, t: 0, T: fermo.matches ? .01 : Math.min(2.6, .9 + Math.abs(d) * 4.4) }; mira();
+}
+function libera() { scelta = null; g.classList.remove('scelta'); $('#sch').classList.add('via'); $('#via').hidden = false; $('#modi').style.display = ''; $('#testa').style.opacity = 1; mira(); }
+$('#chiudi').onclick = libera; $('#b2').onclick = () => INFO[scelta].nuova ? libera() : carica(scelta, 'libera'); $('#b1').onclick = () => INFO[scelta].nuova ? libera() : carica(scelta, modo);
+function altro(i) { document.querySelectorAll('#rail button').forEach((b, j) => b.setAttribute('aria-current', j === i)); const v = VOCI[i], x = $('#altro'), pr = v[0] === 'profilo'; x.hidden = !i || pr; profilo(pr ? undefined : null); if (i) { x.querySelector('h2').textContent = v[1]; x.querySelector('p').textContent = v[2]; } }
+document.querySelectorAll('#rail button').forEach(b => b.onclick = () => { const i = +b.dataset.k; if (scelta) libera(); if (i && GIOCO) { manda({ tipo: 'pagina', k: VOCI[i][0] }); return; } altro(i); }); $('#altro button').onclick = () => altro(0);
+
+// ---------- profilo giocatore (disegno). Tutti i numeri qui sotto sono ESEMPI per mostrare il disegno: nel gioco arrivano dai dati veri del giocatore.
+// Idee dai libri: progresso sempre visibile e un solo "prossimo passo" (Schell), si vede che cosa si sta imparando (Koster), traguardo scelto da chi gioca e confronto con se stessi (Flow). Niente premi a sorpresa.
+const PROFILI = [
+  { nome: 'Pilota ospite', sotto: 'Patente Allievo, livello 2', xp: 35, spazzole: 180, auto: 'grifo', pat: [0, 'Allievo: 1 prova su 3 superata'], med: { sestri: 2, pisa: 1 }, tr: ['Finisci 5 giri puliti di fila a Sestri', 'Sei a 3 su 5', 60], st: [['3', 'giri puliti di fila, il tuo massimo'], ['4', 'uscite ogni 10 giri'], ['Pisa', 'la città dove esci di più']] },
+  { nome: 'Saetta', sotto: 'Patente Pilota, livello 7', xp: 62, spazzole: 1240, auto: 'pepe', pat: [1, 'Pilota: 2 prove su 3 superate, la prossima è Sorpasso a Roma'], med: { sestri: 3, pisa: 3, roma: 2, noto: 1, verona: 2 }, cl: { sestri: 4, pisa: 9, roma: 12 }, tr: ['Scendi sotto il tuo giro migliore a Roma', 'Ti mancano 3 decimi', 80], st: [['11', 'giri puliti di fila, il tuo massimo'], ['1', 'uscita ogni 10 giri'], ['1,4 s', 'più veloce del tuo primo giro pulito a Sestri']], amici: [['Luca', 1], ['Giada', 1], ['Tommi', 0]] },
+];
+let prof = 1;
+function profilo(i) {
+  const x = $('#prof'); if (i === null) { x.hidden = true; return; } if (i !== undefined) prof = i; const P = PROFILI[prof]; x.hidden = false; x.querySelectorAll('.prova button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.p === prof));
+  x.querySelector('.av').style.backgroundImage = `url(auto/${P.auto}.jpg)`; x.querySelector('h2').textContent = P.nome; x.querySelector('.chi p').textContent = P.sotto; const xp = x.querySelector('.xp'); xp.setAttribute('aria-label', `Verso il prossimo livello: ${P.xp} per cento`); xp.firstChild.style.width = '0'; requestAnimationFrame(() => xp.firstChild.style.width = P.xp + '%');
+  x.querySelector('.gett').innerHTML = P.spazzole.toLocaleString('it') + '<small>Spazzole</small>';
+  const MED = ['da correre', 'bronzo', 'argento', 'oro'], citta = Object.keys(INFO).filter(k => !INFO[k].nuova), fatte = citta.filter(k => P.med[k]).length;
+  const pass = citta.map(k => { const m = P.med[k] || 0, i = INFO[k]; return `<button data-k="${k}" class="${m ? '' : 'no'}" aria-label="${i.n}: ${i.prep ? 'in arrivo' : MED[m]}"><img src="img/${k}-s.webp" alt="" loading="lazy"><b><i class="m${m}"></i>${i.prep ? 'in arrivo' : MED[m]}</b>${P.cl?.[k] ? P.cl[k] + '° in classifica' : ''}</button>`; }).join('');
+  const iscr = prof ? `<div class="q"><h3>Amici<small>Il tuo codice amico: SAETTA-4821</small></h3><div class="am">${P.amici.map(([n, on]) => `<div><i class="${on ? '' : 'off'}"></i><span>${n}${on ? '' : ', non in linea'}</span>${on ? '<button>Sfida</button>' : ''}</div>`).join('')}</div><button class="mini">Invita un amico</button></div>`
+    : `<div class="q" style="box-shadow:inset 0 0 0 2px var(--a)"><h3>Iscriviti e il profilo cresce<small>Basta un soprannome. L'email è facoltativa.</small></h3><ul><li>I tuoi tempi entrano nelle classifiche delle città</li><li>Ritrovi livello, medaglie e auto su telefono, computer e visore</li><li>Amici, sfide dirette e chi è in linea</li><li>La sfida della settimana vale per l'albo</li></ul><div class="due"><button class="vai">Entra con Google</button><button class="gri">Soprannome ed email</button></div></div>`;
+  x.querySelector('.pg').innerHTML = `<div class="q"><h3>Passaporto d'Italia<small>${fatte} città su ${citta.length} con una medaglia. Tocca una città per andarci.</small></h3><div id="pass">${pass}</div><h3 style="margin-top:6px">Patente<small>${P.pat[1]}</small></h3><div class="pat">${['Allievo', 'Pilota', 'Esperto', 'Collaudatore', 'Campione del Borgo'].map((n, j) => `<span class="${j < P.pat[0] ? 'ok' : j === P.pat[0] ? 'ora' : ''}">${n}</span>`).join('')}</div></div>
+   <div class="col">${prof ? '' : iscr}<div class="q"><h3>Il tuo traguardo<small>Lo scegli tu, dai tuoi numeri</small></h3><div class="tr"><div class="ring" style="--f:${P.tr[2]}"><span>${P.tr[2]}%</span></div><p><strong>${P.tr[0]}</strong>${P.tr[1]}</p></div><button class="mini">Cambia traguardo</button></div>
+   <div class="q"><h3>Come guidi<small>Ti confronti solo con te stesso</small></h3><div class="st">${P.st.map(s => `<div><b>${s[0]}</b>${s[1]}</div>`).join('')}</div></div>${prof ? iscr : ''}</div>
+   <p class="es">Numeri e nomi di esempio: servono solo a mostrare il disegno. Nel gioco ci sono i dati veri del giocatore.</p>
+   <div class="conto">${prof ? '<span>Email confermata</span><button>Cambia soprannome</button><button>Privacy</button><button>Cancella il mio profilo</button>' : '<span>Senza iscrizione i progressi restano solo su questo dispositivo.</span><button>Privacy</button>'}</div>`;
+  x.querySelectorAll('#pass button').forEach(b => b.onclick = () => { altro(0); scegli(b.dataset.k); });
+}
+$('#prof .x').onclick = () => altro(0); document.querySelectorAll('#prof .prova button').forEach(b => b.onclick = () => profilo(+b.dataset.p));
+
+// ---------- caricamento
+let corsa = null; for (const k in FOTO) { const i = new Image(); i.src = `img/${k}-s.webp`; }
+function carica(k, cosa = modo) {
+  manda({ tipo: 'apri', k, modo: cosa });
+  const c = $('#car'), i = INFO[k]; c.querySelector('.im img').src = `img/${k}-s.webp`; c.querySelector('h2').textContent = i.n; $('#fonte').textContent = credito(k) + ' Pista: © OpenStreetMap contributors, rilievo LiDAR MASE (CC BY 4.0).'; c.querySelector('.giu p').textContent = i.f; const G = disegna(c.querySelector('.giu>svg'), k, true); $('#luci').hidden = true; $('#fine').hidden = true; $('#pin').style.opacity = 0; c.classList.add('on'); g.classList.add('corre'); qui = k; corsa = { t: 0, G, k };
+}
+const attendi = ms => new Promise(r => setTimeout(r, ms));
+async function semaforo() { const L = $('#luci'), q = [...L.querySelectorAll('i')]; q.forEach(i => i.className = ''); L.hidden = false; for (const i of q) { await attendi(480); i.className = 'r'; } await attendi(900); q.forEach(i => i.className = 'v'); await attendi(500); $('#fine').hidden = false; $('#fine').focus({ preventScroll: true }); }
+$('#fine').onclick = () => { $('#car').classList.remove('on'); g.classList.remove('corre'); $('#pin').style.opacity = 1; scritte(); libera(); };
+
+// ---------- telecamera: inquadra tutta l'Italia nello spazio libero, poi scende sulla città (nel visore resta ferma)
+const YAW = -.42, vista = { x: 0, z: 0, d: 30, yaw: 0, pit: .9, ox: 0, oy: 0 }, meta = { ...vista }, giochi = { yaw: 0, z: 1, x: 0, y: 0 };
+const innerStretta = () => g.clientWidth <= 700, basso = () => g.clientHeight <= 470;
+function spazio() { const w = g.clientWidth, h = g.clientHeight; if (innerStretta()) return scelta ? [8, 12, w - 8, h - Math.max(300, $('#sch').offsetHeight) - 18] : [8, 150, w - 8, h - 200]; const b = basso(), l = b ? 80 : vr ? w * .05 + 100 : 112, r = scelta ? $('#sch').offsetWidth + (vr ? w * .05 : 24) : (vr ? w * .05 : 12); return [l, b ? 44 : 122, w - r, h - (b ? 4 : 14)]; }
+const cp = new THREE.Vector3(), PT = [[-6.2, 1, -5.3], [-2, 1.2, -7.9], [1.1, 1, -7.2], [6.3, .3, 2.6], [5.9, .3, 3.3], [2.9, .3, 7.8], [-.6, .2, 5.9], [-5.6, .2, 3.6], [-6.3, 1.6, -4.6]];
+function posa(v) { const c = W.cam, h = Math.sin(v.pit) * v.d, r = Math.cos(v.pit) * v.d; c.position.set(v.x + Math.sin(v.yaw) * r, h, v.z + Math.cos(v.yaw) * r); c.lookAt(v.x, .2, v.z); c.setViewOffset(g.clientWidth, g.clientHeight, -v.ox, -v.oy, g.clientWidth, g.clientHeight); c.updateMatrixWorld(); }
+function mira() {
+  const [x0, y0, x1, y1] = spazio(), w = g.clientWidth, h = g.clientHeight; meta.ox = (x0 + x1) / 2 - w / 2; meta.oy = (y0 + y1) / 2 - h / 2; W.cam.aspect = w / h; W.cam.updateProjectionMatrix();
+  if (scelta && !vr) { const p = CITTA[scelta].p, t = CITTA[scelta].t, q = Math.min(x1 - x0, (y1 - y0) * 1.25) / h; meta.x = p[0] * .62 + t[0] * .38; meta.z = p[1] * .62 + t[1] * .38 - .05; meta.d = Math.min(12, 4.9 / Math.max(.3, q)); meta.pit = .72; meta.yaw = -.18; return; }
+  meta.pit = vr ? .74 : innerStretta() ? 1.12 : .8; meta.yaw = innerStretta() ? .12 : YAW; const s = { ...meta, ox: 0, oy: 0 }; s.x = 0; s.z = 0; let d = 30;
+  for (let i = 0; i < 9; i++) { s.d = d; posa(s); let a = 9, b = 9, c = -9, e = -9; for (const q of PT) { cp.set(...q).project(W.cam); a = Math.min(a, cp.x); c = Math.max(c, cp.x); b = Math.min(b, cp.y); e = Math.max(e, cp.y); } const k = Math.max((c - a) / 2 * w / (x1 - x0), (e - b) / 2 * h / (y1 - y0)); s.x += (a + c) / 2 * d * .268 * w / h; s.z -= (b + e) / 2 * d * .268 / Math.sin(meta.pit); d *= k * (vr ? 1.12 : 1.03); }
+  meta.x = s.x; meta.z = s.z; meta.d = d;
+}
+let dito = null; const dita = new Map(), cv = $('#cv');
+cv.onpointerdown = e => { cv.setPointerCapture(e.pointerId); dita.set(e.pointerId, [e.clientX, e.clientY]); dito = { x: e.clientX, y: e.clientY, m: 0 }; if (!scelta) sopra = trova(e); };
+cv.onpointermove = e => { sopra = scelta || dita.size > 1 ? null : trova(e); cv.style.cursor = sopra ? 'pointer' : ''; const p = dita.get(e.pointerId); if (!p) return; const q = [e.clientX, e.clientY]; if (dita.size === 2) { const o = [...dita.entries()].find(v => v[0] !== e.pointerId)[1], a = Math.hypot(p[0] - o[0], p[1] - o[1]), b = Math.hypot(q[0] - o[0], q[1] - o[1]); zoom(a / Math.max(b, 1)); } else if (!vr) { giochi.yaw = Math.max(-.7, Math.min(.7, giochi.yaw - (q[0] - p[0]) * .003)); } dito.m += Math.hypot(q[0] - p[0], q[1] - p[1]); dita.set(e.pointerId, q); };
+// città sotto un punto dello schermo: conta tutta la miniatura, dalla base alla cima
+function trova(e) {
+  const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) * g.clientWidth / r.width, y = (e.clientY - r.top) * g.clientHeight / r.height, dito = e.pointerType === 'touch';
+  if (dito) for (const k in pin) if (pin[k].classList.contains('su1')) { const q = pin[k].getBoundingClientRect(); if (e.clientX > q.left - 6 && e.clientX < q.right + 6 && e.clientY > q.top - 6 && e.clientY < q.bottom + 6) return k; }
+  let b = null, m = 1; for (const k in pin) { if (pin[k].hidden) continue; const c = CITTA[k], s = (v) => { v.project(W.cam); return [(v.x + 1) / 2 * r.width * g.clientWidth / r.width, (1 - v.y) / 2 * g.clientHeight]; }, A = s(cp.set(c.px ?? c.p[0], c.y || .1, c.p[1])), B = s(cp.set(c.px ?? c.p[0], (c.y || .1) + c.alto * .8, c.p[1])), C = s(cp.set(c.px ?? c.p[0] + Math.cos(vista.yaw) * .5, c.y || .1, c.p[1] - Math.sin(vista.yaw) * .5));
+    const R = Math.max(dito ? 30 : 16, Math.hypot(C[0] - A[0], C[1] - A[1])), dx = B[0] - A[0], dy = B[1] - A[1], t = Math.max(0, Math.min(1, ((x - A[0]) * dx + (y - A[1]) * dy) / (dx * dx + dy * dy || 1))), d = Math.hypot(x - A[0] - dx * t, y - A[1] - dy * t) / R; if (d < m) { m = d; b = k; } }
+  return b;
+}
+cv.onpointerup = cv.onpointercancel = e => { dita.delete(e.pointerId); if (dito && dito.m < 8 && e.type === 'pointerup') { const b = trova(e); if (b) scegli(b); else if (scelta) libera(); } if (e.pointerType === 'touch') sopra = null; };
+cv.onpointerleave = () => sopra = null;
+const zoom = f => { if (!vr) giochi.z = Math.max(.45, Math.min(1.25, giochi.z * f)); }; cv.addEventListener('wheel', e => { e.preventDefault(); zoom(Math.exp(e.deltaY * .0012)); }, { passive: false });
+
+// ---------- prove dell'anteprima
+function modoSchermo(i) { [0, 1, 2].forEach(j => $('#d' + j).setAttribute('aria-pressed', i === j)); g.className = ['', 'tel', 'vr'][i] + (scelta ? ' scelta' : ''); vr = i === 2; W.vr(vr); giochi.yaw = 0; giochi.z = 1; misura(); scritte(); Object.assign(vista, meta); if (vr) avvisa('Nel visore la mappa resta ferma sul tavolo: si muovono solo le auto e la città scelta, che cresce.', 5200); }
+[0, 1, 2].forEach(i => $('#d' + i).onclick = () => modoSchermo(i));
+let ta; function avvisa(t, ms = 3600) { const a = $('#avviso'); a.textContent = t; a.hidden = false; clearTimeout(ta); ta = setTimeout(() => a.hidden = true, ms); }
+$('#arriva').onclick = () => { if (scelta) libera(); altro(0); torino = !torino; W.traccia(torino); mioS = W.posti[qui] + .012; viaggio = null; $('#arriva').textContent = torino ? 'Togli Torino' : 'Prova: arriva Torino'; svela = svelaDa = torino ? W.posti.sirmione : 1; if (fermo.matches) svela = 1; W.svela(svela); W.min.torino.userData.sc = 0; scritte(); nuovaDa = T; if (torino) avvisa('Nuova città: la pista si allunga fino a Torino'); };
+
+function misura() { const w = g.clientWidth, h = g.clientHeight; W.r.setPixelRatio(Math.min(devicePixelRatio, 2)); W.r.setSize(w, h, false); mira(); }
+const RO = new ResizeObserver(() => { misura(); scritte(); }); RO.observe(g);
+let prima = performance.now(), T = 0;
+function passo(dt) {
+  T += dt; W.anima(T, fermo.matches);
+  if (svela < 1) { svela = Math.min(1, svela + dt * (svelaDa ? .055 : .42)); W.svela(svela); }
+  if (viaggio) { viaggio.t = Math.min(1, viaggio.t + dt / viaggio.T); const k = viaggio.t, e = k < .5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2; mioS = viaggio.a + viaggio.d * e; W.metti(io, mioS, -.42, viaggio.d < 0 ? -1 : 1); if (k === 1) viaggio = null; } else W.metti(io, mioS, -.42, 1);
+  altre.forEach(a => { if (!fermo.matches) a.s += dt * a.v * (1 - Math.min(.45, Math.abs(W.punto(a.s).cu) * 1.1)); W.metti(a.G, a.s, a.l); a.G.visible = svela >= a.s % 1 && !W.sotto(a.s); }); io.visible = svela >= (mioS + 1) % 1 && !W.sotto(mioS);
+  for (const k in W.min) { const G = W.min[k], u = G.userData, m = scelta === k ? (vr ? 1.5 : 1.12) : !scelta && (k === sopra || (modo === 'sfida' && k === SFIDA)) ? 1.45 : 1, nato = svela >= (W.posti[k] ?? 0) - .004 ? 1 : 0; u.sc += (m * nato - u.sc) * Math.min(1, dt * 7); G.scale.setScalar(Math.max(.001, u.sc)); const ac = scelta === k || (k === sopra && !scelta) || (modo === 'sfida' && k === SFIDA); u.a.material.opacity = ac ? (fermo.matches ? .8 : .55 + .4 * Math.sin(T * 4)) : 0; }
+  const e = fermo.matches ? 1 : 1 - Math.exp(-dt * 3.4), q = { ...meta }; q.yaw += giochi.yaw + (fermo.matches || vr ? 0 : Math.sin(T * .22) * .045); q.d *= giochi.z; for (const k in vista) vista[k] += (q[k] - vista[k]) * e; posa(vista); if (!vr) { W.sc.fog.near = vista.d + 9; W.sc.fog.far = vista.d + 46; }
+  // quali nomi si vedono, in ordine di importanza; uno che ne toccherebbe un altro non compare
+  const w = g.clientWidth, h = g.clientHeight, V = [], F = []; if (!scelta) { if (sopra) V.push(sopra); if (torino && T - nuovaDa < 14) V.push('torino'); if (modo === 'sfida') V.push(SFIDA); if (!sopra && fermo.matches) V.push(qui); else if (!sopra) for (const a of altre) if (a.G.visible) { let b = null, m = 1.3 / W.lungo; for (const k in pin) if (!pin[k].hidden) { let d = Math.abs((a.s % 1) - W.posti[k]); d = Math.min(d, 1 - d); if (d < m) { m = d; b = k; } } if (b) V.push(b); } }
+  for (const k of new Set(V)) { const c = CITTA[k], u = W.min[k].userData, b = pin[k]; if (b.hidden || u.sc < .5) continue; cp.set(c.px ?? c.p[0], (c.y || .1) + c.alto * u.sc + .1, c.p[1]).project(W.cam); const f = { k, w: b.offsetWidth, h: b.offsetHeight, x: (cp.x + 1) / 2 * w, y: (1 - cp.y) / 2 * h - 10 }; f.x = Math.max(f.w / 2 + 6, Math.min(w - f.w / 2 - 6, f.x)); if (F.some(q => Math.abs(q.x - f.x) < (q.w + f.w) / 2 + 6 && Math.abs(q.y - f.y) < (q.h + f.h) / 2 + 12)) continue; F.push(f); b.style.transform = `translate(${f.x.toFixed(1)}px,${f.y.toFixed(1)}px) translate(-50%,-100%)`; }
+  for (const k in pin) { pin[k].classList.toggle('su1', F.some(f => f.k === k)); pin[k].classList.toggle('sp', k === sopra); } $('#pin').inert = !!scelta;
+  if (giro && scelta) { const f = fermo.matches ? 0 : (T * .09) % 1; giro.set(f); giro.P.style.strokeDashoffset = -(f - .12); }
+  if (corsa && corsa.t < 1) { corsa.t = Math.min(.99, GIOCO ? corsa.t + dt * .5 : Math.max(corsa.t, CARICO * .92)); const f = corsa.t; $('#perc').textContent = Math.round(f * 100) + '%'; $('#pieno').style.width = f * 100 + '%'; $('#macchina').style.left = Math.max(5, f * 100) + '%'; corsa.G?.set(Math.min(.9999, f)); corsa.G?.P.setAttribute('stroke-dasharray', f + ' 1'); }
+  if (!$('#car').classList.contains('on') || vr || corsa?.t < .1) W.r.render(W.sc, W.cam);
+}
+W.svela(svela); scritte(); misura(); Object.assign(vista, meta); if (!fermo.matches) { vista.d *= 1.35; vista.yaw = -.35; }
+document.fonts?.ready.then(scritte); $('#attesa').style.opacity = 0; setTimeout(() => $('#attesa').remove(), 600);
+window.prova = { passo, sopra: k => { sopra = k; }, scegli, libera, carica, modoSchermo, W, vista, ferma: () => W.r.setAnimationLoop(null), modo: m => { modo = m; scritte(); }, altro, profilo };
+$('#apricrediti').onclick = e => { e.preventDefault(); const l = $('#listafoto'); l.textContent = ''; for (const k in FOTO) { if (!INFO[k]) continue; const li = document.createElement('li'), a = document.createElement('a'); a.href = FOTO[k][2]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'foto'; li.append((INFO[k].n || k) + ': ' + FOTO[k][0] + ', ' + FOTO[k][1] + ', ', a); l.append(li); } $('#crediti').hidden = false; };
+$('#chiudicrediti').onclick = () => { $('#crediti').hidden = true; };
+function prossima() { const l = STATO.scuola || []; return l.find(p => p.m < 1) || l.find(p => p.m < 3) || l[0] || { n: 'Primi giri', c: 'pisa' }; }
+function applica(s) { STATO = s; if (s.sfida) SFIDA = s.sfida; if (s.qui && INFO[s.qui]) qui = s.qui; for (const k in INFO) if (!INFO[k].nuova) INFO[k].s = (s.scuola || []).filter(p => p.c === k).map(p => p.n); scritte(); if (scelta) riempi(scelta); }
+window.addEventListener('message', e => { const m = e.data || {};
+  if (m.tipo === 'progresso') { CARICO = m.f; if (!GIOCO) { const s = $('#scarico'); s.hidden = false; s.textContent = m.t || ('Scarico il gioco… ' + Math.round(m.f * 100) + '%'); } }
+  else if (m.tipo === 'gioco') { GIOCO = true; CARICO = 1; $('#scarico').hidden = true; }
+  else if (m.tipo === 'errore') { const s = $('#scarico'); s.hidden = false; s.textContent = m.t; }
+  else if (m.tipo === 'stato') { try { applica(JSON.parse(m.s)); } catch (x) { console.error(x); } }
+  else if (m.tipo === 'torna') { $('#car').classList.remove('on'); g.classList.remove('corre'); $('#pin').style.opacity = 1; corsa = null; scritte(); libera(); }
+});
+manda({ tipo: 'mappa' });
+W.r.setAnimationLoop(() => { const n = performance.now(), dt = Math.min(.05, (n - prima) / 1000); prima = n; passo(dt); });
+</script>
+</body>
+</html>
