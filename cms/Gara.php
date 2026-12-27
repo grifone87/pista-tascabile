@@ -20,7 +20,7 @@ final class Gara
     /** Dalla 0.51 i tempi delle città stanno in record/{pista}-nos-pari (assetto uguale per tutti), come Cloud.Chiave nel gioco. */
     private const PARI = '-pari';
     /** Chiavi delle città in citta/{mese}/piloti (campo citta), come nel gioco. */
-    public const CITTA = ['sestri', 'pisa', 'verona', 'roma', 'bologna', 'sirmione', 'noto', 'assisi'];
+    public const CITTA = ['sestri', 'pisa', 'verona', 'roma', 'bologna', 'sirmione', 'noto', 'assisi', 'firenze', 'sanpietro', 'milano', 'napoli'];   // come MappaWeb.CHIAVI nel gioco
     public const MINIMO_PILOTI = 3;
     /** Dalla 0.56 le città con le salite vere scrivono in una chiave che finisce in "-vere"; Sestri non cambia. */
     private const SENZA_VERE = ['sestri-levante-nos'];

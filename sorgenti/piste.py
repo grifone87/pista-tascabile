@@ -28,7 +28,7 @@ RETT, R1, R2, A30, LARGA = 0.345, 0.30, 0.50, math.pi / 6, 0.198
 
 
 def slug(s):
-    s = s.lower()
+    s = s.lower().replace("'", "").replace("’", "")
     for a, b in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss"), ("à", "a"), ("è", "e"), ("é", "e"), ("ì", "i"), ("ò", "o"), ("ù", "u")):
         s = s.replace(a, b)
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
@@ -223,12 +223,24 @@ GIRI = {
     "Sirmione": ("piazza Castello sotto la Rocca Scaligera, piazza Carducci, via Vittorio Emanuele, via Piana, via Catullo, viale Gennari nel parco, il lungolago tra gli ulivi e via Dante",
                  "Piazza Castello below the Scaliger Castle, Piazza Carducci, Via Vittorio Emanuele, Via Piana, Via Catullo, Viale Gennari through the park, the lakefront among the olive trees and Via Dante",
                  "Piazza Castello unter der Scaligerburg, Piazza Carducci, Via Vittorio Emanuele, Via Piana, Via Catullo, Viale Gennari durch den Park, die Seepromenade zwischen Olivenbäumen und Via Dante"),
-    "Noto": ("corso Vittorio Emanuele fra la Cattedrale e Palazzo Ducezio, San Carlo, piazza XVI Maggio con San Domenico e il teatro, via Aurelio Saffi, via Ducezio, piazza Taranto, Porta Reale, San Francesco e Santa Chiara",
-             "Corso Vittorio Emanuele between the Cathedral and Palazzo Ducezio, San Carlo, Piazza XVI Maggio with San Domenico and the theatre, Via Aurelio Saffi, Via Ducezio, Piazza Taranto, Porta Reale, San Francesco and Santa Chiara",
-             "Corso Vittorio Emanuele zwischen Kathedrale und Palazzo Ducezio, San Carlo, Piazza XVI Maggio mit San Domenico und dem Theater, Via Aurelio Saffi, Via Ducezio, Piazza Taranto, Porta Reale, San Francesco und Santa Chiara"),
-    "Assisi": ("via San Francesco, il prato e la facciata della Basilica superiore, via Merry del Val, Porta San Giacomo, via Metastasio, piazza Aluigi e il ritorno in via San Francesco",
-               "Via San Francesco, the lawn and façade of the Upper Basilica, Via Merry del Val, Porta San Giacomo, Via Metastasio, Piazza Aluigi and back to Via San Francesco",
-               "Via San Francesco, die Wiese und die Fassade der Oberkirche, Via Merry del Val, Porta San Giacomo, Via Metastasio, Piazza Aluigi und zurück zur Via San Francesco"),
+    "Noto": ("corso Vittorio Emanuele fra la Cattedrale e Palazzo Ducezio, San Carlo, piazza XVI Maggio con San Domenico e il teatro, via Aurelio Saffi, via Spaventa dietro Palazzo Ducezio, via Ducezio, piazza Taranto, Porta Reale, San Francesco e Santa Chiara",
+             "Corso Vittorio Emanuele between the Cathedral and Palazzo Ducezio, San Carlo, Piazza XVI Maggio with San Domenico and the theatre, Via Aurelio Saffi, Via Spaventa behind Palazzo Ducezio, Via Ducezio, Piazza Taranto, Porta Reale, San Francesco and Santa Chiara",
+             "Corso Vittorio Emanuele zwischen Kathedrale und Palazzo Ducezio, San Carlo, Piazza XVI Maggio mit San Domenico und dem Theater, Via Aurelio Saffi, Via Spaventa hinter dem Palazzo Ducezio, Via Ducezio, Piazza Taranto, Porta Reale, San Francesco und Santa Chiara"),
+    "Assisi": ("via San Francesco, via Merry del Val davanti al prato della Basilica superiore, vicolo Santa Margherita, Porta San Giacomo, via Metastasio, piazza Aluigi, via Aluigi e il ritorno in via San Francesco",
+               "Via San Francesco, Via Merry del Val along the lawn of the Upper Basilica, Vicolo Santa Margherita, Porta San Giacomo, Via Metastasio, Piazza Aluigi, Via Aluigi and back to Via San Francesco",
+               "Via San Francesco, Via Merry del Val an der Wiese der Oberkirche, Vicolo Santa Margherita, Porta San Giacomo, Via Metastasio, Piazza Aluigi, Via Aluigi und zurück zur Via San Francesco"),
+    "Firenze": ("piazza San Giovanni e piazza del Duomo, via dei Calzaiuoli, piazza della Signoria, via Vacchereccia, via Por Santa Maria, il lungarno degli Acciaiuoli, via dei Tornabuoni, via degli Strozzi, piazza della Repubblica e via Roma",
+                "Piazza San Giovanni and Piazza del Duomo, Via dei Calzaiuoli, Piazza della Signoria, Via Vacchereccia, Via Por Santa Maria, Lungarno degli Acciaiuoli, Via dei Tornabuoni, Via degli Strozzi, Piazza della Repubblica and Via Roma",
+                "Piazza San Giovanni und Piazza del Duomo, Via dei Calzaiuoli, Piazza della Signoria, Via Vacchereccia, Via Por Santa Maria, Lungarno degli Acciaiuoli, Via dei Tornabuoni, Via degli Strozzi, Piazza della Repubblica und Via Roma"),
+    "Roma San Pietro": ("piazza Pio XII davanti al colonnato, via della Conciliazione, largo Giovanni XXIII verso Castel Sant'Angelo, via San Pio X, Borgo Santo Spirito e largo degli Alicorni",
+                        "Piazza Pio XII in front of the colonnade, Via della Conciliazione, Largo Giovanni XXIII towards Castel Sant'Angelo, Via San Pio X, Borgo Santo Spirito and Largo degli Alicorni",
+                        "Piazza Pio XII vor den Kolonnaden, Via della Conciliazione, Largo Giovanni XXIII Richtung Engelsburg, Via San Pio X, Borgo Santo Spirito und Largo degli Alicorni"),
+    "Milano": ("piazza del Duomo davanti alla Galleria, via Mengoni, via Santa Margherita, piazza della Scala, via Case Rotte, largo Mattioli, via Catena, piazza Meda, via San Paolo e corso Vittorio Emanuele II",
+               "Piazza del Duomo in front of the Galleria, Via Mengoni, Via Santa Margherita, Piazza della Scala, Via Case Rotte, Largo Mattioli, Via Catena, Piazza Meda, Via San Paolo and Corso Vittorio Emanuele II",
+               "Piazza del Duomo vor der Galleria, Via Mengoni, Via Santa Margherita, Piazza della Scala, Via Case Rotte, Largo Mattioli, Via Catena, Piazza Meda, Via San Paolo und Corso Vittorio Emanuele II"),
+    "Napoli": ("via Partenope sul lungomare davanti a Castel dell'Ovo, via Nazario Sauro, via Cesario Console, via Santa Lucia, via Chiatamone e piazza Vittoria",
+               "Via Partenope on the seafront facing Castel dell'Ovo, Via Nazario Sauro, Via Cesario Console, Via Santa Lucia, Via Chiatamone and Piazza Vittoria",
+               "Via Partenope an der Uferpromenade vor dem Castel dell'Ovo, Via Nazario Sauro, Via Cesario Console, Via Santa Lucia, Via Chiatamone und Piazza Vittoria"),
 }
 
 

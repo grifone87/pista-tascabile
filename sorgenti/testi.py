@@ -617,3 +617,28 @@ T.update({
                    "The name Italy Slot Car™ and the texts, code, graphics and illustrations of the site and the game are protected by copyright. The exceptions are the city photos, which remain the property of their authors under the Creative Commons BY-SA licence (credit next to each photo), and the data from OpenStreetMap and the public bodies named above.",
                    "Der Name Italy Slot Car™ sowie Texte, Code, Grafik und Illustrationen der Website und des Spiels sind urheberrechtlich geschützt. Ausgenommen sind die Stadtfotos, die unter der Lizenz Creative Commons BY-SA bei ihren Urhebern bleiben (Nachweis neben jedem Foto), und die Daten von OpenStreetMap und den oben genannten öffentlichen Stellen."),
 })
+
+# 27/12/2026, versione 0.59: le città sono dodici (nuove Firenze, Roma San Pietro, Milano, Napoli)
+T.update({
+ "passo2_d": ("Scegli una delle dodici città, da Milano a Noto. Le auto sono originali e si regolano in officina.",
+              "Pick one of the twelve cities, from Milan to Noto. The cars are original and you tune them in the workshop.",
+              "Wähle eine der zwölf Städte, von Mailand bis Noto. Die Autos sind eigene Entwürfe und werden in der Werkstatt abgestimmt."),
+ "v1_punti": (["La pista è la strada vera del paese", "Vie, piazze e distanze reali", "Lungomare, spiaggia e gente a passeggio", "Dodici città vere, da Milano a Noto"],
+              ["The track is the town's real road", "Real streets, squares and distances", "Seafront, beach and people strolling", "Twelve real cities, from Milan to Noto"],
+              ["Die Bahn ist die echte Straße des Ortes", "Echte Straßen, Plätze und Abstände", "Promenade, Strand und Spaziergänger", "Zwölf echte Städte, von Mailand bis Noto"]),
+ "v4_punti": (["Trame realistiche, forme pulite", "Persone e vita di paese", "Dodici città vere", "Giorno, luce calda e tramonto"],
+              ["Realistic textures, clean shapes", "People and village life", "Twelve real cities", "Daylight, warm light and sunset"],
+              ["Realistische Texturen, klare Formen", "Menschen und Dorfleben", "Zwölf echte Städte", "Tag, warmes Licht und Sonnenuntergang"]),
+ "vm_punti": (["Dodici città, da Milano a Noto", "Gara, scuola, sfida e online dalla stessa mappa", "Dal sito ogni città si apre con un link", "\"La mia pista\": quella che costruisci tu"],
+              ["Twelve cities, from Milan to Noto", "Race, school, challenge and online from one map", "From the site every city opens with a link", "\"My track\": the one you build yourself"],
+              ["Zwölf Städte, von Mailand bis Noto", "Rennen, Schule, Challenge und Online auf einer Karte", "Von der Website öffnet sich jede Stadt per Link", "\"Meine Strecke\": die du selbst baust"]),
+ "descrizione": ("Gioco di slot car in scala 1:32 sulle strade vere d'Italia: dodici città ricostruite, da Milano a Noto. Gratis nel browser, in arrivo su Android e Quest 3.",
+                 "A 1:32 slot car game on the real streets of Italy: twelve cities rebuilt, from Milan to Noto. Free in your browser, coming to Android and Quest 3.",
+                 "Slotcar-Spiel im Maßstab 1:32 auf Italiens echten Straßen: zwölf Städte nachgebaut, von Mailand bis Noto. Kostenlos im Browser, bald für Android und Quest 3."),
+ "arr3_t": ("Quattro città nuove", "Four new cities", "Vier neue Städte"),
+ "arr3_d": ("Firenze, Roma San Pietro, Milano e Napoli: ora le città sono dodici, ricostruite sulle strade vere con le loro salite.",
+            "Florence, Rome St Peter's, Milan and Naples: there are now twelve cities, rebuilt on their real streets with their real slopes.",
+            "Florenz, Rom Petersplatz, Mailand und Neapel: Jetzt sind es zwölf Städte, auf ihren echten Straßen mit ihren echten Steigungen nachgebaut."),
+ "cit_titolo": ("Dodici città vere, una pista sola: la strada.", "Twelve real cities, one track: the street.", "Zwölf echte Städte, eine Bahn: die Straße."),
+})
+

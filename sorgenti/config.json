@@ -1,5 +1,5 @@
 {
-  "versione": "0.58",
+  "versione": "0.59",
   "data": "2026-12-27",
   "download_aperto": false,
   "apk_quest": "https://github.com/grifone87/pista-tascabile/releases/latest/download/PistaTascabile-Quest.apk",
@@ -17,5 +17,5 @@
     "telegram": ""
   },
   "ga4": "G-6K1RYKFKPG",
-  "ritocco": 3
+  "ritocco": 4
 }

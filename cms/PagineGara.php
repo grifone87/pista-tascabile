@@ -26,9 +26,9 @@ final class PagineGara
         'cl_con' => ['Piste con tempi', 'Tracks with times', 'Strecken mit Zeiten'],
         'cl_guasto' => ['In questo momento non riusciamo a leggere i tempi dal gioco. Riprova tra qualche minuto.', 'We cannot read the times from the game right now. Please try again in a few minutes.', 'Im Moment können wir die Zeiten nicht aus dem Spiel lesen. Bitte versuche es in ein paar Minuten noch einmal.'],
         'cl_agg' => ['Tempi letti dal gioco alle %s (ora italiana). Si aggiornano ogni dieci minuti.', 'Times read from the game at %s (Italian time). They update every ten minutes.', 'Zeiten aus dem Spiel gelesen um %s (italienische Zeit). Aktualisierung alle zehn Minuten.'],
-        'cl_regole' => ['Vale un tempo per giocatore, il suo migliore. Nelle città l\'assetto è uguale per tutti e conta solo la guida. Con la versione 0.56 sette città hanno le salite vere e le loro classifiche sono ripartite da zero; Sestri Levante tiene i suoi tempi. Le piste costruite da te non hanno classifica.',
-            'One time per player counts, their best. In the cities the setup is the same for everyone and only driving counts. With version 0.56 seven cities got their real slopes and their leaderboards restarted from zero; Sestri Levante keeps its times. Tracks you build yourself have no leaderboard.',
-            'Es zählt eine Zeit pro Spieler, die beste. In den Städten ist die Abstimmung für alle gleich, und es zählt nur das Fahren. Mit Version 0.56 haben sieben Städte ihre echten Steigungen bekommen, ihre Bestenlisten begannen bei null; Sestri Levante behält seine Zeiten. Selbst gebaute Strecken haben keine Bestenliste.'],
+        'cl_regole' => ['Vale un tempo per giocatore, il suo migliore. Nelle città l\'assetto è uguale per tutti e conta solo la guida. Dalla versione 0.56 le città hanno le salite vere e le loro classifiche sono ripartite da zero; Sestri Levante tiene i suoi tempi. Le piste costruite da te non hanno classifica.',
+            'One time per player counts, their best. In the cities the setup is the same for everyone and only driving counts. Since version 0.56 the cities have their real slopes and their leaderboards restarted from zero; Sestri Levante keeps its times. Tracks you build yourself have no leaderboard.',
+            'Es zählt eine Zeit pro Spieler, die beste. In den Städten ist die Abstimmung für alle gleich, und es zählt nur das Fahren. Seit Version 0.56 haben die Städte ihre echten Steigungen, ihre Bestenlisten begannen bei null; Sestri Levante behält seine Zeiten. Selbst gebaute Strecken haben keine Bestenliste.'],
         'pos' => ['Pos.', 'Pos.', 'Platz'], 'pilota' => ['Pilota', 'Driver', 'Fahrer'], 'tempo' => ['Tempo', 'Time', 'Zeit'], 'auto' => ['Auto', 'Car', 'Auto'], 'distacco' => ['Distacco', 'Gap', 'Abstand'], 'data' => ['Data', 'Date', 'Datum'],
         'gioca' => ['Gioca questa pista', 'Play this track', 'Diese Strecke spielen'],
         'scheda' => ['Scheda della pista', 'Track page', 'Seite der Strecke'],
@@ -197,7 +197,7 @@ final class PagineGara
         }
         $nomi = [];
         foreach (Gara::dati()['piste'] as $p) {
-            $nomi[explode('-', $p['chiave'])[0]] = self::nome($p, $lg);
+            $nomi[['sestri-levante-nos' => 'sestri', 'roma-san-pietro-nos' => 'sanpietro'][$p['chiave']] ?? explode('-', $p['chiave'])[0]] = self::nome($p, $lg);
         }
         $h .= '<div class="tempi-scorri"><table class="tempi"><thead><tr><th>' . e(self::t('pos', $lg)) . '</th><th>' . e(self::t('ct_citta', $lg)) . '</th><th>' . e(self::t('ct_media', $lg))
             . '</th><th>' . e(self::t('ct_punti', $lg)) . '</th><th>' . e(self::t('ct_piloti', $lg)) . '</th></tr></thead><tbody>';
