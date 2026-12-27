@@ -36,6 +36,13 @@ TX = {
 }
 DATE = {"2026-12-26": ("26 dicembre 2026", "26 December 2026", "26. Dezember 2026"), "2026-12-27": ("27 dicembre 2026", "27 December 2026", "27. Dezember 2026")}
 VERSIONI = [
+    {"n": "0.57", "data": "2026-12-27", "punti": [
+        ("Corro per la mia città: scegli una città e ogni giro pulito le porta un punto nella classifica del mese.", "Race for your city: pick a city and every clean lap brings it a point in the monthly ranking.", "Fahre für deine Stadt: Wähle eine Stadt, und jede saubere Runde bringt ihr einen Punkt in der Monatswertung."),
+        ("Impresa comune della settimana: i giri puliti di tutti si sommano verso un traguardo.", "Weekly team goal: everyone's clean laps add up towards one target.", "Gemeinsames Wochenziel: Die sauberen Runden aller zählen auf ein Ziel hin."),
+        ("Varianti del giro: contromano e di notte.", "Lap variants: reverse direction and night.", "Rundenvarianten: gegen die Fahrtrichtung und bei Nacht."),
+        ("Il pubblico reagisce a sorpassi e uscite; un avviso ti dice quando stai per uscire.", "The crowd reacts to overtakes and crashes; a warning tells you when you are about to come off.", "Das Publikum reagiert auf Überholmanöver und Abflüge; ein Hinweis warnt dich kurz vor dem Abflug."),
+        ("Tre prove di specialità nella scuola piloti e nuovi particolari sui monumenti.", "Three speciality tests in the driving school and new details on the monuments.", "Drei Spezialprüfungen in der Fahrschule und neue Details an den Monumenten."),
+    ]},
     {"n": "0.56", "data": "2026-12-27", "punti": [
         ("Salite e discese vere a Pisa, Verona, Roma, Bologna, Sirmione, Noto e Assisi: le strade seguono le quote reali.", "Real climbs and descents in Pisa, Verona, Rome, Bologna, Sirmione, Noto and Assisi: the streets follow the real elevations.", "Echte Steigungen und Gefälle in Pisa, Verona, Rom, Bologna, Sirmione, Noto und Assisi: Die Straßen folgen den echten Höhen."),
         ("L'auto sente la pendenza: in salita spinge meno, sui dossi si alleggerisce.", "The car feels the slope: it pulls less uphill and goes light over crests.", "Das Auto spürt die Neigung: Bergauf zieht es weniger, über Kuppen wird es leicht."),

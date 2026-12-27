@@ -36,6 +36,8 @@ Italy Slot Car ist ein Slotcar-Rennspiel für Mixed-Reality-Headsets und Android
 | Einladungen und Gegnersuche | Du, wenn du jemanden herausforderst | Das Rennen starten | Die herausgeforderte Person; beim Zufallsduell die anderen Suchenden |
 | Aufgezeichnete Runde: der Weg deines Autos in der besten Runde jeder Strecke, Zeit und Auto | Das Spiel, wenn du deine Runde verbesserst | Andere gegen deine Runde fahren lassen, wenn niemand frei ist | Alle Spieler (mit deinem Spitznamen) |
 | Aussehen deines Fahrers: Hautfarbe, Helm, Brille oder Visier, Anzug und Nummer | Du, wenn du deinen Fahrer erstellst. Es ist eine Zeichnung, kein Foto | Deinen Fahrer im Profil und den anderen zeigen | Deine Freunde und, wenn du online sichtbar bist, alle verbundenen Spieler |
+| Die Stadt, für die du fährst, und die Punkte, die du ihr im Monat bringst (ein Punkt pro sauberer Runde, höchstens 30 am Tag) | Du, wenn du die Stadt wählst, und das Spiel, während du fährst | Die Monatswertung der Städte erstellen | Alle sehen nur die Summen jeder Stadt. Dein Spitzname erscheint nicht |
+| Wie viele saubere Runden du jede Woche in der Stadt der Challenge fährst | Das Spiel, während du fährst | Die Runden aller für das gemeinsame Wochenziel zusammenzählen | Alle sehen nur die Summe. Dein Spitzname erscheint nicht |
 | Fahrwerte: gefahrene Runden, Abflüge und saubere Runden am Stück | Das Spiel, während du fährst | Dir im Profil "So fährst du" zeigen | Nur du: Sie bleiben auf deinem Gerät |
 | Technische Netzwerkdaten, z. B. IP-Adresse | Deine Internetverbindung | Verbindung zu den Servern | Die unten genannten Dienstleister |
 
@@ -71,7 +73,7 @@ Das Spiel richtet sich auch an junge Menschen ab [MINDESTALTER, z. B. 13] Jahren
 
 Du kannst Auskunft, Berichtigung oder Löschung deiner Daten verlangen, die Verarbeitung einschränken lassen, eine Kopie erhalten und der Verarbeitung widersprechen. Deinen Spitznamen kannst du im Spiel selbst ändern.
 
-Profil löschen: im Spiel unter Profil > Mein Profil löschen oder per E-Mail an [E-MAIL] mit deinem Spitznamen; um dein Profil zu finden, bitten wir dich um einen Code, den dir das Spiel anzeigt. Wir löschen Profil, Fortschritt und Bestenlistenzeiten innerhalb von 30 Tagen. Um nur die E-Mail oder die Google-Verknüpfung zu entfernen, öffne italyslotcar.com/entra/ und wähle "Meinen Zugang löschen". "Mein Profil löschen" entfernt auch Freunde, Anwesenheit, aufgezeichnete Runden und deinen Fahrer.
+Profil löschen: im Spiel unter Profil > Mein Profil löschen oder per E-Mail an [E-MAIL] mit deinem Spitznamen; um dein Profil zu finden, bitten wir dich um einen Code, den dir das Spiel anzeigt. Wir löschen Profil, Fortschritt und Bestenlistenzeiten innerhalb von 30 Tagen. Um nur die E-Mail oder die Google-Verknüpfung zu entfernen, öffne italyslotcar.com/entra/ und wähle "Meinen Zugang löschen". "Mein Profil löschen" entfernt auch Freunde, Anwesenheit, aufgezeichnete Runden, deinen Fahrer, die Punkte für deine Stadt und deine Runden für das Wochenziel.
 
 Du kannst dich auch bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der Behörde deines Bundeslandes oder in Italien beim Garante per la protezione dei dati personali (www.garanteprivacy.it).
 
