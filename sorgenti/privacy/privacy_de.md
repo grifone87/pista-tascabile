@@ -71,7 +71,7 @@ Das Spiel richtet sich auch an junge Menschen ab [MINDESTALTER, z. B. 13] Jahren
 
 Du kannst Auskunft, Berichtigung oder Löschung deiner Daten verlangen, die Verarbeitung einschränken lassen, eine Kopie erhalten und der Verarbeitung widersprechen. Deinen Spitznamen kannst du im Spiel selbst ändern.
 
-Profil löschen: im Spiel unter Profil > Mein Profil löschen oder per E-Mail an [E-MAIL] mit deinem Spitznamen; um dein Profil zu finden, bitten wir dich um einen Code, den dir das Spiel anzeigt. Wir löschen Profil, Fortschritt und Bestenlistenzeiten innerhalb von 30 Tagen. Um nur die E-Mail oder die Google-Verknüpfung zu entfernen, öffne italyslotcar.com/entra/ und wähle "Meinen Zugang löschen". "Mein Profil löschen" entfernt auch diese Daten. "Mein Profil löschen" entfernt auch deinen Fahrer.
+Profil löschen: im Spiel unter Profil > Mein Profil löschen oder per E-Mail an [E-MAIL] mit deinem Spitznamen; um dein Profil zu finden, bitten wir dich um einen Code, den dir das Spiel anzeigt. Wir löschen Profil, Fortschritt und Bestenlistenzeiten innerhalb von 30 Tagen. Um nur die E-Mail oder die Google-Verknüpfung zu entfernen, öffne italyslotcar.com/entra/ und wähle "Meinen Zugang löschen". "Mein Profil löschen" entfernt auch Freunde, Anwesenheit, aufgezeichnete Runden und deinen Fahrer.
 
 Du kannst dich auch bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der Behörde deines Bundeslandes oder in Italien beim Garante per la protezione dei dati personali (www.garanteprivacy.it).
 

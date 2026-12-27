@@ -71,7 +71,7 @@ Il gioco è pensato anche per ragazzi dai [ETÀ MINIMA, per esempio 13] anni in 
 
 Puoi chiederci di vedere, correggere o cancellare i tuoi dati, di limitarne l'uso, di riceverne una copia e di opporti al loro uso. Il soprannome puoi cambiarlo tu nel gioco.
 
-Per cancellare il profilo: nel gioco, Profilo > Cancella il mio profilo; oppure scrivi a [EMAIL] indicando il tuo soprannome; per trovare il profilo ti chiederemo un codice che il gioco ti mostra. Cancelliamo profilo, progressi e tempi in classifica entro 30 giorni. Per togliere solo l'email o il collegamento a Google apri italyslotcar.com/entra/ e scegli "Elimina il mio accesso". "Cancella il mio profilo" toglie anche questi dati. "Cancella il mio profilo" toglie anche il pilota.
+Per cancellare il profilo: nel gioco, Profilo > Cancella il mio profilo; oppure scrivi a [EMAIL] indicando il tuo soprannome; per trovare il profilo ti chiederemo un codice che il gioco ti mostra. Cancelliamo profilo, progressi e tempi in classifica entro 30 giorni. Per togliere solo l'email o il collegamento a Google apri italyslotcar.com/entra/ e scegli "Elimina il mio accesso". "Cancella il mio profilo" toglie anche amici, presenza, giri registrati e il tuo pilota.
 
 Puoi anche fare reclamo al Garante per la protezione dei dati personali (www.garanteprivacy.it) o all'autorità del tuo Paese.
 

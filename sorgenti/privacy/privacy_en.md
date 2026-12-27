@@ -71,7 +71,7 @@ The game is also designed for young people aged [MINIMUM AGE, e.g. 13] and over.
 
 You can ask us to access, correct or delete your data, to restrict its use, to receive a copy of it and to object to its use. You can change your nickname yourself in the game.
 
-To delete your profile: in the game, Profile > Delete my profile; or write to [EMAIL] with your nickname; to find your profile we will ask for a code that the game shows you. We delete your profile, progress and leaderboard times within 30 days. To remove only your email or the link to Google, open italyslotcar.com/entra/ and choose "Delete my sign-in". "Delete my profile" removes these data too. "Delete my profile" removes your driver too.
+To delete your profile: in the game, Profile > Delete my profile; or write to [EMAIL] with your nickname; to find your profile we will ask for a code that the game shows you. We delete your profile, progress and leaderboard times within 30 days. To remove only your email or the link to Google, open italyslotcar.com/entra/ and choose "Delete my sign-in". "Delete my profile" also removes your friends, presence, recorded laps and your driver.
 
 You can also lodge a complaint with your national data protection authority (in Italy, the Garante per la protezione dei dati personali, www.garanteprivacy.it).
 
