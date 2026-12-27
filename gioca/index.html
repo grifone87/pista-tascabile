@@ -33,7 +33,7 @@
 <div id="carica"><div id="pannello"><svg id="logo" viewBox="0 0 64 64" role="img" aria-label="Italy Slot Car"><rect width="64" height="64" rx="15" fill="#16191d"/><rect x="9" y="17" width="46" height="30" rx="15" fill="none" stroke="#2f343b" stroke-width="12"/><path id="via1" d="M32 17H40A15 15 0 0 1 40 47H24A15 15 0 0 1 24 17Z" fill="none" stroke="#ff6a2b" stroke-width="1.6"/><path id="via2" d="M32 23H40A9 9 0 0 1 40 41H24A9 9 0 0 1 24 23Z" fill="none" stroke="#ffc23d" stroke-width="1.6"/><path d="M32 11v18" stroke="#fff" stroke-width="2" stroke-dasharray="2 2"/><g id="auto1"><rect x="-4.6" y="-2.5" width="9.2" height="5" rx="2.2" fill="#ff6a2b" stroke="#fff" stroke-width=".7"/><rect x="-1.6" y="-1.7" width="3.2" height="3.4" rx="1" fill="#16191d"/></g><g id="auto2"><rect x="-4.6" y="-2.5" width="9.2" height="5" rx="2.2" fill="#ffc23d" stroke="#fff" stroke-width=".7"/><rect x="-1.6" y="-1.7" width="3.2" height="3.4" rx="1" fill="#16191d"/></g></svg><h1>Pista <b>Tascabile</b></h1><div id="barra"><div id="pieno"></div></div><div id="testo"></div></div></div>
 <script>
 // Il file dei dati è diviso in parti sotto i 100 MB (limite di GitHub): le scarico, le riunisco e le passo a Unity.
-const B="Build", PARTI=[["Web.data.parte_aa",94371840],["Web.data.parte_ab",94371840],["Web.data.parte_ac",94371840],["Web.data.parte_ad",62553993]];
+const B="Build", PARTI=[["Web.data.parte_aa",94371840],["Web.data.parte_ab",94371840],["Web.data.parte_ac",94371840],["Web.data.parte_ad",62573089]];
 // v49: lingua del browser, come nel gioco
 const LG=/^de/i.test(navigator.language)?2:/^it/i.test(navigator.language)?0:1; document.documentElement.lang=['it','en','de'][LG];
 const T=(it,en,de)=>[it,en,de][LG];
@@ -72,7 +72,7 @@ async function scarica(){
     const s=document.createElement('script'); s.src=B+'/Web.loader.js';
     s.onload=()=>createUnityInstance(document.getElementById('c'),{
       dataUrl:dati, frameworkUrl:B+'/Web.framework.js.unityweb', codeUrl:B+'/Web.wasm.unityweb',
-      streamingAssetsUrl:'StreamingAssets', companyName:'Pista Tascabile', productName:'Pista Tascabile', productVersion:'0.56',
+      streamingAssetsUrl:'StreamingAssets', companyName:'Pista Tascabile', productName:'Pista Tascabile', productVersion:'0.57',
       matchWebGLToCanvasSize:true, devicePixelRatio:Math.min(window.devicePixelRatio||1,2)
     },p=>barra(0.8+0.2*p,T('Avvio il gioco…','Starting the game…','Das Spiel startet…'))).then(inst=>{unity=inst; aMappa({tipo:'gioco'}); if(MAPPA)try{inst.SendMessage('MappaWeb','Stato','');}catch(x){} if(attesa){const m=attesa; attesa=null; alGioco(m);} const k=document.getElementById('carica'); k.style.opacity=0; setTimeout(()=>k.remove(),600);})
      .catch(e=>{testo.textContent=T('Il browser non riesce ad avviare il gioco: ','Your browser could not start the game: ','Der Browser konnte das Spiel nicht starten: ')+e;});
