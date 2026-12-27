@@ -533,3 +533,32 @@ T.update({
  "soc_copia": ("Copia il link", "Copy link", "Link kopieren"),
  "soc_messaggio": ("Ti sfido sulla pista elettrica: si gioca gratis nel browser.", "I challenge you to a slot car race: free in your browser.", "Ich fordere dich zum Slotcar-Rennen heraus: kostenlos im Browser."),
 })
+
+# 27/12/2026, versione 50: testi per i motori di ricerca più corti, otto città, ritrovi della community
+T.update({
+ "descrizione": ("Gioco di slot car in scala 1:32 sulle strade vere d'Italia: otto città ricostruite, da Sestri Levante a Roma. Gratis nel browser, in arrivo su Android e Quest 3.",
+                 "A 1:32 slot car game on the real streets of Italy: eight cities rebuilt, from Sestri Levante to Rome. Free in your browser, coming to Android and Meta Quest 3.",
+                 "Slotcar-Spiel im Maßstab 1:32 auf Italiens echten Straßen: acht Städte nachgebaut, von Sestri Levante bis Rom. Kostenlos im Browser, bald für Android und Quest 3."),
+ "ses_titolo_pagina": ("Sestri Levante in scala 1:32: slot car sulle vie vere", "Sestri Levante at 1:32 scale: slot cars on real streets", "Sestri Levante im Maßstab 1:32: Slotcar auf echten Straßen"),
+ "ses_descr": ("Corri con la slot car sulle strade vere di Sestri Levante, tra la Baia delle Favole e la Baia del Silenzio: il paese in scala 1:32, gratis nel browser.",
+               "Race a slot car on the real streets of Sestri Levante, between the Bay of Fables and the Bay of Silence: the town at 1:32 scale, free in your browser.",
+               "Fahr mit dem Slotcar über die echten Straßen von Sestri Levante, zwischen Märchenbucht und Bucht der Stille: der Ort im Maßstab 1:32, kostenlos im Browser."),
+ "privacy_descr": ("Informativa sulla privacy di Pista Tascabile: quali dati usa il gioco di slot car, perché li usa, per quanto tempo e quali diritti hai. Scritta in modo semplice.",
+                   "Pocket Track privacy policy: which data the slot car game uses, why it uses them, for how long and what rights you have. Written in plain language.",
+                   "Datenschutzerklärung von Taschenbahn: welche Daten das Slotcar-Spiel nutzt, warum, wie lange und welche Rechte du hast. In einfacher Sprache geschrieben."),
+ "arr3_t": ("Sei città nuove", "Six new cities", "Sechs neue Städte"),
+ "arr3_d": ("Verona, Roma, Bologna, Sirmione, Noto e Assisi: con Sestri Levante e Pisa le città sono otto, ricostruite sulle strade vere.",
+            "Verona, Rome, Bologna, Sirmione, Noto and Assisi: with Sestri Levante and Pisa that makes eight cities, rebuilt on their real streets.",
+            "Verona, Rom, Bologna, Sirmione, Noto und Assisi: Mit Sestri Levante und Pisa sind es acht Städte, auf ihren echten Straßen nachgebaut."),
+ "cit_occhiello": ("Le città", "The cities", "Die Städte"),
+ "cit_titolo": ("Otto città vere, una pista sola: la strada.", "Eight real cities, one track: the street.", "Acht echte Städte, eine Bahn: die Straße."),
+ "cit_testo": ("Ogni città ha la sua pagina con la mappa del giro, i metri veri e quelli in scala 1:32.", "Every city has its own page with the lap map, the real metres and the metres at 1:32 scale.", "Jede Stadt hat ihre eigene Seite mit dem Streckenplan, den echten Metern und den Metern im Maßstab 1:32."),
+ "cit_tutte": ("Tutte le {n} piste", "All {n} tracks", "Alle {n} Strecken"),
+ "rit_titolo": ("Dove ci si ritrova", "Where players meet", "Wo man sich trifft"),
+ "rit1_t": ("Sfida della settimana", "Weekly challenge", "Challenge der Woche"),
+ "rit1_d": ("Ogni lunedì una pista e un'auto uguali per tutti. Tre giri per prendere la medaglia.", "Every Monday one track and one car, the same for everyone. Three laps to earn the medal.", "Jeden Montag eine Strecke und ein Auto, für alle gleich. Drei Runden für die Medaille."),
+ "rit2_t": ("Classifiche", "Leaderboards", "Bestenlisten"),
+ "rit2_d": ("I tempi veri dei giocatori, pista per pista. Dove non c'è ancora nessuno, il primo posto è libero.", "Real player times, track by track. Where nobody has a time yet, first place is open.", "Echte Zeiten der Spieler, Strecke für Strecke. Wo noch niemand steht, ist Platz eins frei."),
+ "rit3_t": ("Guide", "Guides", "Guides"),
+ "rit3_d": ("Come si guida in curva, come funziona il NOS, come sono fatte le città.", "How to drive through corners, how NOS works, how the cities are built.", "Wie man Kurven fährt, wie das NOS funktioniert, wie die Städte gebaut sind."),
+})

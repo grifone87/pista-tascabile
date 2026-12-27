@@ -299,9 +299,17 @@ I_ONLINE = '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" 
 SPUNTA = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 
+def ritrovi(lg):
+    """Tre porte verso i posti dove i giocatori tornano: sfida, classifiche, guide."""
+    voci = [(f'{versioni.GARA["sfida"][lg]}/', "rit1"), (f'{versioni.GARA["classifiche"][lg]}/', "rit2"), (f"{SEZIONE[lg]}/", "rit3")]
+    carte = "".join(f'<a class="carta ritrovo" href="{u}"><h3>{esc(t(k + "_t", lg))}</h3><p>{esc(t(k + "_d", lg))}</p><span>→</span></a>' for u, k in voci)
+    return f'\n<section class="sezione ritrovi"><div class="contenitore"><h2 class="centro">{esc(t("rit_titolo", lg))}</h2><div class="carte tre">{carte}</div></div></section>'
+
+
 def pagina_home(lg):
     p = []
-    p.append(head(lg, t("titolo_pagina", lg), t("descrizione", lg), "index.html", dati_gioco(lg)))
+    p.append(head(lg, t("titolo_pagina", lg), t("descrizione", lg), "index.html",
+                  f'\n  <link rel="stylesheet" href="../assets/css/piste.css?v={CFG["versione"]}">' + dati_gioco(lg)))
     p.append('<body id="top">')
     p.append(barra(lg, "index.html"))
     stats = "".join(f'<div class="stat"><b>{t(f"stat{n}_n", lg)}</b><span>{esc(t(f"stat{n}_t", lg))}</span></div>' for n in range(1, 5))
@@ -354,7 +362,7 @@ def pagina_home(lg):
   </article>""")
     carte = "".join(f'<li class="carta"><svg viewBox="0 0 32 32" aria-hidden="true">{ICONE[f]}</svg><h3>{esc(t(f + "_t", lg))}</h3><p>{esc(t(f + "_d", lg))}</p></li>' for f in ICONE)
     p.append(f"""
-</section>
+</section>{piste.sezione_citta(sys.modules[__name__], lg)}
 <section class="sezione" id="caratteristiche">
   <div class="contenitore stretto centro">
     <p class="occhiello">{esc(t('car_occhiello', lg))}</p>
@@ -454,7 +462,7 @@ def pagina_home(lg):
     <h2>{esc(t('chi_titolo', lg))}</h2>
     <p class="guida">{esc(t('chi_testo', lg))}</p>
   </div>
-</section>{social.sezione_home(t, lg, CFG, f"{URL}/{lg}/")}
+</section>{social.sezione_home(t, lg, CFG, f"{URL}/{lg}/")}{ritrovi(lg)}
 <section class="sezione scura" id="domande">
   <div class="contenitore stretto">
     <p class="occhiello centro">{esc(t('faq_occhiello', lg))}</p>
@@ -468,7 +476,7 @@ def pagina_home(lg):
 
 
 def pagina_privacy(lg):
-    p = [head(lg, f"{t('privacy', lg)} · {t('nome', lg)}", t("descrizione", lg), "privacy.html"),
+    p = [head(lg, f"{t('privacy', lg)} · {t('nome', lg)}", t("privacy_descr", lg), "privacy.html"),
          '<body id="top" class="pagina-testo">', barra(lg, "privacy.html", home=False),
          f'<main class="contenitore stretto testo"><a class="indietro" href="index.html">← {esc(t("torna", lg))}</a>',
          privacy_html(lg), "</main>", piede(lg)]

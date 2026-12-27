@@ -14,7 +14,7 @@ TX = {
     "titolo": ("Pista Tascabile: novità, versioni e piattaforme", "Pocket Track: version history and platforms", "Taschenbahn: Versionsverlauf und Plattformen"),
     "descr": ("Lo stato di Pista Tascabile oggi e la cronologia delle versioni: cosa è online nel browser, cosa arriva su Android e Meta Quest 3, e cosa è cambiato a ogni versione.",
               "Where Pocket Track stands today and its version history: what is live in the browser, what is coming to Android and Meta Quest 3, and what changed in each version.",
-              "Der Stand von Taschenbahn heute und der Versionsverlauf: was im Browser online ist, was für Android und Meta Quest 3 kommt und was sich mit jeder Version geändert hat."),
+              "Der Stand von Taschenbahn heute und der Versionsverlauf: was im Browser online ist, was für Android und Quest 3 kommt und was sich je Version geändert hat."),
     "h1": ("Novità e versioni", "Version history", "Versionsverlauf"),
     "intro": ("Qui vedi dove si gioca oggi e cosa è cambiato, versione per versione. Scriviamo solo quello che è già online.",
               "Here you can see where to play today and what changed, version by version. We only list what is already live.",

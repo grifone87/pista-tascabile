@@ -171,6 +171,11 @@ TX = {
     "descr_pista": ("La pista {nome} di Pista Tascabile: {m} metri in scala 1:32, difficoltà {d}. Mappa del tracciato, curve, rettilineo più lungo e come guidarla.",
                     "The {nome} track in Pocket Track: {m} metres at 1:32 scale, difficulty {d}. Layout map, corners, longest straight and how to drive it.",
                     "Die Strecke {nome} in Taschenbahn: {m} Meter im Maßstab 1:32, Schwierigkeit {d}. Streckenplan, Kurven, längste Gerade und Fahrtipps."),
+    "descr_citta": ("La pista slot car di {nome} in Pista Tascabile: {v} metri di strade vere, {m} in scala 1:32. Mappa del giro, le vie che percorre e come guidarla.",
+                    "The {nome} slot car track in Pocket Track: {v} metres of real streets, {m} at 1:32 scale. Lap map, the streets it follows and how to drive it.",
+                    "Die Slotcar-Strecke {nome} in Taschenbahn: {v} Meter echte Straßen, {m} im Maßstab 1:32. Streckenplan, die Straßen der Runde und Fahrtipps."),
+    "classifica": ("Classifica di questa pista", "Leaderboard for this track", "Bestenliste dieser Strecke"),
+    "sfida": ("Sfida della settimana", "Weekly challenge", "Challenge der Woche"),
     "alt_mappa": ("Mappa della pista {nome}", "Map of the {nome} track", "Plan der Strecke {nome}"),
 }
 ARTICOLI = {  # collegamenti agli articoli già online
@@ -296,6 +301,26 @@ def prepara():
     return citta + [p for p in piste if p["gruppo"] == "mondo"] + [p for p in piste if p["gruppo"] == "base"]
 
 
+GARA = {"classifiche": {"it": "classifiche", "en": "leaderboards", "de": "bestenlisten"},
+        "sfida": {"it": "sfida-della-settimana", "en": "weekly-challenge", "de": "wochen-challenge"}}  # come cms/PagineGara.php
+
+
+def sezione_citta(B, lg):
+    """Per la prima pagina: le città vere con la loro mappa, ognuna collegata alla sua scheda."""
+    i = LINGUE.index(lg)
+    tutte = prepara()
+    carte = ""
+    for p in tutte:
+        if p["gruppo"] != "citta":
+            continue
+        file = FILE[lg].format(slug(p["nomi"][i]))
+        carte += (f'<a class="pista-scheda" href="{CARTELLA[lg]}/{file}.html">{p["mini"]}<span class="pista-nome">{B.esc(p["nomi"][i])}</span>'
+                  f'<span class="pista-dati"><b>{p["veri"]} m</b><i>1:32 · {num(p["m"]["lunghezza"], lg)} m</i></span></a>')
+    return (f'\n<section class="sezione" id="citta"><div class="contenitore"><div class="stretto centro"><p class="occhiello">{B.esc(B.t("cit_occhiello", lg))}</p>'
+            f'<h2>{B.esc(B.t("cit_titolo", lg))}</h2><p class="guida">{B.esc(B.t("cit_testo", lg))}</p></div>'
+            f'<div class="piste-griglia citta-griglia">{carte}</div><p class="centro"><a class="btn btn-vuoto" href="{CARTELLA[lg]}/">{B.esc(B.t("cit_tutte", lg).format(n=len(tutte)))}</a></p></div></section>')
+
+
 def genera(B):
     """B = modulo build.py (per testata, piede, impostazioni). Scrive le pagine e ritorna gli indirizzi per la mappa del sito."""
     URL, CFG, esc, SITO = B.URL, B.CFG, B.esc, B.SITO
@@ -411,8 +436,9 @@ def genera(B):
                 guida = come_guidarla(p, lg)
             pre, suc = piste[k - 1], piste[(k + 1) % n]
             html = "\n".join([
-                testa(lg, f'{tx("titolo_pista", lg).format(nome=nome)} · {B.t("nome", lg)}',
-                      tx("descr_pista", lg).format(nome=nome, m=num(m["lunghezza"], lg), d=diff.lower() if lg != "de" else diff), perc,
+                testa(lg, tx("titolo_pista", lg).format(nome=nome),
+                      (tx("descr_citta", lg).format(nome=nome, v=p["veri"], m=num(m["lunghezza"], lg)) if p["gruppo"] == "citta" else
+                       tx("descr_pista", lg).format(nome=nome, m=num(m["lunghezza"], lg), d=diff.lower() if lg != "de" else diff)), perc,
                       ld({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
                           {"@type": "ListItem", "position": q + 1, "name": a, "item": URL + (u or perc[lg])} for q, (a, u) in enumerate(bv)]})),
                 '<body id="top" class="pagina-testo">', barra(lg, perc),
@@ -425,6 +451,7 @@ def genera(B):
     <dl class="pista-numeri">{"".join(f"<div><dt>{esc(a)}</dt><dd>{b}</dd></div>" for a, b in dati)}</dl>
     <a class="btn btn-grande" href="/gioca/?pista={p["base"][0]}">{B.PLAY}{esc(tx("gioca", lg))}</a>
     <p class="pista-nota">{esc(tx("gioca_nota", lg).format(nome=nome))}</p>
+    <p class="pista-vai"><a href="/{lg}/{GARA["classifiche"][lg]}/#{re.sub(r"-+", "-", p["chiave"][:-4]).strip("-")}">{esc(tx("classifica", lg))} →</a><a href="/{lg}/{GARA["sfida"][lg]}/">{esc(tx("sfida", lg))} →</a></p>
   </div>
 </div>
 <section class="pista-testo testo"><h2>{esc(tx("com_t", lg))}</h2><p>{link_md(esc(com))}</p>

@@ -84,3 +84,16 @@
 @media (max-width:820px){.tempi{min-width:0;font-size:.88rem}.tempi th:nth-child(4),.tempi td:nth-child(4),.tempi th:nth-child(6),.tempi td:nth-child(6){display:none}.tempi td,.tempi th{padding:9px 8px}}
 .pista-scheda{min-width:0}
 @media (max-width:820px){.pista-scheda .diff{white-space:normal;font-size:.64rem;letter-spacing:.03em;line-height:1.25;border-radius:10px}}
+/* Prima pagina: città e ritrovi */
+.citta-griglia{grid-template-columns:repeat(4,minmax(0,1fr));margin:44px 0 34px}
+.citta-griglia .pista-dati i{font-style:normal;color:var(--tenue)}
+.ritrovi{padding-top:0}
+.carte.tre{margin-top:34px}
+a.ritrovo{display:block;text-decoration:none;color:var(--testo);position:relative}
+a.ritrovo:hover{border-color:var(--arancio);transform:translateY(-3px)}
+a.ritrovo h3{font-size:1.6rem;text-transform:uppercase}
+a.ritrovo span{color:var(--arancio);font-weight:700}
+.pista-vai{display:flex;flex-wrap:wrap;gap:8px 22px;margin:1.1em 0 0;font-size:.95rem}
+.pista-vai a{color:var(--ambra);text-decoration:none}.pista-vai a:hover{text-decoration:underline}
+@media (max-width:820px){.citta-griglia{grid-template-columns:repeat(2,minmax(0,1fr))}.carte.tre{grid-template-columns:1fr}}
+#citta .stretto{max-width:760px;margin-inline:auto}
