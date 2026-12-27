@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Pista Tascabile</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/css/sito.css">
+<style>
+  body{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:28px 18px 40px}
+  .testa{display:flex;align-items:center;gap:12px;font:800 1.5rem/1 var(--titoli);text-decoration:none;margin-bottom:26px}
+  .testa img{width:40px;height:40px}
+  main{width:100%;max-width:500px;background:var(--asfalto);border:1px solid var(--linea);border-radius:26px;padding:30px 28px}
+  main h1{font-size:2.3rem;text-transform:none}
+  main p{color:var(--tenue)}
+  label{display:block;font-weight:600;margin:20px 0 8px}
+  input{width:100%;height:56px;border-radius:16px;border:2px solid #5b636e;background:var(--nero);color:var(--testo);font:600 1.1rem var(--corpo);padding:0 18px}
+  input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--ambra);outline-offset:2px}
+  button,.apri{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:56px;margin-top:14px;border:0;border-radius:999px;font:700 1.05rem var(--corpo);cursor:pointer;background:#c84b0a;color:#fff;text-decoration:none;padding:8px 20px;text-align:center}
+  button.google{background:#fff;color:#1f1f1f;border:1px solid #747775}
+  button.piano{background:transparent;color:var(--testo);border:1px solid #5b636e}
+  button:disabled{opacity:.55;cursor:default}
+  .oppure{text-align:center;margin:20px 0 6px;color:var(--tenue)}
+  .codice{font:800 clamp(3.2rem,17vw,4.6rem)/1 var(--titoli);letter-spacing:.12em;text-align:center;color:var(--ambra);margin:22px 0 10px;user-select:all}
+  #errore{color:#ffb4a2;font-weight:600;margin:16px 0 0}
+  #errore:empty{display:none}
+  footer{margin-top:22px;font-size:.92rem;color:var(--tenue);display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+</style>
+</head>
+<body>
+<a class="testa" href="../"><img src="../assets/logo.svg" alt="">Pista Tascabile</a>
+<main aria-live="polite"><div id="vista"></div><p id="errore" role="alert"></p></main>
+<footer id="piede"></footer>
+<script type="module">
+// Pagina d'accesso del gioco: rientrare con l'email (link) o con Google, avere il codice di 6 cifre da scrivere nel gioco, togliere l'accesso.
+// I profili sono in Firestore: profili/{p}.membri contiene gli utenti che possono usarlo. Il codice (abbinamenti/{6 cifre}) dura 10 minuti.
+const Q=new URLSearchParams(location.search), LG=['it','en','de'].includes(Q.get('lg'))?Q.get('lg'):/^de/i.test(navigator.language)?'de':/^it/i.test(navigator.language)?'it':'en';
+document.documentElement.lang=LG; const T=(...a)=>a[['it','en','de'].indexOf(LG)];
+const PRJ='progettominicorse', KEY='AIzaSyAUlbdeClEFojqt4ij1RhIK2siLOAP_zaE', DOCS=`https://firestore.googleapis.com/v1/projects/${PRJ}/databases/(default)/documents`;
+const V='https://www.gstatic.com/firebasejs/13.5.1/', $=s=>document.querySelector(s);
+const GIOCO=/^\d{6}$/.test(Q.get('c')||'')?Q.get('c'):'';   // codice del gioco che ha aperto questa pagina (app Android)
+let A,auth;
+
+// testo sempre come testo: niente di quello che arriva da fuori diventa HTML
+function el(tag,testo,cose={}){const e=document.createElement(tag); if(testo!=null)e.textContent=testo; for(const k in cose) k.startsWith('on')?e.addEventListener(k.slice(2),cose[k]):e.setAttribute(k,cose[k]); return e;}
+function mostra(...nodi){$('#errore').textContent=''; $('#vista').replaceChildren(...nodi); const h=$('#vista h1'); if(h){h.tabIndex=-1;h.focus({preventScroll:true});h.style.outline='none';}}
+const errore=s=>{$('#errore').textContent=s;};
+function occupato(si){document.querySelectorAll('main button').forEach(b=>b.disabled=si);}
+async function fai(f){occupato(true);errore('');try{await f();}catch(e){console.warn(e);errore(spiega(e));}occupato(false);}
+function spiega(e){
+  const c=String(e&&e.code||e&&e.message||e);
+  if(/popup-closed|cancelled-popup/.test(c)) return '';
+  if(/popup-blocked/.test(c)) return T('Il browser ha bloccato la finestra di Google: permetti i popup e riprova.','Your browser blocked the Google window: allow pop-ups and try again.','Der Browser hat das Google-Fenster blockiert: Erlaube Pop-ups und versuch es noch mal.');
+  if(/quota|too-many|exceed/i.test(c)) return T('Per oggi le email che possiamo mandare sono finite: riprova domani, oppure usa Google.','We have no more emails to send today: try again tomorrow, or use Google.','Für heute sind alle E-Mails verschickt: Versuch es morgen wieder oder nutze Google.');
+  if(/invalid-action-code|expired-action-code/.test(c)) return T('Questo link è scaduto o è già stato usato. Chiedine uno nuovo.','This link has expired or was already used. Ask for a new one.','Dieser Link ist abgelaufen oder wurde schon benutzt. Fordere einen neuen an.');
+  if(/invalid-email|missing-email/.test(c)) return T('L\'email non sembra giusta: usa la stessa a cui è arrivato il link.','That email doesn\'t look right: use the one that received the link.','Die E-Mail stimmt nicht: Nimm die, an die der Link ging.');
+  if(/network|fetch|import/i.test(c)) return T('Non c\'è rete, o qualcosa blocca la pagina: riprova.','You are offline, or something is blocking this page: try again.','Keine Verbindung, oder etwas blockiert die Seite: Versuch es noch mal.');
+  return T('Non ci sono riuscito: riprova tra poco.','That didn\'t work: try again soon.','Das hat nicht geklappt: Versuch es gleich noch mal.');
+}
+async function rest(metodo,via,tok,corpo){const r=await fetch(DOCS+via,{method:metodo,headers:{Authorization:'Bearer '+tok,'Content-Type':'application/json'},body:corpo&&JSON.stringify(corpo)}); if(!r.ok)throw new Error('rest '+r.status); return r.json();}
+async function profilo(u){
+  const r=await rest('POST',':runQuery',await u.getIdToken(),{structuredQuery:{from:[{collectionId:'profili'}],where:{fieldFilter:{field:{fieldPath:'membri'},op:'ARRAY_CONTAINS',value:{stringValue:u.uid}}},limit:1}});
+  const d=(r.find(x=>x.document)||{}).document; return d?{id:d.name.split('/').pop(),nome:(d.fields.nome||{}).stringValue||''}:null;
+}
+async function codice(u,p){
+  for(let i=0;i<4;i++){
+    const c=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);
+    try{await rest('PATCH',`/abbinamenti/${c}?currentDocument.exists=false`,await u.getIdToken(),{fields:{profilo:{stringValue:p},uid:{stringValue:u.uid},scade:{timestampValue:new Date(Date.now()+6e5).toISOString()}}}); return c;}catch(e){if(i===3)throw e;}
+  }
+}
+// un accesso nuovo entra nel profilo del gioco che ha aperto la pagina
+async function unisci(u,c){
+  const tok=await u.getIdToken(), a=await rest('GET','/abbinamenti/'+c,tok), p=a.fields.profilo.stringValue;
+  await rest('POST',':commit',tok,{writes:[{update:{name:`projects/${PRJ}/databases/(default)/documents/profili/${p}`,fields:{codice:{stringValue:c}}},updateMask:{fieldPaths:['codice']},updateTransforms:[{fieldPath:'membri',appendMissingElements:{values:[{stringValue:u.uid}]}}],currentDocument:{exists:true}}]});
+}
+async function dopo(cred,togli){
+  const u=cred.user, nuovo=(A.getAdditionalUserInfo(cred)||{}).isNewUser, p=await profilo(u);
+  if(togli) return conferma(u,p,nuovo);
+  if(p){const c=await codice(u,p.id); return ecco(c,p.nome);}
+  if(GIOCO){try{await unisci(u,GIOCO); return fatto();}catch(e){if(nuovo)await A.deleteUser(u).catch(()=>{}); throw e;}}
+  if(nuovo) await A.deleteUser(u).catch(()=>{});   // niente profilo: non lasciamo in giro un accesso vuoto
+  mostra(el('h1',T('Nessun profilo trovato','No profile found','Kein Profil gefunden')),el('p',T('Questo accesso non è collegato a nessun profilo del gioco. Prova con l\'altra email o con Google, oppure iscriviti dal gioco.','This sign-in is not linked to any game profile. Try another email or Google, or sign up in the game.','Dieser Zugang gehört zu keinem Spielprofil. Versuch es mit einer anderen E-Mail oder Google, oder melde dich im Spiel an.')),el('button',T('Riprova','Try again','Noch mal versuchen'),{onclick:()=>inizio(false)}));
+}
+function ecco(c,nome){
+  mostra(el('h1',nome?T('Ciao, ','Hi, ','Hallo, ')+nome:T('Profilo trovato','Profile found','Profil gefunden')),el('p',T('Scrivi questo codice nel gioco: "Ho già un profilo", poi "Codice di 6 cifre". Nel visore: menu, Profilo.','Type this code in the game: "I already have a profile", then "6-digit code". In the headset: menu, Profile.','Gib diesen Code im Spiel ein: "Ich habe schon ein Profil", dann "6-stelliger Code". Im Headset: Menü, Profil.')),
+    el('div',c,{class:'codice'}),el('p',T('Vale 10 minuti.','Valid for 10 minutes.','10 Minuten gültig.'),{style:'text-align:center'}));
+}
+function fatto(){mostra(el('h1',T('Google è collegato','Google is connected','Google ist verbunden')),el('p',T('Fatto: torna al gioco. Da ora ritrovi livello, premi e tempi su ogni dispositivo entrando con Google.','Done: go back to the game. From now on, signing in with Google brings back your level, rewards and times on any device.','Fertig: Zurück zum Spiel. Ab jetzt findest du Level, Belohnungen und Zeiten auf jedem Gerät mit Google wieder.')));}
+function conferma(u,p,nuovo){
+  const via=()=>fai(async()=>{await A.deleteUser(u); mostra(el('h1',T('Accesso eliminato','Sign-in deleted','Zugang gelöscht')),el('p',T('La tua email non è più nei nostri archivi di accesso.','Your email is no longer in our sign-in records.','Deine E-Mail ist nicht mehr in unseren Zugangsdaten.')));});
+  if(nuovo){A.deleteUser(u).catch(()=>{}); return mostra(el('h1',T('Non c\'è niente da eliminare','Nothing to delete','Nichts zu löschen')),el('p',T('Questa email non era collegata al gioco.','This email was not linked to the game.','Diese E-Mail war nicht mit dem Spiel verbunden.')));}
+  mostra(el('h1',T('Elimino il tuo accesso?','Delete your sign-in?','Zugang löschen?')),el('p',(u.email||'')),el('p',T('Tolgo email e collegamento a Google. ','This removes your email and the link to Google. ','E-Mail und Google-Verknüpfung werden entfernt. ')+(p?T('Soprannome, progressi e tempi restano sui dispositivi dove giochi: per cancellare anche quelli usa nel gioco Profilo, "Cancella il mio profilo", prima di questo passo.','Your nickname, progress and times stay on the devices you play on: to delete those too, first use Profile, "Delete my profile" in the game.','Spitzname, Fortschritt und Zeiten bleiben auf deinen Geräten: Um auch sie zu löschen, nutze zuerst im Spiel Profil, "Mein Profil löschen".'):'')),el('button',T('Elimina il mio accesso','Delete my sign-in','Meinen Zugang löschen'),{onclick:via}),el('button',T('No, torna indietro','No, go back','Nein, zurück'),{class:'piano',onclick:()=>inizio(false)}));
+}
+function tastoGoogle(togli){
+  const b=el('button',null,{class:'google',onclick:()=>fai(async()=>{const g=new A.GoogleAuthProvider(); g.setCustomParameters({prompt:'select_account'}); await dopo(await A.signInWithPopup(auth,g),togli);})});
+  b.innerHTML='<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.7 1.2 9.2 3.6l6.9-6.9C35.9 2.4 30.5 0 24 0 14.6 0 6.5 5.4 2.6 13.2l8 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M47 24.6c0-1.6-.2-3.1-.4-4.6H24v9h12.9c-.6 3-2.2 5.5-4.7 7.2l7.7 6C44.4 38 47 32 47 24.6z"/><path fill="#FBBC05" d="M10.5 28.6a14.5 14.5 0 0 1 0-9.2l-8-6.2a24 24 0 0 0 0 21.6l8-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-4.9 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-9.9l-8 6.2C6.5 42.6 14.6 48 24 48z"/></svg>';
+  b.append(T('Continua con Google','Continue with Google','Weiter mit Google')); return b;
+}
+function campoEmail(val){const i=el('input',null,{type:'email',id:'email',autocomplete:'email',maxlength:80,placeholder:T('nome@esempio.it','name@example.com','name@beispiel.de')}); i.value=val||''; return [el('label',T('La tua email','Your email','Deine E-Mail'),{for:'email'}),i];}
+function inizio(togli){
+  if(GIOCO&&!togli) return mostra(el('h1',T('Collega Google','Connect Google','Google verbinden')),el('p',T('Così ritrovi livello, premi e tempi su ogni dispositivo. Il tuo nome di Google non compare nel gioco: resta il soprannome.','This brings back your level, rewards and times on any device. Your Google name never appears in the game: only your nickname does.','So findest du Level, Belohnungen und Zeiten auf jedem Gerät wieder. Dein Google-Name erscheint nie im Spiel, nur dein Spitzname.')),tastoGoogle(false));
+  const [l,i]=campoEmail(''), manda=()=>fai(async()=>{
+    const m=i.value.trim(); if(!i.checkValidity()||!m) throw {code:'invalid-email'};
+    auth.languageCode=LG; await A.sendSignInLinkToEmail(auth,m,{url:location.origin+location.pathname+'?lg='+LG+(togli?'&togli=1':''),handleCodeInApp:true}); try{localStorage.setItem('pista_email',m);}catch(e){}
+    mostra(el('h1',T('Guarda la posta','Check your inbox','Schau in dein Postfach')),el('p',T('Ti ho mandato un link: aprilo e torni qui. Se non lo vedi, guarda nella posta indesiderata.','I sent you a link: open it and you will come back here. If you can\'t see it, check your spam folder.','Ich habe dir einen Link geschickt: Öffne ihn, dann kommst du hierher zurück. Nichts da? Schau im Spam-Ordner nach.')));
+  });
+  i.addEventListener('keydown',e=>{if(e.key==='Enter')manda();});
+  mostra(el('h1',togli?T('Elimina il mio accesso','Delete my sign-in','Meinen Zugang löschen'):T('Ritrova il tuo profilo','Get your profile back','Profil wiederfinden')),el('p',togli?T('Entra una volta, così sono sicuro che sia tuo. Poi ti chiedo conferma.','Sign in once so I know it is yours. Then I will ask you to confirm.','Melde dich einmal an, damit ich weiß, dass er dir gehört. Danach frage ich noch mal nach.'):T('Entra come hai fatto nel gioco: ti do un codice da scrivere lì.','Sign in the same way as in the game: you get a code to type there.','Melde dich an wie im Spiel: Du bekommst einen Code zum Eingeben.')),
+    tastoGoogle(togli),el('div',T('oppure','or','oder'),{class:'oppure'}),l,i,el('button',T('Mandami il link','Send me the link','Link schicken'),{onclick:manda}));
+}
+function dalLink(){
+  const togli=Q.get('togli')==='1', url=location.href; let m=''; try{m=localStorage.getItem('pista_email')||'';}catch(e){}
+  const [l,i]=campoEmail(m), entra=()=>fai(async()=>{if(!i.value.trim())throw{code:'invalid-email'}; const c=await A.signInWithEmailLink(auth,i.value.trim(),url); history.replaceState(null,'',location.pathname+'?lg='+LG); try{localStorage.removeItem('pista_email');}catch(e){} await dopo(c,togli);});
+  i.addEventListener('keydown',e=>{if(e.key==='Enter')entra();});
+  mostra(el('h1',T('Ci siamo quasi','Almost there','Fast geschafft')),el('p',T('Conferma l\'email a cui è arrivato il link.','Confirm the email that received this link.','Bestätige die E-Mail, an die der Link ging.')),l,i,el('button',T('Entra','Sign in','Anmelden'),{onclick:entra}));
+}
+const piede=[el('a',T('Privacy','Privacy','Datenschutz'),{href:`../${LG}/privacy.html`}),el('a',T('Torna al gioco','Back to the game','Zurück zum Spiel'),{href:'../gioca/'})];
+const via=el('a',T('Elimina il mio accesso','Delete my sign-in','Meinen Zugang löschen'),{href:'#',onclick:e=>{e.preventDefault(); if(auth)inizio(true);}}); $('#piede').append(via,...piede);
+mostra(el('h1',T('Un momento…','One moment…','Einen Moment…')));
+try{
+  const [a,m]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js')]); A=m;
+  auth=m.initializeAuth(a.initializeApp({apiKey:KEY,authDomain:PRJ+'.firebaseapp.com',projectId:PRJ}),{persistence:m.inMemoryPersistence,popupRedirectResolver:m.browserPopupRedirectResolver}); auth.languageCode=LG;
+  m.isSignInWithEmailLink(auth,location.href)?dalLink():inizio(Q.get('togli')==='1');
+}catch(e){console.warn(e); mostra(el('h1',T('Non riesco ad aprire la pagina','This page could not open','Die Seite lässt sich nicht öffnen')),el('button',T('Riprova','Try again','Noch mal versuchen'),{onclick:()=>location.reload()})); errore(spiega({code:'network'}));}
+</script>
+</body>
+</html>
