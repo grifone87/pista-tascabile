@@ -6,6 +6,7 @@ con raggio 30 e 50 cm; per le città, la mezzeria delle vie vere). Qui si calcol
 ingombro, curve e una difficoltà stimata dalla forma, si disegna la mappa e si scrivono le pagine.
 Lo chiama build.py:  piste.genera(modulo_build)
 """
+import html
 import json
 import math
 import os
@@ -190,6 +191,13 @@ TX = {
                     "Die Slotcar-Strecke {nome} in Taschenbahn: {v} Meter echte Straßen, {m} im Maßstab 1:32. Streckenplan, die Straßen der Runde und Fahrtipps."),
     "classifica": ("Classifica di questa pista", "Leaderboard for this track", "Bestenliste dieser Strecke"),
     "sfida": ("Sfida della settimana", "Weekly challenge", "Challenge der Woche"),
+    "alt_foto": ("{nome}: sagoma di cartone da una foto vera", "{nome}: cardboard cut-out made from a real photo", "{nome}: Pappfigur aus einem echten Foto"),
+    "alt_foto_g": ("{nome} nel gioco", "{nome} in the game", "{nome} im Spiel"),
+    "foto_di": ("Foto di", "Photo by", "Foto von"),
+    "foto_nota": ("Le sagome delle città sono foto di Wikimedia Commons, ritagliate e ritoccate da noi nello stile del gioco e riusabili con la stessa licenza.",
+                  "The city cut-outs are photos from Wikimedia Commons, cut out and retouched by us in the style of the game and reusable under the same licence.",
+                  "Die Stadtfiguren sind Fotos von Wikimedia Commons, von uns ausgeschnitten und im Stil des Spiels bearbeitet und unter derselben Lizenz weiterverwendbar."),
+    "foto_mod": ("ritagliata e ritoccata", "cut out and retouched", "ausgeschnitten und bearbeitet"),
     "alt_mappa": ("Mappa della pista {nome}", "Map of the {nome} track", "Plan der Strecke {nome}"),
 }
 ARTICOLI = {  # collegamenti agli articoli già online
@@ -310,7 +318,7 @@ def prepara():
     for b in DATI["borghi"]:
         e = {"diff": 2 if b["lunghezza"] > 40 else 1, "art": {"Sestri Levante": "sestri", "Pisa": "pisa"}.get(b["nomi"][0]), "luogo": b["nomi"][0] == "Sestri Levante"}
         citta.append({"nomi": b["nomi"], "gruppo": "citta", "m": {"lunghezza": b["lunghezza"]}, "veri": b["veri"], "mappa": mappa_punti(b["punti"]),
-                      "mini": mappa_punti(b["punti"], "mini"), "diff": e["diff"], "art": e["art"], "luogo": e["luogo"]})
+                      "mini": mappa_punti(b["punti"], "mini"), "diff": e["diff"], "art": e["art"], "luogo": e["luogo"], "foto": b.get("foto")})
     for k, p in enumerate(piste + citta):
         p["preset"] = k  # numero della pista nel gioco; dalla 0.52 ci sono solo le città, nell'ordine di piste.json
         p["chiave"] = re.sub(r"[^a-z0-9]", "-", p["nomi"][0].lower()) + "-nos"  # come Cloud.Chiave nel gioco: raccolta dei tempi
@@ -319,6 +327,28 @@ def prepara():
 
 GARA = {"classifiche": {"it": "classifiche", "en": "leaderboards", "de": "bestenlisten"},
         "sfida": {"it": "sfida-della-settimana", "en": "weekly-challenge", "de": "wochen-challenge"}}  # come cms/PagineGara.php
+
+
+def foto_citta(p, nome, lg, cls="citta-foto"):
+    """La sagoma di cartone della città (foto di Wikimedia Commons ritagliata e ritoccata, CC BY-SA). Pisa per ora usa una nostra immagine del gioco."""
+    f = p.get("foto")
+    if f:
+        return f'<img class="{cls}" src="/assets/img/citta/{f["file"]}.webp?i=1" alt="{tx("alt_foto", lg).format(nome=nome)}" loading="lazy" decoding="async" width="800" height="430">'
+    if p["nomi"][0] == "Pisa":
+        return f'<img class="{cls} piena" src="/assets/img/pisa-strada-800.webp?i=4" alt="{tx("alt_foto_g", lg).format(nome=nome)}" loading="lazy" decoding="async" width="800" height="450">'
+    return ""
+
+
+def credito(f, lg):
+    """Riga di credito chiesta dalla licenza: autore, licenza, fonte, e che la foto è modificata."""
+    return (f'{tx("foto_di", lg)} <a href="{f["pagina"]}" rel="noopener nofollow">{html.escape(f["autore"])}</a>, '
+            f'<a href="{f["url_licenza"]}" rel="noopener nofollow license">{f["licenza"]}</a>')
+
+
+def crediti_citta(lg, tutte):
+    i = LINGUE.index(lg)
+    voci = "; ".join(f'{html.escape(p["nomi"][i])}: {credito(p["foto"], lg)[len(tx("foto_di", lg)) + 1:]}' for p in tutte if p.get("foto"))
+    return f'<p class="fonti crediti-foto">{tx("foto_nota", lg)} {voci}.</p>'
 
 
 def sezione_citta(B, lg):
@@ -330,11 +360,11 @@ def sezione_citta(B, lg):
         if p["gruppo"] != "citta":
             continue
         file = FILE[lg].format(slug(p["nomi"][i]))
-        carte += (f'<a class="pista-scheda" href="{CARTELLA[lg]}/{file}.html">{p["mini"]}<span class="pista-nome">{B.esc(p["nomi"][i])}</span>'
+        carte += (f'<a class="pista-scheda con-foto" href="{CARTELLA[lg]}/{file}.html">{foto_citta(p, B.esc(p["nomi"][i]), lg)}<span class="pista-nome">{B.esc(p["nomi"][i])}</span>'
                   f'<span class="pista-dati"><b>{p["veri"]} m</b><i>1:32 · {num(p["m"]["lunghezza"], lg)} m</i></span></a>')
     return (f'\n<section class="sezione" id="citta"><div class="contenitore"><div class="stretto centro"><p class="occhiello">{B.esc(B.t("cit_occhiello", lg))}</p>'
             f'<h2>{B.esc(B.t("cit_titolo", lg))}</h2><p class="guida">{B.esc(B.t("cit_testo", lg))}</p></div>'
-            f'<div class="piste-griglia citta-griglia">{carte}</div><p class="centro"><a class="btn btn-vuoto" href="{CARTELLA[lg]}/">{B.esc(B.t("cit_tutte", lg).format(n=len(tutte)))}</a></p></div></section>')
+            f'<div class="piste-griglia citta-griglia">{carte}</div><p class="centro"><a class="btn btn-vuoto" href="{CARTELLA[lg]}/">{B.esc(B.t("cit_tutte", lg).format(n=len(tutte)))}</a></p>{crediti_citta(lg, tutte)}</div></section>')
 
 
 def genera(B):
@@ -463,7 +493,7 @@ def genera(B):
 <h1>{esc(nome)}</h1>
 <div class="pista-corpo">
   <figure class="pista-mappa" aria-label="{esc(tx("alt_mappa", lg).format(nome=nome))}">{p["mappa"]}</figure>
-  <div class="pista-lato">
+  <div class="pista-lato">{(f'<figure class="pista-foto">{foto_citta(p, esc(nome), lg)}<figcaption>{credito(p["foto"], lg)}, {tx("foto_mod", lg)}.</figcaption></figure>' if p.get("foto") else "")}
     <dl class="pista-numeri">{"".join(f"<div><dt>{esc(a)}</dt><dd>{b}</dd></div>" for a, b in dati)}</dl>
     <a class="btn btn-grande" href="/gioca/?pista={p["base"][0]}">{B.PLAY}{esc(tx("gioca", lg))}</a>
     <p class="pista-nota">{esc(tx("gioca_nota_c" if p["gruppo"] == "citta" else "gioca_nota", lg).format(nome=nome))}</p>

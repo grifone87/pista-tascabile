@@ -97,3 +97,15 @@ a.ritrovo span{color:var(--arancio);font-weight:700}
 .pista-vai a{color:var(--ambra);text-decoration:none}.pista-vai a:hover{text-decoration:underline}
 @media (max-width:820px){.citta-griglia{grid-template-columns:repeat(2,minmax(0,1fr))}.carte.tre{grid-template-columns:1fr}}
 #citta .stretto{max-width:760px;margin-inline:auto}
+
+/* sagome delle città (prima pagina e pagina della città) */
+.pista-scheda.con-foto{padding:14px}
+.citta-foto{display:block;width:100%;height:150px;object-fit:contain;object-position:center bottom}
+.citta-foto.piena{object-fit:cover;border-radius:12px}
+.pista-foto{margin:0 0 18px;background:#121418;border:1px solid var(--linea);border-radius:var(--raggio);padding:16px 16px 10px}
+.pista-foto .citta-foto{height:auto;max-height:240px}
+.pista-foto figcaption,.crediti-foto{font-size:.78rem;color:var(--tenue);line-height:1.5}
+.pista-foto figcaption{margin-top:8px;text-align:center}
+.pista-foto a,.crediti-foto a{color:var(--tenue);text-decoration:underline}
+.crediti-foto{max-width:900px;margin:18px auto 0;text-align:center}
+@media (max-width:820px){.citta-foto{height:104px}}

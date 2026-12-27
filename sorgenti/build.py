@@ -281,7 +281,7 @@ def pagina_telefono(lg):
 
 
 # ---------- pagina principale ----------
-VETRINA = [("v1", "sestri-baia"), ("v2", "sestri-tv"), ("v3", "sestri-mappa"), ("v4", "noto-strada"), ("v5", "verona-alto")]
+VETRINA = [("vm", "menu-italia"), ("v1", "sestri-baia"), ("v2", "sestri-tv"), ("vs", "scuola-italia"), ("v3", "sestri-mappa"), ("vp", "pilota-crea"), ("v4", "noto-strada"), ("v5", "verona-alto")]
 GALLERIA = ["sestri-lungomare", "sestri-tramonto", "roma-gara", "sestri-basilica", "bologna-portici", "bologna-abitacolo", "sestri-rotonda"]
 ICONE = {
     "f1": '<path d="M9 5h14v7a7 7 0 0 1-14 0z"/><path d="M9 7H5c0 4 2 6 5 6M23 7h4c0 4-2 6-5 6M16 19v5M11 27h10"/>',
