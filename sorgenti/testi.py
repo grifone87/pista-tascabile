@@ -523,4 +523,13 @@ T.update({
  "tel_invia": ("Mandalo a te stesso", "Send it to yourself", "An dich selbst senden"),
  "tel_comunque": ("Apri comunque nel browser del telefono", "Open in the phone browser anyway", "Trotzdem im Handy-Browser öffnen"),
  "tel_iphone": ("Su iPhone per ora si gioca dal computer.", "On iPhone, for now, you play on a computer.", "Auf dem iPhone spielst du vorerst am Computer."),
+ "soc_occhiello": ("Community", "Community", "Community"),
+ "soc_titolo": ("Le gare più belle si fanno in compagnia.", "The best races are the ones with friends.", "Die besten Rennen fährt man mit Freunden."),
+ "soc_testo": ("Manda il gioco a un amico, apri una stanza online e sfidatevi sulla stessa pista. Si gioca gratis dal browser.",
+               "Send the game to a friend, open an online room and race each other on the same track. It's free, in your browser.",
+               "Schick das Spiel an einen Freund, öffne einen Online-Raum und fahrt auf derselben Strecke gegeneinander. Kostenlos im Browser."),
+ "soc_condividi": ("Condividi", "Share", "Teilen"),
+ "soc_seguici": ("Seguici", "Follow us", "Folge uns"),
+ "soc_copia": ("Copia il link", "Copy link", "Link kopieren"),
+ "soc_messaggio": ("Ti sfido sulla pista elettrica: si gioca gratis nel browser.", "I challenge you to a slot car race: free in your browser.", "Ich fordere dich zum Slotcar-Rennen heraus: kostenlos im Browser."),
 })

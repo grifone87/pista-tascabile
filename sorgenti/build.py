@@ -12,10 +12,12 @@ SITO = os.path.dirname(QUI)
 sys.path.insert(0, QUI)
 from testi import T  # noqa: E402
 import piste  # noqa: E402
+import social  # noqa: E402
 
 LINGUE = ["it", "en", "de"]
 NOMI_LINGUA = {"it": "Italiano", "en": "English", "de": "Deutsch"}
 CFG = json.load(open(os.path.join(QUI, "config.json"), encoding="utf-8"))
+STILE = f"{CFG['versione']}.{CFG.get('ritocco', 0)}"  # alzare "ritocco" quando cambiano CSS o JS a parità di versione
 
 
 def t(chiave, lg):
@@ -152,7 +154,7 @@ def head(lg, titolo, descr, pagina, extra=""):
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/sito.css?v={CFG['versione']}">
+  <link rel="stylesheet" href="../assets/css/sito.css?v={STILE}">
   <script>try{{localStorage.setItem('lingua','{lg}')}}catch(e){{}}</script>{extra}
 </head>"""
 
@@ -168,6 +170,8 @@ def dati_gioco(lg):
     if URL:
         d["url"] = f"{URL}/{lg}/"
         d["image"] = f"{URL}/assets/img/og.jpg"
+    if social.profili(CFG):
+        d["sameAs"] = [u for _, u in social.profili(CFG)]
     faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t("faq", lg)]}
     return "".join(f'\n  <script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (d, faq))
@@ -213,6 +217,7 @@ def piede(lg):
       <a class="marchio" href="index.html#top">{LOGO}<span>{esc(t('nome', lg))}</span></a>
       <p>{esc(t('piede_testo', lg))}</p>
       <p class="fonti">{esc(t('piede_fonti', lg))}</p>
+      {social.blocco_piede(t, lg, CFG, f"{URL}/{lg}/")}
     </div>
     <div class="piede-link">
       <a href="{t('ses_file', lg)}">{esc(t('nav_luoghi', lg))}</a>
@@ -224,7 +229,7 @@ def piede(lg):
     </div>
   </div>
 </footer>
-<script src="../assets/js/sito.js?v={CFG['versione']}" defer></script>
+<script src="../assets/js/sito.js?v={STILE}" defer></script>
 </body>
 </html>"""
 
@@ -442,8 +447,8 @@ def pagina_home(lg):
     <h2>{esc(t('chi_titolo', lg))}</h2>
     <p class="guida">{esc(t('chi_testo', lg))}</p>
   </div>
-</section>
-<section class="sezione" id="domande">
+</section>{social.sezione_home(t, lg, CFG, f"{URL}/{lg}/")}
+<section class="sezione scura" id="domande">
   <div class="contenitore stretto">
     <p class="occhiello centro">{esc(t('faq_occhiello', lg))}</p>
     <h2 class="centro">{esc(t('faq_titolo', lg))}</h2>
@@ -541,7 +546,7 @@ def parti_cms():
             "nome": t("nome", lg),
             "gioca": t("ico_ora", lg),
         }
-    return {"url": URL, "versione": CFG["versione"], "lingue": LINGUE, "sezione": SEZIONE, "parti": fuori}
+    return {"url": URL, "versione": STILE, "lingue": LINGUE, "sezione": SEZIONE, "parti": fuori}
 
 
 def main():

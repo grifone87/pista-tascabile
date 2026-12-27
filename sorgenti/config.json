@@ -7,5 +7,14 @@
  "dimensione_quest": "≈ 55 MB",
  "dimensione_telefono": "≈ 100 MB",
  "url_sito": "https://italyslotcar.com/",
- "gioco_web": "../gioca/"
+ "gioco_web": "../gioca/",
+ "social": {
+  "instagram": "",
+  "youtube": "",
+  "tiktok": "",
+  "discord": "",
+  "facebook": "",
+  "telegram": ""
+ },
+ "ritocco": 1
 }

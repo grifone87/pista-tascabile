@@ -304,3 +304,16 @@ h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
 .tel-copia input{flex:1;min-width:0;background:var(--nero);border:1px solid var(--linea);border-radius:12px;color:var(--testo);font:inherit;font-size:.95rem;padding:.6em .8em}
 .tel [hidden]{display:none!important}
 .tel-comunque{margin-top:26px}.tel-comunque .btn{width:100%;justify-content:center;text-align:center}
+
+/* community e condivisione */
+.social{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:20px}
+.social b{color:var(--tenue);font-size:.92rem;font-weight:600;margin-right:6px}
+.social a,.social button{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-width:44px;height:44px;padding:0 12px;
+  border:1px solid var(--linea);border-radius:999px;background:var(--asfalto);color:var(--testo);font:600 .95rem var(--corpo);text-decoration:none;cursor:pointer}
+.social a:hover,.social button:hover{border-color:var(--ambra);color:var(--ambra)}
+.social svg{width:18px;height:18px;flex:none;fill:currentColor}
+.social svg.tratto{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.social .fumetto:empty{display:none}
+.social.grande{justify-content:center;gap:12px;margin-top:30px}
+.social.grande a,.social.grande button{height:50px;padding:0 20px}
+#community h3{margin-top:36px}

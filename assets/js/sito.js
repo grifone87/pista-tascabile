@@ -34,6 +34,22 @@
       } else { campo.select(); try { document.execCommand('copy'); fatto(); } catch (e) {} }
     });
   });
+  // condivisione: vale per la pagina aperta, senza parametri né ancore
+  var canonico = document.querySelector('link[rel="canonical"]');
+  var pagina = canonico ? canonico.href : location.origin + location.pathname;
+  document.querySelectorAll('[data-condividi]').forEach(function (l) {
+    l.href = l.dataset.condividi.replace('{u}', encodeURIComponent(pagina));
+  });
+  document.querySelectorAll('[data-copia-pagina]').forEach(function (b) {
+    var scritta = b.querySelector('span'), prima = scritta.textContent;
+    b.addEventListener('click', function () {
+      function esito(testo, ms) { scritta.textContent = testo; setTimeout(function () { scritta.textContent = prima; }, ms); }
+      function aMano() { esito(pagina, 8000); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(pagina).then(function () { esito(b.dataset.fatto, 1800); }, aMano);
+      } else aMano();
+    });
+  });
   document.querySelectorAll('[data-invia]').forEach(function (b) {
     if (!navigator.share) return;
     b.hidden = false;
