@@ -4,7 +4,7 @@ declare(strict_types=1);
 /**
  * Markdown ridotto per il corpo degli articoli.
  * Tutto il testo viene prima reso innocuo (niente HTML libero), poi formattato:
- * titoli ## e ###, paragrafi, elenchi, citazioni, grassetto, corsivo, link e immagini.
+ * titoli ## e ###, paragrafi, elenchi, citazioni, tabelle (righe | a | b |), grassetto, corsivo, link e immagini.
  */
 final class Markdown
 {
@@ -15,7 +15,19 @@ final class Markdown
         $par = [];
         $lista = null;
         $cit = [];
-        $chiudi = function () use (&$fuori, &$par, &$lista, &$cit) {
+        $tab = [];
+        $chiudi = function () use (&$fuori, &$par, &$lista, &$cit, &$tab) {
+            if ($tab) {
+                $h = '<div class="tabella"><table>';
+                foreach ($tab as $i => $celle) {
+                    $t = $i === 0 ? 'th' : 'td';
+                    $h .= ($i === 0 ? '<thead>' : ($i === 1 ? '<tbody>' : '')) . '<tr>'
+                        . implode('', array_map(fn($c) => "<$t>" . self::inline($c) . "</$t>", $celle)) . '</tr>'
+                        . ($i === 0 ? '</thead>' : '');
+                }
+                $fuori[] = $h . (count($tab) > 1 ? '</tbody>' : '') . '</table></div>';
+                $tab = [];
+            }
             if ($par) {
                 $fuori[] = '<p>' . self::inline(implode(' ', $par)) . '</p>';
                 $par = [];
@@ -33,6 +45,13 @@ final class Markdown
             $s = trim($r);
             if ($s === '') {
                 $chiudi();
+            } elseif (preg_match('/^\|(.+)\|$/', $s, $m)) {
+                if ($par || $lista || $cit) {
+                    $chiudi();
+                }
+                if (!preg_match('/^[\s|:-]+$/', $m[1])) { // la riga |---|---| separa solo l'intestazione
+                    $tab[] = array_map('trim', explode('|', $m[1]));
+                }
             } elseif (preg_match('/^(#{2,4})\s+(.+)$/', $s, $m)) {
                 $chiudi();
                 $liv = strlen($m[1]);
@@ -60,7 +79,7 @@ final class Markdown
                 }
                 $cit[] = $m[1];
             } else {
-                if ($lista || $cit) {
+                if ($lista || $cit || $tab) {
                     $chiudi();
                 }
                 $par[] = $s;

@@ -32,3 +32,7 @@
 .scheda-testo p{font-size:.95rem;margin:0}
 .art-pagine{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:2.4em;font-size:.95rem;color:var(--tenue)}
 @media (max-width:600px){.art-invito{padding:22px 20px}.art-invito .btn{width:100%;justify-content:center}}
+.art-corpo .tabella{overflow-x:auto;margin:1.6em 0}
+.art-corpo table{border-collapse:collapse;width:100%;min-width:520px;font-size:.95rem}
+.art-corpo th,.art-corpo td{text-align:left;padding:.6em .8em;border-bottom:1px solid var(--linea);vertical-align:top}
+.art-corpo th{color:var(--testo);font-weight:600;border-bottom:2px solid var(--arancio)}
