@@ -34,8 +34,23 @@ TX = {
     "piede": ("Browser: online, versione {v} · Android: in arrivo · Meta Quest 3: in arrivo", "Browser: live, version {v} · Android: coming soon · Meta Quest 3: coming soon",
               "Browser: online, Version {v} · Android: demnächst · Meta Quest 3: demnächst"),
 }
-DATE = {"2026-12-26": ("26 dicembre 2026", "26 December 2026", "26. Dezember 2026")}
+DATE = {"2026-12-26": ("26 dicembre 2026", "26 December 2026", "26. Dezember 2026"), "2026-12-27": ("27 dicembre 2026", "27 December 2026", "27. Dezember 2026")}
 VERSIONI = [
+    {"n": "50", "data": "2026-12-27", "punti": [
+        ("Sei città nuove, ricostruite sulle strade vere: Verona, Roma (Piazza Navona), Bologna, Sirmione, Noto e Assisi. Con Sestri Levante e Pisa le città sono otto.",
+         "Six new cities, rebuilt on their real streets: Verona, Rome (Piazza Navona), Bologna, Sirmione, Noto and Assisi. With Sestri Levante and Pisa that makes eight.",
+         "Sechs neue Städte, auf ihren echten Straßen nachgebaut: Verona, Rom (Piazza Navona), Bologna, Sirmione, Noto und Assisi. Mit Sestri Levante und Pisa sind es acht."),
+        ("Le piste sono 37 e la sfida della settimana sceglie fra tutte.", "There are now 37 tracks, and the weekly challenge picks from all of them.", "Es gibt jetzt 37 Strecken, und die Wochen-Challenge wählt aus allen."),
+        ("Modelli e materiali più curati su tutte le piste.", "More refined models and materials on every track.", "Sorgfältigere Modelle und Materialien auf allen Strecken."),
+        ("Il gioco nel browser ora pesa circa 318 MB al primo caricamento.", "The browser game now weighs about 318 MB on first load.", "Das Browserspiel ist beim ersten Laden jetzt etwa 318 MB groß."),
+    ]},
+    {"n": "49", "data": "2026-12-27", "punti": [
+        ("Schermata d'ingresso: giochi subito, oppure entri con Google o con un soprannome.", "Opening screen: play right away, or sign in with Google or a nickname.", "Startbildschirm: sofort spielen oder mit Google oder einem Spitznamen anmelden."),
+        ("Fine gara nuova, con la telecamera che gira attorno all'auto e la domanda \"Com'era?\" per regolare gli avversari.", "New end of race, with the camera circling the car and a \"How was it?\" question to tune the rivals.", "Neues Rennende, mit der Kamera, die um das Auto kreist, und der Frage \"Wie war's?\", um die Gegner anzupassen."),
+        ("Traguardo su misura: un tempo o una serie di giri puliti calcolati sui tuoi giri.", "A goal made for you: a lap time or a run of clean laps worked out from your own laps.", "Ein Ziel nach Maß: eine Rundenzeit oder eine Serie sauberer Runden, berechnet aus deinen Runden."),
+        ("Il fantasma di te stesso: corri contro il tuo primo giorno o contro i mesi passati.", "Your own ghost: race against your first day or against past months.", "Dein eigener Geist: Fahr gegen deinen ersten Tag oder gegen vergangene Monate."),
+        ("In classifica entra chi ha scelto un soprannome: i tempi fatti prima partono tutti insieme al momento dell'iscrizione.", "Players who pick a nickname enter the leaderboards: times set earlier are all sent when you sign up.", "In die Bestenlisten kommt, wer einen Spitznamen wählt: Früher gefahrene Zeiten werden bei der Anmeldung alle gesendet."),
+    ]},
     {"n": "48", "data": "2026-12-26", "punti": [
         ("La fisica è uguale su tutti i dispositivi: l'auto esce nello stesso punto a qualsiasi velocità dello schermo.", "Physics are the same on every device: the car comes off at the same point whatever the screen's refresh rate.", "Die Physik ist auf allen Geräten gleich: Das Auto fliegt an derselben Stelle ab, egal wie schnell der Bildschirm ist."),
         ("Comandi alla pari tra tastiera, telefono e visore.", "Controls on equal terms across keyboard, phone and headset.", "Steuerung auf Augenhöhe zwischen Tastatur, Handy und Headset."),

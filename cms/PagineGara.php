@@ -13,9 +13,9 @@ final class PagineGara
         'home' => ['Inizio', 'Home', 'Start'],
         'cl_voce' => ['Classifiche', 'Leaderboards', 'Bestenlisten'],
         'cl_titolo' => ['Classifiche slot car: i migliori giri pista per pista · Pista Tascabile', 'Slot car leaderboards: best laps track by track · Pocket Track', 'Slotcar-Bestenlisten: die besten Runden je Strecke · Taschenbahn'],
-        'cl_descr' => ['I tempi veri dei giocatori di Pista Tascabile: il giro migliore su ognuna delle 31 piste in scala 1:32, con soprannome e auto. Aggiornate ogni dieci minuti.',
-            'Real times from Pocket Track players: the best lap on each of the 31 tracks at 1:32 scale, with nickname and car. Updated every ten minutes.',
-            'Echte Zeiten der Spieler von Taschenbahn: die beste Runde auf jeder der 31 Strecken im Maßstab 1:32, mit Spitzname und Auto. Alle zehn Minuten aktualisiert.'],
+        'cl_descr' => ['I tempi veri dei giocatori di Pista Tascabile: il giro migliore su ognuna delle %d piste in scala 1:32, con soprannome e auto. Aggiornate ogni dieci minuti.',
+            'Real times from Pocket Track players: the best lap on each of the %d tracks at 1:32 scale, with nickname and car. Updated every ten minutes.',
+            'Echte Zeiten der Spieler von Taschenbahn: die beste Runde auf jeder der %d Strecken im Maßstab 1:32, mit Spitzname und Auto. Alle zehn Minuten aktualisiert.'],
         'cl_h1' => ['Classifiche', 'Leaderboards', 'Bestenlisten'],
         'cl_intro' => ['Qui ci sono solo tempi veri: il giro migliore di ogni giocatore, pista per pista, così come lo registra il gioco. Per entrare basta fare un giro e scegliere un soprannome a fine gara.',
             'Only real times here: every player\'s best lap, track by track, exactly as the game records it. To get in, set a lap and pick a nickname at the end of the race.',
@@ -89,7 +89,7 @@ final class PagineGara
             ['@type' => 'ListItem', 'position' => 2, 'name' => $voce, 'item' => $alt[$lg]]]];
         $pre = $pagina === 'sfida' ? 'sf' : 'cl';
         $extra = "\n  <link rel=\"stylesheet\" href=\"/assets/css/piste.css?v=" . e(cfg('versione')) . '">' . Pagine::ld($ld);
-        return Pagine::testa($lg, self::t($pre . '_titolo', $lg), self::t($pre . '_descr', $lg), $alt[$lg], $alt, '', 'website', $extra)
+        return Pagine::testa($lg, self::t($pre . '_titolo', $lg), sprintf(self::t($pre . '_descr', $lg), count(Gara::dati()['piste'])), $alt[$lg], $alt, '', 'website', $extra)
             . Pagine::barra($lg, $alt)
             . '<main class="contenitore piste gara"><nav class="briciole" aria-label="breadcrumb"><ol><li><a href="/' . $lg . '/">' . e(self::t('home', $lg))
             . '</a></li><li><span aria-current="page">' . e($voce) . '</span></li></ol></nav>' . $corpo . '</main>' . Pagine::piede($lg);

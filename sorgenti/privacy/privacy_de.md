@@ -10,8 +10,8 @@ Taschenbahn ist ein Slotcar-Rennspiel für Mixed-Reality-Headsets und Android-Ha
 
 **Kurz gesagt**
 
-- Wir fragen nicht nach E-Mail, Passwort, echtem Namen, Telefonnummer oder Standort.
-- Das Spiel legt selbst ein anonymes Profil an, um Spitzname, Fortschritt und Rundenzeiten zu speichern.
+- Zum Spielen musst du dich nicht registrieren. Wenn du möchtest, kannst du eine E-Mail hinzufügen oder dich mit Google anmelden, um deinen Fortschritt wiederzufinden: Das ist freiwillig. Wir fragen nicht nach Passwort, echtem Namen, Telefonnummer oder Standort.
+- Das Spiel legt selbst ein anonymes Profil an. Deine Zeiten kommen erst in die Bestenliste, wenn du einen Spitznamen gewählt hast.
 - Dein Spitzname und deine besten Rundenzeiten sind für andere Spieler in Bestenlisten und Online-Rennen sichtbar. Verwende nicht deinen echten Namen.
 - Wir zeigen keine Werbung und verkaufen keine Daten.
 
@@ -23,8 +23,10 @@ Taschenbahn ist ein Slotcar-Rennspiel für Mixed-Reality-Headsets und Android-Ha
 
 | Daten | Herkunft | Zweck | Wer sie sieht |
 | --- | --- | --- | --- |
-| Anonyme Geräte-ID (vom Anmeldedienst erzeugt, ohne E-Mail und Passwort) | Automatisch beim ersten Start | Dein Profil erkennen und schützen | Keine anderen Spieler |
+| Anonyme Geräte-ID (vom Anmeldedienst erzeugt) | Automatisch beim ersten Start | Dein Profil erkennen und schützen | Keine anderen Spieler |
 | Spitzname (bis 16 Zeichen) | Wählst du selbst | Anzeige in Bestenlisten und Online-Rennen | Alle Spieler |
+| E-Mail (freiwillig) | Gibst du ein und bestätigst sie über den Link, den du bekommst | Dein Profil auf einem anderen Gerät wiederfinden; keine Werbung, kein Newsletter | Keine anderen Spieler |
+| Anmeldung mit Google (freiwillig): E-Mail, Name und Fotoadresse deines Kontos | Google, wenn du "Weiter mit Google" wählst | Dein Profil wiederfinden. Name und Foto erscheinen nie im Spiel | Keine anderen Spieler |
 | Fortschritt: Pokale, Fahrschule, freigeschaltete Autos | Das Spiel, während du spielst | Speichern und auf Headset und Handy gleich halten | Nur deine Geräte |
 | Beste Rundenzeit je Strecke, genutztes Auto und Datum | Das Spiel, wenn du eine Zeit verbesserst | Bestenliste jeder Strecke | Alle Spieler (mit Spitzname) |
 | 6-stelliger Code zum Verbinden zweier Geräte | Forderst du in den Optionen an | Handy und Headset mit demselben Profil verbinden | Wem du ihn gibst; gilt 10 Minuten |
@@ -42,7 +44,7 @@ Wir nutzen die Daten nicht für Werbung, Profilbildung oder Marketing-Statistike
 
 ### Dienstleister
 
-- **Google Firebase** (Google Ireland Ltd): anonyme Anmeldung und Datenbank. Die Datenbank liegt in Europa (Region eur3). Der Anmeldedienst kann Daten auch außerhalb der Europäischen Union verarbeiten, mit den von der DSGVO vorgesehenen Garantien (Standardvertragsklauseln und, wo anwendbar, EU-US Data Privacy Framework).
+- **Google Firebase** (Google Ireland Ltd): Anmeldung (anonym, per E-Mail oder mit Google), Versand der Bestätigungs- und Wiederherstellungs-E-Mails, Datenbank. Die Datenbank liegt in Europa (Region eur3). Der Anmeldedienst kann Daten auch außerhalb der Europäischen Union verarbeiten, mit den von der DSGVO vorgesehenen Garantien (Standardvertragsklauseln und, wo anwendbar, EU-US Data Privacy Framework).
 - **Unity Gaming Services** (Unity Technologies): anonyme Anmeldung für das Online-Spiel und Server, die die Spieler während der Rennen verbinden (Relay). Die Renndaten laufen nur während des Spiels über die Server und werden von uns nicht gespeichert. Unity kann Daten auch außerhalb der Europäischen Union verarbeiten, mit denselben Garantien.
 - **Der Store, aus dem du das Spiel lädst** (Meta Horizon Store, Google Play): Diese verarbeiten deine Kontodaten nach ihren eigenen Datenschutzerklärungen, auf die wir keinen Einfluss haben.
 
@@ -51,18 +53,19 @@ Wir nutzen die Daten nicht für Werbung, Profilbildung oder Marketing-Statistike
 ### Speicherdauer
 
 - Profil, Fortschritt und Bestenlistenzeiten: bis du die Löschung verlangst, oder [FESTZULEGEN, z. B. 24 Monate] nach deiner letzten Anmeldung.
+- E-Mail und Google-Verknüpfung: bis du sie entfernst oder dein Profil löschst.
 - Code zum Verbinden von Geräten: 10 Minuten.
 - Daten des Online-Rennens: nur für die Dauer des Rennens.
 
 ### Junge Spieler
 
-Das Spiel richtet sich auch an junge Menschen ab [MINDESTALTER, z. B. 13] Jahren. Wir fragen nur nach einem Spitznamen und empfehlen, keinen echten Namen zu verwenden. Wenn du als Elternteil das Profil deines Kindes löschen lassen möchtest, schreib uns an [E-MAIL].
+Das Spiel richtet sich auch an junge Menschen ab [MINDESTALTER, z. B. 13] Jahren. Wir fragen nur nach einem Spitznamen und empfehlen, keinen echten Namen zu verwenden. Wer unter 18 ist, kann das E-Mail-Feld leer lassen und trotzdem spielen. Wenn du als Elternteil das Profil deines Kindes löschen lassen möchtest, schreib uns an [E-MAIL].
 
 ### Deine Rechte
 
 Du kannst Auskunft, Berichtigung oder Löschung deiner Daten verlangen, die Verarbeitung einschränken lassen, eine Kopie erhalten und der Verarbeitung widersprechen. Deinen Spitznamen kannst du im Spiel selbst ändern.
 
-Profil löschen: [im Spiel unter Optionen > Mein Profil löschen, NOCH EINZUBAUEN] oder per E-Mail an [E-MAIL] mit deinem Spitznamen; um dein Profil zu finden, bitten wir dich um einen Code, den dir das Spiel anzeigt. Wir löschen Profil, Fortschritt und Bestenlistenzeiten innerhalb von 30 Tagen.
+Profil löschen: im Spiel unter Profil > Mein Profil löschen oder per E-Mail an [E-MAIL] mit deinem Spitznamen; um dein Profil zu finden, bitten wir dich um einen Code, den dir das Spiel anzeigt. Wir löschen Profil, Fortschritt und Bestenlistenzeiten innerhalb von 30 Tagen. Um nur die E-Mail oder die Google-Verknüpfung zu entfernen, öffne italyslotcar.com/entra/ und wähle "Meinen Zugang löschen".
 
 Du kannst dich auch bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der Behörde deines Bundeslandes oder in Italien beim Garante per la protezione dei dati personali (www.garanteprivacy.it).
 

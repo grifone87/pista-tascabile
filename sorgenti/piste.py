@@ -131,15 +131,15 @@ def svg(x0, z0, w, h, d, px, pz, ang, classe, k):
 TX = {
     "sezione": ("Piste", "Tracks", "Strecken"),
     "titolo_elenco": ("Piste slot car di Pista Tascabile: mappe, lunghezze e difficoltà", "Pocket Track slot car tracks: maps, lengths and difficulty", "Slotcar-Strecken von Taschenbahn: Pläne, Längen und Schwierigkeit"),
-    "descr_elenco": ("Le {n} piste di Pista Tascabile in scala 1:32: due città vere, {m} piste del mondo e 5 piste scuola. Mappa, lunghezza e difficoltà di ognuna.",
-                     "All {n} Pocket Track tracks at 1:32 scale: two real cities, {m} world tracks and 5 school tracks. Map, length and difficulty for each.",
-                     "Alle {n} Strecken von Taschenbahn im Maßstab 1:32: zwei echte Städte, {m} Strecken der Welt und 5 Schulstrecken. Plan, Länge und Schwierigkeit."),
+    "descr_elenco": ("Le {n} piste di Pista Tascabile in scala 1:32: {c} città vere, {m} piste del mondo e 5 piste scuola. Mappa, lunghezza e difficoltà di ognuna.",
+                     "All {n} Pocket Track tracks at 1:32 scale: {c} real cities, {m} world tracks and 5 school tracks. Map, length and difficulty for each.",
+                     "Alle {n} Strecken von Taschenbahn im Maßstab 1:32: {c} echte Städte, {m} Strecken der Welt und 5 Schulstrecken. Plan, Länge und Schwierigkeit."),
     "h1_elenco": ("Tutte le piste", "All the tracks", "Alle Strecken"),
     "intro_elenco": ("Qui trovi le {n} piste che sono nel gioco oggi, ognuna con la sua mappa. Le città vere seguono le strade reali. Le altre sono montate con pezzi veri di pista elettrica: rettilinei da 34,5 cm e curve da 30 gradi.",
                      "Here are the {n} tracks in the game today, each with its map. The real cities follow the actual streets. The others are built from real slot car pieces: 34.5 cm straights and 30-degree curves.",
                      "Hier findest du die {n} Strecken, die heute im Spiel sind, jede mit ihrem Plan. Die echten Städte folgen den wirklichen Straßen. Die anderen bestehen aus echten Bahnteilen: Geraden von 34,5 cm und 30-Grad-Kurven."),
     "g_citta": ("Città vere", "Real cities", "Echte Städte"),
-    "g_citta_d": ("La pista è la strada del paese, in scala 1:32.", "The track is the town's road, at 1:32 scale.", "Die Bahn ist die Straße des Ortes, im Maßstab 1:32."),
+    "g_citta_d": ("La pista è la strada vera della città, in scala 1:32.", "The track is the town's road, at 1:32 scale.", "Die Bahn ist die Straße des Ortes, im Maßstab 1:32."),
     "g_mondo": ("Piste del mondo", "World tracks", "Strecken der Welt"),
     "g_mondo_d": ("Ventiquattro tracciati, ognuno con il nome di un paese.", "Twenty-four layouts, each named after a country.", "Vierundzwanzig Kurse, jeder mit dem Namen eines Landes."),
     "g_base": ("Piste scuola", "School tracks", "Schulstrecken"),
@@ -179,6 +179,29 @@ ARTICOLI = {  # collegamenti agli articoli già online
     "sestri": ("/it/articoli/sestri-levante-ricostruita-in-scala/", "/en/articles/sestri-levante-rebuilt-at-1-32-scale/", "/de/artikel/sestri-levante-nachgebaut-im-massstab/"),
     "pisa": ("/it/articoli/pista-slot-car-pisa/", "/en/articles/pisa-slot-car-track/", "/de/artikel/pisa-slotcar-strecke/"),
     "comandi": ("/it/articoli/comandi-tastiera-pista-tascabile/", "/en/articles/pocket-track-controls-keyboard/", "/de/artikel/taschenbahn-steuerung-tastatur/"),
+}
+
+
+# il giro delle città nuove, via per via (dalle schede del gioco)
+GIRI = {
+    "Verona": ("il Listone di Piazza Bra, il giro dell'Arena, Palazzo Barbieri, la Cittadella, corso Porta Nuova e il rientro dai Portoni della Bra",
+               "the Listone in Piazza Bra, around the Arena, Palazzo Barbieri, the Cittadella, Corso Porta Nuova and back in through the Portoni della Bra",
+               "der Listone an der Piazza Bra, rund um die Arena, Palazzo Barbieri, die Cittadella, Corso Porta Nuova und zurück durch die Portoni della Bra"),
+    "Roma": ("Piazza Navona da Sant'Agnese alla Fontana del Nettuno, via Agonale, le Cinque Lune, San Luigi dei Francesi, dietro Palazzo Madama, la Sapienza e la corsia Agonale",
+             "Piazza Navona from Sant'Agnese to the Fountain of Neptune, Via Agonale, Cinque Lune, San Luigi dei Francesi, behind Palazzo Madama, the Sapienza and the Corsia Agonale",
+             "Piazza Navona von Sant'Agnese bis zum Neptunbrunnen, Via Agonale, Cinque Lune, San Luigi dei Francesi, hinter dem Palazzo Madama, die Sapienza und die Corsia Agonale"),
+    "Bologna": ("Piazza Maggiore davanti a San Petronio, la Fontana del Nettuno, via Rizzoli, le Due Torri, la Mercanzia, via Castiglione, via Farini, piazza Galvani e l'Archiginnasio",
+                "Piazza Maggiore in front of San Petronio, the Fountain of Neptune, Via Rizzoli, the Two Towers, the Mercanzia, Via Castiglione, Via Farini, Piazza Galvani and the Archiginnasio",
+                "Piazza Maggiore vor San Petronio, der Neptunbrunnen, Via Rizzoli, die Zwei Türme, die Mercanzia, Via Castiglione, Via Farini, Piazza Galvani und das Archiginnasio"),
+    "Sirmione": ("piazza Castello sotto la Rocca Scaligera, piazza Carducci, via Vittorio Emanuele, via Piana, via Catullo, viale Gennari nel parco, il lungolago tra gli ulivi e via Dante",
+                 "Piazza Castello below the Scaliger Castle, Piazza Carducci, Via Vittorio Emanuele, Via Piana, Via Catullo, Viale Gennari through the park, the lakefront among the olive trees and Via Dante",
+                 "Piazza Castello unter der Scaligerburg, Piazza Carducci, Via Vittorio Emanuele, Via Piana, Via Catullo, Viale Gennari durch den Park, die Seepromenade zwischen Olivenbäumen und Via Dante"),
+    "Noto": ("corso Vittorio Emanuele fra la Cattedrale e Palazzo Ducezio, San Carlo, piazza XVI Maggio con San Domenico e il teatro, via Aurelio Saffi, via Ducezio, piazza Taranto, Porta Reale, San Francesco e Santa Chiara",
+             "Corso Vittorio Emanuele between the Cathedral and Palazzo Ducezio, San Carlo, Piazza XVI Maggio with San Domenico and the theatre, Via Aurelio Saffi, Via Ducezio, Piazza Taranto, Porta Reale, San Francesco and Santa Chiara",
+             "Corso Vittorio Emanuele zwischen Kathedrale und Palazzo Ducezio, San Carlo, Piazza XVI Maggio mit San Domenico und dem Theater, Via Aurelio Saffi, Via Ducezio, Piazza Taranto, Porta Reale, San Francesco und Santa Chiara"),
+    "Assisi": ("via San Francesco, il prato e la facciata della Basilica superiore, via Merry del Val, Porta San Giacomo, via Metastasio, piazza Aluigi e il ritorno in via San Francesco",
+               "Via San Francesco, the lawn and façade of the Upper Basilica, Via Merry del Val, Porta San Giacomo, Via Metastasio, Piazza Aluigi and back to Via San Francesco",
+               "Via San Francesco, die Wiese und die Fassade der Oberkirche, Via Merry del Val, Porta San Giacomo, Via Metastasio, Piazza Aluigi und zurück zur Via San Francesco"),
 }
 
 
@@ -262,10 +285,10 @@ def prepara():
         voti = {"veloce": zr[k], "tecnica": zs[k], "esse": zc[k], "scorrevole": zw[k], "lunga": zl[k]}
         p["tratto"] = max(voti, key=voti.get)
     # le città: forma libera, misure dalla strada vera
-    extra = [{"diff": 1, "art": "sestri", "luogo": True}, {"diff": 2, "art": "pisa", "luogo": False}]
     citta = []
-    for b, e in zip(DATI["borghi"], extra):
-        citta.append({"nomi": b["nomi"], "gruppo": "citta", "m": {"lunghezza": b["lunghezza"]}, "mappa": mappa_punti(b["punti"]),
+    for b in DATI["borghi"]:
+        e = {"diff": 2 if b["lunghezza"] > 40 else 1, "art": {"Sestri Levante": "sestri", "Pisa": "pisa"}.get(b["nomi"][0]), "luogo": b["nomi"][0] == "Sestri Levante"}
+        citta.append({"nomi": b["nomi"], "gruppo": "citta", "m": {"lunghezza": b["lunghezza"]}, "veri": b["veri"], "mappa": mappa_punti(b["punti"]),
                       "mini": mappa_punti(b["punti"], "mini"), "diff": e["diff"], "art": e["art"], "luogo": e["luogo"]})
     for k, p in enumerate(piste + citta):
         p["preset"] = k  # numero della pista nel gioco: prima le 5 scuola, poi le 24 del mondo, poi le città
@@ -340,7 +363,7 @@ def genera(B):
             gruppi += (f'<section class="piste-gruppo"><h2>{esc(tx("g_" + g, lg))}</h2><p class="guida">{esc(tx("g_" + g + "_d", lg))}</p>'
                        f'<div class="piste-griglia">{"".join(scheda(p, lg) for p in piste if p["gruppo"] == g)}</div></section>')
         html = "\n".join([
-            testa(lg, f'{tx("titolo_elenco", lg)}', tx("descr_elenco", lg).format(n=n, m=mondo), perc, ld(elenco_ld)),
+            testa(lg, f'{tx("titolo_elenco", lg)}', tx("descr_elenco", lg).format(n=n, m=mondo, c=n - mondo - 5), perc, ld(elenco_ld)),
             '<body id="top" class="pagina-testo">', barra(lg, perc),
             f'<main class="contenitore piste">{bh}<h1>{esc(tx("h1_elenco", lg))}</h1><p class="guida piste-intro">{esc(tx("intro_elenco", lg).format(n=n))}</p>{gruppi}'
             f'<p class="fonti">{esc(tx("stima", lg))}</p></main>',
@@ -356,12 +379,17 @@ def genera(B):
             diff = tx("diff", lg)[p["diff"]]
             m = p["m"]
             if p["gruppo"] == "citta":
-                veri = round(m["lunghezza"] * 32)
+                veri = p["veri"]
                 dati = [(tx("vero", lg), f"{veri} m"), (tx("scala", lg), lungo(p, lg)), (tx("difficolta", lg), f'<i class="diff d{p["diff"]}">{diff}</i>'),
                         ]
-                art = ARTICOLI[p["art"]][i]
+                art = ARTICOLI[p["art"]][i] if p["art"] else ""
                 luogo = f"/{lg}/sestri-levante.html"
-                if p["luogo"]:
+                if p["nomi"][0] in GIRI:
+                    com = ("{n} non è fatta di pezzi: le corsie seguono le strade vere della città, {v} metri che in scala 1:32 diventano {s}. Il giro: {g}. Edifici e distanze vengono dalle mappe e dai rilievi pubblici.",
+                           "{n} is not built from pieces: the lanes follow the city's real streets, {v} metres that become {s} at 1:32 scale. The lap: {g}. Buildings and distances come from public maps and surveys.",
+                           "{n} besteht nicht aus Bahnteilen: Die Spuren folgen den echten Straßen der Stadt, {v} Meter, die im Maßstab 1:32 zu {s} werden. Die Runde: {g}. Gebäude und Abstände stammen aus öffentlichen Karten und Vermessungen.")[i]
+                    com = com.replace("{g}", GIRI[p["nomi"][0]][i])
+                elif p["luogo"]:
                     com = ("{n} non è fatta di pezzi: le corsie seguono la strada vera del paese, {v} metri che in scala 1:32 diventano {s}. Il giro passa dal lungomare e dalle vie del centro. [Guarda il luogo]({l}) e leggi [come è stato ricostruito]({a}).",
                            "{n} is not built from pieces: the lanes follow the town's real road, {v} metres that become {s} at 1:32 scale. The lap runs along the seafront and through the lanes of the old town. [See the place]({l}) and read [how it was rebuilt]({a}).",
                            "{n} besteht nicht aus Bahnteilen: Die Spuren folgen der echten Straße des Ortes, {v} Meter, die im Maßstab 1:32 zu {s} werden. Die Runde führt über die Promenade und durch die Gassen der Altstadt. [Sieh dir den Ort an]({l}) und lies, [wie er nachgebaut wurde]({a}).")[i]
