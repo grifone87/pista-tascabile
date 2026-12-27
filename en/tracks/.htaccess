@@ -1,2 +1,3 @@
 RewriteEngine On
+RewriteRule ^(australia|austria|azerbaijan|bahrain|belgium|brazil|canada|china|elbow|emirates|grand-loop|great-britain|hungary|italy|japan|mexico|netherlands|oval|principality|qatar|s-bend|saudi-arabia|singapore|spain-catalonia|spain-madrid|usa-florida|usa-nevada|usa-texas|wide-oval)(-slot-car-track)?\.html$ /en/tracks/ [R=301,L]
 RewriteRule ^(?!index\.html$)([a-z0-9-]+)(?<!-slot-car-track)\.html$ /en/tracks/$1-slot-car-track.html [R=301,L]

@@ -1,2 +1,3 @@
 RewriteEngine On
+RewriteRule ^(slotcar-strecke-)?(aserbaidschan|australien|bahrain|belgien|brasilien|china|ellbogen|emirate|fuerstentum|grossbritannien|grosse-runde|italien|japan|kanada|katar|mexiko|niederlande|oesterreich|oval|s-kurve|saudi-arabien|singapur|spanien-katalonien|spanien-madrid|ungarn|usa-florida|usa-nevada|usa-texas|weites-oval)\.html$ /de/strecken/ [R=301,L]
 RewriteRule ^(?!index\.html$)(?!slotcar-strecke-)([a-z0-9-]+)\.html$ /de/strecken/slotcar-strecke-$1.html [R=301,L]

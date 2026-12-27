@@ -31,6 +31,10 @@ Pista Tascabile è un gioco di piste elettriche per visori di realtà mista e pe
 | Tempo migliore per ogni pista, auto usata e data | Il gioco quando migliori un tempo | Classifica dei tempi di ogni pista | Tutti i giocatori (con il soprannome) |
 | Codice a 6 cifre per unire due dispositivi | Lo chiedi tu in Opzioni | Collegare telefono e visore allo stesso profilo | Chi lo riceve da te; vale 10 minuti |
 | Dati della gara online: nome della stanza ("Pista di" + soprannome), auto, posizione e velocità in pista | Il gioco durante una gara online | Far correre insieme più giocatori | I giocatori della stanza; la stanza compare nell'elenco delle stanze aperte |
+| Presenza: soprannome, livello, se sei nel menu o in gara, su quale pista e a che ora | Il gioco mentre è aperto, dopo che hai scelto un soprannome | Mostrare chi è online | Tutti i giocatori, per circa 3 minuti dall'ultimo segnale. Puoi spegnerla in "Chi è online" |
+| Amici, richieste, blocchi e il tuo codice amico | Tu, quando aggiungi, accetti o blocchi qualcuno | Ritrovare gli amici e sfidarli | Tu e l'altra persona; chi blocchi non viene avvisato |
+| Inviti e ricerca di un avversario | Tu, quando sfidi qualcuno | Far partire la gara | La persona sfidata; durante la ricerca a caso, gli altri che cercano |
+| Giro registrato: percorso della tua auto nel giro migliore di ogni pista, tempo e auto | Il gioco quando migliori il giro | Far correre gli altri contro il tuo giro quando non c'è nessuno libero | Tutti i giocatori (con il soprannome) |
 | Dati tecnici di rete, come l'indirizzo IP | Il collegamento a Internet | Far funzionare il collegamento ai server | I fornitori elencati sotto |
 
 Restano solo sul tuo dispositivo, e non ci vengono inviati: impostazioni, lingua, regolazioni dell'officina, piste che costruisci, movimenti della testa e delle mani usati per giocare. Il gioco non usa la fotocamera, il microfono, i contatti o la posizione. Sul visore la vista della stanza è gestita dal sistema del visore e non arriva al gioco.
@@ -65,7 +69,7 @@ Il gioco è pensato anche per ragazzi dai [ETÀ MINIMA, per esempio 13] anni in 
 
 Puoi chiederci di vedere, correggere o cancellare i tuoi dati, di limitarne l'uso, di riceverne una copia e di opporti al loro uso. Il soprannome puoi cambiarlo tu nel gioco.
 
-Per cancellare il profilo: nel gioco, Profilo > Cancella il mio profilo; oppure scrivi a [EMAIL] indicando il tuo soprannome; per trovare il profilo ti chiederemo un codice che il gioco ti mostra. Cancelliamo profilo, progressi e tempi in classifica entro 30 giorni. Per togliere solo l'email o il collegamento a Google apri italyslotcar.com/entra/ e scegli "Elimina il mio accesso".
+Per cancellare il profilo: nel gioco, Profilo > Cancella il mio profilo; oppure scrivi a [EMAIL] indicando il tuo soprannome; per trovare il profilo ti chiederemo un codice che il gioco ti mostra. Cancelliamo profilo, progressi e tempi in classifica entro 30 giorni. Per togliere solo l'email o il collegamento a Google apri italyslotcar.com/entra/ e scegli "Elimina il mio accesso". "Cancella il mio profilo" toglie anche questi dati.
 
 Puoi anche fare reclamo al Garante per la protezione dei dati personali (www.garanteprivacy.it) o all'autorità del tuo Paese.
 

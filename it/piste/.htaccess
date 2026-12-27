@@ -1,2 +1,3 @@
 RewriteEngine On
+RewriteRule ^(pista-slot-car-)?(arabia-saudita|australia|austria|azerbaigian|bahrein|belgio|brasile|canada|cina|emirati|esse|giappone|gomito|gran-bretagna|grande-giro|italia|messico|olanda|ovale|ovale-largo|principato|qatar|singapore|spagna-catalogna|spagna-madrid|stati-uniti-florida|stati-uniti-nevada|stati-uniti-texas|ungheria)\.html$ /it/piste/ [R=301,L]
 RewriteRule ^(?!index\.html$)(?!pista-slot-car-)([a-z0-9-]+)\.html$ /it/piste/pista-slot-car-$1.html [R=301,L]

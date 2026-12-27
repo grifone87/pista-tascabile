@@ -36,6 +36,17 @@ TX = {
 }
 DATE = {"2026-12-26": ("26 dicembre 2026", "26 December 2026", "26. Dezember 2026"), "2026-12-27": ("27 dicembre 2026", "27 December 2026", "27. Dezember 2026")}
 VERSIONI = [
+    {"n": "0.52", "data": "2026-12-27", "punti": [
+        ("Solo città italiane vere: le piste sono otto, da Sestri Levante a Noto. Le piste da tavolo non ci sono più. Resta \"La mia pista\", quella che costruisci tu.",
+         "Real Italian cities only: there are eight tracks, from Sestri Levante to Noto. The tabletop tracks are gone. \"My track\", the one you build yourself, stays.",
+         "Nur noch echte italienische Städte: Es gibt acht Strecken, von Sestri Levante bis Noto. Die Tischstrecken sind entfallen. \"Meine Strecke\", die du selbst baust, bleibt."),
+        ("Si parte da Pisa. Scuola piloti e campionati si corrono nelle città.", "You start in Pisa. Driving school and championships are raced in the cities.", "Du startest in Pisa. Fahrschule und Meisterschaften werden in den Städten gefahren."),
+        ("La sfida della settimana sceglie fra le otto città.", "The weekly challenge picks from the eight cities.", "Die Wochen-Challenge wählt aus den acht Städten."),
+        ("Amici: li aggiungi con un codice, vedi chi è online e li sfidi. C'è anche la sfida a caso: se nessuno è libero corri contro il giro registrato di un altro giocatore, e il gioco te lo dice.",
+         "Friends: add them with a code, see who is online and challenge them. There is a random match too: if nobody is free you race another player's recorded lap, and the game tells you so.",
+         "Freunde: per Code hinzufügen, sehen, wer online ist, und herausfordern. Dazu das Zufallsduell: Ist niemand frei, fährst du gegen die aufgezeichnete Runde eines anderen Spielers, und das Spiel sagt es dir."),
+        ("Se la rete cade, il gioco non si ferma più.", "If the connection drops, the game no longer stops.", "Fällt die Verbindung aus, bleibt das Spiel nicht mehr stehen."),
+    ]},
     {"n": "0.51", "data": "2026-12-27", "punti": [
         ("Ogni città si apre con un indirizzo: dal sito, \"Gioca questa pista\" ti porta dritto in pista.", "Every city opens from a link: on the site, \"Play this track\" takes you straight onto the track.", "Jede Stadt öffnet sich per Link: Auf der Website bringt dich \"Diese Strecke spielen\" direkt auf die Bahn."),
         ("Sfida della settimana: il tempo sui tre giri va in classifica, visibile a tutti anche sul sito.", "Weekly challenge: your three-lap time goes on the leaderboard, visible to everyone and on the site too.", "Wochen-Challenge: Deine Zeit über drei Runden kommt in die Bestenliste, für alle sichtbar, auch auf der Website."),

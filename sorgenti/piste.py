@@ -20,6 +20,9 @@ FILE = {"it": "pista-slot-car-{}", "en": "{}-slot-car-track", "de": "slotcar-str
 VECCHI = {"it": r"RewriteRule ^(?!index\.html$)(?!pista-slot-car-)([a-z0-9-]+)\.html$ /it/piste/pista-slot-car-$1.html [R=301,L]",
           "en": r"RewriteRule ^(?!index\.html$)([a-z0-9-]+)(?<!-slot-car-track)\.html$ /en/tracks/$1-slot-car-track.html [R=301,L]",
           "de": r"RewriteRule ^(?!index\.html$)(?!slotcar-strecke-)([a-z0-9-]+)\.html$ /de/strecken/slotcar-strecke-$1.html [R=301,L]"}
+# Dalla versione 0.52 il gioco ha solo le città: le piste a pezzi restano in piste.json ma non hanno più pagine.
+# Le loro pagine vecchie vanno all'elenco con un 301 (vedi tolte()).
+SOLO_CITTA = True
 RETT, R1, R2, A30, LARGA = 0.345, 0.30, 0.50, math.pi / 6, 0.198
 
 
@@ -28,6 +31,16 @@ def slug(s):
     for a, b in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss"), ("à", "a"), ("è", "e"), ("é", "e"), ("ì", "i"), ("ò", "o"), ("ù", "u")):
         s = s.replace(a, b)
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+
+
+def tolte(lg):
+    """Regola 301 per le pagine delle piste tolte dal gioco: sia l'indirizzo corto sia quello con la parola cercata."""
+    if not SOLO_CITTA:
+        return ""
+    i = LINGUE.index(lg)
+    nomi = "|".join(sorted({slug(p["nomi"][i].replace(" - ", " ")) for p in DATI["pezzi"]}))
+    modello = {"it": r"^(pista-slot-car-)?({})\.html$", "en": r"^({})(-slot-car-track)?\.html$", "de": r"^(slotcar-strecke-)?({})\.html$"}[lg]
+    return "RewriteRule " + modello.format(nomi) + f" /{lg}/{CARTELLA[lg]}/ [R=301,L]\n"
 
 
 def num(x, lg, dec=1):
@@ -131,13 +144,13 @@ def svg(x0, z0, w, h, d, px, pz, ang, classe, k):
 TX = {
     "sezione": ("Piste", "Tracks", "Strecken"),
     "titolo_elenco": ("Piste slot car di Pista Tascabile: mappe, lunghezze e difficoltà", "Pocket Track slot car tracks: maps, lengths and difficulty", "Slotcar-Strecken von Taschenbahn: Pläne, Längen und Schwierigkeit"),
-    "descr_elenco": ("Le {n} piste di Pista Tascabile in scala 1:32: {c} città vere, {m} piste del mondo e 5 piste scuola. Mappa, lunghezza e difficoltà di ognuna.",
-                     "All {n} Pocket Track tracks at 1:32 scale: {c} real cities, {m} world tracks and 5 school tracks. Map, length and difficulty for each.",
-                     "Alle {n} Strecken von Taschenbahn im Maßstab 1:32: {c} echte Städte, {m} Strecken der Welt und 5 Schulstrecken. Plan, Länge und Schwierigkeit."),
+    "descr_elenco": ("Le {n} piste slot car di Pista Tascabile: città italiane vere in scala 1:32, da Verona a Noto. Mappa del giro, lunghezza e difficoltà di ognuna.",
+                     "The {n} Pocket Track slot car tracks: real Italian cities at 1:32 scale, from Verona to Noto. Lap map, length and difficulty for each one.",
+                     "Die {n} Slotcar-Strecken von Taschenbahn: echte italienische Städte im Maßstab 1:32, von Verona bis Noto. Plan, Länge und Schwierigkeit jeder Runde."),
     "h1_elenco": ("Tutte le piste", "All the tracks", "Alle Strecken"),
-    "intro_elenco": ("Qui trovi le {n} piste che sono nel gioco oggi, ognuna con la sua mappa. Le città vere seguono le strade reali. Le altre sono montate con pezzi veri di pista elettrica: rettilinei da 34,5 cm e curve da 30 gradi.",
-                     "Here are the {n} tracks in the game today, each with its map. The real cities follow the actual streets. The others are built from real slot car pieces: 34.5 cm straights and 30-degree curves.",
-                     "Hier findest du die {n} Strecken, die heute im Spiel sind, jede mit ihrem Plan. Die echten Städte folgen den wirklichen Straßen. Die anderen bestehen aus echten Bahnteilen: Geraden von 34,5 cm und 30-Grad-Kurven."),
+    "intro_elenco": ("Qui trovi le {n} piste che sono nel gioco oggi, ognuna con la sua mappa. Sono tutte città italiane vere: le corsie seguono le strade reali, in scala 1:32. Dalla versione 0.52 il gioco corre solo nelle città.",
+                     "Here are the {n} tracks in the game today, each with its map. They are all real Italian cities: the lanes follow the actual streets, at 1:32 scale. Since version 0.52 the game races in the cities only.",
+                     "Hier findest du die {n} Strecken, die heute im Spiel sind, jede mit ihrem Plan. Alle sind echte italienische Städte: Die Spuren folgen den wirklichen Straßen, im Maßstab 1:32. Seit Version 0.52 fährt das Spiel nur noch in den Städten."),
     "g_citta": ("Città vere", "Real cities", "Echte Städte"),
     "g_citta_d": ("La pista è la strada vera della città, in scala 1:32.", "The track is the town's road, at 1:32 scale.", "Die Bahn ist die Straße des Ortes, im Maßstab 1:32."),
     "g_mondo": ("Piste del mondo", "World tracks", "Strecken der Welt"),
@@ -270,11 +283,13 @@ def link_md(s):
 def prepara():
     """Calcola misure, tratto dominante e difficoltà di tutte le piste; ritorna la lista nell'ordine del gioco."""
     piste = []
-    for p in DATI["pezzi"]:
+    for p in ([] if SOLO_CITTA else DATI["pezzi"]):
         m = misure_pezzi(p["seq"])
         piste.append({"nomi": p["nomi"], "gruppo": p["gruppo"], "m": m, "mappa": mappa_pezzi(m["tratti"]), "mini": mappa_pezzi(m["tratti"], "mini")})
     # difficoltà: curve strette e cambi di direzione per metro, più la lunghezza; terzili tra le piste a pezzi
     def z(vals):
+        if not vals:
+            return []
         med = sum(vals) / len(vals)
         sd = (sum((v - med) ** 2 for v in vals) / len(vals)) ** 0.5 or 1
         return [(v - med) / sd for v in vals]
@@ -284,7 +299,7 @@ def prepara():
     zr = z([p["m"]["rettilineo"] / p["m"]["lunghezza"] ** 0.5 for p in piste])
     zw = z([p["m"]["larghe"] / max(1, p["m"]["strette"] + p["m"]["larghe"]) for p in piste])
     punti = [0.45 * zs[k] + 0.3 * zc[k] + 0.25 * zl[k] for k in range(len(piste))]
-    ordinati = sorted(punti)
+    ordinati = sorted(punti) or [0]
     t1, t2 = ordinati[len(ordinati) // 3], ordinati[2 * len(ordinati) // 3]
     for k, p in enumerate(piste):
         p["diff"] = 0 if punti[k] < t1 else 1 if punti[k] < t2 else 2
@@ -297,7 +312,7 @@ def prepara():
         citta.append({"nomi": b["nomi"], "gruppo": "citta", "m": {"lunghezza": b["lunghezza"]}, "veri": b["veri"], "mappa": mappa_punti(b["punti"]),
                       "mini": mappa_punti(b["punti"], "mini"), "diff": e["diff"], "art": e["art"], "luogo": e["luogo"]})
     for k, p in enumerate(piste + citta):
-        p["preset"] = k  # numero della pista nel gioco: prima le 5 scuola, poi le 24 del mondo, poi le città
+        p["preset"] = k  # numero della pista nel gioco; dalla 0.52 ci sono solo le città, nell'ordine di piste.json
         p["chiave"] = re.sub(r"[^a-z0-9]", "-", p["nomi"][0].lower()) + "-nos"  # come Cloud.Chiave nel gioco: raccolta dei tempi
     return citta + [p for p in piste if p["gruppo"] == "mondo"] + [p for p in piste if p["gruppo"] == "base"]
 
@@ -378,21 +393,21 @@ def genera(B):
         for vecchio in os.listdir(cart):
             if vecchio.endswith(".html"):
                 os.remove(os.path.join(cart, vecchio))
-        open(os.path.join(cart, ".htaccess"), "w", encoding="utf-8").write("RewriteEngine On\n" + VECCHI[lg] + "\n")
+        open(os.path.join(cart, ".htaccess"), "w", encoding="utf-8").write("RewriteEngine On\n" + tolte(lg) + VECCHI[lg] + "\n")
         # ---- elenco ----
         perc = {l: f"/{l}/{CARTELLA[l]}/" for l in LINGUE}
         bh, bv = briciole(lg)
         elenco_ld = {"@context": "https://schema.org", "@type": "ItemList", "name": tx("h1_elenco", lg), "numberOfItems": n,
                      "itemListElement": [{"@type": "ListItem", "position": k + 1, "name": p["nomi"][i], "url": f'{URL}/{lg}/{CARTELLA[lg]}/{p["slug"][i]}.html'} for k, p in enumerate(piste)]}
         gruppi = ""
-        for g in ("citta", "mondo", "base"):
+        for g in (("citta",) if SOLO_CITTA else ("citta", "mondo", "base")):
             gruppi += (f'<section class="piste-gruppo"><h2>{esc(tx("g_" + g, lg))}</h2><p class="guida">{esc(tx("g_" + g + "_d", lg))}</p>'
                        f'<div class="piste-griglia">{"".join(scheda(p, lg) for p in piste if p["gruppo"] == g)}</div></section>')
         html = "\n".join([
-            testa(lg, f'{tx("titolo_elenco", lg)}', tx("descr_elenco", lg).format(n=n, m=mondo, c=n - mondo - 5), perc, ld(elenco_ld)),
+            testa(lg, f'{tx("titolo_elenco", lg)}', tx("descr_elenco", lg).format(n=n), perc, ld(elenco_ld)),
             '<body id="top" class="pagina-testo">', barra(lg, perc),
             f'<main class="contenitore piste">{bh}<h1>{esc(tx("h1_elenco", lg))}</h1><p class="guida piste-intro">{esc(tx("intro_elenco", lg).format(n=n))}</p>{gruppi}'
-            f'<p class="fonti">{esc(tx("stima", lg))}</p></main>',
+            f'<p class="fonti">{esc(tx("stima_c", lg))}</p></main>',
             assoluti(B.piede(lg), lg)])
         open(os.path.join(cart, "index.html"), "w", encoding="utf-8").write(html)
         indirizzi.append((perc[lg], perc))
