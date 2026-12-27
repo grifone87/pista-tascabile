@@ -594,3 +594,18 @@ T.update({
  "rit3_t": ("Guide", "Guides", "Guides"),
  "rit3_d": ("Come si guida in curva, come funziona il NOS, come sono fatte le città.", "How to drive through corners, how NOS works, how the cities are built.", "Wie man Kurven fährt, wie das NOS funktioniert, wie die Städte gebaut sind."),
 })
+# 27/12/2026: prima pagina corta e voci di menu che dicono dove portano (da "Don't Make Me Think")
+T.update({
+ "nav_citta": ("Le città", "The cities", "Die Städte"),
+ "nav_come": ("Come si gioca", "How to play", "So wird gespielt"),
+ "nav_dove": ("Dove si gioca", "Where to play", "Wo du spielst"),
+ "car_titolo": ("Carriera, garage, costruttore: cosa c'è nel gioco.", "Career, garage, track builder: what's in the game.", "Karriere, Garage, Baukasten: Was im Spiel steckt."),
+ "altro_titolo": ("Vuoi sapere come si guida?", "Want to know how it drives?", "Willst du wissen, wie es sich fährt?"),
+ "altro_testo": ("Comandi, viste, scuola piloti, il tuo pilota e le domande più frequenti stanno in una pagina sola.",
+                 "Controls, camera views, driving school, your driver and the most common questions are all on one page.",
+                 "Steuerung, Ansichten, Fahrschule, dein Fahrer und die häufigsten Fragen stehen auf einer einzigen Seite."),
+ "come_titolo_pagina": ("Come si gioca a Italy Slot Car: comandi, scuola piloti e domande", "How to play Italy Slot Car: controls, driving school and FAQ", "So spielst du Italy Slot Car: Steuerung, Fahrschule und Fragen"),
+ "come_descr": ("Come si gioca a Italy Slot Car: i tre passi per partire, la guida con derapata e controsterzo, le viste, la scuola piloti, il tuo pilota e le domande frequenti.",
+                "How to play Italy Slot Car: three steps to get started, drifting and counter-steering, camera views, driving school, your driver and the FAQ.",
+                "So spielst du Italy Slot Car: drei Schritte zum Start, Driften und Gegenlenken, Ansichten, Fahrschule, dein eigener Fahrer und die häufigsten Fragen."),
+})

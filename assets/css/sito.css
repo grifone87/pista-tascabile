@@ -317,3 +317,15 @@ h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
 .social.grande{justify-content:center;gap:12px;margin-top:30px}
 .social.grande a,.social.grande button{height:50px;padding:0 20px}
 #community h3{margin-top:36px}
+
+/* 27/12/2026: quello che non si può premere non deve sembrare un tasto */
+.dove .presto{border-style:dashed;border-color:rgba(255,255,255,.14);background:none;backdrop-filter:none;-webkit-backdrop-filter:none;opacity:.72;cursor:default}
+.dove .presto b{color:var(--tenue)}
+.dove .presto span{font-style:italic}
+.dove .si{box-shadow:0 0 0 1px rgba(255,194,61,.25) inset}
+.sezione.altro{padding-top:20px}
+.gioca-fondo{margin:10px 0 70px}
+.voci{gap:18px}
+.voci a{white-space:nowrap}
+@media (max-width:1280px){.voci{gap:13px}.voci a{font-size:.85rem}.barra .btn-piccolo{padding-left:14px;padding-right:14px}}
+@media (min-width:1021px) and (max-width:1130px){.barra .marchio span{display:none}}

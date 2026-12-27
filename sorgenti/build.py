@@ -173,26 +173,34 @@ def dati_gioco(lg):
         d["image"] = f"{URL}/assets/img/og.jpg"
     if social.profili(CFG):
         d["sameAs"] = [u for _, u in social.profili(CFG)]
+    return f'\n  <script type="application/ld+json">{json.dumps(d, ensure_ascii=False)}</script>'
+
+
+def dati_faq(lg):
     faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t("faq", lg)]}
-    return "".join(f'\n  <script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (d, faq))
+    return f'\n  <script type="application/ld+json">{json.dumps(faq, ensure_ascii=False)}</script>'
 
 
 SEZIONE = {"it": "articoli", "en": "articles", "de": "artikel"}
 GUIDE = {"it": "Guide", "en": "Guides", "de": "Guides"}
 GUIDE_LUNGO = {"it": "Guide e novità", "en": "Guides and news", "de": "Guides und Neuigkeiten"}
 CORRENTE = ' aria-current="true"'
-GIOCA = CFG.get("gioco_web") or "index.html#scarica"
+GIOCA = CFG.get("gioco_web") or "index.html#piattaforme"
+# pagina "Come si gioca": tutto quello che non serve in prima pagina (dal 27/12/2026 la prima pagina ha metà delle parole)
+COME = {"it": "come-si-gioca-slot-car.html", "en": "how-to-play-slot-car-game.html", "de": "slotcar-spiel-so-gehts.html"}
+IN_PRIMA = ("vm", "v2", "v5")   # le tre righe con immagine che restano in prima pagina
 
 
 def barra(lg, pagina, home=True):
     pre = "" if home else "index.html"
-    voci = [("vetrina", "nav_italia"), ("caratteristiche", "nav_caratteristiche"), ("piattaforme", "nav_piattaforme")]
-    link = "".join(f'<a href="{pre}#{a}">{esc(t(k, lg))}</a>' for a, k in voci)
-    link += f'<a href="{piste.CARTELLA[lg]}/">{esc(piste.tx("sezione", lg))}</a>'
+    # voci che dicono dove portano (27/12/2026): Le città, Come si gioca, Dove si gioca, Classifiche, Sfida della settimana, Guide
     q = LINGUE.index(lg)
+    link = f'<a href="{piste.CARTELLA[lg]}/">{esc(t("nav_citta", lg))}</a>'
+    link += f'<a href="{COME[lg]}">{esc(t("nav_come", lg))}</a>'
+    link += f'<a href="{pre}#piattaforme">{esc(t("nav_dove", lg))}</a>'
     link += f'<a href="{versioni.GARA["classifiche"][lg]}/">{esc(versioni.VOCI["classifiche"][q])}</a>'
-    link += f'<a href="{versioni.GARA["sfida"][lg]}/">{esc(versioni.VOCI["sfida"][q])}</a>'
+    link += f'<a href="{versioni.GARA["sfida"][lg]}/">{esc(versioni.VOCI["sfida_lungo"][q])}</a>'
     link += f'<a href="{SEZIONE[lg]}/">{esc(GUIDE[lg])}</a>'
     lingue = "".join(
         f'<a href="../{l}/{pagina}" hreflang="{l}" lang="{l}"{CORRENTE if l == lg else ""}>{l.upper()}</a>'
@@ -223,6 +231,7 @@ def piede(lg):
       {social.blocco_piede(t, lg, CFG, f"{URL}/{lg}/")}
     </div>
     <div class="piede-link">
+      <a href="{COME[lg]}">{esc(t('nav_come', lg))}</a>
       <a href="{t('ses_file', lg)}">{esc(t('nav_luoghi', lg))}</a>
       <a href="{piste.CARTELLA[lg]}/">{esc(piste.tx("h1_elenco", lg))}</a>
       <a href="{versioni.GARA["classifiche"][lg]}/">{esc(versioni.VOCI["classifiche"][LINGUE.index(lg)])}</a>
@@ -306,7 +315,66 @@ def ritrovi(lg):
     return f'\n<section class="sezione ritrovi"><div class="contenitore"><h2 class="centro">{esc(t("rit_titolo", lg))}</h2><div class="carte tre">{carte}</div></div></section>'
 
 
+def _pezzi(lg):
+    """Le sezioni della vecchia prima pagina lunga, divise per nome: le usano la prima pagina e "Come si gioca"."""
+    import re
+    h = _tutto(lg)
+    corpo = h[h.index("<main>") + 6:h.index("</main>")]
+    pezzi = {}
+    for blocco in re.split(r"\n(?=<section )", corpo):
+        m = re.match(r'<section class="([^"]*)"(?: id="([^"]*)")?', blocco)
+        if not m:
+            continue
+        nome = m.group(2) or m.group(1).split()[-1]
+        if nome == "hero":
+            blocco, stats = blocco.split('<div class="stats', 1)
+            pezzi["stats"] = '<div class="stats' + stats
+        pezzi[nome] = blocco
+    righe = re.findall(r'\n  <article class="riga.*?</article>', pezzi["vetrina"], flags=re.S)
+    assert len(righe) == len(VETRINA) and {"hero", "gioco", "citta", "caratteristiche", "in-arrivo", "immagini", "piattaforme", "scarica", "chi", "ritrovi", "domande"} <= set(pezzi), sorted(pezzi)
+
+    def vetrina(quali):
+        fuori = []
+        for (v, _), r in zip(VETRINA, righe):
+            if (v in IN_PRIMA) == quali:
+                r = re.sub(r'<article class="riga contenitore(?: inversa)?"', f'<article class="riga contenitore{" inversa" if len(fuori) % 2 else ""}"', r, count=1)
+                fuori.append(r)
+        return '<section class="sezione scura" id="vetrina">' + "".join(fuori) + "\n</section>"
+    pezzi["vetrina_prima"], pezzi["vetrina_resto"] = vetrina(True), vetrina(False)
+    return pezzi
+
+
 def pagina_home(lg):
+    """Prima pagina corta: cos'è, tasto Gioca, tre immagini, le città, dove si gioca. Il resto sta in "Come si gioca"."""
+    z = _pezzi(lg)
+    altro = (f'\n<section class="sezione altro"><div class="contenitore stretto centro"><h2>{esc(t("altro_titolo", lg))}</h2>'
+             f'<p class="guida">{esc(t("altro_testo", lg))}</p><p><a class="btn btn-vuoto" href="{COME[lg]}">{esc(t("nav_come", lg))} →</a></p></div></section>')
+    return "\n".join([
+        head(lg, t("titolo_pagina", lg), t("descrizione", lg), "index.html",
+             f'\n  <link rel="stylesheet" href="../assets/css/piste.css?v={CFG["versione"]}">' + dati_gioco(lg)),
+        '<body id="top">', barra(lg, "index.html"), "<main>",
+        z["hero"], z["stats"], z["vetrina_prima"], z["citta"], z["piattaforme"], altro, z["ritrovi"], "</main>", piede(lg)])
+
+
+def pagina_come(lg):
+    """Come si gioca: i tre passi, guida, viste, scuola, pilota, caratteristiche, immagini, domande."""
+    import re
+    z = _pezzi(lg)
+    testa = z["gioco"].replace("<h2>", "<h1>", 1).replace("</h2>", "</h1>", 1)
+    testa = testa.replace(f'<p class="occhiello">{esc(t("gioco_occhiello", lg))}</p>', f'<p class="occhiello">{esc(t("nav_come", lg))}</p>', 1)
+    h = "\n".join([
+        head(lg, t("come_titolo_pagina", lg), t("come_descr", lg), "__COME__",
+             f'\n  <link rel="stylesheet" href="../assets/css/piste.css?v={CFG["versione"]}">' + dati_faq(lg)),
+        '<body id="top" class="pagina-come">', barra(lg, "__COME__", home=False), "<main>",
+        testa, z["vetrina_resto"], z["caratteristiche"], z["immagini"], z["in-arrivo"], z["scarica"], z["chi"], z.get("community", ""), z["domande"],
+        f'<p class="centro gioca-fondo"><a class="btn btn-grande" href="{GIOCA}">{PLAY}{esc(t("cta_gioca", lg))}</a></p>', "</main>", piede(lg)])
+    for l in LINGUE:
+        h = h.replace(f"{URL}/{l}/__COME__", f"{URL}/{l}/{COME[l]}").replace(f'href="../{l}/__COME__"', f'href="../{l}/{COME[l]}"')
+    assert "__COME__" not in h
+    return h
+
+
+def _tutto(lg):
     p = []
     p.append(head(lg, t("titolo_pagina", lg), t("descrizione", lg), "index.html",
                   f'\n  <link rel="stylesheet" href="../assets/css/piste.css?v={CFG["versione"]}">' + dati_gioco(lg)))
@@ -324,12 +392,12 @@ def pagina_home(lg):
     <p class="hero-testo">{esc(t('hero_testo', lg))}</p>
     <div class="azioni">
       <a class="btn btn-grande" href="{GIOCA}">{PLAY}{esc(t('cta_gioca', lg))}</a>
-      <a class="btn btn-vuoto" href="#immagini">{esc(t('cta_immagini', lg))}</a>
+      <a class="btn btn-vuoto" href="{COME[lg]}">{esc(t('nav_come', lg))}</a>
     </div>
     <ul class="dove">
       <li class="si"><a href="{GIOCA}">{I_WEB}<span><b>{esc(t('ico_web', lg))}</b>{esc(t('ico_ora', lg))}</span></a></li>
-      <li>{I_TEL}<span><b>{esc(t('ico_tel', lg))}</b>{esc(t('dl_presto', lg))}</span></li>
-      <li>{I_QUEST}<span><b>{esc(t('ico_quest', lg))}</b>{esc(t('dl_presto', lg))}</span></li>
+      <li class="presto">{I_TEL}<span><b>{esc(t('ico_tel', lg))}</b>{esc(t('dl_presto', lg))}</span></li>
+      <li class="presto">{I_QUEST}<span><b>{esc(t('ico_quest', lg))}</b>{esc(t('dl_presto', lg))}</span></li>
       <li class="si"><a href="{GIOCA}">{I_ONLINE}<span><b>Online</b>{esc(t('ico_online', lg))}</span></a></li>
     </ul>
   </div>
@@ -576,6 +644,7 @@ def main():
     for lg in LINGUE:
         os.makedirs(os.path.join(SITO, lg), exist_ok=True)
         open(os.path.join(SITO, lg, "index.html"), "w", encoding="utf-8").write(pagina_home(lg))
+        open(os.path.join(SITO, lg, COME[lg]), "w", encoding="utf-8").write(pagina_come(lg))
         open(os.path.join(SITO, lg, "privacy.html"), "w", encoding="utf-8").write(pagina_privacy(lg))
         open(os.path.join(SITO, lg, "telefono.html"), "w", encoding="utf-8").write(pagina_telefono(lg))
         open(os.path.join(SITO, lg, versioni.FILE[lg]), "w", encoding="utf-8").write(pagina_versioni(lg))
@@ -592,7 +661,7 @@ def main():
             for lg in LINGUE:
                 alt = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{URL}/{l}/{pg}"/>' for l in LINGUE)
                 righe.append(f"<url><loc>{URL}/{lg}/{pg}</loc><lastmod>{CFG['data']}</lastmod>{alt}</url>")
-        fisse = [{l: f"/{l}/{versioni.FILE[l]}" for l in LINGUE}] + [{l: f"/{l}/{versioni.GARA[k][l]}/" for l in LINGUE} for k in ("classifiche", "sfida")]
+        fisse = [{l: f"/{l}/{COME[l]}" for l in LINGUE}, {l: f"/{l}/{versioni.FILE[l]}" for l in LINGUE}] + [{l: f"/{l}/{versioni.GARA[k][l]}/" for l in LINGUE} for k in ("classifiche", "sfida")]
         for qui, tutte in [(v[l], v) for v in fisse for l in LINGUE] + piste.genera(sys.modules[__name__]):
             alt = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{URL}{tutte[l]}"/>' for l in LINGUE)
             righe.append(f"<url><loc>{URL}{qui}</loc><lastmod>{CFG['data']}</lastmod>{alt}</url>")
