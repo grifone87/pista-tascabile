@@ -161,6 +161,9 @@ svg.ic{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;str
 #crediti a{color:inherit}
 #crediti ul{padding-left:18px}
 #chiudicrediti{position:absolute;right:10px;top:8px;background:none;border:0;font-size:18px;cursor:pointer;color:inherit}
+/* curiosità nel caricamento */
+#car .giu p{min-height:5.1em;transition:opacity .35s}#car .giu p.via{opacity:0}
+#car .giu p small{display:block;font-weight:800;font-size:.74em;letter-spacing:.09em;text-transform:uppercase;color:#ffc23d;margin-bottom:2px}
 </style>
 </head>
 <body>
@@ -192,6 +195,7 @@ svg.ic{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;str
   <div id="crediti" class="box" role="dialog" aria-label="Crediti" hidden><button id="chiudicrediti" aria-label="Chiudi">✕</button><h3>Crediti</h3><p>Pianta delle città: © OpenStreetMap contributors (<a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener">ODbL</a>) · Rilievo: TINITALY/01, INGV (CC BY 4.0) · Edifici e terreno: LiDAR 1 m, MASE (CC BY 4.0)</p><p>Mappa d’Italia: coste Natural Earth (pubblico dominio) · rilievo <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">Mapzen Terrain Tiles</a> su AWS · three.js (MIT) · Nunito (OFL)</p><h4>Foto delle città</h4><p>Foto da Wikimedia Commons, ritoccate da noi in stile cartone. Le versioni ritoccate restano con la stessa licenza.</p><ul id="listafoto"></ul></div>
   <div id="attesa">Monto la pista…</div>
 </div></div>
+<script src="curiosita.js"></script>
 <script type="module">
 import { creaMondo, CITTA, THREE } from './mondo.js';
 const $ = s => document.querySelector(s), g = $('#g'), fermo = matchMedia('(prefers-reduced-motion:reduce)');
@@ -286,9 +290,27 @@ $('#prof .x').onclick = () => altro(0); document.querySelectorAll('#prof .prova 
 
 // ---------- caricamento
 let corsa = null; for (const k in FOTO) { const i = new Image(); i.src = `img/${k}-s.webp`; }
+// curiosità vere della città, nella lingua del gioco (curiosita.js): una nuova a ogni caricamento, poi cambia ogni 7 secondi
+let curT = 0;
+function curLingua() { const l = String((typeof STATO !== 'undefined' && STATO.lingua) || navigator.language || 'en').slice(0, 2).toLowerCase(); return l === 'it' ? 0 : l === 'de' ? 2 : 1; }
+function curScritte(k) {
+  const L = curLingua(), f = FOTO[k];
+  $('#fonte').textContent = (f ? [`Foto: ${f[0]}, ${f[1]}, Wikimedia Commons. Ritoccata. `, `Photo: ${f[0]}, ${f[1]}, Wikimedia Commons. Retouched. `, `Foto: ${f[0]}, ${f[1]}, Wikimedia Commons. Bearbeitet. `][L] : '') + ['Pista: © OpenStreetMap contributors, rilievo LiDAR MASE (CC BY 4.0).', 'Track: © OpenStreetMap contributors, LiDAR terrain by MASE (CC BY 4.0).', 'Strecke: © OpenStreetMap contributors, LiDAR-Gelände MASE (CC BY 4.0).'][L];
+  $('#fine').textContent = ['Torna alla mappa', 'Back to the map', 'Zurück zur Karte'][L]; $('#car').setAttribute('aria-label', ['Caricamento', 'Loading', 'Laden'][L]); document.documentElement.lang = ['it', 'en', 'de'][L];
+}
+function curiosita(k) {
+  curScritte(k);
+  const p = $('#car .giu p'), L = curLingua(), l = ((window.CURIOSITA || {})[k] || []).map(c => c[L]).filter(Boolean);
+  clearInterval(curT); p.classList.remove('via'); p.setAttribute('aria-live', 'polite');
+  if (!l.length) { p.textContent = INFO[k].f; return; }
+  let n = 0; try { n = (+localStorage.getItem('cur_' + k) || 0) % l.length; } catch (e) {}
+  const metti = () => { const s = document.createElement('small'); s.textContent = ['Lo sapevi?', 'Did you know?', 'Schon gewusst?'][L]; p.textContent = ''; p.append(s, l[n % l.length]); n = (n + 1) % l.length; try { localStorage.setItem('cur_' + k, n); } catch (e) {} };
+  metti();
+  curT = setInterval(() => { if (!$('#car').classList.contains('on')) { clearInterval(curT); return; } p.classList.add('via'); setTimeout(() => { metti(); p.classList.remove('via'); }, 360); }, 7000);
+}
 function carica(k, cosa = modo) {
   manda({ tipo: 'apri', k, modo: cosa });
-  const c = $('#car'), i = INFO[k]; c.querySelector('.im img').src = `img/${k}-s.webp`; c.querySelector('h2').textContent = i.n; $('#fonte').textContent = credito(k) + ' Pista: © OpenStreetMap contributors, rilievo LiDAR MASE (CC BY 4.0).'; c.querySelector('.giu p').textContent = i.f; const G = disegna(c.querySelector('.giu>svg'), k, true); $('#luci').hidden = true; $('#fine').hidden = true; $('#pin').style.opacity = 0; c.classList.add('on'); g.classList.add('corre'); qui = k; corsa = { t: 0, G, k };
+  const c = $('#car'), i = INFO[k]; c.querySelector('.im img').src = `img/${k}-s.webp`; c.querySelector('h2').textContent = i.n;  curiosita(k); const G = disegna(c.querySelector('.giu>svg'), k, true); $('#luci').hidden = true; $('#fine').hidden = true; $('#pin').style.opacity = 0; c.classList.add('on'); g.classList.add('corre'); qui = k; corsa = { t: 0, G, k };
 }
 const attendi = ms => new Promise(r => setTimeout(r, ms));
 async function semaforo() { const L = $('#luci'), q = [...L.querySelectorAll('i')]; q.forEach(i => i.className = ''); L.hidden = false; for (const i of q) { await attendi(480); i.className = 'r'; } await attendi(900); q.forEach(i => i.className = 'v'); await attendi(500); $('#fine').hidden = false; $('#fine').focus({ preventScroll: true }); }
