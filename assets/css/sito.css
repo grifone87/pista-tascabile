@@ -329,3 +329,5 @@ h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
 .voci a{white-space:nowrap}
 @media (max-width:1280px){.voci{gap:13px}.voci a{font-size:.85rem}.barra .btn-piccolo{padding-left:14px;padding-right:14px}}
 @media (min-width:1021px) and (max-width:1130px){.barra .marchio span{display:none}}
+
+.marchio .tm{font-size:.5em;vertical-align:super;line-height:0;margin-left:2px;opacity:.7}

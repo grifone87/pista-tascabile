@@ -233,9 +233,10 @@ def piede(lg):
   <div class="cordolo" aria-hidden="true"></div>
   <div class="contenitore piede-in">
     <div>
-      <a class="marchio" href="index.html#top">{LOGO}<span>{esc(t('nome', lg))}</span></a>
+      <a class="marchio" href="index.html#top">{LOGO}<span>{esc(t('nome', lg))}<sup class="tm">™</sup></span></a>
       <p>{esc(t('piede_testo', lg))}</p>
       <p class="fonti">{esc(t('piede_fonti', lg))}</p>
+      <p class="fonti">{esc(t('piede_diritti', lg))}</p>
       {social.blocco_piede(t, lg, CFG, f"{URL}/{lg}/")}
     </div>
     <div class="piede-link">
@@ -249,7 +250,7 @@ def piede(lg):
       <a href="privacy.html">{esc(t('privacy', lg))}</a>
       <span class="lingue-piede">{" · ".join(f'<a href="../{l}/index.html" lang="{l}">{NOMI_LINGUA[l]}</a>' for l in LINGUE)}</span>
       <small class="stato-piede">{esc(versioni.TX["piede"][LINGUE.index(lg)].format(v=CFG['versione']))}</small>
-      <small>© 2026 {esc(t('nome', lg))} · {esc(t('dl_versione', lg))} {CFG['versione']} · {esc(t('piede_meta', lg))}</small>
+      <small>© 2026 {esc(t('nome', lg))}™ – {esc(t('piede_riservati', lg))} · {esc(t('dl_versione', lg))} {CFG['versione']} · {esc(t('piede_meta', lg))}</small>
     </div>
   </div>
 </footer>

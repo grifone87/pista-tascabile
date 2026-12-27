@@ -609,3 +609,11 @@ T.update({
                 "How to play Italy Slot Car: three steps to get started, drifting and counter-steering, camera views, driving school, your driver and the FAQ.",
                 "So spielst du Italy Slot Car: drei Schritte zum Start, Driften und Gegenlenken, Ansichten, Fahrschule, dein eigener Fahrer und die häufigsten Fragen."),
 })
+
+# 27/12/2026: riga dei diritti nel piede (richiesta di Matteo: mettere al riparo il progetto senza registrare il marchio)
+T.update({
+ "piede_riservati": ("Tutti i diritti riservati", "All rights reserved", "Alle Rechte vorbehalten"),
+ "piede_diritti": ("Nome Italy Slot Car™, testi, codice, grafica e illustrazioni del sito e del gioco sono protetti dal diritto d'autore. Fanno eccezione le foto delle città, che restano dei loro autori con licenza Creative Commons BY-SA (credito accanto a ogni foto), e i dati di OpenStreetMap e degli enti pubblici citati qui sopra.",
+                   "The name Italy Slot Car™ and the texts, code, graphics and illustrations of the site and the game are protected by copyright. The exceptions are the city photos, which remain the property of their authors under the Creative Commons BY-SA licence (credit next to each photo), and the data from OpenStreetMap and the public bodies named above.",
+                   "Der Name Italy Slot Car™ sowie Texte, Code, Grafik und Illustrationen der Website und des Spiels sind urheberrechtlich geschützt. Ausgenommen sind die Stadtfotos, die unter der Lizenz Creative Commons BY-SA bei ihren Urhebern bleiben (Nachweis neben jedem Foto), und die Daten von OpenStreetMap und den oben genannten öffentlichen Stellen."),
+})
