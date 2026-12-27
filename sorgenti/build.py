@@ -241,7 +241,7 @@ def pagina_telefono(lg):
     if aperto:
         comunque = f'<p class="leggi"><a href="{GIOCA}" data-diretto>{esc(t("tel_comunque", lg))} →</a></p>'
     else:
-        comunque = f'<p class="tel-comunque"><a class="btn btn-vuoto" href="{GIOCA}" data-diretto>{esc(t("tel_comunque", lg))}</a></p>
+        comunque = f'<p class="tel-comunque"><a class="btn btn-vuoto" href="{GIOCA}" data-diretto>{esc(t("tel_comunque", lg))}</a></p>'
     extra = '\n  <meta name="robots" content="noindex, follow">'
     return "\n".join([head(lg, t("tel_titolo_pagina", lg), t("tel_testo", lg), "telefono.html", extra),
                       '<body id="top" class="pagina-testo">', barra(lg, "telefono.html", home=False), f"""
