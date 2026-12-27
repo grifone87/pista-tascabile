@@ -1,0 +1,398 @@
+# -*- coding: utf-8 -*-
+"""Archivio delle piste: una pagina per ogni pista del gioco pubblicato, nelle tre lingue.
+
+I dati stanno in piste.json (forme copiate dal gioco: pezzi veri da 34,5 cm e curve da 30 gradi
+con raggio 30 e 50 cm; per le città, la mezzeria delle vie vere). Qui si calcolano lunghezza,
+ingombro, curve e una difficoltà stimata dalla forma, si disegna la mappa e si scrivono le pagine.
+Lo chiama build.py:  piste.genera(modulo_build)
+"""
+import json
+import math
+import os
+import re
+
+QUI = os.path.dirname(os.path.abspath(__file__))
+DATI = json.load(open(os.path.join(QUI, "piste.json"), encoding="utf-8"))
+LINGUE = ["it", "en", "de"]
+CARTELLA = {"it": "piste", "en": "tracks", "de": "strecken"}
+RETT, R1, R2, A30, LARGA = 0.345, 0.30, 0.50, math.pi / 6, 0.198
+
+
+def slug(s):
+    s = s.lower()
+    for a, b in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss"), ("à", "a"), ("è", "e"), ("é", "e"), ("ì", "i"), ("ò", "o"), ("ù", "u")):
+        s = s.replace(a, b)
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+
+
+def num(x, lg, dec=1):
+    s = f"{x:.{dec}f}"
+    return s if lg == "en" else s.replace(".", ",")
+
+
+# ---------- geometria delle piste a pezzi (come SlotTrack.Step nel gioco) ----------
+def percorri(seq):
+    """Ritorna i tratti [(tipo, x0, z0, x1, z1, raggio, verso)] e le misure."""
+    x = z = 0.0
+    h = 0
+    tratti = []
+    for p in seq:
+        a0 = h * A30
+        if p in "LRlr":
+            s = 1 if p in "Rr" else -1
+            R = R1 if p in "LR" else R2
+            cx, cz = x - math.sin(a0) * R * s, z + math.cos(a0) * R * s
+            a1 = a0 + s * A30
+            nx, nz = cx + math.sin(a1) * R * s, cz - math.cos(a1) * R * s
+            tratti.append((p, x, z, nx, nz, R, s))
+            x, z, h = nx, nz, (h + s) % 12
+        else:
+            nx, nz = x + math.cos(a0) * RETT, z + math.sin(a0) * RETT
+            tratti.append((p, x, z, nx, nz, 0, 0))
+            x, z = nx, nz
+    return tratti
+
+
+def misure_pezzi(seq):
+    t = percorri(seq)
+    n = len(seq)
+    lung = sum(RETT if p not in "LRlr" else A30 * (R1 if p in "LR" else R2) for p in seq)
+    strette = sum(1 for p in seq if p in "LR")
+    larghe = sum(1 for p in seq if p in "lr")
+    # rettilineo più lungo, contando che la pista è chiusa
+    doppio = seq + seq
+    dritto = mass = 0
+    for p in doppio:
+        dritto = dritto + 1 if p not in "LRlr" else 0
+        mass = max(mass, min(dritto, n))
+    # cambi di direzione (esse) e tornanti (almeno 150 gradi nello stesso verso)
+    versi = [(1 if p in "Rr" else -1) for p in seq if p in "LRlr"]
+    cambi = sum(1 for k in range(len(versi)) if versi[k] != versi[k - 1])
+    tornanti = 0
+    giro = 0
+    verso = 0
+    for p in doppio:
+        if p in "LRlr":
+            s = 1 if p in "Rr" else -1
+            giro = giro + 1 if s == verso else 1
+            verso = s
+        else:
+            if giro >= 5:
+                tornanti += 1
+            giro = 0
+            verso = 0
+    tornanti = (tornanti + 1) // 2
+    xs = [q for a in t for q in (a[1], a[3])]
+    zs = [q for a in t for q in (a[2], a[4])]
+    return {"lunghezza": lung, "pezzi": n, "strette": strette, "larghe": larghe, "rettilineo": mass * RETT, "cambi": cambi,
+            "tornanti": tornanti, "scambi": seq.count("X"), "ingombro": (max(xs) - min(xs) + LARGA + 0.1, max(zs) - min(zs) + LARGA + 0.1), "tratti": t}
+
+
+def mappa_pezzi(t, classe="mappa"):
+    t = [(a[0], a[1], -a[2], a[3], -a[4], a[5], -a[6]) for a in t]
+    xs = [q for a in t for q in (a[1], a[3])]
+    zs = [q for a in t for q in (a[2], a[4])]
+    m = 0.22
+    x0, z0, w, h = min(xs) - m, min(zs) - m, max(xs) - min(xs) + 2 * m, max(zs) - min(zs) + 2 * m
+    d = f"M{t[0][1]:.3f} {t[0][2]:.3f}"
+    for p, _, _, nx, nz, R, s in t:
+        d += f"A{R:g} {R:g} 0 0 {1 if s > 0 else 0} {nx:.3f} {nz:.3f}" if R else f"L{nx:.3f} {nz:.3f}"
+    d += "Z"
+    return svg(x0, z0, w, h, d, t[0][1], t[0][2], 0.0, classe, 1.0)
+
+
+def mappa_punti(p, classe="mappa"):
+    xs, zs = p[0::2], [-v for v in p[1::2]]
+    m = 0.7
+    x0, z0, w, h = min(xs) - m, min(zs) - m, max(xs) - min(xs) + 2 * m, max(zs) - min(zs) + 2 * m
+    d = "M" + "L".join(f"{xs[k]:.2f} {zs[k]:.2f}" for k in range(len(xs))) + "Z"
+    ang = math.degrees(math.atan2(zs[1] - zs[0], xs[1] - xs[0]))
+    return svg(x0, z0, w, h, d, xs[0], zs[0], ang, classe, 3.2)
+
+
+def svg(x0, z0, w, h, d, px, pz, ang, classe, k):
+    """Pista in pianta: asfalto, due corsie, linea di partenza. k = quanto ingrossare il tratto (le città sono lunghe)."""
+    L = LARGA * k
+    return (f'<svg class="{classe}" viewBox="{x0:.2f} {z0:.2f} {w:.2f} {h:.2f}" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid meet">'
+            f'<path d="{d}" fill="none" stroke="#3a4048" stroke-width="{L * 1.18:.3f}" stroke-linejoin="round"/>'
+            f'<path d="{d}" fill="none" stroke="#23272d" stroke-width="{L:.3f}" stroke-linejoin="round"/>'
+            f'<path d="{d}" fill="none" stroke="#ff6a2b" stroke-width="{L * 0.09:.3f}" stroke-linejoin="round" transform="translate(0 0)" stroke-dasharray="{L * 0.5:.3f} {L * 0.35:.3f}" opacity=".9"/>'
+            f'<g transform="translate({px:.3f} {pz:.3f}) rotate({ang:.1f})"><rect x="{-L * 0.12:.3f}" y="{-L * 0.62:.3f}" width="{L * 0.24:.3f}" height="{L * 1.24:.3f}" fill="#fff"/>'
+            f'<rect x="{-L * 0.12:.3f}" y="{-L * 0.62:.3f}" width="{L * 0.12:.3f}" height="{L * 0.31:.3f}" fill="#e53935"/><rect x="0" y="{-L * 0.31:.3f}" width="{L * 0.12:.3f}" height="{L * 0.31:.3f}" fill="#e53935"/>'
+            f'<rect x="{-L * 0.12:.3f}" y="0" width="{L * 0.12:.3f}" height="{L * 0.31:.3f}" fill="#e53935"/><rect x="0" y="{L * 0.31:.3f}" width="{L * 0.12:.3f}" height="{L * 0.31:.3f}" fill="#e53935"/></g></svg>')
+
+
+# ---------- testi ----------
+TX = {
+    "sezione": ("Piste", "Tracks", "Strecken"),
+    "titolo_elenco": ("Tutte le piste di Pista Tascabile: mappe, lunghezze e difficoltà", "All Pocket Track tracks: maps, lengths and difficulty", "Alle Strecken von Taschenbahn: Pläne, Längen und Schwierigkeit"),
+    "descr_elenco": ("Le {n} piste di Pista Tascabile in scala 1:32: due città vere, {m} piste del mondo e 5 piste scuola. Mappa, lunghezza e difficoltà di ognuna.",
+                     "All {n} Pocket Track tracks at 1:32 scale: two real cities, {m} world tracks and 5 school tracks. Map, length and difficulty for each.",
+                     "Alle {n} Strecken von Taschenbahn im Maßstab 1:32: zwei echte Städte, {m} Strecken der Welt und 5 Schulstrecken. Plan, Länge und Schwierigkeit."),
+    "h1_elenco": ("Tutte le piste", "All the tracks", "Alle Strecken"),
+    "intro_elenco": ("Qui trovi le {n} piste che sono nel gioco oggi, ognuna con la sua mappa. Le città vere seguono le strade reali. Le altre sono montate con pezzi veri di pista elettrica: rettilinei da 34,5 cm e curve da 30 gradi.",
+                     "Here are the {n} tracks in the game today, each with its map. The real cities follow the actual streets. The others are built from real slot car pieces: 34.5 cm straights and 30-degree curves.",
+                     "Hier findest du die {n} Strecken, die heute im Spiel sind, jede mit ihrem Plan. Die echten Städte folgen den wirklichen Straßen. Die anderen bestehen aus echten Bahnteilen: Geraden von 34,5 cm und 30-Grad-Kurven."),
+    "g_citta": ("Città vere", "Real cities", "Echte Städte"),
+    "g_citta_d": ("La pista è la strada del paese, in scala 1:32.", "The track is the town's road, at 1:32 scale.", "Die Bahn ist die Straße des Ortes, im Maßstab 1:32."),
+    "g_mondo": ("Piste del mondo", "World tracks", "Strecken der Welt"),
+    "g_mondo_d": ("Ventiquattro tracciati, ognuno con il nome di un paese.", "Twenty-four layouts, each named after a country.", "Vierundzwanzig Kurse, jeder mit dem Namen eines Landes."),
+    "g_base": ("Piste scuola", "School tracks", "Schulstrecken"),
+    "g_base_d": ("Le prime cinque: ognuna insegna una cosa sola.", "The first five: each one teaches a single thing.", "Die ersten fünf: Jede lehrt genau eine Sache."),
+    "lunghezza": ("Lunghezza", "Length", "Länge"),
+    "difficolta": ("Difficoltà", "Difficulty", "Schwierigkeit"),
+    "diff": (["Facile", "Media", "Difficile"], ["Easy", "Medium", "Hard"], ["Leicht", "Mittel", "Schwer"]),
+    "spazio": ("Spazio sul tavolo", "Table space", "Platz auf dem Tisch"),
+    "rettilineo": ("Rettilineo più lungo", "Longest straight", "Längste Gerade"),
+    "curve": ("Pezzi di curva", "Curve pieces", "Kurventeile"),
+    "curve_v": ("{s} stretti, {l} larghi", "{s} tight, {l} wide", "{s} eng, {l} weit"),
+    "pezzi": ("Pezzi di pista", "Track pieces", "Bahnteile"),
+    "vero": ("Nella realtà", "In real life", "In Wirklichkeit"),
+    "scala": ("In scala 1:32", "At 1:32 scale", "Im Maßstab 1:32"),
+    "gioca": ("Gioca questa pista", "Play this track", "Diese Strecke spielen"),
+    "gioca_nota": ("Si apre il gioco nel browser: scegli {nome} dall'elenco delle piste.", "The game opens in your browser: pick {nome} from the track list.", "Das Spiel öffnet sich im Browser: Wähle {nome} in der Streckenliste."),
+    "tutte": ("Tutte le piste", "All tracks", "Alle Strecken"),
+    "prec": ("Pista precedente", "Previous track", "Vorherige Strecke"),
+    "succ": ("Pista successiva", "Next track", "Nächste Strecke"),
+    "numero": ("Pista {k} di {n}", "Track {k} of {n}", "Strecke {k} von {n}"),
+    "home": ("Inizio", "Home", "Start"),
+    "com_t": ("Com'è fatta", "The layout", "Der Aufbau"),
+    "guida_t": ("Come affrontarla", "How to drive it", "So fährst du sie"),
+    "stima": ("La difficoltà è stimata dalla forma: quante curve strette, quanti cambi di direzione, quanto è lungo il giro.",
+              "Difficulty is estimated from the shape: how many tight corners, how many changes of direction, how long the lap is.",
+              "Die Schwierigkeit ist aus der Form geschätzt: wie viele enge Kurven, wie viele Richtungswechsel, wie lang die Runde ist."),
+    "stima_c": ("La difficoltà delle città è una nostra valutazione: vie strette e giro lungo.", "The difficulty of the cities is our own judgement: narrow streets and a long lap.", "Die Schwierigkeit der Städte ist unsere Einschätzung: enge Straßen und eine lange Runde."),
+    "titolo_pista": ("Pista {nome}: mappa, lunghezza e difficoltà", "{nome} track: map, length and difficulty", "Strecke {nome}: Plan, Länge und Schwierigkeit"),
+    "descr_pista": ("La pista {nome} di Pista Tascabile: {m} metri in scala 1:32, difficoltà {d}. Mappa del tracciato, curve, rettilineo più lungo e come guidarla.",
+                    "The {nome} track in Pocket Track: {m} metres at 1:32 scale, difficulty {d}. Layout map, corners, longest straight and how to drive it.",
+                    "Die Strecke {nome} in Taschenbahn: {m} Meter im Maßstab 1:32, Schwierigkeit {d}. Streckenplan, Kurven, längste Gerade und Fahrtipps."),
+    "alt_mappa": ("Mappa della pista {nome}", "Map of the {nome} track", "Plan der Strecke {nome}"),
+}
+ARTICOLI = {  # collegamenti agli articoli già online
+    "curve": ("/it/articoli/come-guidare-slot-car-in-curva/", "/en/articles/how-to-drive-slot-car-through-corners/", "/de/artikel/slotcar-kurven-fahren/"),
+    "nos": ("/it/articoli/nos-derapata-come-funziona/", "/en/articles/drift-nos-how-it-works/", "/de/artikel/nos-drift-so-funktioniert-es/"),
+    "sestri": ("/it/articoli/sestri-levante-ricostruita-in-scala/", "/en/articles/sestri-levante-rebuilt-at-1-32-scale/", "/de/artikel/sestri-levante-nachgebaut-im-massstab/"),
+    "pisa": ("/it/articoli/pista-slot-car-pisa/", "/en/articles/pisa-slot-car-track/", "/de/artikel/pisa-slotcar-strecke/"),
+    "comandi": ("/it/articoli/comandi-tastiera-pista-tascabile/", "/en/articles/pocket-track-controls-keyboard/", "/de/artikel/taschenbahn-steuerung-tastatur/"),
+}
+
+
+def tx(k, lg):
+    return TX[k][LINGUE.index(lg)]
+
+
+def com_e_fatta(p, lg):
+    """Frasi sulla forma, scritte dai numeri della pista."""
+    i = LINGUE.index(lg)
+    n = p["nomi"][i]
+    m = p["m"]
+    f = []
+    f.append(("{n} misura {l} metri e si monta con {p} pezzi. Sul tavolo occupa circa {a} per {b} metri.",
+              "{n} is {l} metres long and is built from {p} pieces. On a table it takes about {a} by {b} metres.",
+              "{n} ist {l} Meter lang und besteht aus {p} Teilen. Auf dem Tisch braucht sie etwa {a} mal {b} Meter.")[i].format(
+        n=n, l=num(m["lunghezza"], lg), p=m["pezzi"], a=num(m["ingombro"][0], lg), b=num(m["ingombro"][1], lg)))
+    f.append(("Ha {s} pezzi di curva stretta, con raggio di 30 cm, e {l} di curva larga, con raggio di 50 cm.",
+              "It has {s} tight curve pieces, with a 30 cm radius, and {l} wide ones, with a 50 cm radius.",
+              "Sie hat {s} enge Kurventeile mit 30 cm Radius und {l} weite mit 50 cm Radius.")[i].format(s=m["strette"], l=m["larghe"]))
+    f.append(("Il rettilineo più lungo è di {r} metri.", "The longest straight is {r} metres.", "Die längste Gerade misst {r} Meter.")[i].format(r=num(m["rettilineo"], lg, 2)))
+    if m["cambi"] >= 2:
+        f.append(("La pista cambia direzione {c} volte in un giro.", "The track changes direction {c} times a lap.", "Die Bahn wechselt {c}-mal pro Runde die Richtung.")[i].format(c=m["cambi"]))
+    x = m["scambi"]
+    f.append((("C'è un cambio di corsia." if x == 1 else "I cambi di corsia sono {x}."), ("There is one lane change." if x == 1 else "There are {x} lane changes."),
+              ("Es gibt einen Spurwechsel." if x == 1 else "Es gibt {x} Spurwechsel."))[i].format(x=x))
+    return " ".join(f)
+
+
+def come_guidarla(p, lg):
+    i = LINGUE.index(lg)
+    m = p["m"]
+    c, n = ARTICOLI["curve"][i], ARTICOLI["nos"][i]
+    tratto = p["tratto"]
+    testi = {
+        "veloce": ("È una pista veloce. Tieni il gas nel rettilineo e alzalo appena prima della curva: qui il giro si fa con [la staccata]({c}). L'uscita sul rettilineo lungo è anche il posto giusto per [spendere il NOS]({n}).",
+                   "This is a fast track. Hold the throttle down the straight and lift just before the corner: here the lap is made [under braking]({c}). The exit onto the long straight is also the right place to [spend your NOS]({n}).",
+                   "Das ist eine schnelle Strecke. Bleib auf der Geraden am Gas und lupfe kurz vor der Kurve: Hier entsteht die Runde [beim Anbremsen]({c}). Der Ausgang auf die lange Gerade ist auch der richtige Ort, um [das NOS einzusetzen]({n})."),
+        "tecnica": ("È una pista tecnica, piena di curve strette. Non cercare la velocità: cerca di non uscire mai. Entra piano e [riapri il gas poco alla volta]({c}), una curva dopo l'altra.",
+                    "This is a technical track, full of tight corners. Do not chase speed: aim never to come off. Go in slowly and [feed the power back in gradually]({c}), one corner after another.",
+                    "Das ist eine technische Strecke voller enger Kurven. Jage nicht dem Tempo nach: Ziel ist, nie rauszufliegen. Fahr langsam hinein und [gib nach und nach wieder Gas]({c}), Kurve für Kurve."),
+        "esse": ("Qui contano i cambi di direzione. Nelle esse alza il gas prima della prima curva, perché la seconda arriva subito. Chi [tiene l'auto composta]({c}) guadagna a ogni passaggio.",
+                 "Changes of direction are what count here. In the S-bends lift before the first corner, because the second comes right away. Whoever [keeps the car settled]({c}) gains every time.",
+                 "Hier zählen die Richtungswechsel. In den S-Kurven gehst du vor der ersten Kurve vom Gas, denn die zweite kommt sofort. Wer [das Auto ruhig hält]({c}), gewinnt bei jeder Durchfahrt."),
+        "scorrevole": ("È una pista scorrevole, con curve larghe. Tieni il gas a metà, senza strappi: qui si impara [la costanza]({c}) più che la frenata.",
+                       "This is a flowing track, with wide corners. Keep the throttle around half, with no jerks: here you learn [consistency]({c}) more than braking.",
+                       "Das ist eine flüssige Strecke mit weiten Kurven. Halte das Gas etwa auf halber Stellung, ohne Rucke: Hier lernst du [Gleichmäßigkeit]({c}) mehr als das Bremsen."),
+        "lunga": ("È un giro lungo: più del tempo sul singolo passaggio conta non sbagliare mai. Trova [un ritmo che riesci a tenere]({c}) e alzalo solo quando fai tre giri puliti di fila.",
+                  "This is a long lap: more than the time in any one section, what counts is never making a mistake. Find [a pace you can hold]({c}) and raise it only after three clean laps in a row.",
+                  "Das ist eine lange Runde: Wichtiger als die Zeit in einem Abschnitt ist, keinen Fehler zu machen. Finde [ein Tempo, das du halten kannst]({c}), und steigere es erst nach drei sauberen Runden in Folge."),
+    }
+    return testi[tratto][i].format(c=c, n=n)
+
+
+def link_md(s):
+    s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', s)
+    return s
+
+
+def prepara():
+    """Calcola misure, tratto dominante e difficoltà di tutte le piste; ritorna la lista nell'ordine del gioco."""
+    piste = []
+    for p in DATI["pezzi"]:
+        m = misure_pezzi(p["seq"])
+        piste.append({"nomi": p["nomi"], "gruppo": p["gruppo"], "m": m, "mappa": mappa_pezzi(m["tratti"]), "mini": mappa_pezzi(m["tratti"], "mini")})
+    # difficoltà: curve strette e cambi di direzione per metro, più la lunghezza; terzili tra le piste a pezzi
+    def z(vals):
+        med = sum(vals) / len(vals)
+        sd = (sum((v - med) ** 2 for v in vals) / len(vals)) ** 0.5 or 1
+        return [(v - med) / sd for v in vals]
+    zs = z([p["m"]["strette"] / p["m"]["lunghezza"] for p in piste])
+    zc = z([p["m"]["cambi"] / p["m"]["lunghezza"] for p in piste])
+    zl = z([p["m"]["lunghezza"] for p in piste])
+    zr = z([p["m"]["rettilineo"] / p["m"]["lunghezza"] ** 0.5 for p in piste])
+    zw = z([p["m"]["larghe"] / max(1, p["m"]["strette"] + p["m"]["larghe"]) for p in piste])
+    punti = [0.45 * zs[k] + 0.3 * zc[k] + 0.25 * zl[k] for k in range(len(piste))]
+    ordinati = sorted(punti)
+    t1, t2 = ordinati[len(ordinati) // 3], ordinati[2 * len(ordinati) // 3]
+    for k, p in enumerate(piste):
+        p["diff"] = 0 if punti[k] < t1 else 1 if punti[k] < t2 else 2
+        voti = {"veloce": zr[k], "tecnica": zs[k], "esse": zc[k], "scorrevole": zw[k], "lunga": zl[k]}
+        p["tratto"] = max(voti, key=voti.get)
+    # le città: forma libera, misure dalla strada vera
+    extra = [{"diff": 1, "art": "sestri", "luogo": True}, {"diff": 2, "art": "pisa", "luogo": False}]
+    citta = []
+    for b, e in zip(DATI["borghi"], extra):
+        citta.append({"nomi": b["nomi"], "gruppo": "citta", "m": {"lunghezza": b["lunghezza"]}, "mappa": mappa_punti(b["punti"]),
+                      "mini": mappa_punti(b["punti"], "mini"), "diff": e["diff"], "art": e["art"], "luogo": e["luogo"]})
+    return citta + [p for p in piste if p["gruppo"] == "mondo"] + [p for p in piste if p["gruppo"] == "base"]
+
+
+def genera(B):
+    """B = modulo build.py (per testata, piede, impostazioni). Scrive le pagine e ritorna gli indirizzi per la mappa del sito."""
+    URL, CFG, esc, SITO = B.URL, B.CFG, B.esc, B.SITO
+    piste = prepara()
+    n = len(piste)
+    mondo = sum(1 for p in piste if p["gruppo"] == "mondo")
+    for p in piste:
+        p["slug"] = [slug(x.replace(" - ", " ")) for x in p["nomi"]]
+    indirizzi = []
+
+    def assoluti(h, lg):
+        h = h.replace('="../', '="/')
+        return re.sub(r'(href|src)="(?!/|https?:|#|mailto:)([^"]*)"', lambda m: f'{m.group(1)}="/{lg}/{m.group(2).lstrip("./")}"', h)
+
+    def testa(lg, titolo, descr, percorsi, extra=""):
+        """percorsi: lingua -> percorso della stessa pagina (dopo il dominio)."""
+        alt = "".join(f'\n  <link rel="alternate" hreflang="{l}" href="{URL}{percorsi[l]}">' for l in LINGUE)
+        h = B.head(lg, titolo, descr, "index.html", f'\n  <link rel="stylesheet" href="/assets/css/piste.css?v={CFG["versione"]}">' + extra)
+        h = re.sub(r'\n  <link rel="canonical"[^\n]*\n  <meta property="og:url"[^\n]*', f'\n  <link rel="canonical" href="{URL}{percorsi[lg]}">\n  <meta property="og:url" content="{URL}{percorsi[lg]}">', h)
+        h = re.sub(r'(\n  <link rel="alternate" hreflang="[^\n]*)+', alt + f'\n  <link rel="alternate" hreflang="x-default" href="{URL}{percorsi["en"]}">', h, count=1)
+        return assoluti(h, lg)
+
+    def barra(lg, percorsi):
+        h = assoluti(B.barra(lg, "__PAGINA__", home=False), lg)
+        for l in LINGUE:
+            h = h.replace(f'href="/{l}/__PAGINA__"', f'href="{percorsi[l]}"')
+        return h
+
+    def ld(d):
+        return f'\n  <script type="application/ld+json">{json.dumps(d, ensure_ascii=False)}</script>'
+
+    def briciole(lg, ultimo=None):
+        v = [(tx("home", lg), f"/{lg}/"), (tx("sezione", lg), f"/{lg}/{CARTELLA[lg]}/" if ultimo else None)]
+        if ultimo:
+            v.append((ultimo, None))
+        h = '<nav class="briciole" aria-label="breadcrumb"><ol>' + "".join(
+            f'<li><a href="{u}">{esc(a)}</a></li>' if u else f'<li><span aria-current="page">{esc(a)}</span></li>' for a, u in v) + "</ol></nav>"
+        return h, v
+
+    def lungo(p, lg):
+        return f'{num(p["m"]["lunghezza"], lg)} m'
+
+    def scheda(p, lg):
+        i = LINGUE.index(lg)
+        return (f'<a class="pista-scheda" href="/{lg}/{CARTELLA[lg]}/{p["slug"][i]}.html">{p["mini"]}'
+                f'<span class="pista-nome">{esc(p["nomi"][i])}</span>'
+                f'<span class="pista-dati"><b>{lungo(p, lg)}</b><i class="diff d{p["diff"]}">{tx("diff", lg)[p["diff"]]}</i></span></a>')
+
+    for lg in LINGUE:
+        i = LINGUE.index(lg)
+        cart = os.path.join(SITO, lg, CARTELLA[lg])
+        os.makedirs(cart, exist_ok=True)
+        # ---- elenco ----
+        perc = {l: f"/{l}/{CARTELLA[l]}/" for l in LINGUE}
+        bh, bv = briciole(lg)
+        elenco_ld = {"@context": "https://schema.org", "@type": "ItemList", "name": tx("h1_elenco", lg), "numberOfItems": n,
+                     "itemListElement": [{"@type": "ListItem", "position": k + 1, "name": p["nomi"][i], "url": f'{URL}/{lg}/{CARTELLA[lg]}/{p["slug"][i]}.html'} for k, p in enumerate(piste)]}
+        gruppi = ""
+        for g in ("citta", "mondo", "base"):
+            gruppi += (f'<section class="piste-gruppo"><h2>{esc(tx("g_" + g, lg))}</h2><p class="guida">{esc(tx("g_" + g + "_d", lg))}</p>'
+                       f'<div class="piste-griglia">{"".join(scheda(p, lg) for p in piste if p["gruppo"] == g)}</div></section>')
+        html = "\n".join([
+            testa(lg, f'{tx("titolo_elenco", lg)}', tx("descr_elenco", lg).format(n=n, m=mondo), perc, ld(elenco_ld)),
+            '<body id="top" class="pagina-testo">', barra(lg, perc),
+            f'<main class="contenitore piste">{bh}<h1>{esc(tx("h1_elenco", lg))}</h1><p class="guida piste-intro">{esc(tx("intro_elenco", lg).format(n=n))}</p>{gruppi}'
+            f'<p class="fonti">{esc(tx("stima", lg))}</p></main>',
+            assoluti(B.piede(lg), lg)])
+        open(os.path.join(cart, "index.html"), "w", encoding="utf-8").write(html)
+        indirizzi.append((perc[lg], perc))
+
+        # ---- una pagina per pista ----
+        for k, p in enumerate(piste):
+            nome = p["nomi"][i]
+            perc = {l: f'/{l}/{CARTELLA[l]}/{p["slug"][LINGUE.index(l)]}.html' for l in LINGUE}
+            bh, bv = briciole(lg, nome)
+            diff = tx("diff", lg)[p["diff"]]
+            m = p["m"]
+            if p["gruppo"] == "citta":
+                veri = round(m["lunghezza"] * 32)
+                dati = [(tx("vero", lg), f"{veri} m"), (tx("scala", lg), lungo(p, lg)), (tx("difficolta", lg), f'<i class="diff d{p["diff"]}">{diff}</i>'),
+                        ]
+                art = ARTICOLI[p["art"]][i]
+                luogo = f"/{lg}/sestri-levante.html"
+                if p["luogo"]:
+                    com = ("{n} non è fatta di pezzi: le corsie seguono la strada vera del paese, {v} metri che in scala 1:32 diventano {s}. Il giro passa dal lungomare e dalle vie del centro. [Guarda il luogo]({l}) e leggi [come è stato ricostruito]({a}).",
+                           "{n} is not built from pieces: the lanes follow the town's real road, {v} metres that become {s} at 1:32 scale. The lap runs along the seafront and through the lanes of the old town. [See the place]({l}) and read [how it was rebuilt]({a}).",
+                           "{n} besteht nicht aus Bahnteilen: Die Spuren folgen der echten Straße des Ortes, {v} Meter, die im Maßstab 1:32 zu {s} werden. Die Runde führt über die Promenade und durch die Gassen der Altstadt. [Sieh dir den Ort an]({l}) und lies, [wie er nachgebaut wurde]({a}).")[i]
+                else:
+                    com = ("{n} non è fatta di pezzi: le corsie seguono le strade vere della città, {v} metri che in scala 1:32 diventano {s}. Il giro passa per Piazza del Duomo e per le due porte delle mura. Tutti i dettagli sono in [Pisa in scala 1:32]({a}).",
+                           "{n} is not built from pieces: the lanes follow the city's real streets, {v} metres that become {s} at 1:32 scale. The lap runs through Piazza del Duomo and the two gates in the walls. All the details are in [Pisa at 1:32 scale]({a}).",
+                           "{n} besteht nicht aus Bahnteilen: Die Spuren folgen den echten Straßen der Stadt, {v} Meter, die im Maßstab 1:32 zu {s} werden. Die Runde führt über die Piazza del Duomo und durch die beiden Tore der Stadtmauer. Alle Einzelheiten stehen in [Pisa im Maßstab 1:32]({a}).")[i]
+                com = com.format(n=nome, v=veri, s=lungo(p, lg), l=luogo, a=art)
+                guida = ("Le vie strette non perdonano: fai i primi giri piano e impara dove [alzare il gas]({c}). Dove la strada si apre puoi tenere una derapata e [caricare il NOS]({n}).",
+                         "Narrow streets do not forgive: take the first laps slowly and learn where to [lift]({c}). Where the road opens up you can hold a slide and [charge the NOS]({n}).",
+                         "Enge Straßen verzeihen nichts: Fahr die ersten Runden langsam und lerne, wo du [vom Gas gehst]({c}). Wo sich die Straße öffnet, kannst du einen Drift halten und [das NOS laden]({n}).")[i].format(c=ARTICOLI["curve"][i], n=ARTICOLI["nos"][i])
+            else:
+                dati = [(tx("lunghezza", lg), lungo(p, lg)), (tx("difficolta", lg), f'<i class="diff d{p["diff"]}">{diff}</i>'),
+                        (tx("spazio", lg), f'{num(m["ingombro"][0], lg)} × {num(m["ingombro"][1], lg)} m'),
+                        (tx("rettilineo", lg), f'{num(m["rettilineo"], lg, 2)} m'),
+                        (tx("curve", lg), tx("curve_v", lg).format(s=m["strette"], l=m["larghe"])),
+                        (tx("pezzi", lg), str(m["pezzi"]))]
+                com = com_e_fatta(p, lg)
+                guida = come_guidarla(p, lg)
+            pre, suc = piste[k - 1], piste[(k + 1) % n]
+            html = "\n".join([
+                testa(lg, f'{tx("titolo_pista", lg).format(nome=nome)} · {B.t("nome", lg)}',
+                      tx("descr_pista", lg).format(nome=nome, m=num(m["lunghezza"], lg), d=diff.lower() if lg != "de" else diff), perc,
+                      ld({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                          {"@type": "ListItem", "position": q + 1, "name": a, "item": URL + (u or perc[lg])} for q, (a, u) in enumerate(bv)]})),
+                '<body id="top" class="pagina-testo">', barra(lg, perc),
+                f'''<main class="contenitore piste pista">{bh}
+<p class="occhiello">{esc(tx("numero", lg).format(k=k + 1, n=n))} · {esc(tx("g_" + p["gruppo"], lg))}</p>
+<h1>{esc(nome)}</h1>
+<div class="pista-corpo">
+  <figure class="pista-mappa" aria-label="{esc(tx("alt_mappa", lg).format(nome=nome))}">{p["mappa"]}</figure>
+  <div class="pista-lato">
+    <dl class="pista-numeri">{"".join(f"<div><dt>{esc(a)}</dt><dd>{b}</dd></div>" for a, b in dati)}</dl>
+    <a class="btn btn-grande" href="/gioca/?pista={p["slug"][0]}">{B.PLAY}{esc(tx("gioca", lg))}</a>
+    <p class="pista-nota">{esc(tx("gioca_nota", lg).format(nome=nome))}</p>
+  </div>
+</div>
+<section class="pista-testo testo"><h2>{esc(tx("com_t", lg))}</h2><p>{link_md(esc(com))}</p>
+<h2>{esc(tx("guida_t", lg))}</h2><p>{link_md(esc(guida))}</p></section>
+<nav class="pista-vicine"><a href="/{lg}/{CARTELLA[lg]}/{pre["slug"][i]}.html"><small>← {esc(tx("prec", lg))}</small>{esc(pre["nomi"][i])}</a>
+<a href="/{lg}/{CARTELLA[lg]}/">{esc(tx("tutte", lg))}</a>
+<a href="/{lg}/{CARTELLA[lg]}/{suc["slug"][i]}.html"><small>{esc(tx("succ", lg))} →</small>{esc(suc["nomi"][i])}</a></nav>
+<p class="fonti">{esc(tx("stima_c" if p["gruppo"] == "citta" else "stima", lg))}</p></main>''',
+                assoluti(B.piede(lg), lg)])
+            open(os.path.join(cart, p["slug"][i] + ".html"), "w", encoding="utf-8").write(html)
+            indirizzi.append((perc[lg], perc))
+    return indirizzi

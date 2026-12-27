@@ -11,6 +11,7 @@ QUI = os.path.dirname(os.path.abspath(__file__))
 SITO = os.path.dirname(QUI)
 sys.path.insert(0, QUI)
 from testi import T  # noqa: E402
+import piste  # noqa: E402
 
 LINGUE = ["it", "en", "de"]
 NOMI_LINGUA = {"it": "Italiano", "en": "English", "de": "Deutsch"}
@@ -184,6 +185,7 @@ def barra(lg, pagina, home=True):
     voci = [("vetrina", "nav_italia"), ("caratteristiche", "nav_caratteristiche"), ("immagini", "nav_immagini"),
             ("piattaforme", "nav_piattaforme"), ("domande", "nav_faq")]
     link = "".join(f'<a href="{pre}#{a}">{esc(t(k, lg))}</a>' for a, k in voci)
+    link += f'<a href="{piste.CARTELLA[lg]}/">{esc(piste.tx("sezione", lg))}</a>'
     link += f'<a href="{SEZIONE[lg]}/">{esc(GUIDE[lg])}</a>'
     lingue = "".join(
         f'<a href="../{l}/{pagina}" hreflang="{l}" lang="{l}"{CORRENTE if l == lg else ""}>{l.upper()}</a>'
@@ -214,6 +216,7 @@ def piede(lg):
     </div>
     <div class="piede-link">
       <a href="{t('ses_file', lg)}">{esc(t('nav_luoghi', lg))}</a>
+      <a href="{piste.CARTELLA[lg]}/">{esc(piste.tx("h1_elenco", lg))}</a>
       <a href="{SEZIONE[lg]}/">{esc(GUIDE_LUNGO[lg])}</a>
       <a href="privacy.html">{esc(t('privacy', lg))}</a>
       <span class="lingue-piede">{" · ".join(f'<a href="../{l}/index.html" lang="{l}">{NOMI_LINGUA[l]}</a>' for l in LINGUE)}</span>
@@ -560,6 +563,9 @@ def main():
             for lg in LINGUE:
                 alt = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{URL}/{l}/{pg}"/>' for l in LINGUE)
                 righe.append(f"<url><loc>{URL}/{lg}/{pg}</loc><lastmod>{CFG['data']}</lastmod>{alt}</url>")
+        for qui, tutte in piste.genera(sys.modules[__name__]):
+            alt = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{URL}{tutte[l]}"/>' for l in LINGUE)
+            righe.append(f"<url><loc>{URL}{qui}</loc><lastmod>{CFG['data']}</lastmod>{alt}</url>")
         righe.append(f"<url><loc>{URL}/gioca/</loc><lastmod>{CFG['data']}</lastmod></url>")
         open(os.path.join(SITO, "sitemap.xml"), "w", encoding="utf-8").write(
             '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
