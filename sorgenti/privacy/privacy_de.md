@@ -2,11 +2,11 @@
 
 *Entwurf vom 14.12.2026, von einer Fachperson zu prüfen. Teile in [eckigen Klammern] sind noch zu ergänzen.*
 
-### Datenschutzerklärung für Taschenbahn
+### Datenschutzerklärung für Italy Slot Car
 
 Stand: [DATUM]
 
-Taschenbahn ist ein Slotcar-Rennspiel für Mixed-Reality-Headsets und Android-Handys. Diese Erklärung zeigt, welche Daten das Spiel nutzt, wozu, und welche Rechte du hast. Wir haben sie einfach geschrieben, weil auch junge Menschen bei uns spielen.
+Italy Slot Car ist ein Slotcar-Rennspiel für Mixed-Reality-Headsets und Android-Handys. Diese Erklärung zeigt, welche Daten das Spiel nutzt, wozu, und welche Rechte du hast. Wir haben sie einfach geschrieben, weil auch junge Menschen bei uns spielen.
 
 **Kurz gesagt**
 

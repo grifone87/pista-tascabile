@@ -2,11 +2,11 @@
 
 *Draft of 14/12/2026, to be checked by an expert. Parts in [square brackets] must be completed.*
 
-### Pocket Track Privacy Policy
+### Italy Slot Car Privacy Policy
 
 Last updated: [DATE]
 
-Pocket Track is a slot car racing game for mixed reality headsets and Android phones. This policy explains what data the game uses, why, and what your rights are. We wrote it in plain language because some of our players are young people.
+Italy Slot Car is a slot car racing game for mixed reality headsets and Android phones. This policy explains what data the game uses, why, and what your rights are. We wrote it in plain language because some of our players are young people.
 
 **In short**
 

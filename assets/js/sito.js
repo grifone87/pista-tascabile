@@ -1,4 +1,4 @@
-// Pista Tascabile · sito: barra, menu mobile, entrate morbide, galleria a schermo intero
+// Italy Slot Car · sito: barra, menu mobile, entrate morbide, galleria a schermo intero
 (function () {
   var barra = document.getElementById('barra');
   function suScroll() { barra.classList.toggle('piena', window.scrollY > 40); }

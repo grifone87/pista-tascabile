@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Genera il sito statico di Pista Tascabile in it/en/de.
+"""Genera il sito statico di Italy Slot Car in it/en/de.
 
 Uso:  python3 sorgenti/build.py      (dalla cartella del sito)
 Scrive index.html (scelta lingua), it/, en/, de/ con index.html e privacy.html.
@@ -535,8 +535,8 @@ RADICE = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pista Tascabile · Pocket Track · Taschenbahn</title>
-<meta name="description" content="Pista Tascabile: simulatore di pista elettrica 1:32 per Meta Quest 3 e Android.">
+<title>Italy Slot Car</title>
+<meta name="description" content="Italy Slot Car: simulatore di pista elettrica 1:32 per Meta Quest 3 e Android.">
 <link rel="alternate" hreflang="it" href="it/">
 <link rel="alternate" hreflang="en" href="en/">
 <link rel="alternate" hreflang="de" href="de/">

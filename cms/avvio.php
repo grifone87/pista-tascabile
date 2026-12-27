@@ -94,9 +94,9 @@ function tx(string $chiave, string $lingua): string
 {
     static $t = [
         'sezione'      => ['it' => 'Guide e novità', 'en' => 'Guides and news', 'de' => 'Guides und Neuigkeiten'],
-        'sezione_descr'=> ['it' => 'Guide per guidare meglio, i luoghi veri dietro le piste e le novità di ogni versione di Pista Tascabile.',
-                           'en' => 'Guides to drive better, the real places behind the tracks and what is new in each version of Pocket Track.',
-                           'de' => 'Guides für bessere Runden, die echten Orte hinter den Bahnen und die Neuigkeiten jeder Version von Taschenbahn.'],
+        'sezione_descr'=> ['it' => 'Guide per guidare meglio, i luoghi veri dietro le piste e le novità di ogni versione di Italy Slot Car.',
+                           'en' => 'Guides to drive better, the real places behind the tracks and what is new in each version of Italy Slot Car.',
+                           'de' => 'Guides für bessere Runden, die echten Orte hinter den Bahnen und die Neuigkeiten jeder Version von Italy Slot Car.'],
         'vuoto'        => ['it' => 'I primi articoli arrivano presto.', 'en' => 'The first articles are coming soon.', 'de' => 'Die ersten Artikel kommen bald.'],
         'home'         => ['it' => 'Inizio', 'en' => 'Home', 'de' => 'Start'],
         'leggi'        => ['it' => 'Leggi', 'en' => 'Read', 'de' => 'Lesen'],

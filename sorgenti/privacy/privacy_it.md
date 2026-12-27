@@ -2,11 +2,11 @@
 
 *Bozza del 14/12/2026 da far controllare a un esperto. Le parti tra [parentesi quadre] sono da completare.*
 
-### Informativa sulla privacy di Pista Tascabile
+### Informativa sulla privacy di Italy Slot Car
 
 Ultimo aggiornamento: [DATA]
 
-Pista Tascabile è un gioco di piste elettriche per visori di realtà mista e per telefoni Android. Questa informativa spiega quali dati usa il gioco, perché e quali diritti hai. L'abbiamo scritta in modo semplice perché tra i giocatori ci sono anche ragazzi.
+Italy Slot Car è un gioco di piste elettriche per visori di realtà mista e per telefoni Android. Questa informativa spiega quali dati usa il gioco, perché e quali diritti hai. L'abbiamo scritta in modo semplice perché tra i giocatori ci sono anche ragazzi.
 
 **In breve**
 

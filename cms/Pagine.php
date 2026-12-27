@@ -23,7 +23,7 @@ final class Pagine
             }
         }
         $img = e(cfg('url') . ($immagine !== '' ? $immagine : '/assets/img/og.jpg'));
-        $nome = e(cfg('parti')[$lg]['nome'] ?? 'Pista Tascabile');
+        $nome = e(cfg('parti')[$lg]['nome'] ?? 'Italy Slot Car');
         return '<!DOCTYPE html>
 <html lang="' . $lg . '">
 <head>
@@ -171,7 +171,7 @@ final class Pagine
             $alt[$l] = url_articolo($l, $slug);
         }
         $alt[$lg] = $url;
-        $nome = cfg('parti')[$lg]['nome'] ?? 'Pista Tascabile';
+        $nome = cfg('parti')[$lg]['nome'] ?? 'Italy Slot Car';
         $titolo = ($a['titolo_seo'] !== '' ? $a['titolo_seo'] : $a['titolo']) . ' · ' . $nome;
         $descr = $a['descrizione'] !== '' ? $a['descrizione'] : mb_substr($a['sommario'], 0, 160);
         $pub = $a['pubblicato_il'] ?: $a['creato_il'];

@@ -3,10 +3,10 @@
 
 T = {
  # --- generale ---
- "nome": ("Pista Tascabile", "Pocket Track", "Taschenbahn"),
- "titolo_pagina": ("Pista Tascabile · La pista elettrica 1:32 in realtà mista e VR",
-                   "Pocket Track · The 1:32 slot car racer in mixed reality and VR",
-                   "Taschenbahn · Die 1:32-Autorennbahn in Mixed Reality und VR"),
+ "nome": ("Italy Slot Car", "Italy Slot Car", "Italy Slot Car"),
+ "titolo_pagina": ("Italy Slot Car · La pista elettrica 1:32 in realtà mista e VR",
+                   "Italy Slot Car · The 1:32 slot car racer in mixed reality and VR",
+                   "Italy Slot Car · Die 1:32-Autorennbahn in Mixed Reality und VR"),
  "descrizione": ("Simulatore realistico di pista elettrica in scala 1:32 per Meta Quest 3 e Android. Il circuito appare sul tavolo nella tua stanza: grilletto, curve, cambio corsia, carriera e gare online.",
                  "A realistic 1:32 slot car simulator for Meta Quest 3 and Android. The circuit appears on a table in your own room: trigger throttle, corners, lane changes, career mode and online races.",
                  "Realistischer Autorennbahn-Simulator im Maßstab 1:32 für Meta Quest 3 und Android. Die Strecke steht auf einem Tisch in deinem Zimmer: Drücker, Kurven, Spurwechsel, Karriere und Online-Rennen."),
@@ -180,24 +180,24 @@ T = {
  "inst_quest": ([ "Attiva la modalità sviluppatore del visore dall'app Meta Horizon sul telefono.",
                   "Collega il visore al computer con il cavo USB-C e accetta la richiesta nel visore.",
                   "Installa l'APK con Meta Quest Developer Hub o SideQuest.",
-                  "Nel visore apri Libreria › Origini sconosciute › Pista Tascabile."],
+                  "Nel visore apri Libreria › Origini sconosciute › Italy Slot Car."],
                 ["Turn on developer mode for the headset in the Meta Horizon app on your phone.",
                  "Connect the headset to your computer with a USB-C cable and accept the prompt in the headset.",
                  "Install the APK with Meta Quest Developer Hub or SideQuest.",
-                 "In the headset open Library › Unknown sources › Pocket Track."],
+                 "In the headset open Library › Unknown sources › Italy Slot Car."],
                 ["Aktiviere den Entwicklermodus der Brille in der Meta-Horizon-App auf dem Handy.",
                  "Verbinde die Brille per USB-C-Kabel mit dem Computer und bestätige die Anfrage in der Brille.",
                  "Installiere die APK mit Meta Quest Developer Hub oder SideQuest.",
-                 "Öffne in der Brille Bibliothek › Unbekannte Quellen › Taschenbahn."]),
+                 "Öffne in der Brille Bibliothek › Unbekannte Quellen › Italy Slot Car."]),
  "inst_tel": ([ "Scarica l'APK dal telefono.",
                 "Aprilo e, se richiesto, consenti l'installazione da questa fonte.",
-                "Avvia Pista Tascabile e scegli il tuo soprannome."],
+                "Avvia Italy Slot Car e scegli il tuo soprannome."],
               ["Download the APK on your phone.",
                "Open it and, if asked, allow installs from this source.",
-               "Launch Pocket Track and pick your nickname."],
+               "Launch Italy Slot Car and pick your nickname."],
               ["Lade die APK auf dem Handy herunter.",
                "Öffne sie und erlaube, falls nötig, die Installation aus dieser Quelle.",
-               "Starte Taschenbahn und wähle deinen Spitznamen."]),
+               "Starte Italy Slot Car und wähle deinen Spitznamen."]),
 
  # --- domande ---
  "faq_occhiello": ("Domande", "FAQ", "FAQ"),
@@ -239,9 +239,9 @@ T = {
 # Queste voci sostituiscono o completano quelle sopra.
 # ---------------------------------------------------------------------------
 T.update({
- "titolo_pagina": ("Pista Tascabile · La pista elettrica sulle strade vere d'Italia",
-                   "Pocket Track · Slot car racing on the real streets of Italy",
-                   "Taschenbahn · Die Autorennbahn auf Italiens echten Straßen"),
+ "titolo_pagina": ("Italy Slot Car · La pista elettrica sulle strade vere d'Italia",
+                   "Italy Slot Car · Slot car racing on the real streets of Italy",
+                   "Italy Slot Car · Die Autorennbahn auf Italiens echten Straßen"),
  "descrizione": ("Un gioco di pista elettrica in scala 1:32 dove la pista è la strada vera: Sestri Levante ricostruita casa per casa, altri luoghi d'Italia in arrivo. Si gioca subito nel browser, poi su Android e Meta Quest 3.",
                  "A 1:32 slot car game where the track is the real street: Sestri Levante rebuilt house by house, more Italian places on the way. Play right now in your browser, then on Android and Meta Quest 3.",
                  "Ein Autorennbahn-Spiel im Maßstab 1:32, bei dem die Bahn die echte Straße ist: Sestri Levante Haus für Haus nachgebaut, weitere Orte in Italien folgen. Sofort im Browser spielbar, dann auf Android und Meta Quest 3."),
@@ -485,9 +485,9 @@ T.update({
  "dl_presto": ("In arrivo", "Coming soon", "Demnächst"),
  "chi_occhiello": ("Chi lo fa", "Who makes it", "Wer es macht"),
  "chi_titolo": ("Nato in Italia, per chi ama le piste elettriche.", "Made in Italy, for people who love slot cars.", "In Italien entstanden, für alle, die Autorennbahnen lieben."),
- "chi_testo": ("Pista Tascabile è un gioco indipendente, nato per far allenare i ragazzi alla pista elettrica e cresciuto fino a portarla per le strade d'Italia. Esce una versione dopo l'altra, col numero sempre in vista, e ogni novità entra solo se rende più bello dosare il gas in curva.",
-               "Pocket Track is an independent game, started to help kids practise slot car racing and grown until it took the track onto the streets of Italy. It ships one version after another, with the number always on show, and a new feature only gets in if it makes feathering the throttle through a corner more fun.",
-               "Taschenbahn ist ein unabhängiges Spiel. Es entstand, damit Kinder für die Autorennbahn üben können, und wuchs, bis die Bahn auf Italiens Straßen lag. Es erscheint Version für Version, die Nummer immer sichtbar, und Neues kommt nur hinein, wenn es das Gasdosieren in der Kurve schöner macht."),
+ "chi_testo": ("Italy Slot Car è un gioco indipendente, nato per far allenare i ragazzi alla pista elettrica e cresciuto fino a portarla per le strade d'Italia. Esce una versione dopo l'altra, col numero sempre in vista, e ogni novità entra solo se rende più bello dosare il gas in curva.",
+               "Italy Slot Car is an independent game, started to help kids practise slot car racing and grown until it took the track onto the streets of Italy. It ships one version after another, with the number always on show, and a new feature only gets in if it makes feathering the throttle through a corner more fun.",
+               "Italy Slot Car ist ein unabhängiges Spiel. Es entstand, damit Kinder für die Autorennbahn üben können, und wuchs, bis die Bahn auf Italiens Straßen lag. Es erscheint Version für Version, die Nummer immer sichtbar, und Neues kommt nur hinein, wenn es das Gasdosieren in der Kurve schöner macht."),
 })
 
 T.update({
@@ -501,17 +501,17 @@ T.update({
 
  # pagina del luogo: Sestri Levante
  "ses_file": ("sestri-levante.html", "sestri-levante.html", "sestri-levante.html"),
- "ses_titolo_pagina": ("Sestri Levante in scala 1:32: la pista elettrica sulle vie vere · Pista Tascabile",
-                       "Sestri Levante at 1:32 scale: slot car racing on its real streets · Pocket Track",
-                       "Sestri Levante im Maßstab 1:32: Autorennbahn auf den echten Straßen · Taschenbahn"),
+ "ses_titolo_pagina": ("Sestri Levante in scala 1:32: la pista elettrica sulle vie vere · Italy Slot Car",
+                       "Sestri Levante at 1:32 scale: slot car racing on its real streets · Italy Slot Car",
+                       "Sestri Levante im Maßstab 1:32: Autorennbahn auf den echten Straßen · Italy Slot Car"),
  "ses_descr": ("Corri in macchinina sulle strade vere di Sestri Levante, tra la Baia delle Favole e la Baia del Silenzio: il paese ricostruito in 3D in scala 1:32, giocabile gratis nel browser.",
                "Race a slot car on the real streets of Sestri Levante, between the Bay of Fables and the Bay of Silence: the town rebuilt in 3D at 1:32 scale, free to play in your browser.",
                "Fahr mit dem Slotcar über die echten Straßen von Sestri Levante, zwischen Märchenbucht und Bucht der Stille: der Ort in 3D im Maßstab 1:32 nachgebaut, kostenlos im Browser spielbar."),
  "ses_occhiello": ("Liguria · La prima città del gioco", "Liguria · The game's first town", "Ligurien · Der erste Ort im Spiel"),
  "ses_h1": ("Sestri Levante, in scala 1:32.", "Sestri Levante, at 1:32 scale.", "Sestri Levante, im Maßstab 1:32."),
- "ses_intro": ("La città dei due mari è la prima pista di Pista Tascabile. I binari corrono nell'asfalto delle sue vie vere, sull'istmo tra la Baia delle Favole e la Baia del Silenzio, fino all'attacco della penisola.",
-               "The town of the two seas is Pocket Track's first circuit. The slots run in the tarmac of its real streets, across the isthmus between the Bay of Fables and the Bay of Silence, up to where the headland begins.",
-               "Die Stadt der zwei Meere ist die erste Strecke von Taschenbahn. Die Führungsschlitze laufen im Asphalt ihrer echten Straßen, über die Landenge zwischen Märchenbucht und Bucht der Stille bis zum Beginn der Halbinsel."),
+ "ses_intro": ("La città dei due mari è la prima pista di Italy Slot Car. I binari corrono nell'asfalto delle sue vie vere, sull'istmo tra la Baia delle Favole e la Baia del Silenzio, fino all'attacco della penisola.",
+               "The town of the two seas is Italy Slot Car's first circuit. The slots run in the tarmac of its real streets, across the isthmus between the Bay of Fables and the Bay of Silence, up to where the headland begins.",
+               "Die Stadt der zwei Meere ist die erste Strecke von Italy Slot Car. Die Führungsschlitze laufen im Asphalt ihrer echten Straßen, über die Landenge zwischen Märchenbucht und Bucht der Stille bis zum Beginn der Halbinsel."),
  "ses_s1_t": ("La pista è la strada", "The track is the road", "Die Bahn ist die Straße"),
  "ses_s1_d": ("Qui non c'è un tracciato appoggiato sopra una cartolina. La pista segue la mezzeria delle vie del paese, con le loro curve, le rotonde e il lungomare. Si corre a due corsie, con otto punti dove cambiare corsia, segnati sull'asfalto e sulla mappa.",
               "There is no circuit laid over a postcard here. The track follows the centre line of the town's streets, with their bends, roundabouts and seafront. You race on two lanes, with eight places to change lane, marked on the tarmac and on the map.",
@@ -532,7 +532,7 @@ T.update({
 
 # ---------- avviso per chi apre dal telefono ----------
 T.update({
- "tel_titolo_pagina": ("Dal telefono · Pista Tascabile", "On your phone · Pocket Track", "Am Handy · Taschenbahn"),
+ "tel_titolo_pagina": ("Dal telefono · Italy Slot Car", "On your phone · Italy Slot Car", "Am Handy · Italy Slot Car"),
  "tel_occhiello": ("Sei sul telefono", "You are on a phone", "Du bist am Handy"),
  "tel_h1": ("Sul telefono si gioca meglio con l'app.", "On a phone, the app plays better.", "Am Handy spielt es sich mit der App besser."),
  "tel_testo": ("La versione nel browser è pensata per il computer: tastiera, schermo grande e oltre 300 MB da caricare. L'app per telefoni Android mette il gas sotto il pollice.",
@@ -575,9 +575,9 @@ T.update({
  "ses_descr": ("Corri con la slot car sulle strade vere di Sestri Levante, tra la Baia delle Favole e la Baia del Silenzio: il paese in scala 1:32, gratis nel browser.",
                "Race a slot car on the real streets of Sestri Levante, between the Bay of Fables and the Bay of Silence: the town at 1:32 scale, free in your browser.",
                "Fahr mit dem Slotcar über die echten Straßen von Sestri Levante, zwischen Märchenbucht und Bucht der Stille: der Ort im Maßstab 1:32, kostenlos im Browser."),
- "privacy_descr": ("Informativa sulla privacy di Pista Tascabile: quali dati usa il gioco di slot car, perché li usa, per quanto tempo e quali diritti hai. Scritta in modo semplice.",
-                   "Pocket Track privacy policy: which data the slot car game uses, why it uses them, for how long and what rights you have. Written in plain language.",
-                   "Datenschutzerklärung von Taschenbahn: welche Daten das Slotcar-Spiel nutzt, warum, wie lange und welche Rechte du hast. In einfacher Sprache geschrieben."),
+ "privacy_descr": ("Informativa sulla privacy di Italy Slot Car: quali dati usa il gioco di slot car, perché li usa, per quanto tempo e quali diritti hai. Scritta in modo semplice.",
+                   "Italy Slot Car privacy policy: which data the slot car game uses, why it uses them, for how long and what rights you have. Written in plain language.",
+                   "Datenschutzerklärung von Italy Slot Car: welche Daten das Slotcar-Spiel nutzt, warum, wie lange und welche Rechte du hast. In einfacher Sprache geschrieben."),
  "arr3_t": ("Sei città nuove", "Six new cities", "Sechs neue Städte"),
  "arr3_d": ("Verona, Roma, Bologna, Sirmione, Noto e Assisi: con Sestri Levante e Pisa le città sono otto, ricostruite sulle strade vere.",
             "Verona, Rome, Bologna, Sirmione, Noto and Assisi: with Sestri Levante and Pisa that makes eight cities, rebuilt on their real streets.",
