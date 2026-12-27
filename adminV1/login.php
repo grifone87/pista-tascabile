@@ -8,6 +8,13 @@ if (Accesso::utente() !== null) {
     exit;
 }
 
+// Chiave anti-falsificazione fresca: la pagina può essere rimasta aperta a lungo e la sessione del server scade.
+if (isset($_GET['chiave'])) {
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode(['csrf' => Accesso::csrf()]);
+    exit;
+}
+
 // Il browser manda qui il token ottenuto da Firebase: il server lo verifica e apre la sessione.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     header('Content-Type: application/json; charset=utf-8');
@@ -54,10 +61,17 @@ echo adm_testa('Accesso');
         return r.user.getIdToken(true);
       }).then(function (token) {
         esito.textContent = 'Controllo…';
-        return fetch('/adminV1/login.php', {method: 'POST', credentials: 'same-origin',
-          headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-          body: 'csrf=' + encodeURIComponent(csrf) + '&token=' + encodeURIComponent(token)});
-      }).then(function (r) { return r.json(); }).then(function (d) {
+        // la chiave si richiede adesso: quella scritta nella pagina può essere scaduta
+        return fetch('/adminV1/login.php?chiave=1', {credentials: 'same-origin', cache: 'no-store'}).then(function (r) { return r.json(); }).then(function (k) {
+          return fetch('/adminV1/login.php', {method: 'POST', credentials: 'same-origin',
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+            body: 'csrf=' + encodeURIComponent(k.csrf || csrf) + '&token=' + encodeURIComponent(token)});
+        });
+      }).then(function (r) {
+        return r.text().then(function (t) {
+          try { return JSON.parse(t); } catch (e) { return {ok: false, errore: 'Il server ha risposto ' + r.status + (t ? ': ' + t.slice(0, 160) : '') + '. Ricarica la pagina e riprova.'}; }
+        });
+      }).then(function (d) {
         if (d.ok) { location.href = '/adminV1/index.php'; } else { esito.textContent = d.errore || 'Accesso non riuscito.'; auth.signOut(); }
       }).catch(function (err) { esito.textContent = 'Accesso non riuscito: ' + (err && err.code ? err.code : 'errore'); });
     });
