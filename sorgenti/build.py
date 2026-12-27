@@ -12,6 +12,7 @@ SITO = os.path.dirname(QUI)
 sys.path.insert(0, QUI)
 from testi import T  # noqa: E402
 import piste  # noqa: E402
+import consenso  # noqa: E402
 import versioni  # noqa: E402
 import social  # noqa: E402
 
@@ -91,8 +92,15 @@ def privacy_html(lg):
     if m:
         avviso = f'<p class="avviso">{inline(m.group(1))}</p>'
         testo = testo[m.end():]
+    # la sezione sui cookie viene da consenso.py (cambia se le misure di visita sono accese) e sta prima di "I tuoi diritti"
+    titoli = [m.start() for m in re.finditer(r"^### ", testo, flags=re.M)]
+    dove = titoli[-2] if len(titoli) >= 2 else len(testo)
+    testo = testo[:dove] + consenso.sezione(lg, CFG.get("ga4")) + "\n" + testo[dove:]
     testo = re.sub(r"^### ", "## ", testo, flags=re.M)
     corpo = md(testo)
+    titolo_cookie = md(consenso.BASE[lg].split("\n")[0].replace("### ", "## ")).strip()
+    assert titolo_cookie in corpo, titolo_cookie
+    corpo = corpo.replace(titolo_cookie, titolo_cookie.replace("<h2>", '<h2 id="cookie">', 1), 1)
     corpo = corpo.replace("<h2>", "<h1>", 1).replace("</h2>", "</h1>", 1)
     return avviso + corpo
 
@@ -245,7 +253,8 @@ def piede(lg):
     </div>
   </div>
 </footer>
-<script src="../assets/js/sito.js?v={STILE}" defer></script>
+<script src="../assets/js/sito.js?v={STILE}" defer></script>{f'''
+<script src="../assets/js/consenso.js?v={STILE}" defer></script>''' if CFG.get("ga4") else ""}
 </body>
 </html>"""
 
@@ -650,6 +659,7 @@ def main():
         open(os.path.join(SITO, lg, versioni.FILE[lg]), "w", encoding="utf-8").write(pagina_versioni(lg))
         open(os.path.join(SITO, lg, t("ses_file", lg)), "w", encoding="utf-8").write(pagina_sestri(lg))
     open(os.path.join(SITO, "index.html"), "w", encoding="utf-8").write(RADICE)
+    consenso.scrivi(os.path.join(SITO, "assets", "js", "consenso.js"), CFG.get("ga4"))
     open(os.path.join(SITO, "assets", "logo.svg"), "w", encoding="utf-8").write(
         LOGO.replace('class="logo" ', 'xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true"', ""))
     json.dump({"versione": CFG["versione"], "data": CFG["data"]},

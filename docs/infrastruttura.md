@@ -88,3 +88,7 @@ per aggiungerne una nuova va messa nel repository.
 - Pista e auto della sfida: stesso conto del gioco (classe `Sfida` in `Stelle.cs`: numeri casuali di .NET con seme `settimana * 7919`). Se il gioco cambia l'elenco delle piste o delle auto, rifare `sorgenti/piste.json` e `python3 sorgenti/build.py`, che riscrive `cms/piste.json`.
 - Albo: tabella `sfida_albo` (creata da sola). Alla prima visita dopo la mezzanotte di domenica (ora italiana) si scrive il giro più veloce della settimana chiusa sulla pista della sfida. Il tempo sui tre giri della sfida per ora resta sul dispositivo del giocatore: quando il gioco lo manderà al server, l'albo potrà usare quello.
 - Stato delle piattaforme e cronologia: `sorgenti/versioni.py` (pagina `novita-e-versioni.html` e riga nel piede). A ogni versione nuova aggiungere una voce in cima.
+
+## Google Analytics e consenso (27/12/2026)
+
+Spento finché `sorgenti/config.json` non ha `"ga4": "G-..."` (id di misura di una proprietà Google Analytics 4). Con l'id, `build.py` aggiunge a ogni pagina `assets/js/consenso.js` (generato da `sorgenti/consenso.py`): riquadro con "Rifiuta" e "Accetta" alla pari, niente verso Google prima del sì, scelta salvata nel browser per sei mesi, voce "Preferenze cookie" nel piede per cambiarla. La sezione "Cookie" della privacy cambia testo da sola. Il gioco (`/gioca/`) e l'area riservata non lo caricano. In Analytics lasciare la conservazione dei dati a 2 mesi e i segnali Google spenti, come dice la privacy.
