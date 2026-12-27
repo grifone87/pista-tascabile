@@ -496,3 +496,31 @@ T.update({
  "ses_cta_d": ("Si apre nel browser, senza installare nulla.", "It opens in your browser, nothing to install.", "Öffnet im Browser, ohne Installation."),
  "nav_luoghi": ("Sestri Levante", "Sestri Levante", "Sestri Levante"),
 })
+
+
+# ---------- avviso per chi apre dal telefono ----------
+T.update({
+ "tel_titolo_pagina": ("Dal telefono · Pista Tascabile", "On your phone · Pocket Track", "Am Handy · Taschenbahn"),
+ "tel_occhiello": ("Sei sul telefono", "You are on a phone", "Du bist am Handy"),
+ "tel_h1": ("Sul telefono si gioca meglio con l'app.", "On a phone, the app plays better.", "Am Handy spielt es sich mit der App besser."),
+ "tel_testo": ("La versione nel browser è pensata per il computer: tastiera, schermo grande e circa 130 MB da caricare. L'app per telefoni Android mette il gas sotto il pollice.",
+               "The browser version is made for a computer: keyboard, big screen and about 130 MB to load. The app for Android phones puts the throttle under your thumb.",
+               "Die Browser-Version ist für den Computer gemacht: Tastatur, großer Bildschirm und etwa 130 MB zum Laden. Die App für Android-Handys legt das Gas unter den Daumen."),
+ "tel_punti": (["Gas sotto il pollice", "Schermo intero", "Stesse piste e stessi tempi"], ["Throttle under your thumb", "Full screen", "Same tracks, same times"], ["Gas unter dem Daumen", "Vollbild", "Gleiche Bahnen, gleiche Zeiten"]),
+ "tel_app_t": ("App per Android", "Android app", "App für Android"),
+ "tel_app_aperta": ("Scarica il file e aprilo: il telefono chiede di consentire l'installazione da questa fonte. L'app non è ancora sugli store.",
+                    "Download the file and open it: your phone will ask you to allow installs from this source. The app is not on the stores yet.",
+                    "Lade die Datei herunter und öffne sie: Dein Handy fragt, ob Installationen aus dieser Quelle erlaubt sind. Die App ist noch nicht in den Stores."),
+ "tel_app_presto": ("L'app è in arrivo. Intanto puoi giocare dal computer, oppure provare lo stesso dal browser del telefono.",
+                    "The app is coming soon. Meanwhile you can play on a computer, or try it anyway in your phone's browser.",
+                    "Die App kommt bald. Bis dahin spielst du am Computer oder probierst es trotzdem im Handy-Browser."),
+ "tel_pc_t": ("Gioca dal computer", "Play on a computer", "Am Computer spielen"),
+ "tel_pc_d": ("Copia l'indirizzo e aprilo dal browser di un computer. È gratis e non si installa niente.",
+              "Copy the address and open it in a computer's browser. It is free and there is nothing to install.",
+              "Kopiere die Adresse und öffne sie im Browser eines Computers. Kostenlos und ohne Installation."),
+ "tel_copia": ("Copia", "Copy", "Kopieren"),
+ "tel_copiato": ("Copiato", "Copied", "Kopiert"),
+ "tel_invia": ("Mandalo a te stesso", "Send it to yourself", "An dich selbst senden"),
+ "tel_comunque": ("Apri comunque nel browser del telefono", "Open in the phone browser anyway", "Trotzdem im Handy-Browser öffnen"),
+ "tel_iphone": ("Su iPhone per ora si gioca dal computer.", "On iPhone, for now, you play on a computer.", "Auf dem iPhone spielst du vorerst am Computer."),
+})

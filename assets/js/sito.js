@@ -12,6 +12,34 @@
     l.addEventListener('click', function () { barra.classList.remove('aperto'); ham.setAttribute('aria-expanded', false); });
   });
 
+  // dal telefono: i pulsanti "Gioca" portano prima all'avviso con l'app e l'indirizzo per il computer
+  var ua = navigator.userAgent || '';
+  var telefono = /Android|iPhone|iPod/i.test(ua) && !/Quest|OculusBrowser|Pico/i.test(ua);
+  if (telefono) {
+    var lg = (document.documentElement.lang || 'en').slice(0, 2);
+    document.querySelectorAll('a[href$="gioca/"]').forEach(function (l) {
+      if (!l.hasAttribute('data-diretto')) l.setAttribute('href', '/' + lg + '/telefono.html');
+    });
+    if (/iPhone|iPod/i.test(ua)) {
+      document.querySelectorAll('.tel-iphone').forEach(function (e) { e.hidden = false; });
+      document.querySelectorAll('.tel-app .btn, .tel-app .tel-nota:not(.tel-iphone)').forEach(function (e) { e.hidden = true; });
+    }
+  }
+  document.querySelectorAll('[data-copia]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var campo = b.parentNode.querySelector('input'), testo = b.textContent;
+      function fatto() { b.textContent = b.dataset.fatto; setTimeout(function () { b.textContent = testo; }, 1800); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(b.dataset.copia).then(fatto, function () { campo.select(); });
+      } else { campo.select(); try { document.execCommand('copy'); fatto(); } catch (e) {} }
+    });
+  });
+  document.querySelectorAll('[data-invia]').forEach(function (b) {
+    if (!navigator.share) return;
+    b.hidden = false;
+    b.addEventListener('click', function () { navigator.share({ title: b.dataset.titolo, url: b.dataset.invia }).catch(function () {}); });
+  });
+
   // entrate morbide
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {

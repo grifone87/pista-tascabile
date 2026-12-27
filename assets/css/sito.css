@@ -287,3 +287,20 @@ h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
 .hero-basso h1{max-width:18ch}
 .azioni.centrate{justify-content:center}
 .riga-testo h2{font-size:clamp(1.8rem,3.4vw,2.6rem)}
+
+/* avviso per chi apre dal telefono */
+.pagina-testo main.tel{padding:120px 0 80px}
+.tel h1{font-size:clamp(2.1rem,7vw,3.2rem);text-transform:uppercase;margin:.2em 0 .5em;text-wrap:balance}
+.tel-carta{margin-top:26px;padding:24px 22px;border-radius:20px;background:var(--asfalto);border:1px solid var(--linea)}
+.tel-app{border-color:rgba(255,106,43,.55);background:linear-gradient(180deg,rgba(255,106,43,.1),var(--asfalto) 60%)}
+.tel-carta h2{display:flex;align-items:center;gap:.5em;font-size:1.5rem;margin:0 0 .6em;text-transform:uppercase}
+.tel-carta h2 svg{width:28px;height:28px;flex:none;fill:none;stroke:var(--arancio);stroke-width:2}
+.tel-carta p{color:var(--tenue);margin:.6em 0 0}
+.tel-punti{list-style:none;padding:0;margin:0 0 1.2em;display:grid;gap:.45em}
+.tel-punti li{display:flex;gap:.6em;align-items:center}.tel-punti svg{width:18px;height:18px;color:var(--ambra);flex:none}
+.tel-carta .btn-grande{width:100%;justify-content:center}
+.tel-nota{font-size:.9rem}
+.tel-copia{display:flex;gap:10px;margin-top:14px}
+.tel-copia input{flex:1;min-width:0;background:var(--nero);border:1px solid var(--linea);border-radius:12px;color:var(--testo);font:inherit;font-size:.95rem;padding:.6em .8em}
+.tel [hidden]{display:none!important}
+.tel-comunque{margin-top:26px}.tel-comunque .btn{width:100%;justify-content:center;text-align:center}

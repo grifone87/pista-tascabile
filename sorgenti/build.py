@@ -226,6 +226,45 @@ def piede(lg):
 </html>"""
 
 
+# ---------- avviso per chi apre dal telefono ----------
+def pagina_telefono(lg):
+    indirizzo = f"{URL}/gioca/" if URL else GIOCA
+    aperto = CFG["download_aperto"]
+    if aperto:
+        app = (f'<a class="btn btn-grande" href="{CFG["apk_telefono"]}">{esc(t("dl_btn", lg))}</a>'
+               f'<p class="tel-nota">{esc(t("dl_versione", lg))} {CFG["versione"]} · {CFG["dimensione_telefono"]}</p>'
+               f'<p class="tel-nota">{esc(t("tel_app_aperta", lg))}</p>')
+    else:
+        app = f'<span class="btn btn-spento">{esc(t("dl_presto", lg))}</span><p class="tel-nota">{esc(t("tel_app_presto", lg))}</p>'
+    punti = "".join(f"<li>{SPUNTA}{esc(x)}</li>" for x in t("tel_punti", lg))
+    # finché l'app non si scarica, il browser del telefono resta una scelta in evidenza
+    if aperto:
+        comunque = f'<p class="leggi"><a href="{GIOCA}" data-diretto>{esc(t("tel_comunque", lg))} →</a></p>'
+    else:
+        comunque = f'<p class="tel-comunque"><a class="btn btn-vuoto" href="{GIOCA}" data-diretto>{esc(t("tel_comunque", lg))}</a></p>
+    extra = '\n  <meta name="robots" content="noindex, follow">'
+    return "\n".join([head(lg, t("tel_titolo_pagina", lg), t("tel_testo", lg), "telefono.html", extra),
+                      '<body id="top" class="pagina-testo">', barra(lg, "telefono.html", home=False), f"""
+<main class="contenitore stretto tel">
+  <p class="occhiello">{esc(t('tel_occhiello', lg))}</p>
+  <h1>{esc(t('tel_h1', lg))}</h1>
+  <p class="guida">{esc(t('tel_testo', lg))}</p>
+  <section class="tel-carta tel-app">
+    <h2>{I_TEL}{esc(t('tel_app_t', lg))}</h2>
+    <ul class="tel-punti">{punti}</ul>
+    {app}
+    <p class="tel-nota tel-iphone" hidden>{esc(t('tel_iphone', lg))}</p>
+  </section>
+  <section class="tel-carta">
+    <h2>{I_WEB}{esc(t('tel_pc_t', lg))}</h2>
+    <p>{esc(t('tel_pc_d', lg))}</p>
+    <div class="tel-copia"><input type="text" readonly value="{indirizzo}" aria-label="{esc(t('tel_pc_t', lg))}"><button class="btn btn-piccolo" type="button" data-copia="{indirizzo}" data-fatto="{esc(t('tel_copiato', lg))}">{esc(t('tel_copia', lg))}</button></div>
+    <p><button class="btn btn-vuoto btn-piccolo" type="button" data-invia="{indirizzo}" data-titolo="{esc(t('nome', lg))}" hidden>{esc(t('tel_invia', lg))}</button></p>
+  </section>
+  {comunque}
+</main>""", piede(lg)])
+
+
 # ---------- pagina principale ----------
 VETRINA = [("v1", "sestri-baia"), ("v2", "sestri-tv"), ("v3", "sestri-mappa"), ("v4", "mare-colline"), ("v5", "mare-alto")]
 GALLERIA = ["sestri-lungomare", "sestri-tramonto", "mare-gara", "sestri-basilica", "mare-tv", "mare-abitacolo", "sestri-rotonda"]
@@ -507,6 +546,7 @@ def main():
         os.makedirs(os.path.join(SITO, lg), exist_ok=True)
         open(os.path.join(SITO, lg, "index.html"), "w", encoding="utf-8").write(pagina_home(lg))
         open(os.path.join(SITO, lg, "privacy.html"), "w", encoding="utf-8").write(pagina_privacy(lg))
+        open(os.path.join(SITO, lg, "telefono.html"), "w", encoding="utf-8").write(pagina_telefono(lg))
         open(os.path.join(SITO, lg, t("ses_file", lg)), "w", encoding="utf-8").write(pagina_sestri(lg))
     open(os.path.join(SITO, "index.html"), "w", encoding="utf-8").write(RADICE)
     open(os.path.join(SITO, "assets", "logo.svg"), "w", encoding="utf-8").write(
