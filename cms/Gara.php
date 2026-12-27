@@ -109,10 +109,19 @@ final class Gara
         }
         // uno solo per volta rilegge; gli altri usano i tempi che ci sono già
         $blocco = @fopen($f . '.lock', 'c');
-        if (!$blocco || !flock($blocco, LOCK_EX | LOCK_NB)) {
+        if (!$blocco) {
             return $memo = $vecchi;
         }
-        $nuovi = self::leggi();
+        if (!flock($blocco, LOCK_EX | LOCK_NB)) {
+            if ($vecchi !== null) {
+                return $memo = $vecchi;
+            }
+            // prima lettura in assoluto e qualcun altro la sta facendo: si aspetta che finisca
+            flock($blocco, LOCK_EX);
+            flock($blocco, LOCK_UN);
+            return $memo = (json_decode((string)@file_get_contents($f), true) ?: null);
+        }
+        $nuovi = self::leggi($vecchi);
         if ($nuovi !== null) {
             @file_put_contents($f, json_encode($nuovi), LOCK_EX);
         }
@@ -120,7 +129,7 @@ final class Gara
         return $memo = ($nuovi ?? $vecchi);
     }
 
-    private static function leggi(): ?array
+    private static function leggi(?array $vecchi = null): ?array
     {
         $gettone = self::gettone();
         $progetto = (string)((cfg('firebase') ?: [])['projectId'] ?? '');
@@ -151,7 +160,19 @@ final class Gara
             curl_multi_remove_handle($multi, $c);
             curl_close($c);
             if ($cod !== 200) {
-                continue;
+                // una pista non letta: si riprova da sola, poi si tengono i tempi di prima. Mai farla passare per vuota.
+                [$cod, $j] = self::http('GET', $base . rawurlencode($chiave) . '/tempi?orderBy=tempo&pageSize=' . self::QUANTI, null, ['Authorization: Bearer ' . $gettone]);
+                if ($cod !== 200) {
+                    if ($vecchi === null) {
+                        error_log('[gara] classifica non letta: ' . $chiave . ' ' . $cod);
+                        curl_multi_close($multi);
+                        return null;
+                    }
+                    if (isset($vecchi['piste'][$chiave])) {
+                        $piste[$chiave] = $vecchi['piste'][$chiave];
+                    }
+                    continue;
+                }
             }
             $buone++;
             $righe = [];
