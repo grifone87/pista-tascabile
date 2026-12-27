@@ -121,7 +121,7 @@ const via=el('a',T('Elimina il mio accesso','Delete my sign-in','Meinen Zugang l
 mostra(el('h1',T('Un momento…','One moment…','Einen Moment…')));
 try{
   const [a,m]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js')]); A=m;
-  auth=m.initializeAuth(a.initializeApp({apiKey:KEY,authDomain:PRJ+'.firebaseapp.com',projectId:PRJ}),{persistence:m.inMemoryPersistence,popupRedirectResolver:m.browserPopupRedirectResolver}); auth.languageCode=LG;
+  auth=m.initializeAuth(a.initializeApp({apiKey:KEY,authDomain:'italyslotcar.com',projectId:PRJ}),{persistence:m.inMemoryPersistence,popupRedirectResolver:m.browserPopupRedirectResolver}); auth.languageCode=LG;
   m.isSignInWithEmailLink(auth,location.href)?dalLink():inizio(Q.get('togli')==='1');
 }catch(e){console.warn(e); mostra(el('h1',T('Non riesco ad aprire la pagina','This page could not open','Die Seite lässt sich nicht öffnen')),el('button',T('Riprova','Try again','Noch mal versuchen'),{onclick:()=>location.reload()})); errore(spiega({code:'network'}));}
 </script>
