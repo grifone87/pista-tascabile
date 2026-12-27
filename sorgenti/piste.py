@@ -156,6 +156,7 @@ TX = {
     "scala": ("In scala 1:32", "At 1:32 scale", "Im Maßstab 1:32"),
     "gioca": ("Gioca questa pista", "Play this track", "Diese Strecke spielen"),
     "gioca_nota": ("Si apre il gioco nel browser: scegli {nome} dall'elenco delle piste.", "The game opens in your browser: pick {nome} from the track list.", "Das Spiel öffnet sich im Browser: Wähle {nome} in der Streckenliste."),
+    "gioca_nota_c": ("Il gioco si apre nel browser direttamente a {nome}.", "The game opens in your browser straight in {nome}.", "Das Spiel öffnet sich im Browser direkt in {nome}."),
     "tutte": ("Tutte le piste", "All tracks", "Alle Strecken"),
     "prec": ("Pista precedente", "Previous track", "Vorherige Strecke"),
     "succ": ("Pista successiva", "Next track", "Nächste Strecke"),
@@ -450,7 +451,7 @@ def genera(B):
   <div class="pista-lato">
     <dl class="pista-numeri">{"".join(f"<div><dt>{esc(a)}</dt><dd>{b}</dd></div>" for a, b in dati)}</dl>
     <a class="btn btn-grande" href="/gioca/?pista={p["base"][0]}">{B.PLAY}{esc(tx("gioca", lg))}</a>
-    <p class="pista-nota">{esc(tx("gioca_nota", lg).format(nome=nome))}</p>
+    <p class="pista-nota">{esc(tx("gioca_nota_c" if p["gruppo"] == "citta" else "gioca_nota", lg).format(nome=nome))}</p>
     <p class="pista-vai"><a href="/{lg}/{GARA["classifiche"][lg]}/#{re.sub(r"-+", "-", p["chiave"][:-4]).strip("-")}">{esc(tx("classifica", lg))} →</a><a href="/{lg}/{GARA["sfida"][lg]}/">{esc(tx("sfida", lg))} →</a></p>
   </div>
 </div>

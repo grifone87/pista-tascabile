@@ -48,18 +48,25 @@ final class PagineGara
         'sf_regole_t' => ['Le regole', 'The rules', 'Die Regeln'],
         'sf_regole' => [
             ['Pista e auto le sceglie il gioco e cambiano ogni lunedì. L\'auto è in prestito: non serve averla.', 'Si corre da soli, per tre giri. Conta il tempo totale.', 'Oro se resti entro il 4% dal tempo di riferimento, argento entro il 10%, bronzo entro il 18%.',
-                'Puoi riprovare quante volte vuoi: vale la medaglia migliore della settimana.', 'La sfida si apre nel gioco quando arrivi al livello 5. La trovi nella schermata iniziale.'],
+                'Puoi riprovare quante volte vuoi: vale la medaglia migliore della settimana. Se hai un soprannome, il tuo tempo va in classifica.', 'Nelle città l\'assetto è uguale per tutti.', 'La sfida si apre nel gioco quando arrivi al livello 5. La trovi nella schermata iniziale.'],
             ['The game picks the track and the car, and they change every Monday. The car is on loan: you do not need to own it.', 'You race alone, for three laps. Total time is what counts.', 'Gold if you stay within 4% of the reference time, silver within 10%, bronze within 18%.',
-                'You can retry as often as you like: your best medal of the week counts.', 'The challenge unlocks in the game when you reach level 5. You find it on the opening screen.'],
+                'You can retry as often as you like: your best medal of the week counts. If you have a nickname, your time goes on the leaderboard.', 'In the cities the setup is the same for everyone.', 'The challenge unlocks in the game when you reach level 5. You find it on the opening screen.'],
             ['Strecke und Auto wählt das Spiel, sie wechseln jeden Montag. Das Auto ist geliehen: Du musst es nicht besitzen.', 'Du fährst allein, drei Runden lang. Es zählt die Gesamtzeit.', 'Gold, wenn du innerhalb von 4 % der Referenzzeit bleibst, Silber innerhalb von 10 %, Bronze innerhalb von 18 %.',
-                'Du kannst es beliebig oft versuchen: Es zählt deine beste Medaille der Woche.', 'Die Challenge öffnet sich im Spiel, wenn du Stufe 5 erreichst. Du findest sie auf dem Startbildschirm.'],
+                'Du kannst es beliebig oft versuchen: Es zählt deine beste Medaille der Woche. Mit Spitznamen kommt deine Zeit in die Bestenliste.', 'In den Städten ist die Abstimmung für alle gleich.', 'Die Challenge öffnet sich im Spiel, wenn du Stufe 5 erreichst. Du findest sie auf dem Startbildschirm.'],
         ],
+        'sf_cl_t' => ['Classifica della sfida', 'Challenge leaderboard', 'Bestenliste der Challenge'],
+        'sf_cl_d' => ['Il tempo totale sui tre giri di chi ha corso la sfida questa settimana con un soprannome. Vale il tempo migliore di ognuno.',
+            'The total three-lap time of everyone who took the challenge this week with a nickname. Each player\'s best time counts.',
+            'Die Gesamtzeit über drei Runden aller, die diese Woche mit Spitznamen an der Challenge teilgenommen haben. Es zählt die beste Zeit jedes Spielers.'],
+        'medaglia' => ['Medaglia', 'Medal', 'Medaille'],
+        'medaglie' => [['', 'Bronzo', 'Argento', 'Oro'], ['', 'Bronze', 'Silver', 'Gold'], ['', 'Bronze', 'Silber', 'Gold']],
+        'sf_tre' => ['3 giri', '3 laps', '3 Runden'], 'sf_uno' => ['giro singolo', 'single lap', 'Einzelrunde'],
         'sf_giri_t' => ['I giri migliori di questa settimana', 'This week\'s best laps', 'Die besten Runden dieser Woche'],
         'sf_giri_d' => ['Sono i giri singoli più veloci fatti da lunedì su questa pista, con qualsiasi auto, da chi ha migliorato il proprio record. Il tempo sui tre giri della sfida per ora resta sul tuo dispositivo.',
             'These are the fastest single laps set since Monday on this track, in any car, by players who improved their own record. The three-lap challenge time stays on your device for now.',
             'Das sind die schnellsten Einzelrunden seit Montag auf dieser Strecke, mit beliebigem Auto, von Spielern, die ihren eigenen Rekord verbessert haben. Die Zeit über die drei Challenge-Runden bleibt vorerst auf deinem Gerät.'],
         'sf_albo_t' => ['Albo delle settimane', 'Roll of honour', 'Ehrentafel'],
-        'sf_albo_d' => ['Il giro più veloce di ogni settimana chiusa, sulla pista della sfida.', 'The fastest lap of each closed week, on the challenge track.', 'Die schnellste Runde jeder abgeschlossenen Woche auf der Challenge-Strecke.'],
+        'sf_albo_d' => ['Il vincitore di ogni settimana chiusa: il miglior tempo sui tre giri della sfida.', 'The winner of each closed week: the best three-lap challenge time.', 'Der Sieger jeder abgeschlossenen Woche: die beste Zeit über die drei Challenge-Runden.'],
         'sf_albo_vuoto' => ['L\'albo comincia con la prima settimana chiusa: il primo nome arriva lunedì.', 'The roll of honour starts with the first closed week: the first name arrives on Monday.', 'Die Ehrentafel beginnt mit der ersten abgeschlossenen Woche: Der erste Name kommt am Montag.'],
         'sf_nessuno' => ['Nessun giro registrato', 'No lap recorded', 'Keine Runde gespeichert'],
         'sf_settimana' => ['Settimana', 'Week', 'Woche'],
@@ -111,15 +118,16 @@ final class PagineGara
     }
 
     /** @param array<int,array<string,mixed>> $righe */
-    private static function tabella(array $righe, string $lg, int $quante = 10): string
+    private static function tabella(array $righe, string $lg, int $quante = 10, bool $medaglie = false): string
     {
+        $i = array_search($lg, ['it', 'en', 'de'], true) ?: 0;
         $h = '<div class="tempi-scorri"><table class="tempi"><thead><tr><th>' . e(self::t('pos', $lg)) . '</th><th>' . e(self::t('pilota', $lg)) . '</th><th>' . e(self::t('tempo', $lg))
-            . '</th><th>' . e(self::t('distacco', $lg)) . '</th><th>' . e(self::t('auto', $lg)) . '</th><th>' . e(self::t('data', $lg)) . '</th></tr></thead><tbody>';
+            . '</th><th>' . e(self::t('distacco', $lg)) . '</th><th>' . e(self::t('auto', $lg)) . '</th><th>' . e(self::t($medaglie ? 'medaglia' : 'data', $lg)) . '</th></tr></thead><tbody>';
         $primo = $righe[0]['tempo'];
         foreach (array_slice($righe, 0, $quante) as $k => $r) {
             $dist = $k === 0 ? '' : '+' . ($lg === 'en' ? sprintf('%.3f', $r['tempo'] - $primo) : str_replace('.', ',', sprintf('%.3f', $r['tempo'] - $primo)));
             $h .= '<tr' . ($k === 0 ? ' class="primo"' : '') . '><td>' . ($k + 1) . '</td><td>' . e($r['nome']) . '</td><td><b>' . e(Gara::tempoLeggibile((float)$r['tempo'], $lg)) . '</b></td><td>' . $dist
-                . '</td><td>' . e(Gara::nomeAuto((string)$r['auto'])) . '</td><td>' . ($r['quando'] > 0 ? e(data_leggibile(gmdate('Y-m-d H:i:s', (int)$r['quando']), $lg)) : '') . '</td></tr>';
+                . '</td><td>' . e(Gara::nomeAuto((string)$r['auto'])) . '</td><td>' . ($medaglie ? e(self::T['medaglie'][$i][(int)($r['medaglia'] ?? 0)]) : ($r['quando'] > 0 ? e(data_leggibile(gmdate('Y-m-d H:i:s', (int)$r['quando']), $lg)) : '')) . '</td></tr>';
         }
         return $h . '</tbody></table></div>';
     }
@@ -186,14 +194,15 @@ final class PagineGara
             $c .= '<li>' . e($r) . '</li>';
         }
         $c .= '</ol></section>';
-        $giri = Gara::giriDellaSettimana($s);
-        $c .= '<section class="piste-gruppo"><h2>' . e(self::t('sf_giri_t', $lg)) . '</h2><p class="guida">' . e(self::t('sf_giri_d', $lg)) . '</p>';
+        $veri = Gara::classificaSfida($s);
+        $giri = $veri ?? Gara::giriDellaSettimana($s);
+        $c .= '<section class="piste-gruppo"><h2>' . e(self::t($veri !== null ? 'sf_cl_t' : 'sf_giri_t', $lg)) . '</h2><p class="guida">' . e(self::t($veri !== null ? 'sf_cl_d' : 'sf_giri_d', $lg)) . '</p>';
         if ($giri === null) {
             $c .= '<p class="avviso">' . e(self::t('cl_guasto', $lg)) . '</p>';
         } elseif (!$giri) {
             $c .= '<p class="attesa"><i class="diff d1">' . e(self::t('cl_attesa', $lg)) . '</i> ' . e(self::t('cl_attesa_d', $lg)) . '</p>';
         } else {
-            $c .= self::tabella($giri, $lg);
+            $c .= self::tabella($giri, $lg, 20, $veri !== null);
         }
         $c .= '<p><a href="/' . $lg . '/' . self::CARTELLA['classifiche'][$lg] . '/#' . e(self::ancora($p)) . '">' . e(self::t('sf_classifica', $lg)) . '</a></p></section>';
         $albo = Gara::albo();
@@ -207,7 +216,7 @@ final class PagineGara
                 $pp = Gara::pistaPerChiave((string)$r['pista']);
                 $c .= '<tr><td>' . ((int)$r['settimana'] % 100) . ' / ' . intdiv((int)$r['settimana'], 100) . '</td><td>' . e($pp ? self::nome($pp, $lg) : (string)$r['pista']) . '</td>';
                 $c .= $r['nome'] !== null
-                    ? '<td>' . e((string)$r['nome']) . '</td><td><b>' . e(Gara::tempoLeggibile((float)$r['tempo'], $lg)) . '</b></td><td>' . e(Gara::nomeAuto((string)$r['auto'])) . '</td></tr>'
+                    ? '<td>' . e((string)$r['nome']) . '</td><td><b>' . e(Gara::tempoLeggibile((float)$r['tempo'], $lg)) . '</b> <small class="tenue">' . e(self::t((int)($r['giri'] ?? 1) === 3 ? 'sf_tre' : 'sf_uno', $lg)) . '</small></td><td>' . e(Gara::nomeAuto((string)$r['auto'])) . '</td></tr>'
                     : '<td colspan="3" class="tenue">' . e(self::t('sf_nessuno', $lg)) . '</td></tr>';
             }
             $c .= '</tbody></table></div>';

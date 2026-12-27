@@ -26,7 +26,7 @@ Pocket Track is a slot car racing game for mixed reality headsets and Android ph
 | Anonymous device ID (created by the sign-in service) | Created automatically on first launch | Recognising and protecting your profile | No other players |
 | Nickname (up to 16 characters) | You choose it | Showing it in leaderboards and online races | All players |
 | Email (optional) | You enter it, then confirm it with the link you receive | Getting your profile back on another device; no advertising or newsletters | No other players |
-| Google sign-in (optional): the email, name and photo address of your account | Google, when you choose "Continue with Google" | Getting your profile back. Your name and photo never appear in the game | No other players |
+| Sign-in with Google (optional): email, name and photo address of your account | Google, when you choose "Continue with Google" | Letting you find your profile again. If you have no nickname yet, your first name becomes the starting one and you can change it right away. Your surname and photo do not appear in the game | The nickname: all players. The rest: no other player |
 | Progress: trophies, driving school, unlocked cars | The game, as you play | Saving it and keeping it the same on headset and phone | Only your devices |
 | Best lap time on each track, car used and date | The game, when you improve a time | The leaderboard of each track | All players (with your nickname) |
 | 6-digit code to link two devices | You request it in Options | Linking your phone and headset to the same profile | Whoever you give it to; valid for 10 minutes |

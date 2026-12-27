@@ -191,11 +191,36 @@ final class Gara
             }
         }
         curl_multi_close($multi);
+        // sfida della settimana (dalla 0.51): tempo totale dei tre giri, questa settimana e la scorsa
+        $sfide = [];
+        $ora = self::sfida();
+        foreach ([$ora['settimana'], self::sfida($ora['inizio'] - 3600)['settimana']] as $sett) {
+            [$cod, $j] = self::http('GET', 'https://firestore.googleapis.com/v1/projects/' . $progetto . '/databases/(default)/documents/sfide/' . $sett . '/tempi?orderBy=tempo&pageSize=' . self::QUANTI,
+                null, ['Authorization: Bearer ' . $gettone]);
+            if ($cod !== 200) {
+                if (isset($vecchi['sfide'][$sett])) {
+                    $sfide[$sett] = $vecchi['sfide'][$sett];
+                }
+                continue;
+            }
+            $righe = [];
+            foreach ($j['documents'] ?? [] as $d) {
+                $c2 = $d['fields'] ?? [];
+                $t = (float)($c2['tempo']['doubleValue'] ?? $c2['tempo']['integerValue'] ?? 0);
+                $nome = trim((string)($c2['nome']['stringValue'] ?? ''));
+                if ($t <= 4.5 || $t >= 900 || $nome === '') {
+                    continue;
+                }
+                $righe[] = ['nome' => mb_substr($nome, 0, 16), 'tempo' => $t, 'auto' => (string)($c2['auto']['stringValue'] ?? ''),
+                    'medaglia' => max(0, min(3, (int)($c2['medaglia']['integerValue'] ?? 0))), 'quando' => (int)strtotime((string)($c2['quando']['timestampValue'] ?? ''))];
+            }
+            $sfide[$sett] = $righe;
+        }
         if ($buone === 0) {
             error_log('[gara] nessuna classifica letta');
             return null;
         }
-        return ['quando' => time(), 'piste' => $piste];
+        return ['quando' => time(), 'piste' => $piste, 'sfide' => $sfide];
     }
 
     // ---------- sfida della settimana: stesso conto del gioco (Stelle.cs, classe Sfida) ----------
@@ -262,7 +287,7 @@ final class Gara
     {
         $fuso = new DateTimeZone(self::FUSO);
         $d = (new DateTimeImmutable('@' . ($istante ?? time())))->setTimezone($fuso);
-        $settimana = (int)$d->format('Y') * 100 + (int)$d->format('W');   // come nel gioco: anno della data, settimana ISO
+        $settimana = (int)$d->format('o') * 100 + (int)$d->format('W');   // come nel gioco dalla 0.51: anno ISO e settimana ISO
         $lunedi = $d->modify('monday this week')->setTime(0, 0);
         $dati = self::dati();
         $r = self::casuali($settimana * 7919, 2);
@@ -284,8 +309,15 @@ final class Gara
         return array_values(array_filter($t['piste'][$sfida['pista']['chiave']] ?? [], fn($r) => $r['quando'] >= $sfida['inizio'] && $r['quando'] < $sfida['fine']));
     }
 
+    /** La classifica vera della sfida (tre giri) di quella settimana; null se non si riesce a leggerla. */
+    public static function classificaSfida(array $sfida): ?array
+    {
+        $t = self::tempi();
+        return $t['sfide'][$sfida['settimana']] ?? null;
+    }
+
     /**
-     * Albo: il giro migliore di ogni settimana chiusa. Si scrive da solo alla prima visita dopo la chiusura.
+     * Albo: il migliore di ogni settimana chiusa (tempo sui tre giri della sfida; giro singolo per le settimane prima della 0.51). Si scrive da solo alla prima visita dopo la chiusura.
      * @return array<int,array<string,mixed>> dalla settimana più recente
      */
     public static function albo(): array
@@ -299,15 +331,20 @@ final class Gara
                 settimana INT NOT NULL PRIMARY KEY, inizio DATETIME NOT NULL, pista VARCHAR(60) NOT NULL, auto_sfida VARCHAR(40) NOT NULL DEFAULT \'\',
                 nome VARCHAR(32) NULL, tempo DECIMAL(7,3) NULL, auto VARCHAR(40) NULL, piloti INT NOT NULL DEFAULT 0,
                 scritto_il DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4');
+            if (!$db->righe("SHOW COLUMNS FROM sfida_albo LIKE 'giri'")) {
+                $db->esegui('ALTER TABLE sfida_albo ADD COLUMN giri TINYINT NOT NULL DEFAULT 1');   // 3 = tempo della sfida, 1 = giro singolo
+            }
             $scorsa = self::sfida(self::sfida()['inizio'] - 3600);
             // l'albo comincia dalla settimana in cui è nata questa pagina (lunedì 21 dicembre 2026)
             if ($scorsa['inizio'] >= self::ALBO_DAL && $db->riga('SELECT settimana FROM sfida_albo WHERE settimana = ?', [$scorsa['settimana']]) === null) {
-                $giri = self::giriDellaSettimana($scorsa);
-                if ($giri !== null) {   // se i tempi non si leggono si riprova alla prossima visita
+                // prima la classifica vera della sfida; se quella settimana non ne ha, il giro singolo più veloce
+                $veri = self::classificaSfida($scorsa);
+                $giri = $veri ? $veri : self::giriDellaSettimana($scorsa);
+                if ($giri !== null && self::tempi() !== null) {   // se i tempi non si leggono si riprova alla prossima visita
                     $primo = $giri[0] ?? null;
-                    $db->esegui('INSERT IGNORE INTO sfida_albo (settimana, inizio, pista, auto_sfida, nome, tempo, auto, piloti) VALUES (?,?,?,?,?,?,?,?)',
+                    $db->esegui('INSERT IGNORE INTO sfida_albo (settimana, inizio, pista, auto_sfida, nome, tempo, auto, piloti, giri) VALUES (?,?,?,?,?,?,?,?,?)',
                         [$scorsa['settimana'], gmdate('Y-m-d H:i:s', $scorsa['inizio']), $scorsa['pista']['chiave'], $scorsa['auto'],
-                            $primo['nome'] ?? null, $primo['tempo'] ?? null, isset($primo) ? $primo['auto'] : null, count($giri)]);
+                            $primo['nome'] ?? null, $primo['tempo'] ?? null, isset($primo) ? $primo['auto'] : null, count($giri), $veri ? 3 : 1]);
                 }
             }
             return $db->righe('SELECT * FROM sfida_albo ORDER BY settimana DESC LIMIT 52');

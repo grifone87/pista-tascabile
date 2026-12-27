@@ -36,6 +36,12 @@ TX = {
 }
 DATE = {"2026-12-26": ("26 dicembre 2026", "26 December 2026", "26. Dezember 2026"), "2026-12-27": ("27 dicembre 2026", "27 December 2026", "27. Dezember 2026")}
 VERSIONI = [
+    {"n": "0.51", "data": "2026-12-27", "punti": [
+        ("Ogni città si apre con un indirizzo: dal sito, \"Gioca questa pista\" ti porta dritto in pista.", "Every city opens from a link: on the site, \"Play this track\" takes you straight onto the track.", "Jede Stadt öffnet sich per Link: Auf der Website bringt dich \"Diese Strecke spielen\" direkt auf die Bahn."),
+        ("Sfida della settimana: il tempo sui tre giri va in classifica, visibile a tutti anche sul sito.", "Weekly challenge: your three-lap time goes on the leaderboard, visible to everyone and on the site too.", "Wochen-Challenge: Deine Zeit über drei Runden kommt in die Bestenliste, für alle sichtbar, auch auf der Website."),
+        ("Nelle città l'assetto dell'auto è uguale per tutti: conta solo come guidi.", "In the cities the car setup is the same for everyone: only your driving counts.", "In den Städten ist die Abstimmung für alle gleich: Es zählt nur, wie du fährst."),
+        ("Accesso con Google più corto: il tuo primo nome diventa il soprannome di partenza, e lo puoi cambiare subito.", "Shorter Google sign-in: your first name becomes your starting nickname, and you can change it right away.", "Kürzere Google-Anmeldung: Dein Vorname wird zum ersten Spitznamen, und du kannst ihn sofort ändern."),
+    ]},
     {"n": "50", "data": "2026-12-27", "punti": [
         ("Sei città nuove, ricostruite sulle strade vere: Verona, Roma (Piazza Navona), Bologna, Sirmione, Noto e Assisi. Con Sestri Levante e Pisa le città sono otto.",
          "Six new cities, rebuilt on their real streets: Verona, Rome (Piazza Navona), Bologna, Sirmione, Noto and Assisi. With Sestri Levante and Pisa that makes eight.",
