@@ -1,0 +1,8 @@
+# pagine di accesso di Firebase servite dal nostro dominio (copie di progettominicorse.firebaseapp.com/__/auth/, da riscaricare ogni tanto)
+<FilesMatch "^(handler|iframe|links)$">
+  ForceType text/html
+</FilesMatch>
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex"
+  Header set Cache-Control "public, max-age=3600"
+</IfModule>
