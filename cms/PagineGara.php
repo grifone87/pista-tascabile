@@ -71,6 +71,18 @@ final class PagineGara
         'sf_nessuno' => ['Nessun giro registrato', 'No lap recorded', 'Keine Runde gespeichert'],
         'sf_settimana' => ['Settimana', 'Week', 'Woche'],
         'sf_entra' => ['Entra nella sfida', 'Take the challenge', 'Zur Challenge'],
+        'ct_t' => ['Classifica del mese tra le città', 'This month\'s ranking of the cities', 'Monatswertung der Städte'],
+        'ct_d' => ['Nel gioco scegli la città per cui corri: ogni giro pulito le porta un punto, al massimo 30 al giorno. Qui vedi solo i totali di ogni città, mai i singoli piloti. Vale la media dei punti per pilota, e le città con almeno tre piloti stanno davanti. Si riparte da zero il primo del mese.',
+            'In the game you choose the city you race for: every clean lap brings it a point, 30 a day at most. Here you only see each city\'s totals, never single drivers. Points per driver decide the order, and cities with at least three drivers come first. It restarts from zero on the first of the month.',
+            'Im Spiel wählst du die Stadt, für die du fährst: Jede saubere Runde bringt ihr einen Punkt, höchstens 30 am Tag. Hier siehst du nur die Summen jeder Stadt, nie einzelne Fahrer. Es zählen die Punkte pro Fahrer, und Städte mit mindestens drei Fahrern stehen vorn. Am Monatsersten beginnt alles bei null.'],
+        'ct_vuoto' => ['Questo mese nessuna città ha ancora punti. La prima che ne porta uno va in testa.', 'No city has points yet this month. The first one to score takes the lead.', 'In diesem Monat hat noch keine Stadt Punkte. Die erste, die einen holt, führt.'],
+        'ct_citta' => ['Città', 'City', 'Stadt'], 'ct_punti' => ['Punti', 'Points', 'Punkte'], 'ct_piloti' => ['Piloti', 'Drivers', 'Fahrer'], 'ct_media' => ['Punti per pilota', 'Points per driver', 'Punkte pro Fahrer'],
+        'im_t' => ['Impresa comune della settimana', 'Weekly team goal', 'Gemeinsames Wochenziel'],
+        'im_d' => ['I giri puliti di tutti i giocatori in questa città si sommano verso un traguardo unico. Se ci arriviamo, chi ha dato almeno 10 giri prende lo stesso premio.',
+            'Every player\'s clean laps in this city add up towards one shared target. If we get there, everyone who gave at least 10 laps receives the same reward.',
+            'Die sauberen Runden aller Spieler in dieser Stadt zählen auf ein gemeinsames Ziel hin. Wird es erreicht, bekommt jeder mit mindestens 10 Runden dieselbe Belohnung.'],
+        'im_stato' => ['%s giri puliti su %s', '%s clean laps out of %s', '%s saubere Runden von %s'],
+        'im_fatta' => ['Traguardo raggiunto!', 'Target reached!', 'Ziel erreicht!'],
         'sf_classifica' => ['Classifica completa di questa pista', 'Full leaderboard for this track', 'Ganze Bestenliste dieser Strecke'],
     ];
 
@@ -170,8 +182,43 @@ final class PagineGara
         if ($senza !== '') {
             $c .= '<section class="piste-gruppo"><h2>' . e(self::t('cl_aperte', $lg)) . '</h2><p class="guida">' . e(self::t('cl_attesa_d', $lg)) . '</p><div class="piste-griglia">' . $senza . '</div></section>';
         }
+        $c .= self::citta($lg);
         $c .= '<p class="fonti">' . e(self::t('cl_regole', $lg)) . ($t !== null ? ' ' . e(sprintf(self::t('cl_agg', $lg), self::ora((int)$t['quando']))) : '') . '</p>';
         return self::cornice('classifiche', $lg, $c);
+    }
+
+    /** Classifica del mese tra le città: solo totali per città. */
+    private static function citta(string $lg): string
+    {
+        $righe = Gara::cittaDelMese();
+        $h = '<section class="piste-gruppo" id="citta"><h2>' . e(self::t('ct_t', $lg)) . '</h2><p class="guida">' . e(self::t('ct_d', $lg)) . '</p>';
+        if (!$righe) {
+            return $h . '<p class="attesa">' . e(self::t('ct_vuoto', $lg)) . '</p></section>';
+        }
+        $nomi = [];
+        foreach (Gara::dati()['piste'] as $p) {
+            $nomi[explode('-', $p['chiave'])[0]] = self::nome($p, $lg);
+        }
+        $h .= '<div class="tempi-scorri"><table class="tempi"><thead><tr><th>' . e(self::t('pos', $lg)) . '</th><th>' . e(self::t('ct_citta', $lg)) . '</th><th>' . e(self::t('ct_media', $lg))
+            . '</th><th>' . e(self::t('ct_punti', $lg)) . '</th><th>' . e(self::t('ct_piloti', $lg)) . '</th></tr></thead><tbody>';
+        foreach ($righe as $k => $r) {
+            $media = number_format($r['media'], 1, $lg === 'en' ? '.' : ',', '');
+            $h .= '<tr' . ($k === 0 ? ' class="primo"' : '') . '><td>' . ($k + 1) . '</td><td>' . e($nomi[$r['citta']] ?? $r['citta']) . '</td><td><b>' . $media . '</b></td><td>' . $r['punti'] . '</td><td>' . $r['piloti'] . '</td></tr>';
+        }
+        return $h . '</tbody></table></div></section>';
+    }
+
+    /** Barra dell'impresa comune della settimana. */
+    private static function impresa(string $lg): string
+    {
+        $i = Gara::impresa();
+        $giri = (int)($i['giri'] ?? 0);
+        $parte = min(100, (int)round($giri * 100 / max(1, $i['traguardo'])));
+        $punto = $lg === 'en' ? ',' : '.';
+        return '<section class="piste-gruppo" id="impresa"><h2>' . e(self::t('im_t', $lg)) . '</h2><p class="guida">' . e(self::t('im_d', $lg)) . '</p>'
+            . '<div class="impresa" role="img" aria-label="' . e(sprintf(self::t('im_stato', $lg), $giri, $i['traguardo'])) . '"><span style="width:' . $parte . '%"></span></div>'
+            . '<p class="impresa-stato"><b>' . e(sprintf(self::t('im_stato', $lg), number_format($giri, 0, '', $punto), number_format($i['traguardo'], 0, '', $punto))) . '</b>'
+            . ($giri >= $i['traguardo'] ? ' · ' . e(self::t('im_fatta', $lg)) : '') . '</p></section>';
     }
 
     public static function sfida(string $lg): string
@@ -205,6 +252,7 @@ final class PagineGara
             $c .= self::tabella($giri, $lg, 20, $veri !== null);
         }
         $c .= '<p><a href="/' . $lg . '/' . self::CARTELLA['classifiche'][$lg] . '/#' . e(self::ancora($p)) . '">' . e(self::t('sf_classifica', $lg)) . '</a></p></section>';
+        $c .= self::impresa($lg);
         $albo = Gara::albo();
         $c .= '<section class="piste-gruppo"><h2>' . e(self::t('sf_albo_t', $lg)) . '</h2><p class="guida">' . e(self::t('sf_albo_d', $lg)) . '</p>';
         if (!$albo) {

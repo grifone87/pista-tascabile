@@ -19,6 +19,9 @@ final class Gara
 
     /** Dalla 0.51 i tempi delle città stanno in record/{pista}-nos-pari (assetto uguale per tutti), come Cloud.Chiave nel gioco. */
     private const PARI = '-pari';
+    /** Chiavi delle città in citta/{mese}/piloti (campo citta), come nel gioco. */
+    public const CITTA = ['sestri', 'pisa', 'verona', 'roma', 'bologna', 'sirmione', 'noto', 'assisi'];
+    public const MINIMO_PILOTI = 3;
     /** Dalla 0.56 le città con le salite vere scrivono in una chiave che finisce in "-vere"; Sestri non cambia. */
     private const SENZA_VERE = ['sestri-levante-nos'];
 
@@ -230,7 +233,83 @@ final class Gara
             error_log('[gara] nessuna classifica letta');
             return null;
         }
-        return ['quando' => time(), 'piste' => $piste, 'sfide' => $sfide];
+        // città di casa (dalla 0.57): in cache restano solo i totali per città del mese (UTC), mai i singoli piloti
+        $base = 'https://firestore.googleapis.com/v1/projects/' . $progetto . '/databases/(default)/documents/';
+        $mese = gmdate('Ym');
+        $citta = self::somme($base . 'citta/' . $mese . '/piloti', $gettone, 'citta', 'punti', 930);
+        if ($citta === null && ($vecchi['citta_mese'] ?? '') === $mese) {
+            $citta = $vecchi['citta'] ?? null;
+        }
+        // impresa comune della settimana: somma dei giri puliti di tutti, questa settimana e la scorsa
+        $imprese = [];
+        $w = self::settimanaImpresa();
+        foreach ([$w, $w - 1] as $n) {
+            $r = self::somme($base . 'imprese/' . $n . '/piloti', $gettone, null, 'giri', 100000);
+            $imprese[$n] = $r === null ? ($vecchi['imprese'][$n] ?? null) : (int)($r['']['somma'] ?? 0);
+        }
+        return ['quando' => time(), 'piste' => $piste, 'sfide' => $sfide, 'citta_mese' => $mese, 'citta' => $citta, 'imprese' => $imprese];
+    }
+
+    /**
+     * Somma un campo numerico dei documenti di una raccolta, raggruppando per un altro campo (o tutto insieme).
+     * Ritorna [gruppo => ['somma' => n, 'quanti' => n]] oppure null se la lettura è rifiutata o fallisce.
+     */
+    private static function somme(string $url, string $gettone, ?string $gruppo, string $campo, int $massimo): ?array
+    {
+        $fuori = [];
+        $pagina = '';
+        for ($giro = 0; $giro < 20; $giro++) {
+            [$cod, $j] = self::http('GET', $url . '?pageSize=300' . ($pagina !== '' ? '&pageToken=' . rawurlencode($pagina) : ''), null, ['Authorization: Bearer ' . $gettone]);
+            if ($cod !== 200) {
+                return null;
+            }
+            foreach ($j['documents'] ?? [] as $d) {
+                $c = $d['fields'] ?? [];
+                $v = (int)($c[$campo]['integerValue'] ?? $c[$campo]['doubleValue'] ?? 0);
+                $g = $gruppo === null ? '' : (string)($c[$gruppo]['stringValue'] ?? '');
+                if ($v <= 0 || $v > $massimo || ($gruppo !== null && !in_array($g, self::CITTA, true))) {
+                    continue;
+                }
+                $fuori[$g] ??= ['somma' => 0, 'quanti' => 0];
+                $fuori[$g]['somma'] += $v;
+                $fuori[$g]['quanti']++;
+            }
+            $pagina = (string)($j['nextPageToken'] ?? '');
+            if ($pagina === '') {
+                break;
+            }
+        }
+        return $fuori;
+    }
+
+    /** Settimana dell'impresa comune come nel gioco (Core/Impresa.cs): settimane da lunedì UTC. */
+    public static function settimanaImpresa(?int $istante = null): int
+    {
+        return intdiv(($istante ?? time()) + 259200, 604800);
+    }
+
+    /** Classifica del mese tra le città: solo totali. Ordine del gioco (CittaDiCasa.Classifica): prima chi ha almeno 3 piloti, poi punti per pilota. */
+    public static function cittaDelMese(): ?array
+    {
+        $t = self::tempi();
+        if ($t === null || !isset($t['citta']) || ($t['citta_mese'] ?? '') !== gmdate('Ym')) {
+            return null;
+        }
+        $righe = [];
+        foreach ($t['citta'] as $k => $v) {
+            $righe[] = ['citta' => (string)$k, 'punti' => (int)$v['somma'], 'piloti' => (int)$v['quanti'], 'media' => $v['somma'] / max(1, $v['quanti'])];
+        }
+        usort($righe, fn($a, $b) => [$b['piloti'] >= self::MINIMO_PILOTI, $b['media'], $b['punti']] <=> [$a['piloti'] >= self::MINIMO_PILOTI, $a['media'], $a['punti']]);
+        return $righe;
+    }
+
+    /** Impresa comune: giri fatti questa settimana (null = non letti) e traguardo (settimana prima più un quinto, 500 se vuota). */
+    public static function impresa(): array
+    {
+        $t = self::tempi();
+        $w = self::settimanaImpresa();
+        $prima = (int)($t['imprese'][$w - 1] ?? 0);
+        return ['giri' => $t['imprese'][$w] ?? null, 'traguardo' => $prima > 0 ? (int)ceil($prima * 1.2) : 500];
     }
 
     // ---------- sfida della settimana: stesso conto del gioco (Stelle.cs, classe Sfida) ----------
