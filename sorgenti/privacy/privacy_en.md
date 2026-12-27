@@ -35,6 +35,8 @@ Pocket Track is a slot car racing game for mixed reality headsets and Android ph
 | Friends, requests, blocks and your friend code | You, when you add, accept or block someone | Finding your friends and challenging them | You and the other person; people you block are not told |
 | Invites and opponent search | You, when you challenge someone | Starting the race | The person you challenge; during a random match, the others who are searching |
 | Recorded lap: the path of your car in your best lap on each track, time and car | The game when you improve your lap | Letting others race your lap when nobody is free | All players (with your nickname) |
+| Your driver's look: skin colour, helmet, goggles or visor, suit and number | You, when you create your driver. It is a drawing, not a photo | Showing your driver in your profile and to others | Your friends and, if you are visible online, all connected players |
+| Driving numbers: laps driven, times off track and clean laps in a row | The game while you race | Showing you "How you drive" in your profile | Only you: they stay on your device |
 | Technical network data, such as your IP address | Your internet connection | Connecting you to the servers | The providers listed below |
 
 These stay on your device only and are not sent to us: settings, language, workshop setups, tracks you build, and the head and hand movements used to play. The game does not use the camera, microphone, contacts or location. On the headset, the view of your room is handled by the headset's system and never reaches the game.
@@ -69,7 +71,7 @@ The game is also designed for young people aged [MINIMUM AGE, e.g. 13] and over.
 
 You can ask us to access, correct or delete your data, to restrict its use, to receive a copy of it and to object to its use. You can change your nickname yourself in the game.
 
-To delete your profile: in the game, Profile > Delete my profile; or write to [EMAIL] with your nickname; to find your profile we will ask for a code that the game shows you. We delete your profile, progress and leaderboard times within 30 days. To remove only your email or the link to Google, open italyslotcar.com/entra/ and choose "Delete my sign-in". "Delete my profile" removes these data too.
+To delete your profile: in the game, Profile > Delete my profile; or write to [EMAIL] with your nickname; to find your profile we will ask for a code that the game shows you. We delete your profile, progress and leaderboard times within 30 days. To remove only your email or the link to Google, open italyslotcar.com/entra/ and choose "Delete my sign-in". "Delete my profile" removes these data too. "Delete my profile" removes your driver too.
 
 You can also lodge a complaint with your national data protection authority (in Italy, the Garante per la protezione dei dati personali, www.garanteprivacy.it).
 

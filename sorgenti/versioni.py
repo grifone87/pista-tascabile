@@ -36,6 +36,11 @@ TX = {
 }
 DATE = {"2026-12-26": ("26 dicembre 2026", "26 December 2026", "26. Dezember 2026"), "2026-12-27": ("27 dicembre 2026", "27 December 2026", "27. Dezember 2026")}
 VERSIONI = [
+    {"n": "0.54", "data": "2026-12-27", "punti": [
+        ("Musica e suoni anche nel browser.", "Music and sound in the browser too.", "Musik und Sound jetzt auch im Browser."),
+        ("Le 25 auto sono state rifatte da zero: forme nuove, livree e sponsor inventati.", "All 25 cars have been rebuilt from scratch: new shapes, with invented liveries and sponsors.", "Alle 25 Autos wurden von Grund auf neu gebaut: neue Formen, mit erfundenen Lackierungen und Sponsoren."),
+        ("Profilo giocatore: crei il tuo pilota, con casco, tuta e numero, e vedi come guidi.", "Player profile: create your driver, with helmet, suit and number, and see how you drive.", "Spielerprofil: Erstelle deinen Fahrer mit Helm, Anzug und Nummer und sieh, wie du fährst."),
+    ]},
     {"n": "0.53", "data": "2026-12-27", "punti": [
         ("Il gioco si apre con la mappa d'Italia: scegli la città da lì.", "The game opens on a map of Italy: pick your city from there.", "Das Spiel beginnt mit der Italienkarte: Wähle dort deine Stadt."),
         ("Sulla mappa le città sono sagome di cartone ritagliate da foto vere, con autori e licenze nella pagina Crediti del gioco.", "On the map the cities are cardboard cut-outs made from real photos, with authors and licences on the game's Credits page.", "Auf der Karte stehen die Städte als Pappfiguren aus echten Fotos, mit Urhebern und Lizenzen auf der Credits-Seite des Spiels."),

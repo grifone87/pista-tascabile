@@ -35,6 +35,8 @@ Taschenbahn ist ein Slotcar-Rennspiel für Mixed-Reality-Headsets und Android-Ha
 | Freunde, Anfragen, Blockierungen und dein Freundescode | Du, wenn du jemanden hinzufügst, annimmst oder blockierst | Freunde wiederfinden und herausfordern | Du und die andere Person; Blockierte werden nicht benachrichtigt |
 | Einladungen und Gegnersuche | Du, wenn du jemanden herausforderst | Das Rennen starten | Die herausgeforderte Person; beim Zufallsduell die anderen Suchenden |
 | Aufgezeichnete Runde: der Weg deines Autos in der besten Runde jeder Strecke, Zeit und Auto | Das Spiel, wenn du deine Runde verbesserst | Andere gegen deine Runde fahren lassen, wenn niemand frei ist | Alle Spieler (mit deinem Spitznamen) |
+| Aussehen deines Fahrers: Hautfarbe, Helm, Brille oder Visier, Anzug und Nummer | Du, wenn du deinen Fahrer erstellst. Es ist eine Zeichnung, kein Foto | Deinen Fahrer im Profil und den anderen zeigen | Deine Freunde und, wenn du online sichtbar bist, alle verbundenen Spieler |
+| Fahrwerte: gefahrene Runden, Abflüge und saubere Runden am Stück | Das Spiel, während du fährst | Dir im Profil "So fährst du" zeigen | Nur du: Sie bleiben auf deinem Gerät |
 | Technische Netzwerkdaten, z. B. IP-Adresse | Deine Internetverbindung | Verbindung zu den Servern | Die unten genannten Dienstleister |
 
 Nur auf deinem Gerät bleiben und werden nicht an uns gesendet: Einstellungen, Sprache, Werkstatt-Einstellungen, selbst gebaute Strecken sowie Kopf- und Handbewegungen zum Spielen. Das Spiel nutzt weder Kamera noch Mikrofon, Kontakte oder Standort. Auf dem Headset wird die Ansicht deines Zimmers vom System des Headsets verarbeitet und erreicht das Spiel nicht.
@@ -69,7 +71,7 @@ Das Spiel richtet sich auch an junge Menschen ab [MINDESTALTER, z. B. 13] Jahren
 
 Du kannst Auskunft, Berichtigung oder Löschung deiner Daten verlangen, die Verarbeitung einschränken lassen, eine Kopie erhalten und der Verarbeitung widersprechen. Deinen Spitznamen kannst du im Spiel selbst ändern.
 
-Profil löschen: im Spiel unter Profil > Mein Profil löschen oder per E-Mail an [E-MAIL] mit deinem Spitznamen; um dein Profil zu finden, bitten wir dich um einen Code, den dir das Spiel anzeigt. Wir löschen Profil, Fortschritt und Bestenlistenzeiten innerhalb von 30 Tagen. Um nur die E-Mail oder die Google-Verknüpfung zu entfernen, öffne italyslotcar.com/entra/ und wähle "Meinen Zugang löschen". "Mein Profil löschen" entfernt auch diese Daten.
+Profil löschen: im Spiel unter Profil > Mein Profil löschen oder per E-Mail an [E-MAIL] mit deinem Spitznamen; um dein Profil zu finden, bitten wir dich um einen Code, den dir das Spiel anzeigt. Wir löschen Profil, Fortschritt und Bestenlistenzeiten innerhalb von 30 Tagen. Um nur die E-Mail oder die Google-Verknüpfung zu entfernen, öffne italyslotcar.com/entra/ und wähle "Meinen Zugang löschen". "Mein Profil löschen" entfernt auch diese Daten. "Mein Profil löschen" entfernt auch deinen Fahrer.
 
 Du kannst dich auch bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der Behörde deines Bundeslandes oder in Italien beim Garante per la protezione dei dati personali (www.garanteprivacy.it).
 
