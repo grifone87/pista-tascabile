@@ -80,3 +80,11 @@ per aggiungerne una nuova va messa nel repository.
 - **Google Analytics / Tag Manager**: richiede il banner dei cookie e un aggiornamento della
   privacy; per ora si misura con Search Console e con le letture contate dal sito.
 - **Caricamento di immagini dal pannello**: per ora le immagini passano da git.
+
+## Classifiche e sfida della settimana
+
+- Pagine vive servite da PHP: `{it/classifiche, en/leaderboards, de/bestenlisten}/` e `{it/sfida-della-settimana, en/weekly-challenge, de/wochen-challenge}/` (ognuna ha `index.php` + `.htaccess`, il codice è in `cms/gara.php`, `cms/Gara.php`, `cms/PagineGara.php`).
+- I tempi sono quelli veri del gioco: Firestore del progetto del gioco, raccolta `record/{pista}-nos/tempi`. Il sito entra come un giocatore anonimo con la chiave web pubblica che sta in `config/locale.php` (`firebase.apiKey`, `firebase.projectId`) e tiene i tempi da parte per dieci minuti in un file temporaneo del server. Nessun tempo è scritto a mano: se la lettura non riesce la pagina lo dice.
+- Pista e auto della sfida: stesso conto del gioco (classe `Sfida` in `Stelle.cs`: numeri casuali di .NET con seme `settimana * 7919`). Se il gioco cambia l'elenco delle piste o delle auto, rifare `sorgenti/piste.json` e `python3 sorgenti/build.py`, che riscrive `cms/piste.json`.
+- Albo: tabella `sfida_albo` (creata da sola). Alla prima visita dopo la mezzanotte di domenica (ora italiana) si scrive il giro più veloce della settimana chiusa sulla pista della sfida. Il tempo sui tre giri della sfida per ora resta sul dispositivo del giocatore: quando il gioco lo manderà al server, l'albo potrà usare quello.
+- Stato delle piattaforme e cronologia: `sorgenti/versioni.py` (pagina `novita-e-versioni.html` e riga nel piede). A ogni versione nuova aggiungere una voce in cima.

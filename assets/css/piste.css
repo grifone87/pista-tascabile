@@ -44,3 +44,43 @@
 .piste .fonti{color:var(--tenue);font-size:.85rem;margin-top:30px}
 @media (max-width:820px){.pista-corpo{grid-template-columns:1fr}.pista-vicine{grid-template-columns:1fr 1fr}.pista-vicine a:nth-child(2){grid-column:1/-1;grid-row:2;text-align:center}
   .piste-griglia{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pista-scheda .mini{height:100px}.pista-nome{font-size:1.12rem}.pista-dati{flex-direction:column;align-items:flex-start}}
+/* Classifiche e sfida */
+.classifica{margin-top:28px;padding:20px;background:var(--asfalto);border:1px solid var(--linea);border-radius:var(--raggio);scroll-margin-top:90px}
+.classifica-testa{display:flex;gap:18px;align-items:center;margin-bottom:14px}
+.classifica-testa .mini{width:120px;height:74px;flex:none;background:#121418;border-radius:10px;padding:6px}
+.classifica-testa h3{font-size:1.7rem;text-transform:uppercase;margin:0}
+.classifica-testa p{margin:0;color:var(--tenue);font-size:.92rem}
+.classifica-testa a,.gara a:not(.btn):not(.pista-scheda){color:var(--ambra)}
+.tempi-scorri{overflow-x:auto}
+.tempi{width:100%;border-collapse:collapse;font-size:.96rem;min-width:520px}
+.tempi th{text-align:left;font:700 .74rem/1 var(--corpo);letter-spacing:.1em;text-transform:uppercase;color:var(--tenue);padding:10px 12px;border-bottom:1px solid var(--linea)}
+.tempi td{padding:11px 12px;border-bottom:1px solid var(--linea);font-variant-numeric:tabular-nums}
+.tempi tr:last-child td{border-bottom:0}
+.tempi tr.primo td{color:var(--ambra)}
+.tempi td:first-child{width:3.2em;color:var(--tenue)}
+.tempi .tenue{color:var(--tenue)}
+.avviso,.attesa{padding:16px 18px;border:1px dashed var(--linea);border-radius:14px;color:var(--tenue)}
+.pista-scheda{scroll-margin-top:90px}
+.pista-numeri small{display:block;color:var(--tenue);font-weight:400}
+.pista-numeri dd a{color:var(--ambra)}
+.pista-testo ol{padding-left:1.2em;color:#d5d9de}.pista-testo li{margin:.45em 0}
+/* Versioni */
+.stati{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.stato{background:var(--asfalto);border:1px solid var(--linea);border-radius:var(--raggio);padding:22px}
+.stato h3{font-size:1.6rem;text-transform:uppercase;margin:0 0 .3em}
+.stato-etichetta{display:inline-block;font:700 .74rem/1 var(--corpo);letter-spacing:.08em;text-transform:uppercase;padding:.45em .7em;border-radius:999px;background:rgba(255,194,61,.16);color:var(--ambra);margin:0 0 .8em}
+.stato.on .stato-etichetta{background:rgba(76,175,80,.16);color:#8fdc93}
+.stato p{color:var(--tenue);margin:0 0 1em;font-size:.96rem}
+.versione{border-left:3px solid var(--linea);padding:2px 0 8px 22px;margin:26px 0;max-width:72ch;scroll-margin-top:90px}
+.versione:first-of-type{border-color:var(--arancio)}
+.versione h3{font-size:1.8rem;text-transform:uppercase;margin:0;display:flex;gap:12px;align-items:center}
+.versione-data{color:var(--tenue);font-size:.9rem;margin:.2em 0 .6em}
+.versione ul{padding-left:1.1em;margin:0;color:#d5d9de}.versione li{margin:.4em 0}
+.versione a{color:var(--ambra)}
+.stato-piede{color:var(--tenue)!important}
+@media (max-width:820px){.stati{grid-template-columns:1fr}.classifica{padding:14px}.classifica-testa .mini{width:84px;height:56px}}
+.classifica{min-width:0;overflow:hidden}
+.tempi td,.tempi th{white-space:nowrap}
+@media (max-width:820px){.tempi{min-width:0;font-size:.88rem}.tempi th:nth-child(4),.tempi td:nth-child(4),.tempi th:nth-child(6),.tempi td:nth-child(6){display:none}.tempi td,.tempi th{padding:9px 8px}}
+.pista-scheda{min-width:0}
+@media (max-width:820px){.pista-scheda .diff{white-space:normal;font-size:.64rem;letter-spacing:.03em;line-height:1.25;border-radius:10px}}

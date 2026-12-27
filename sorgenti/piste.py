@@ -267,6 +267,9 @@ def prepara():
     for b, e in zip(DATI["borghi"], extra):
         citta.append({"nomi": b["nomi"], "gruppo": "citta", "m": {"lunghezza": b["lunghezza"]}, "mappa": mappa_punti(b["punti"]),
                       "mini": mappa_punti(b["punti"], "mini"), "diff": e["diff"], "art": e["art"], "luogo": e["luogo"]})
+    for k, p in enumerate(piste + citta):
+        p["preset"] = k  # numero della pista nel gioco: prima le 5 scuola, poi le 24 del mondo, poi le città
+        p["chiave"] = re.sub(r"[^a-z0-9]", "-", p["nomi"][0].lower()) + "-nos"  # come Cloud.Chiave nel gioco: raccolta dei tempi
     return citta + [p for p in piste if p["gruppo"] == "mondo"] + [p for p in piste if p["gruppo"] == "base"]
 
 
@@ -405,4 +408,9 @@ def genera(B):
                 assoluti(B.piede(lg), lg)])
             open(os.path.join(cart, p["slug"][i] + ".html"), "w", encoding="utf-8").write(html)
             indirizzi.append((perc[lg], perc))
+    # dati per le pagine vive (classifiche e sfida della settimana), servite da PHP
+    json.dump({"piste": [{"preset": p["preset"], "chiave": p["chiave"], "nomi": p["nomi"], "gruppo": p["gruppo"], "metri": round(p["m"]["lunghezza"], 1),
+                          "diff": p["diff"], "file": p["slug"], "mini": p["mini"]} for p in sorted(piste, key=lambda q: q["preset"])],
+               "ordine": [p["preset"] for p in piste], "cartella": CARTELLA, "auto": DATI["auto"]},
+              open(os.path.join(SITO, "cms", "piste.json"), "w", encoding="utf-8"), ensure_ascii=False)
     return indirizzi

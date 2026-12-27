@@ -9,7 +9,7 @@ final class Pagine
     /**
      * @param array<string,string> $alternative lingua => indirizzo assoluto della stessa pagina
      */
-    private static function testa(string $lg, string $titolo, string $descr, string $canonico, array $alternative,
+    public static function testa(string $lg, string $titolo, string $descr, string $canonico, array $alternative,
                                   string $immagine, string $tipo, string $extra = '', bool $indicizza = true): string
     {
         $v = e(cfg('versione'));
@@ -55,7 +55,7 @@ final class Pagine
     }
 
     /** Testata del sito con i link delle lingue che portano alla stessa pagina tradotta. */
-    private static function barra(string $lg, array $alternative): string
+    public static function barra(string $lg, array $alternative): string
     {
         $h = (string)(cfg('parti')[$lg]['barra'] ?? '');
         foreach (cfg('lingue') as $l) {
@@ -64,12 +64,12 @@ final class Pagine
         return $h;
     }
 
-    private static function piede(string $lg): string
+    public static function piede(string $lg): string
     {
         return (string)(cfg('parti')[$lg]['piede'] ?? '</body></html>');
     }
 
-    private static function ld(array $d): string
+    public static function ld(array $d): string
     {
         return "\n  <script type=\"application/ld+json\">" . json_encode($d, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) . '</script>';
     }

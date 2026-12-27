@@ -12,6 +12,7 @@ SITO = os.path.dirname(QUI)
 sys.path.insert(0, QUI)
 from testi import T  # noqa: E402
 import piste  # noqa: E402
+import versioni  # noqa: E402
 import social  # noqa: E402
 
 LINGUE = ["it", "en", "de"]
@@ -186,10 +187,12 @@ GIOCA = CFG.get("gioco_web") or "index.html#scarica"
 
 def barra(lg, pagina, home=True):
     pre = "" if home else "index.html"
-    voci = [("vetrina", "nav_italia"), ("caratteristiche", "nav_caratteristiche"), ("immagini", "nav_immagini"),
-            ("piattaforme", "nav_piattaforme"), ("domande", "nav_faq")]
+    voci = [("vetrina", "nav_italia"), ("caratteristiche", "nav_caratteristiche"), ("piattaforme", "nav_piattaforme")]
     link = "".join(f'<a href="{pre}#{a}">{esc(t(k, lg))}</a>' for a, k in voci)
     link += f'<a href="{piste.CARTELLA[lg]}/">{esc(piste.tx("sezione", lg))}</a>'
+    q = LINGUE.index(lg)
+    link += f'<a href="{versioni.GARA["classifiche"][lg]}/">{esc(versioni.VOCI["classifiche"][q])}</a>'
+    link += f'<a href="{versioni.GARA["sfida"][lg]}/">{esc(versioni.VOCI["sfida"][q])}</a>'
     link += f'<a href="{SEZIONE[lg]}/">{esc(GUIDE[lg])}</a>'
     lingue = "".join(
         f'<a href="../{l}/{pagina}" hreflang="{l}" lang="{l}"{CORRENTE if l == lg else ""}>{l.upper()}</a>'
@@ -222,9 +225,13 @@ def piede(lg):
     <div class="piede-link">
       <a href="{t('ses_file', lg)}">{esc(t('nav_luoghi', lg))}</a>
       <a href="{piste.CARTELLA[lg]}/">{esc(piste.tx("h1_elenco", lg))}</a>
+      <a href="{versioni.GARA["classifiche"][lg]}/">{esc(versioni.VOCI["classifiche"][LINGUE.index(lg)])}</a>
+      <a href="{versioni.GARA["sfida"][lg]}/">{esc(versioni.VOCI["sfida_lungo"][LINGUE.index(lg)])}</a>
       <a href="{SEZIONE[lg]}/">{esc(GUIDE_LUNGO[lg])}</a>
+      <a href="{versioni.FILE[lg]}">{esc(versioni.VOCI["versioni"][LINGUE.index(lg)])}</a>
       <a href="privacy.html">{esc(t('privacy', lg))}</a>
       <span class="lingue-piede">{" · ".join(f'<a href="../{l}/index.html" lang="{l}">{NOMI_LINGUA[l]}</a>' for l in LINGUE)}</span>
+      <small class="stato-piede">{esc(versioni.TX["piede"][LINGUE.index(lg)].format(v=CFG['versione']))}</small>
       <small>© 2026 {esc(t('nome', lg))} · {esc(t('dl_versione', lg))} {CFG['versione']} · {esc(t('piede_meta', lg))}</small>
     </div>
   </div>
@@ -468,6 +475,14 @@ def pagina_privacy(lg):
     return "\n".join(p)
 
 
+def pagina_versioni(lg):
+    """Stato delle piattaforme e cronologia: gli indirizzi cambiano per lingua, quindi canonical e lingue vanno corretti."""
+    h = versioni.pagina(sys.modules[__name__], lg)
+    for l in LINGUE:
+        h = h.replace(f'{URL}/{l}/{versioni.FILE[lg]}', f'{URL}/{l}/{versioni.FILE[l]}').replace(f'href="../{l}/__VERSIONI__"', f'href="../{l}/{versioni.FILE[l]}"')
+    return h
+
+
 def pagina_sestri(lg):
     f = t("ses_file", lg)
     luogo = {"@context": "https://schema.org", "@type": "Article", "headline": t("ses_h1", lg),
@@ -555,6 +570,7 @@ def main():
         open(os.path.join(SITO, lg, "index.html"), "w", encoding="utf-8").write(pagina_home(lg))
         open(os.path.join(SITO, lg, "privacy.html"), "w", encoding="utf-8").write(pagina_privacy(lg))
         open(os.path.join(SITO, lg, "telefono.html"), "w", encoding="utf-8").write(pagina_telefono(lg))
+        open(os.path.join(SITO, lg, versioni.FILE[lg]), "w", encoding="utf-8").write(pagina_versioni(lg))
         open(os.path.join(SITO, lg, t("ses_file", lg)), "w", encoding="utf-8").write(pagina_sestri(lg))
     open(os.path.join(SITO, "index.html"), "w", encoding="utf-8").write(RADICE)
     open(os.path.join(SITO, "assets", "logo.svg"), "w", encoding="utf-8").write(
@@ -568,7 +584,8 @@ def main():
             for lg in LINGUE:
                 alt = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{URL}/{l}/{pg}"/>' for l in LINGUE)
                 righe.append(f"<url><loc>{URL}/{lg}/{pg}</loc><lastmod>{CFG['data']}</lastmod>{alt}</url>")
-        for qui, tutte in piste.genera(sys.modules[__name__]):
+        fisse = [{l: f"/{l}/{versioni.FILE[l]}" for l in LINGUE}] + [{l: f"/{l}/{versioni.GARA[k][l]}/" for l in LINGUE} for k in ("classifiche", "sfida")]
+        for qui, tutte in [(v[l], v) for v in fisse for l in LINGUE] + piste.genera(sys.modules[__name__]):
             alt = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{URL}{tutte[l]}"/>' for l in LINGUE)
             righe.append(f"<url><loc>{URL}{qui}</loc><lastmod>{CFG['data']}</lastmod>{alt}</url>")
         righe.append(f"<url><loc>{URL}/gioca/</loc><lastmod>{CFG['data']}</lastmod></url>")
