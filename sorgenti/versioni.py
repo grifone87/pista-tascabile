@@ -36,6 +36,11 @@ TX = {
 }
 DATE = {"2026-12-26": ("26 dicembre 2026", "26 December 2026", "26. Dezember 2026"), "2026-12-27": ("27 dicembre 2026", "27 December 2026", "27. Dezember 2026")}
 VERSIONI = [
+    {"n": "0.53", "data": "2026-12-27", "punti": [
+        ("Il gioco si apre con la mappa d'Italia: scegli la città da lì.", "The game opens on a map of Italy: pick your city from there.", "Das Spiel beginnt mit der Italienkarte: Wähle dort deine Stadt."),
+        ("Sulla mappa le città sono sagome di cartone ritagliate da foto vere, con autori e licenze nella pagina Crediti del gioco.", "On the map the cities are cardboard cut-outs made from real photos, with authors and licences on the game's Credits page.", "Auf der Karte stehen die Städte als Pappfiguren aus echten Fotos, mit Urhebern und Lizenzen auf der Credits-Seite des Spiels."),
+        ("Dal sito, \"Gioca questa pista\" salta la mappa e parte subito in città.", "From the site, \"Play this track\" skips the map and starts right in the city.", "Von der Website aus überspringt \"Diese Strecke spielen\" die Karte und startet direkt in der Stadt."),
+    ]},
     {"n": "0.52", "data": "2026-12-27", "punti": [
         ("Solo città italiane vere: le piste sono otto, da Sestri Levante a Noto. Le piste da tavolo non ci sono più. Resta \"La mia pista\", quella che costruisci tu.",
          "Real Italian cities only: there are eight tracks, from Sestri Levante to Noto. The tabletop tracks are gone. \"My track\", the one you build yourself, stays.",

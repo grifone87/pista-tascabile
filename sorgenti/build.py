@@ -281,8 +281,8 @@ def pagina_telefono(lg):
 
 
 # ---------- pagina principale ----------
-VETRINA = [("v1", "sestri-baia"), ("v2", "sestri-tv"), ("v3", "sestri-mappa"), ("v4", "mare-colline"), ("v5", "mare-alto")]
-GALLERIA = ["sestri-lungomare", "sestri-tramonto", "mare-gara", "sestri-basilica", "mare-tv", "mare-abitacolo", "sestri-rotonda"]
+VETRINA = [("v1", "sestri-baia"), ("v2", "sestri-tv"), ("v3", "sestri-mappa"), ("v4", "noto-strada"), ("v5", "verona-alto")]
+GALLERIA = ["sestri-lungomare", "sestri-tramonto", "roma-gara", "sestri-basilica", "bologna-portici", "bologna-abitacolo", "sestri-rotonda"]
 ICONE = {
     "f1": '<path d="M9 5h14v7a7 7 0 0 1-14 0z"/><path d="M9 7H5c0 4 2 6 5 6M23 7h4c0 4-2 6-5 6M16 19v5M11 27h10"/>',
     "f2": '<path d="M20 5a6 6 0 0 0-5.600 8.200L5 22.600 9.400 27l9.400-9.400A6 6 0 0 0 27 12l-4 4-4-1-1-4 4-4a6 6 0 0 0-2-2z"/>',
@@ -407,8 +407,8 @@ def pagina_home(lg):
   </div>
   <div class="contenitore pias">
     {piattaforma('web', 'web_t', 'web_sub', 'web_punti', 'sestri-tv')}
-    {piattaforma('tel', 'tel_t', 'tel_sub', 'tel_punti', 'mare-tv')}
-    {piattaforma('quest', 'quest_t', 'quest_sub', 'quest_punti', 'mare-abitacolo')}
+    {piattaforma('tel', 'tel_t', 'tel_sub', 'tel_punti', 'bologna-portici')}
+    {piattaforma('quest', 'quest_t', 'quest_sub', 'quest_punti', 'bologna-abitacolo')}
   </div>
 </section>""")
 
