@@ -36,6 +36,14 @@ TX = {
 }
 DATE = {"2026-12-26": ("26 dicembre 2026", "26 December 2026", "26. Dezember 2026"), "2026-12-27": ("27 dicembre 2026", "27 December 2026", "27. Dezember 2026"), "2026-12-28": ("28 dicembre 2026", "28 December 2026", "28. Dezember 2026")}
 VERSIONI = [
+    {"n": "0.69", "data": "2026-12-28", "punti": [
+        ("La telecamera dietro l'auto non viene più coperta dagli ostacoli stretti.", "The chase camera is no longer blocked by narrow obstacles.", "Die Kamera hinter dem Auto wird nicht mehr von schmalen Hindernissen verdeckt."),
+        ("Le telecamere non finiscono più dentro le chiome degli alberi.", "Cameras no longer end up inside the tree crowns.", "Die Kameras landen nicht mehr in den Baumkronen."),
+    ]},
+    {"n": "0.67", "data": "2026-12-28", "punti": [
+        ("Riviste tutte le uscite di curva: l'auto resta sempre sopra la strada e fuori dai muri, e dall'acqua rientra subito.", "Every corner exit reworked: the car always stays above the road and out of the walls, and comes straight back from the water.", "Alle Abflüge in den Kurven überarbeitet: Das Auto bleibt immer über der Straße und außerhalb der Mauern und kommt aus dem Wasser sofort zurück."),
+        ("Dopo un'uscita vedi quanto tempo hai perso.", "After going off you see how much time you lost.", "Nach einem Abflug siehst du, wie viel Zeit du verloren hast."),
+    ]},
     {"n": "0.66", "data": "2026-12-28", "punti": [
         ("Menu a schermo intero e benvenuto in sei pagine per chi entra la prima volta.", "Full-screen menu and a six-page welcome for first-time players.", "Menü im Vollbild und eine Begrüßung in sechs Seiten für neue Spieler."),
         ("Cartolina «Condividi» dopo la gara e «Invita un amico»: 100 Spazzole in premio a tutti e due.", "A \"Share\" postcard after the race and \"Invite a friend\": a 100 Brushes reward for both of you.", "Postkarte „Teilen“ nach dem Rennen und „Freund einladen“: 100 Bürsten als Prämie für beide."),
