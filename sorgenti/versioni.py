@@ -36,6 +36,13 @@ TX = {
 }
 DATE = {"2026-12-26": ("26 dicembre 2026", "26 December 2026", "26. Dezember 2026"), "2026-12-27": ("27 dicembre 2026", "27 December 2026", "27. Dezember 2026"), "2026-12-28": ("28 dicembre 2026", "28 December 2026", "28. Dezember 2026")}
 VERSIONI = [
+    {"n": "0.61", "data": "2026-12-28", "punti": [
+        ("Nelle dodici città le case senza nome lungo il giro sono più basse, così la pista si vede sempre. Chiese, torri e palazzi storici restano alle altezze vere.", "In all twelve cities the unnamed houses along the lap are lower, so the track is always in view. Churches, towers and historic buildings keep their real heights.", "In allen zwölf Städten sind die namenlosen Häuser an der Runde niedriger, damit die Bahn immer sichtbar bleibt. Kirchen, Türme und historische Gebäude behalten ihre echten Höhen."),
+        ("Più dettagli sui monumenti.", "More detail on the monuments.", "Mehr Details an den Monumenten."),
+        ("Schermo più pulito in gara e nuova opzione «Guida pura».", "A cleaner screen while racing and a new \"Pure driving\" option.", "Aufgeräumter Bildschirm im Rennen und neue Option „Pures Fahren“."),
+        ("Nelle gare online si parte tutti insieme.", "Online races now start for everyone at the same moment.", "In Online-Rennen starten jetzt alle gleichzeitig."),
+        ("Primo giro guidato più corto.", "A shorter guided first lap.", "Kürzere geführte erste Runde."),
+    ]},
     {"n": "0.60", "data": "2026-12-28", "punti": [
         ("Sestri Levante rifatta con le salite vere: giro nuovo di 1183 metri, da viale Rimembranza a piazza Matteotti, con la Curva delle due baie.", "Sestri Levante rebuilt with its real slopes: a new 1,183-metre lap from Viale Rimembranza to Piazza Matteotti, with the Two Bays Corner.", "Sestri Levante mit den echten Steigungen neu gebaut: neue Runde von 1183 Metern, von der Viale Rimembranza zur Piazza Matteotti, mit der Kurve der zwei Buchten."),
         ("La classifica di Sestri Levante riparte da zero.", "The Sestri Levante leaderboard restarts from zero.", "Die Bestenliste von Sestri Levante beginnt bei null."),
