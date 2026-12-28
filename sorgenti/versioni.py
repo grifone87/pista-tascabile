@@ -36,6 +36,14 @@ TX = {
 }
 DATE = {"2026-12-26": ("26 dicembre 2026", "26 December 2026", "26. Dezember 2026"), "2026-12-27": ("27 dicembre 2026", "27 December 2026", "27. Dezember 2026"), "2026-12-28": ("28 dicembre 2026", "28 December 2026", "28. Dezember 2026")}
 VERSIONI = [
+    {"n": "0.66", "data": "2026-12-28", "punti": [
+        ("Menu a schermo intero e benvenuto in sei pagine per chi entra la prima volta.", "Full-screen menu and a six-page welcome for first-time players.", "Menü im Vollbild und eine Begrüßung in sechs Seiten für neue Spieler."),
+        ("Cartolina «Condividi» dopo la gara e «Invita un amico»: 100 Spazzole in premio a tutti e due.", "A \"Share\" postcard after the race and \"Invite a friend\": a 100 Brushes reward for both of you.", "Postkarte „Teilen“ nach dem Rennen und „Freund einladen“: 100 Bürsten als Prämie für beide."),
+        ("Negozio dei pezzi, dal livello 4.", "Parts shop, from level 4.", "Teileladen, ab Level 4."),
+        ("In partenza la griglia cambia a ogni gara e c'è un amico da battere.", "The starting grid now changes every race and there is a friend to beat.", "Die Startaufstellung wechselt bei jedem Rennen, und es gibt einen Freund zum Schlagen."),
+        ("Le dodici città rifatte: tetti delle case più bassi lungo il giro, muri di sostegno e, a Firenze, il ponte Santa Trinita.", "All twelve cities rebuilt: lower rooftops along the lap, retaining walls and, in Florence, the Santa Trinita bridge.", "Alle zwölf Städte neu gebaut: niedrigere Dächer an der Runde, Stützmauern und in Florenz die Brücke Santa Trinita."),
+        ("L'auto che esce di pista non finisce più sotto terra.", "A car that leaves the track no longer ends up below ground.", "Ein Auto, das von der Bahn fliegt, landet nicht mehr unter der Erde."),
+    ]},
     {"n": "0.61", "data": "2026-12-28", "punti": [
         ("Nelle dodici città le case senza nome lungo il giro sono più basse, così la pista si vede sempre. Chiese, torri e palazzi storici restano alle altezze vere.", "In all twelve cities the unnamed houses along the lap are lower, so the track is always in view. Churches, towers and historic buildings keep their real heights.", "In allen zwölf Städten sind die namenlosen Häuser an der Runde niedriger, damit die Bahn immer sichtbar bleibt. Kirchen, Türme und historische Gebäude behalten ihre echten Höhen."),
         ("Più dettagli sui monumenti.", "More detail on the monuments.", "Mehr Details an den Monumenten."),

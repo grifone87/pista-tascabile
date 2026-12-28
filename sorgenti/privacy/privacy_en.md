@@ -33,6 +33,8 @@ Italy Slot Car is a slot car racing game for mixed reality headsets and Android 
 | Online race data: room name ("Pista di" + nickname), car, position and speed on track | The game, during an online race | Letting several players race together | Players in the room; the room appears in the list of open rooms |
 | Presence: nickname, level, whether you are in the menu or racing, on which track and when | The game while it is open, after you choose a nickname | Showing who is online | All players, for about 3 minutes after the last signal. You can turn it off in "Who's online" |
 | Friends, requests, blocks and your friend code | You, when you add, accept or block someone | Finding your friends and challenging them | You and the other person; people you block are not told |
+| Sharing: the link with your friend code and, after a race, a picture with city, time, nickname and driver | You, when you tap "Share" or "Invite a friend" | Opening your device's own share sheet; on Android phones the picture stays in your gallery (ItalySlotCar folder) and you can delete it at any time | The people you send it to: you choose the app and the person, the game does not read your contacts and does not know who you write to |
+| Invite: who invited you and your nickname | The game, if you join through an invite and finish your first race | Giving both of you the reward | Only the person who invited you |
 | Invites and opponent search | You, when you challenge someone | Starting the race | The person you challenge; during a random match, the others who are searching |
 | Recorded lap: the path of your car in your best lap on each track, time and car | The game when you improve your lap | Letting others race your lap when nobody is free | All players (with your nickname) |
 | Your driver's look: skin colour, helmet, goggles or visor, suit and number | You, when you create your driver. It is a drawing, not a photo | Showing your driver in your profile and to others | Your friends and, if you are visible online, all connected players |
@@ -73,7 +75,7 @@ The game is also designed for young people aged [MINIMUM AGE, e.g. 13] and over.
 
 You can ask us to access, correct or delete your data, to restrict its use, to receive a copy of it and to object to its use. You can change your nickname yourself in the game.
 
-To delete your profile: in the game, Profile > Delete my profile; or write to [EMAIL] with your nickname; to find your profile we will ask for a code that the game shows you. We delete your profile, progress and leaderboard times within 30 days. To remove only your email or the link to Google, open italyslotcar.com/entra/ and choose "Delete my sign-in". "Delete my profile" also removes your friends, presence, recorded laps, your driver, the points you brought your city and your laps for the weekly team goal.
+To delete your profile: in the game, Profile > Delete my profile; or write to [EMAIL] with your nickname; to find your profile we will ask for a code that the game shows you. We delete your profile, progress and leaderboard times within 30 days. To remove only your email or the link to Google, open italyslotcar.com/entra/ and choose "Delete my sign-in". "Delete my profile" also removes your friends, presence, recorded laps, your driver, the points you brought your city, your laps for the weekly team goal and the invite you joined with.
 
 You can also lodge a complaint with your national data protection authority (in Italy, the Garante per la protezione dei dati personali, www.garanteprivacy.it).
 
