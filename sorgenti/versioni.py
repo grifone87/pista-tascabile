@@ -36,6 +36,9 @@ TX = {
 }
 DATE = {"2026-12-26": ("26 dicembre 2026", "26 December 2026", "26. Dezember 2026"), "2026-12-27": ("27 dicembre 2026", "27 December 2026", "27. Dezember 2026"), "2026-12-28": ("28 dicembre 2026", "28 December 2026", "28. Dezember 2026")}
 VERSIONI = [
+    {"n": "0.70", "data": "2026-12-28", "punti": [
+        ("Quando apri il gioco, se sei iscritto vedi chi ha battuto il tuo tempo in una città: con «Rispondi» corri subito contro quel giro.", "When you open the game, registered players see who beat their time in a city: \"Reply\" puts you straight on track against that lap.", "Beim Öffnen des Spiels sehen angemeldete Spieler, wer ihre Zeit in einer Stadt geschlagen hat: Mit „Antworten“ fährst du sofort gegen diese Runde."),
+    ]},
     {"n": "0.69", "data": "2026-12-28", "punti": [
         ("La telecamera dietro l'auto non viene più coperta dagli ostacoli stretti.", "The chase camera is no longer blocked by narrow obstacles.", "Die Kamera hinter dem Auto wird nicht mehr von schmalen Hindernissen verdeckt."),
         ("Le telecamere non finiscono più dentro le chiome degli alberi.", "Cameras no longer end up inside the tree crowns.", "Die Kameras landen nicht mehr in den Baumkronen."),
