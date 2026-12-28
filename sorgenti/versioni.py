@@ -36,6 +36,10 @@ TX = {
 }
 DATE = {"2026-12-26": ("26 dicembre 2026", "26 December 2026", "26. Dezember 2026"), "2026-12-27": ("27 dicembre 2026", "27 December 2026", "27. Dezember 2026"), "2026-12-28": ("28 dicembre 2026", "28 December 2026", "28. Dezember 2026")}
 VERSIONI = [
+    {"n": "0.72", "data": "2026-12-28", "punti": [
+        ("La sfida di un amico compare ovunque (mappa, menu, profilo, Amici) in pochi secondi.", "A friend's challenge now shows up everywhere (map, menu, profile, Friends) within seconds.", "Die Herausforderung eines Freundes erscheint in wenigen Sekunden überall (Karte, Menü, Profil, Freunde)."),
+        ("Caricamento con la percentuale; dalla seconda visita il gioco non si riscarica.", "Loading shows a percentage; from the second visit the game is not downloaded again.", "Ladeanzeige mit Prozent; ab dem zweiten Besuch wird das Spiel nicht erneut heruntergeladen."),
+    ]},
     {"n": "0.71", "data": "2026-12-28", "punti": [
         ("Correzioni: l'auto uscita di pista non entra più con uno spigolo nel terreno.", "Fixes: a car that has left the track no longer digs a corner into the ground.", "Korrekturen: Ein Auto neben der Bahn taucht nicht mehr mit einer Ecke in den Boden ein."),
     ]},

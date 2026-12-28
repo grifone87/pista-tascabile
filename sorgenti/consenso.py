@@ -67,17 +67,17 @@ def scrivi(percorso, ga4):
 BASE = {
     "it": """### Cookie e dati salvati nel tuo browser
 
-Il sito salva nel tuo browser solo quello che serve a funzionare: la lingua scelta, un segno per contare una sola volta per visita la lettura di un articolo e, se ci sono le misure di visita, la tua risposta sul consenso. Sono dati tecnici: restano sul tuo dispositivo e non servono a riconoscerti. Il gioco nel browser e la pagina di accesso salvano il tuo profilo e l'accesso, come descritto sopra.
+Il sito salva nel tuo browser solo quello che serve a funzionare: la lingua scelta, un segno per contare una sola volta per visita la lettura di un articolo e, se ci sono le misure di visita, la tua risposta sul consenso. Sono dati tecnici: restano sul tuo dispositivo e non servono a riconoscerti. Il gioco nel browser e la pagina di accesso salvano il tuo profilo e l'accesso, come descritto sopra. Per non riscaricarli a ogni visita, il gioco tiene nel browser anche i propri file: non contengono dati personali e vengono sostituiti quando esce una versione nuova.
 
 Non usiamo cookie di pubblicità né di profilazione.""",
     "en": """### Cookies and data stored in your browser
 
-The site stores in your browser only what it needs to work: your chosen language, a marker so that reading an article is counted once per visit and, where visit measurement exists, your consent answer. These are technical data: they stay on your device and are not used to recognise you. The browser game and the sign-in page store your profile and sign-in, as described above.
+The site stores in your browser only what it needs to work: your chosen language, a marker so that reading an article is counted once per visit and, where visit measurement exists, your consent answer. These are technical data: they stay on your device and are not used to recognise you. The browser game and the sign-in page store your profile and sign-in, as described above. So that they are not downloaded again on every visit, the game also keeps its own files in the browser: they hold no personal data and are replaced when a new version comes out.
 
 We use no advertising or profiling cookies.""",
     "de": """### Cookies und im Browser gespeicherte Daten
 
-Die Website speichert in deinem Browser nur, was sie zum Funktionieren braucht: die gewählte Sprache, eine Markierung, damit das Lesen eines Artikels nur einmal pro Besuch gezählt wird, und, sofern Besuche gemessen werden, deine Antwort zur Einwilligung. Das sind technische Daten: Sie bleiben auf deinem Gerät und dienen nicht dazu, dich wiederzuerkennen. Das Browserspiel und die Anmeldeseite speichern dein Profil und deine Anmeldung, wie oben beschrieben.
+Die Website speichert in deinem Browser nur, was sie zum Funktionieren braucht: die gewählte Sprache, eine Markierung, damit das Lesen eines Artikels nur einmal pro Besuch gezählt wird, und, sofern Besuche gemessen werden, deine Antwort zur Einwilligung. Das sind technische Daten: Sie bleiben auf deinem Gerät und dienen nicht dazu, dich wiederzuerkennen. Das Browserspiel und die Anmeldeseite speichern dein Profil und deine Anmeldung, wie oben beschrieben. Damit sie nicht bei jedem Besuch neu geladen werden, behält das Spiel auch seine eigenen Dateien im Browser: Sie enthalten keine personenbezogenen Daten und werden ersetzt, wenn eine neue Version erscheint.
 
 Wir verwenden keine Werbe- oder Profiling-Cookies.""",
 }
