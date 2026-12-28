@@ -642,3 +642,13 @@ T.update({
  "cit_titolo": ("Dodici città vere, una pista sola: la strada.", "Twelve real cities, one track: the street.", "Zwölf echte Städte, eine Bahn: die Straße."),
 })
 
+# 28/12/2026, versione 0.60: Sestri Levante rifatta alle quote vere, giro nuovo di 1183 m
+T.update({
+ "ses_s1_d": ("Qui non c'è un tracciato appoggiato sopra una cartolina. La pista segue la mezzeria delle vie del paese: viale Rimembranza lungo la Baia delle Favole, via XX Settembre, corso Colombo, il carruggio di via XXV Aprile e piazza Matteotti con la Basilica, dove c'è la Curva delle due baie. Sono 1183 metri veri, con le loro salite. Si corre a due corsie, con undici punti dove cambiare corsia, segnati sull'asfalto e sulla mappa.",
+              "There is no circuit laid over a postcard here. The track follows the centre line of the town's streets: Viale Rimembranza along the Baia delle Favole, Via XX Settembre, Corso Colombo, the narrow Via XXV Aprile and Piazza Matteotti with the Basilica, home of the Two Bays Corner. That is 1,183 real metres, slopes included. You race on two lanes, with eleven places to change lane, marked on the tarmac and on the map.",
+              "Hier liegt keine Strecke über einer Postkarte. Die Bahn folgt der Mittellinie der Straßen des Ortes: Viale Rimembranza an der Baia delle Favole, Via XX Settembre, Corso Colombo, die enge Via XXV Aprile und Piazza Matteotti mit der Basilika, wo die Kurve der zwei Buchten liegt. Das sind 1183 echte Meter, mit ihren Steigungen. Gefahren wird auf zwei Spuren, mit elf Stellen zum Spurwechsel, markiert auf dem Asphalt und auf der Karte."),
+ "ses_s3_d": ("La pianta di vie, piazze e costa viene da OpenStreetMap. Gli edifici e gli alberi nascono dal rilievo LiDAR a un metro del Ministero dell'Ambiente, il terreno dal modello TINITALY dell'INGV. Tutto è portato in scala 1:32, la stessa delle piste elettriche, con le altezze vere di case e strade.",
+              "The plan of streets, squares and coastline comes from OpenStreetMap. Buildings and trees are built from the one-metre LiDAR survey of the Italian Ministry of the Environment, the terrain from INGV's TINITALY model. Everything is brought to 1:32 scale, the same as slot car tracks, with the real heights of houses and streets.",
+              "Der Plan von Straßen, Plätzen und Küste stammt von OpenStreetMap. Gebäude und Bäume entstehen aus der Ein-Meter-LiDAR-Vermessung des italienischen Umweltministeriums, das Gelände aus dem TINITALY-Modell des INGV. Alles ist auf 1:32 gebracht, den Maßstab der Autorennbahnen, mit den echten Höhen von Häusern und Straßen."),
+})
+

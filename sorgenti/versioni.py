@@ -34,8 +34,13 @@ TX = {
     "piede": ("Browser: online, versione {v} · Android: in arrivo · Meta Quest 3: in arrivo", "Browser: live, version {v} · Android: coming soon · Meta Quest 3: coming soon",
               "Browser: online, Version {v} · Android: demnächst · Meta Quest 3: demnächst"),
 }
-DATE = {"2026-12-26": ("26 dicembre 2026", "26 December 2026", "26. Dezember 2026"), "2026-12-27": ("27 dicembre 2026", "27 December 2026", "27. Dezember 2026")}
+DATE = {"2026-12-26": ("26 dicembre 2026", "26 December 2026", "26. Dezember 2026"), "2026-12-27": ("27 dicembre 2026", "27 December 2026", "27. Dezember 2026"), "2026-12-28": ("28 dicembre 2026", "28 December 2026", "28. Dezember 2026")}
 VERSIONI = [
+    {"n": "0.60", "data": "2026-12-28", "punti": [
+        ("Sestri Levante rifatta con le salite vere: giro nuovo di 1183 metri, da viale Rimembranza a piazza Matteotti, con la Curva delle due baie.", "Sestri Levante rebuilt with its real slopes: a new 1,183-metre lap from Viale Rimembranza to Piazza Matteotti, with the Two Bays Corner.", "Sestri Levante mit den echten Steigungen neu gebaut: neue Runde von 1183 Metern, von der Viale Rimembranza zur Piazza Matteotti, mit der Kurve der zwei Buchten."),
+        ("La classifica di Sestri Levante riparte da zero.", "The Sestri Levante leaderboard restarts from zero.", "Die Bestenliste von Sestri Levante beginnt bei null."),
+        ("Alberi con chiome a fronde in tutte le dodici città.", "Trees with leafy crowns in all twelve cities.", "Bäume mit Laubkronen in allen zwölf Städten."),
+    ]},
     {"n": "0.59", "data": "2026-12-27", "punti": [
         ("Quattro città nuove: Firenze, Roma San Pietro, Milano e Napoli. Le città sono dodici.", "Four new cities: Florence, Rome St Peter's, Milan and Naples. That makes twelve.", "Vier neue Städte: Florenz, Rom Petersplatz, Mailand und Neapel. Damit sind es zwölf."),
         ("La mappa d'Italia del menu è anche in inglese e tedesco.", "The map of Italy in the menu is now in English and German too.", "Die Italienkarte im Menü gibt es jetzt auch auf Englisch und Deutsch."),

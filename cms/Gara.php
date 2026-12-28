@@ -22,8 +22,8 @@ final class Gara
     /** Chiavi delle città in citta/{mese}/piloti (campo citta), come nel gioco. */
     public const CITTA = ['sestri', 'pisa', 'verona', 'roma', 'bologna', 'sirmione', 'noto', 'assisi', 'firenze', 'sanpietro', 'milano', 'napoli'];   // come MappaWeb.CHIAVI nel gioco
     public const MINIMO_PILOTI = 3;
-    /** Dalla 0.56 le città con le salite vere scrivono in una chiave che finisce in "-vere"; Sestri non cambia. */
-    private const SENZA_VERE = ['sestri-levante-nos'];
+    /** Dalla 0.56 le città con le salite vere scrivono in una chiave che finisce in "-vere"; dalla 0.60 anche Sestri. */
+    private const SENZA_VERE = [];   // dalla 0.60 anche Sestri è alle quote vere
 
     private static function chiaveGioco(string $chiave): string
     {
