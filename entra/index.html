@@ -41,7 +41,11 @@ document.documentElement.lang=LG; const T=(...a)=>a[['it','en','de'].indexOf(LG)
 const PRJ='progettominicorse', KEY='AIzaSyAUlbdeClEFojqt4ij1RhIK2siLOAP_zaE', DOCS=`https://firestore.googleapis.com/v1/projects/${PRJ}/databases/(default)/documents`;
 const V='https://www.gstatic.com/firebasejs/13.5.1/', $=s=>document.querySelector(s);
 const GIOCO=/^\d{6}$/.test(Q.get('c')||'')?Q.get('c'):'';   // codice del gioco che ha aperto questa pagina (app Android)
+const APP=Q.get('app')==='1';   // aperta dall'app Android: alla fine si torna al gioco con un collegamento italyslotcar://google
 let A,auth;
+// tasto grande che riporta nell'app; si prova anche ad aprirlo da soli, ma il browser può volere il tocco
+function ritorno(par){const a=el('a',T('Torna al gioco','Back to the game','Zurück zum Spiel'),{class:'apri',href:'italyslotcar://google?'+par}); setTimeout(()=>{try{location.href=a.href;}catch(e){}},400); return a;}
+const primoNome=u=>((u&&u.displayName)||'').trim().split(/\s+/)[0]||'';
 
 // testo sempre come testo: niente di quello che arriva da fuori diventa HTML
 function el(tag,testo,cose={}){const e=document.createElement(tag); if(testo!=null)e.textContent=testo; for(const k in cose) k.startsWith('on')?e.addEventListener(k.slice(2),cose[k]):e.setAttribute(k,cose[k]); return e;}
@@ -79,15 +83,16 @@ async function dopo(cred,togli){
   const u=cred.user, nuovo=(A.getAdditionalUserInfo(cred)||{}).isNewUser, p=await profilo(u);
   if(togli) return conferma(u,p,nuovo);
   if(p){const c=await codice(u,p.id); return ecco(c,p.nome);}
-  if(GIOCO){try{await unisci(u,GIOCO); return fatto();}catch(e){if(nuovo)await A.deleteUser(u).catch(()=>{}); throw e;}}
+  if(GIOCO){try{await unisci(u,GIOCO); return fatto(u);}catch(e){if(nuovo)await A.deleteUser(u).catch(()=>{}); throw e;}}
   if(nuovo) await A.deleteUser(u).catch(()=>{});   // niente profilo: non lasciamo in giro un accesso vuoto
   mostra(el('h1',T('Nessun profilo trovato','No profile found','Kein Profil gefunden')),el('p',T('Questo accesso non è collegato a nessun profilo del gioco. Prova con l\'altra email o con Google, oppure iscriviti dal gioco.','This sign-in is not linked to any game profile. Try another email or Google, or sign up in the game.','Dieser Zugang gehört zu keinem Spielprofil. Versuch es mit einer anderen E-Mail oder Google, oder melde dich im Spiel an.')),el('button',T('Riprova','Try again','Noch mal versuchen'),{onclick:()=>inizio(false)}));
 }
 function ecco(c,nome){
   mostra(el('h1',nome?T('Ciao, ','Hi, ','Hallo, ')+nome:T('Profilo trovato','Profile found','Profil gefunden')),el('p',T('Scrivi questo codice nel gioco: "Ho già un profilo", poi "Codice di 6 cifre". Nel visore: menu, Profilo.','Type this code in the game: "I already have a profile", then "6-digit code". In the headset: menu, Profile.','Gib diesen Code im Spiel ein: "Ich habe schon ein Profil", dann "6-stelliger Code". Im Headset: Menü, Profil.')),
     el('div',c,{class:'codice'}),el('p',T('Vale 10 minuti.','Valid for 10 minutes.','10 Minuten gültig.'),{style:'text-align:center'}));
+  if(APP){$('#vista p').textContent=T('Tocca "Torna al gioco": il profilo arriva da solo. Se non succede niente, scrivi questo codice nel gioco: "Ho già un profilo", poi "Codice di 6 cifre".','Tap "Back to the game": your profile arrives by itself. If nothing happens, type this code in the game: "I already have a profile", then "6-digit code".','Tippe auf "Zurück zum Spiel": Dein Profil kommt von allein. Passiert nichts, gib diesen Code im Spiel ein: "Ich habe schon ein Profil", dann "6-stelliger Code".'); $('#vista p').after(ritorno('codice='+c));}
 }
-function fatto(){mostra(el('h1',T('Google è collegato','Google is connected','Google ist verbunden')),el('p',T('Fatto: torna al gioco. Da ora ritrovi livello, premi e tempi su ogni dispositivo entrando con Google.','Done: go back to the game. From now on, signing in with Google brings back your level, rewards and times on any device.','Fertig: Zurück zum Spiel. Ab jetzt findest du Level, Belohnungen und Zeiten auf jedem Gerät mit Google wieder.')));}
+function fatto(u){mostra(el('h1',T('Google è collegato','Google is connected','Google ist verbunden')),el('p',T('Fatto: torna al gioco. Da ora ritrovi livello, premi e tempi su ogni dispositivo entrando con Google.','Done: go back to the game. From now on, signing in with Google brings back your level, rewards and times on any device.','Fertig: Zurück zum Spiel. Ab jetzt findest du Level, Belohnungen und Zeiten auf jedem Gerät mit Google wieder.'))); if(APP)$('#vista').append(ritorno('nome='+encodeURIComponent(primoNome(u))));}
 function conferma(u,p,nuovo){
   const via=()=>fai(async()=>{await A.deleteUser(u); mostra(el('h1',T('Accesso eliminato','Sign-in deleted','Zugang gelöscht')),el('p',T('La tua email non è più nei nostri archivi di accesso.','Your email is no longer in our sign-in records.','Deine E-Mail ist nicht mehr in unseren Zugangsdaten.')));});
   if(nuovo){A.deleteUser(u).catch(()=>{}); return mostra(el('h1',T('Non c\'è niente da eliminare','Nothing to delete','Nichts zu löschen')),el('p',T('Questa email non era collegata al gioco.','This email was not linked to the game.','Diese E-Mail war nicht mit dem Spiel verbunden.')));}
@@ -100,7 +105,7 @@ function tastoGoogle(togli){
 }
 function campoEmail(val){const i=el('input',null,{type:'email',id:'email',autocomplete:'email',maxlength:80,placeholder:T('nome@esempio.it','name@example.com','name@beispiel.de')}); i.value=val||''; return [el('label',T('La tua email','Your email','Deine E-Mail'),{for:'email'}),i];}
 function inizio(togli){
-  if(GIOCO&&!togli) return mostra(el('h1',T('Collega Google','Connect Google','Google verbinden')),el('p',T('Così ritrovi livello, premi e tempi su ogni dispositivo. Il tuo nome di Google non compare nel gioco: resta il soprannome.','This brings back your level, rewards and times on any device. Your Google name never appears in the game: only your nickname does.','So findest du Level, Belohnungen und Zeiten auf jedem Gerät wieder. Dein Google-Name erscheint nie im Spiel, nur dein Spitzname.')),tastoGoogle(false));
+  if(GIOCO&&!togli) return mostra(el('h1',T('Collega Google','Connect Google','Google verbinden')),el('p',APP?T('Così ritrovi livello, premi e tempi su ogni dispositivo. Se non hai ancora un soprannome, parti con il tuo primo nome di Google: lo puoi cambiare quando vuoi.','This brings back your level, rewards and times on any device. If you have no nickname yet, you start with your Google first name: you can change it any time.','So findest du Level, Belohnungen und Zeiten auf jedem Gerät wieder. Hast du noch keinen Spitznamen, startest du mit deinem Google-Vornamen: Du kannst ihn jederzeit ändern.'):T('Così ritrovi livello, premi e tempi su ogni dispositivo. Il tuo nome di Google non compare nel gioco: resta il soprannome.','This brings back your level, rewards and times on any device. Your Google name never appears in the game: only your nickname does.','So findest du Level, Belohnungen und Zeiten auf jedem Gerät wieder. Dein Google-Name erscheint nie im Spiel, nur dein Spitzname.')),tastoGoogle(false));
   const [l,i]=campoEmail(''), manda=()=>fai(async()=>{
     const m=i.value.trim(); if(!i.checkValidity()||!m) throw {code:'invalid-email'};
     auth.languageCode=LG; await A.sendSignInLinkToEmail(auth,m,{url:location.origin+location.pathname+'?lg='+LG+(togli?'&togli=1':''),handleCodeInApp:true}); try{localStorage.setItem('pista_email',m);}catch(e){}
