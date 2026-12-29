@@ -161,7 +161,7 @@ p{margin:0 0 1em}
 .piede-link{display:flex;flex-direction:column;gap:10px;align-items:flex-end;text-align:right}
 .piede-link a{color:var(--tenue);text-decoration:none}
 .piede-link a:hover{color:var(--testo)}
-.piede small{color:#6d747d;font-size:.82rem}
+.piede small{color:var(--tenue);font-size:.82rem}
 
 /* pagina privacy */
 .pagina-testo main.testo{padding:120px 0 90px}
@@ -277,7 +277,8 @@ h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
 .arrivo dl{margin:18px 0 0}
 .arrivo dt{font:700 1.3rem/1.1 var(--titoli);text-transform:uppercase;letter-spacing:.03em;color:var(--ambra);margin-top:16px}
 .arrivo dd{margin:4px 0 0;color:var(--tenue)}
-.fonti{font-size:.78rem!important;color:#6d747d!important}
+.fonti{font-size:.78rem!important;color:var(--tenue)!important}
+.solo-voce{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .galleria .g5,.galleria .g6{grid-column:span 2}
 @media (max-width:1020px){.pias{grid-template-columns:1fr}.arrivo-in{grid-template-columns:1fr;gap:0}.arrivo-in>div{padding:28px 24px 32px}.arrivo-in img{min-height:200px;max-height:300px}}
 @media (max-width:700px){.dove li{flex:1 1 44%;padding:9px 10px}.web-gioca{padding:22px 20px}.web-gioca .btn{width:100%;justify-content:center}.btn-grande{font-size:1.08rem}}

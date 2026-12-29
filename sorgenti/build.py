@@ -134,10 +134,11 @@ def loc(nome, lg):
 
 
 def figura(nome, alt, cls="", grande=True, carica="lazy"):
+    # misure vere: riga a due colonne fino a 632 px, galleria fino a 593 px
     return (f'<img class="{cls}" src="../assets/img/{nome}-1600.webp?i=4" '
-            f'srcset="../assets/img/{nome}-800.webp?i=4 800w, ../assets/img/{nome}-1600.webp?i=4 1600w" '
-            f'sizes="{"(max-width: 900px) 100vw, 60vw" if grande else "(max-width: 700px) 100vw, 33vw"}" '
-            f'alt="{esc(alt)}" loading="{carica}" decoding="async">')
+            f'srcset="../assets/img/{nome}-800.webp?i=4 800w, ../assets/img/{nome}-1280.webp?i=4 1280w, ../assets/img/{nome}-1600.webp?i=4 1600w" '
+            f'sizes="{"100vw" if carica == "eager" else "(max-width: 900px) 100vw, (max-width: 1340px) 47vw, 632px" if grande else "(max-width: 700px) 100vw, (max-width: 1200px) 33vw, 400px"}" '
+            f'alt="{esc(alt)}" loading="{carica}"{' fetchpriority="high"' if carica == "eager" else ""} decoding="async">')
 
 
 URL = CFG.get("url_sito", "").rstrip("/")
@@ -147,6 +148,15 @@ OG_LOCALE = {"it": "it_IT", "en": "en_US", "de": "de_DE"}
 def ass(percorso):
     """Indirizzo assoluto se config.json ha url_sito, altrimenti relativo alla pagina."""
     return f"{URL}/{percorso}" if URL else f"../{percorso}"
+
+
+def stile_in_pagina(h):
+    """Prima pagina: gli stili stanno dentro l'HTML, cosi' il testo compare senza aspettare altri file."""
+    def dentro(m):
+        c = open(os.path.join(SITO, "assets", "css", m.group(1)), encoding="utf-8").read()
+        c = re.sub(r"/\*.*?\*/", "", c, flags=re.S).replace("url(../fonts/", "url(../assets/fonts/")
+        return "<style>" + re.sub(r"\n\s*", "\n", c).strip() + "</style>"
+    return re.sub(r'<link rel="stylesheet" href="\.\./assets/css/([a-z]+\.css)[^"]*">', dentro, h)
 
 
 def head(lg, titolo, descr, pagina, extra=""):
@@ -378,8 +388,8 @@ def pagina_home(lg):
     altro = (f'\n<section class="sezione altro"><div class="contenitore stretto centro"><h2>{esc(t("altro_titolo", lg))}</h2>'
              f'<p class="guida">{esc(t("altro_testo", lg))}</p><p><a class="btn btn-vuoto" href="{COME[lg]}">{esc(t("nav_come", lg))} →</a></p></div></section>')
     return "\n".join([
-        head(lg, t("titolo_pagina", lg), t("descrizione", lg), "index.html",
-             f'\n  <link rel="stylesheet" href="../assets/css/piste.css?v={CFG["versione"]}">' + dati_gioco(lg)),
+        stile_in_pagina(head(lg, t("titolo_pagina", lg), t("descrizione", lg), "index.html",
+             f'\n  <link rel="stylesheet" href="../assets/css/piste.css?v={STILE}">' + dati_gioco(lg))),
         '<body id="top">', barra(lg, "index.html"), "<main>",
         z["hero"], z["stats"], avvisami.banner(sys.modules[__name__], lg), z["vetrina_prima"], z["citta"], z["piattaforme"], altro, z["ritrovi"], "</main>", piede(lg)])
 
@@ -392,7 +402,7 @@ def pagina_come(lg):
     testa = testa.replace(f'<p class="occhiello">{esc(t("gioco_occhiello", lg))}</p>', f'<p class="occhiello">{esc(t("nav_come", lg))}</p>', 1)
     h = "\n".join([
         head(lg, t("come_titolo_pagina", lg), t("come_descr", lg), "__COME__",
-             f'\n  <link rel="stylesheet" href="../assets/css/piste.css?v={CFG["versione"]}">' + dati_faq(lg)),
+             f'\n  <link rel="stylesheet" href="../assets/css/piste.css?v={STILE}">' + dati_faq(lg)),
         '<body id="top" class="pagina-come">', barra(lg, "__COME__", home=False), "<main>",
         testa, z["vetrina_resto"], z["caratteristiche"], z["immagini"], z["in-arrivo"], z["scarica"], z["chi"], z.get("community", ""), z["domande"],
         f'<p class="centro gioca-fondo"><a class="btn btn-grande" href="{GIOCA}">{PLAY}{esc(t("cta_gioca", lg))}</a> <a class="btn btn-vuoto" href="{parere.FILE[lg]}">{esc(parere.TX["voce"][LINGUE.index(lg)])}</a></p>', "</main>", piede(lg)])
@@ -405,7 +415,7 @@ def pagina_come(lg):
 def _tutto(lg):
     p = []
     p.append(head(lg, t("titolo_pagina", lg), t("descrizione", lg), "index.html",
-                  f'\n  <link rel="stylesheet" href="../assets/css/piste.css?v={CFG["versione"]}">' + dati_gioco(lg)))
+                  f'\n  <link rel="stylesheet" href="../assets/css/piste.css?v={STILE}">' + dati_gioco(lg)))
     p.append('<body id="top">')
     p.append(barra(lg, "index.html"))
     stats = "".join(f'<div class="stat"><b>{t(f"stat{n}_n", lg)}</b><span>{esc(t(f"stat{n}_t", lg))}</span></div>' for n in range(1, 5))
@@ -441,6 +451,7 @@ def _tutto(lg):
     <h2>{esc(t('gioco_titolo', lg))}</h2>
     <p class="guida">{esc(t('gioco_testo', lg))}</p>
   </div>
+  <h2 class="solo-voce">{esc(t("nav_come", lg))}</h2>
   <ol class="contenitore passi">{passi}</ol>
 </section>
 <section class="sezione scura" id="vetrina">""")
@@ -477,7 +488,7 @@ def _tutto(lg):
   </div>
 </section>""")
     gal = "".join(
-        f'<a class="g{i}" href="../assets/img/{loc(g, lg)}-1600.webp?i=4" data-galleria="g" data-didascalia="{esc(t("img_" + g, lg))}">{figura(loc(g, lg), t("img_" + g, lg), "", False)}<span>{esc(t("img_" + g, lg))}</span></a>'
+        f'<a class="g{i}" href="../assets/img/{loc(g, lg)}-1600.webp?i=4" data-galleria="g" data-didascalia="{esc(t("img_" + g, lg))}">{figura(loc(g, lg), "", "", False)}<span>{esc(t("img_" + g, lg))}</span></a>'
         for i, g in enumerate(GALLERIA))
     p.append(f"""
 <section class="sezione scura" id="immagini">

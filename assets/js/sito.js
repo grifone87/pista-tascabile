@@ -1,8 +1,12 @@
 // Italy Slot Car · sito: barra, menu mobile, entrate morbide, galleria a schermo intero
 (function () {
   var barra = document.getElementById('barra');
-  function suScroll() { barra.classList.toggle('piena', window.scrollY > 40); }
-  window.addEventListener('scroll', suScroll, { passive: true }); suScroll();
+  // barra piena dopo 40 px: lo dice un segno in cima alla pagina, senza leggere lo scorrimento (non costringe a ricalcolare)
+  var segno = document.createElement('i');
+  segno.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:40px;pointer-events:none'; segno.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(segno);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { barra.classList.toggle('piena', !es[es.length - 1].isIntersecting); }).observe(segno);
+  else window.addEventListener('scroll', function () { barra.classList.toggle('piena', window.scrollY > 40); }, { passive: true });
 
   var ham = barra.querySelector('.hamburger');
   ham.addEventListener('click', function () {

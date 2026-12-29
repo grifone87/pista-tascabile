@@ -341,13 +341,17 @@ GARA = {"classifiche": {"it": "classifiche", "en": "leaderboards", "de": "besten
         "sfida": {"it": "sfida-della-settimana", "en": "weekly-challenge", "de": "wochen-challenge"}}  # come cms/PagineGara.php
 
 
-def foto_citta(p, nome, lg, cls="citta-foto"):
+# larghezza vera delle cartoline negli elenchi
+MISURE = "(max-width: 700px) 42vw, (max-width: 900px) 344px, 258px"
+
+
+def foto_citta(p, nome, lg, cls="citta-foto", misure=""):
     """La sagoma di cartone della città (foto di Wikimedia Commons ritagliata e ritoccata, CC BY-SA). Pisa per ora usa una nostra immagine del gioco."""
     f = p.get("foto")
     if f:
-        return f'<img class="{cls}" src="/assets/img/citta/{f["file"]}.webp?i=1" alt="{tx("alt_foto", lg).format(nome=nome)}" loading="lazy" decoding="async" width="800" height="430">'
+        return f'<img class="{cls}" src="/assets/img/citta/{f["file"]}.webp?i=1" srcset="/assets/img/citta/{f["file"]}-320.webp?i=1 320w, /assets/img/citta/{f["file"]}-480.webp?i=1 480w, /assets/img/citta/{f["file"]}.webp?i=1 800w" sizes="{misure or MISURE}" alt="{tx("alt_foto", lg).format(nome=nome)}" loading="lazy" decoding="async" width="800" height="430">'
     if p["nomi"][0] == "Pisa":
-        return f'<img class="{cls} piena" src="/assets/img/pisa-strada-800.webp?i=4" alt="{tx("alt_foto_g", lg).format(nome=nome)}" loading="lazy" decoding="async" width="800" height="450">'
+        return f'<img class="{cls} piena" src="/assets/img/pisa-strada-800.webp?i=4" srcset="/assets/img/pisa-strada-320.webp?i=4 320w, /assets/img/pisa-strada-480.webp?i=4 480w, /assets/img/pisa-strada-800.webp?i=4 800w" sizes="{misure or MISURE}" alt="{tx("alt_foto_g", lg).format(nome=nome)}" loading="lazy" decoding="async" width="800" height="450">'
     return ""
 
 
@@ -505,7 +509,7 @@ def genera(B):
 <h1>{esc(nome)}</h1>
 <div class="pista-corpo">
   <figure class="pista-mappa" aria-label="{esc(tx("alt_mappa", lg).format(nome=nome))}">{p["mappa"]}</figure>
-  <div class="pista-lato">{(f'<figure class="pista-foto">{foto_citta(p, esc(nome), lg)}<figcaption>{credito(p["foto"], lg)}, {tx("foto_mod", lg)}.</figcaption></figure>' if p.get("foto") else "")}
+  <div class="pista-lato">{(f'<figure class="pista-foto">{foto_citta(p, esc(nome), lg, misure="(max-width: 900px) 100vw, 480px")}<figcaption>{credito(p["foto"], lg)}, {tx("foto_mod", lg)}.</figcaption></figure>' if p.get("foto") else "")}
     <dl class="pista-numeri">{"".join(f"<div><dt>{esc(a)}</dt><dd>{b}</dd></div>" for a, b in dati)}</dl>
     <a class="btn btn-grande" href="/gioca/?pista={p["base"][0]}">{B.PLAY}{esc(tx("gioca", lg))}</a>
     <p class="pista-nota">{esc(tx("gioca_nota_c" if p["gruppo"] == "citta" else "gioca_nota", lg).format(nome=nome))}</p>

@@ -23,9 +23,409 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/sito.css?v=0.77.2">
+  <style>@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(../assets/fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(../assets/fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:800;font-display:swap;src:url(../assets/fonts/barlow-condensed-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:100 900;font-display:swap;src:url(../assets/fonts/inter-latin-wght-normal.woff2) format("woff2")}
+:root{
+--nero:#0f1113; --asfalto:#16191d; --asfalto2:#1d2126; --linea:#2a2f36;
+--testo:#eef0f2; --tenue:#a3aab3; --arancio:#ff6a2b; --ambra:#ffc23d; --rosso:#e53935;
+--raggio:18px; --max:1200px;
+--titoli:"Barlow Condensed",system-ui,sans-serif; --corpo:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--nero);color:var(--testo);font:400 17px/1.6 var(--corpo);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--titoli);font-weight:800;line-height:1.02;letter-spacing:.005em;margin:0 0 .4em;text-wrap:balance}
+h2{font-size:clamp(2.1rem,4.2vw,3.3rem);text-transform:uppercase}
+h3{font-size:1.45rem;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+p{margin:0 0 1em}
+.contenitore{width:min(var(--max),100% - 40px);margin-inline:auto}
+.stretto{max-width:780px}
+.centro{text-align:center}
+.occhiello{font:700 .82rem/1 var(--corpo);letter-spacing:.18em;text-transform:uppercase;color:var(--arancio);margin-bottom:1em}
+.guida{color:var(--tenue);font-size:1.12rem}
+:focus-visible{outline:3px solid var(--ambra);outline-offset:3px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;gap:.5em;padding:.95em 1.6em;border-radius:999px;background:var(--arancio);color:#120800;
+font:800 1.06rem/1 var(--titoli);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:2px solid var(--arancio);
+transition:transform .15s,background .15s,box-shadow .15s;box-shadow:0 8px 30px -10px rgba(255,106,43,.7)}
+.btn:hover{transform:translateY(-2px);background:#ff7d45}
+.btn-vuoto{background:transparent;color:var(--testo);border-color:rgba(255,255,255,.35);box-shadow:none}
+.btn-vuoto:hover{background:rgba(255,255,255,.08)}
+.btn-piccolo{padding:.6em 1.1em;font-size:.95rem}
+.btn-spento{background:var(--asfalto2);border-color:var(--linea);color:var(--tenue);box-shadow:none;cursor:default}
+.btn-spento:hover{transform:none;background:var(--asfalto2)}
+.barra{position:fixed;inset:0 0 auto;z-index:50;transition:background .25s,border-color .25s,backdrop-filter .25s;border-bottom:1px solid transparent}
+.barra.piena,.pagina-testo .barra{background:rgba(15,17,19,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--linea)}
+.barra-in{display:flex;align-items:center;gap:24px;height:68px;width:min(var(--max),100% - 40px);margin:auto}
+.marchio{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 1.35rem/1 var(--titoli);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.logo{width:34px;height:34px;flex:none}
+.voci{display:flex;gap:22px;margin-left:auto}
+.voci a{text-decoration:none;color:var(--tenue);font-weight:500;font-size:.95rem;transition:color .15s}
+.voci a:hover{color:var(--testo)}
+.destra{display:flex;align-items:center;gap:14px}
+.lingue{display:flex;border:1px solid var(--linea);border-radius:999px;padding:3px;background:rgba(0,0,0,.25)}
+.lingue a{font:700 .78rem/1 var(--corpo);letter-spacing:.06em;padding:.5em .7em;border-radius:999px;text-decoration:none;color:var(--tenue)}
+.lingue a[aria-current]{background:var(--testo);color:var(--nero)}
+.hamburger{display:none;background:none;border:0;width:40px;height:40px;padding:10px 8px;cursor:pointer}
+.hamburger span{display:block;height:2px;background:var(--testo);margin:6px 0;transition:transform .2s}
+.aperto .hamburger span:first-child{transform:translateY(4px) rotate(45deg)}
+.aperto .hamburger span:last-child{transform:translateY(-4px) rotate(-45deg)}
+.hero{position:relative;min-height:min(92vh,900px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 75%;z-index:-2;transform:scale(1.04);animation:zoom 18s ease-out forwards}
+@keyframes zoom{to{transform:scale(1.12)}}
+.hero-velo{position:absolute;inset:0;z-index:-1;background:
+linear-gradient(180deg,rgba(15,17,19,.92) 0%,rgba(15,17,19,.55) 22%,rgba(15,17,19,.1) 45%,rgba(15,17,19,.55) 70%,var(--nero) 100%),
+linear-gradient(90deg,rgba(15,17,19,.85) 0%,rgba(15,17,19,.25) 55%,transparent 80%)}
+.hero-in{padding:140px 0 110px}
+.hero h1{font-size:clamp(2.6rem,6.2vw,5.2rem);text-transform:uppercase;max-width:15ch;margin-bottom:.3em;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.hero-nome{display:block;font-size:.34em;letter-spacing:.14em;color:var(--ambra);margin-bottom:.45em}
+.hero-testo{max-width:560px;font-size:1.2rem;color:#d6dade;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.azioni{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.corsie{position:absolute;left:0;right:0;bottom:46px;height:22px;opacity:.45;pointer-events:none}
+.corsie i{position:absolute;left:0;right:0;height:2px;background:repeating-linear-gradient(90deg,#fff 0 26px,transparent 26px 52px);animation:scorri 1.4s linear infinite}
+.corsie i:last-child{top:18px;animation-duration:1.9s}
+@keyframes scorri{to{background-position:52px 0}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--linea);border:1px solid var(--linea);border-radius:var(--raggio);overflow:hidden;margin-top:-40px;position:relative}
+.stat{background:var(--asfalto);padding:22px 24px}
+.stat b{display:block;font:800 2.6rem/1 var(--titoli);color:var(--ambra)}
+.stat span{color:var(--tenue);font-size:.93rem}
+.sezione{padding:110px 0}
+.scura{background:linear-gradient(180deg,var(--asfalto) 0%,#121418 100%);border-block:1px solid var(--linea)}
+.passi{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px;counter-reset:p}
+.passi li{background:var(--asfalto);border:1px solid var(--linea);border-radius:var(--raggio);padding:30px 28px}
+.passi p{color:var(--tenue);margin:0}
+.num{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(255,106,43,.14);color:var(--arancio);font:800 1.5rem/1 var(--titoli);margin-bottom:16px}
+.riga{display:grid;grid-template-columns:1.25fr 1fr;gap:64px;align-items:center}
+.riga+.riga{margin-top:110px}
+.riga.inversa .riga-img{order:2}
+.riga-img{margin:0;position:relative;isolation:isolate}
+.riga-img a{display:block;border-radius:var(--raggio);overflow:hidden;box-shadow:0 30px 80px -30px rgba(0,0,0,.9),0 0 0 1px var(--linea)}
+.riga-img img{aspect-ratio:16/10;object-fit:cover;width:100%;transition:transform .5s}
+.riga-img a:hover img{transform:scale(1.035)}
+.riga-img::after{content:"";position:absolute;left:8%;width:38%;bottom:-16px;height:7px;border-radius:4px;
+background:repeating-linear-gradient(90deg,var(--rosso) 0 16px,#f4f4f4 16px 32px)}
+.riga.inversa .riga-img::after{left:auto;right:8%}
+.riga-testo>p:not(.occhiello){color:var(--tenue);font-size:1.08rem}
+.spunte{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.spunte li{display:flex;gap:10px;align-items:flex-start}
+.spunte svg{width:20px;height:20px;flex:none;color:var(--ambra);margin-top:3px}
+.carte{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px}
+.carta{background:var(--asfalto);border:1px solid var(--linea);border-radius:var(--raggio);padding:28px;transition:border-color .2s,transform .2s}
+.carta:hover{border-color:#3d434b;transform:translateY(-3px)}
+.carta svg{width:40px;height:40px;fill:none;stroke:var(--arancio);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}
+.carta h3{font-size:1.3rem}
+.carta p{color:var(--tenue);margin:0;font-size:.98rem}
+.galleria{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:14px;margin-top:52px}
+.galleria a{position:relative;overflow:hidden;border-radius:14px;background:var(--asfalto2);box-shadow:0 0 0 1px var(--linea)}
+.galleria img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.galleria a:hover img{transform:scale(1.05)}
+.galleria span{position:absolute;inset:auto 0 0;padding:28px 14px 12px;font-size:.88rem;font-weight:500;background:linear-gradient(transparent,rgba(0,0,0,.8));opacity:0;transform:translateY(6px);transition:.25s}
+.galleria a:hover span,.galleria a:focus-visible span{opacity:1;transform:none}
+.galleria .g0{grid-column:span 2;grid-row:span 2}
+.galleria .g5{grid-column:span 2}
+.galleria .g6{grid-column:span 2}
+.pias{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:52px}
+.pia{background:var(--asfalto);border:1px solid var(--linea);border-radius:var(--raggio);overflow:hidden;display:flex;flex-direction:column}
+.pia-img img{aspect-ratio:16/8;object-fit:cover;width:100%}
+.pia-testo{padding:28px 30px 32px}
+.pia h3{font-size:2rem}
+.pia .spunte{margin-top:14px}
+.scarica{position:relative;background:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(255,106,43,.16),transparent 70%),var(--asfalto);border-top:0}
+.scarica>.cordolo{position:absolute;top:0;left:0;right:0}
+.cordolo{height:10px;background:repeating-linear-gradient(90deg,var(--rosso) 0 36px,#f4f4f4 36px 72px)}
+.dls{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:900px;margin-top:48px}
+.dl{background:var(--nero);border:1px solid var(--linea);border-radius:var(--raggio);padding:34px 30px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.dl>svg{width:64px;height:44px;fill:none;stroke:var(--ambra);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.dl h3{margin:0}
+.dl small{color:var(--tenue)}
+.dl details{width:100%;text-align:left;margin-top:6px;border-top:1px solid var(--linea);padding-top:12px}
+.dl summary{cursor:pointer;color:var(--tenue);font-weight:600;font-size:.95rem;text-align:center}
+.dl ol{color:var(--tenue);font-size:.95rem;padding-left:1.3em;margin:14px 0 0}
+.dl li{margin-bottom:6px}
+.nota{color:var(--tenue);margin-top:28px;font-size:.98rem}
+.faq{margin-top:40px;display:grid;gap:12px}
+.faq details{background:var(--asfalto);border:1px solid var(--linea);border-radius:14px;padding:0 22px;transition:border-color .2s}
+.faq details[open]{border-color:#3d434b}
+.faq summary{cursor:pointer;list-style:none;padding:20px 30px 20px 0;font-weight:600;font-size:1.05rem;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font:400 1.6rem/1 var(--corpo);color:var(--arancio);transition:transform .2s}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq p{color:var(--tenue);margin:0 0 20px}
+.piede{background:#0b0c0e;border-top:1px solid var(--linea)}
+.piede-in{display:flex;justify-content:space-between;gap:40px;padding:48px 0 56px;flex-wrap:wrap}
+.piede-in>div:first-child{max-width:460px}
+.piede p{color:var(--tenue);font-size:.92rem;margin-top:14px}
+.piede-link{display:flex;flex-direction:column;gap:10px;align-items:flex-end;text-align:right}
+.piede-link a{color:var(--tenue);text-decoration:none}
+.piede-link a:hover{color:var(--testo)}
+.piede small{color:var(--tenue);font-size:.82rem}
+.pagina-testo main.testo{padding:120px 0 90px}
+.testo h1{font-size:clamp(2.2rem,5vw,3.4rem);text-transform:uppercase;margin-top:.6em}
+.testo h2{font-size:1.7rem;margin-top:1.8em;text-transform:uppercase}
+.testo p,.testo li{color:#c9ced4}
+.testo strong{color:var(--testo)}
+.testo a{color:var(--ambra)}
+.indietro{color:var(--tenue)!important;text-decoration:none;font-size:.95rem}
+.avviso{background:rgba(255,194,61,.1);border:1px solid rgba(255,194,61,.35);border-radius:12px;padding:14px 18px;margin-top:24px;color:var(--ambra)!important}
+mark.da-fare{background:rgba(255,194,61,.18);color:var(--ambra);border-radius:4px;padding:0 3px}
+.tabella{overflow-x:auto;margin:1em 0 1.6em;border:1px solid var(--linea);border-radius:12px}
+.testo table{border-collapse:collapse;width:100%;font-size:.92rem}
+.testo th,.testo td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--linea)}
+.testo th{background:var(--asfalto2);font-weight:600}
+.testo tr:last-child td{border-bottom:0}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(5,6,7,.94);display:none;align-items:center;justify-content:center;flex-direction:column;padding:60px 70px 30px}
+.lb.su{display:flex}
+.lb img{max-width:100%;max-height:calc(100vh - 140px);border-radius:10px;box-shadow:0 20px 80px #000}
+.lb p{color:var(--tenue);margin:16px 0 0}
+.lb button{position:absolute;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;width:48px;height:48px;border-radius:50%;font-size:1.4rem;cursor:pointer}
+.lb button:hover{background:rgba(255,255,255,.18)}
+.lb .chiudi{top:16px;right:16px}.lb .prec{left:14px;top:50%}.lb .succ{right:14px;top:50%}
+.appare{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.appare.vista{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.appare{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media (max-width:1020px){
+.voci{display:none}
+.hamburger{display:block}
+.aperto .voci{display:flex;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:rgba(15,17,19,.97);border-bottom:1px solid var(--linea);padding:8px 20px 18px}
+.aperto .voci a{padding:14px 0;border-bottom:1px solid var(--linea);font-size:1.05rem;color:var(--testo)}
+.aperto{background:rgba(15,17,19,.97)}
+.riga{grid-template-columns:1fr;gap:36px}
+.riga.inversa .riga-img{order:0}
+.riga+.riga{margin-top:80px}
+.carte{grid-template-columns:1fr 1fr}
+.galleria{grid-template-columns:repeat(2,1fr);grid-auto-rows:190px}
+.galleria .g5,.galleria .g6{grid-column:span 1}
+}
+@media (max-width:700px){
+body{font-size:16px}
+.sezione{padding:76px 0}
+.barra .btn-piccolo{display:none}
+.marchio span{font-size:1.15rem}
+.hero{min-height:88vh}
+.hero-in{padding:120px 0 90px}
+.stats{grid-template-columns:1fr 1fr;margin-top:-24px}
+.stat{padding:16px 18px}.stat b{font-size:2.1rem}
+.passi,.carte,.pias,.dls{grid-template-columns:1fr}
+.galleria{grid-auto-rows:150px;gap:10px}
+.galleria span{opacity:1;transform:none;font-size:.78rem;padding:20px 10px 8px}
+.galleria .g0{grid-row:span 2}
+.piede-link{align-items:flex-start;text-align:left}
+.lb{padding:56px 10px 20px}.lb .prec,.lb .succ{top:auto;bottom:16px}
+}
+@media (max-width:420px){
+.barra-in{gap:10px;width:calc(100% - 24px)}
+.destra{gap:6px}
+.marchio{min-width:0;gap:8px}
+.marchio span{font-size:1rem;overflow:hidden;text-overflow:ellipsis}
+.logo{width:30px;height:30px}
+.lingue a{padding:.5em .55em;font-size:.72rem}
+.hamburger{width:36px;padding:10px 6px}
+}
+h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
+.riga>*,.pias>*,.dls>*{min-width:0}
+.testo{overflow-wrap:break-word}
+@media (max-width:700px){
+.tabella{border:0;overflow:visible}
+.testo table,.testo tbody,.testo tr,.testo td{display:block;width:100%}
+.testo thead{display:none}
+.testo tr{border:1px solid var(--linea);border-radius:12px;margin-bottom:12px;padding:6px 0;background:var(--asfalto)}
+.testo td{border:0;padding:6px 14px}
+.testo td::before{content:attr(data-l);display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--arancio);font-weight:700}
+}
+.web-gioca{max-width:900px;margin-top:24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:var(--nero);border:1px solid var(--linea);border-radius:var(--raggio);padding:24px 30px}
+.web-gioca h3{margin:0 0 4px}.web-gioca p{margin:0;color:var(--tenue)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-grande{padding:1.05em 1.9em;font-size:1.2rem}
+.hero-velo{background:
+linear-gradient(180deg,rgba(15,17,19,.88) 0%,rgba(15,17,19,.35) 20%,rgba(15,17,19,0) 42%,rgba(15,17,19,.6) 72%,var(--nero) 100%),
+linear-gradient(90deg,rgba(15,17,19,.9) 0%,rgba(15,17,19,.55) 38%,rgba(15,17,19,.05) 72%)}
+.hero-img{object-position:70% 45%}
+.dove{list-style:none;padding:0;margin:34px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.dove li{display:flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(15,17,19,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--tenue)}
+.dove li a{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.dove svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.800;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dove span{display:flex;flex-direction:column;font-size:.8rem;line-height:1.25}
+.dove b{font:700 1.05rem/1.1 var(--titoli);letter-spacing:.04em;text-transform:uppercase;color:var(--testo)}
+.dove .si{border-color:rgba(255,194,61,.55);color:var(--ambra)}
+.dove .si:hover{background:rgba(255,194,61,.12)}
+.pias{grid-template-columns:repeat(3,1fr)}
+.pia h3{font-size:1.7rem}
+.web-gioca{max-width:900px;margin-top:48px;border-color:rgba(255,106,43,.6);box-shadow:0 20px 60px -30px rgba(255,106,43,.6);padding:28px 32px}
+.web-gioca>svg{width:56px;height:56px;fill:none;stroke:var(--ambra);stroke-width:1.600;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.web-gioca>div{flex:1;min-width:220px}
+.web-gioca h3{font-size:1.8rem}
+.dls{margin-top:24px}
+.arrivo{padding-top:0}
+.arrivo-in{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center;background:var(--asfalto);border:1px solid var(--linea);border-radius:var(--raggio);padding:0;overflow:hidden}
+.arrivo-in figure{margin:0;height:100%}
+.arrivo-in img{width:100%;height:100%;min-height:320px;object-fit:cover}
+.arrivo-in>div{padding:40px 44px 40px 0}
+.arrivo dl{margin:18px 0 0}
+.arrivo dt{font:700 1.3rem/1.1 var(--titoli);text-transform:uppercase;letter-spacing:.03em;color:var(--ambra);margin-top:16px}
+.arrivo dd{margin:4px 0 0;color:var(--tenue)}
+.fonti{font-size:.78rem!important;color:var(--tenue)!important}
+.solo-voce{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.galleria .g5,.galleria .g6{grid-column:span 2}
+@media (max-width:1020px){.pias{grid-template-columns:1fr}.arrivo-in{grid-template-columns:1fr;gap:0}.arrivo-in>div{padding:28px 24px 32px}.arrivo-in img{min-height:200px;max-height:300px}}
+@media (max-width:700px){.dove li{flex:1 1 44%;padding:9px 10px}.web-gioca{padding:22px 20px}.web-gioca .btn{width:100%;justify-content:center}.btn-grande{font-size:1.08rem}}
+.leggi{margin-top:22px}.leggi a{color:var(--ambra);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,194,61,.4)}
+.leggi a:hover{border-color:var(--ambra)}
+.hero-basso{min-height:min(74vh,700px)}
+.hero-basso h1{max-width:18ch}
+.azioni.centrate{justify-content:center}
+.riga-testo h2{font-size:clamp(1.8rem,3.4vw,2.6rem)}
+.pagina-testo main.tel{padding:120px 0 80px}
+.tel h1{font-size:clamp(2.1rem,7vw,3.2rem);text-transform:uppercase;margin:.2em 0 .5em;text-wrap:balance}
+.tel-carta{margin-top:26px;padding:24px 22px;border-radius:20px;background:var(--asfalto);border:1px solid var(--linea)}
+.tel-app{border-color:rgba(255,106,43,.55);background:linear-gradient(180deg,rgba(255,106,43,.1),var(--asfalto) 60%)}
+.tel-carta h2{display:flex;align-items:center;gap:.5em;font-size:1.5rem;margin:0 0 .6em;text-transform:uppercase}
+.tel-carta h2 svg{width:28px;height:28px;flex:none;fill:none;stroke:var(--arancio);stroke-width:2}
+.tel-carta p{color:var(--tenue);margin:.6em 0 0}
+.tel-punti{list-style:none;padding:0;margin:0 0 1.2em;display:grid;gap:.45em}
+.tel-punti li{display:flex;gap:.6em;align-items:center}.tel-punti svg{width:18px;height:18px;color:var(--ambra);flex:none}
+.tel-carta .btn-grande{width:100%;justify-content:center}
+.tel-nota{font-size:.9rem}
+.tel-copia{display:flex;gap:10px;margin-top:14px}
+.tel-copia input{flex:1;min-width:0;background:var(--nero);border:1px solid var(--linea);border-radius:12px;color:var(--testo);font:inherit;font-size:.95rem;padding:.6em .8em}
+.tel [hidden]{display:none!important}
+.tel-comunque{margin-top:26px}.tel-comunque .btn{width:100%;justify-content:center;text-align:center}
+.social{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:20px}
+.social b{color:var(--tenue);font-size:.92rem;font-weight:600;margin-right:6px}
+.social a,.social button{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-width:44px;height:44px;padding:0 12px;
+border:1px solid var(--linea);border-radius:999px;background:var(--asfalto);color:var(--testo);font:600 .95rem var(--corpo);text-decoration:none;cursor:pointer}
+.social a:hover,.social button:hover{border-color:var(--ambra);color:var(--ambra)}
+.social svg{width:18px;height:18px;flex:none;fill:currentColor}
+.social svg.tratto{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.social .fumetto:empty{display:none}
+.social.grande{justify-content:center;gap:12px;margin-top:30px}
+.social.grande a,.social.grande button{height:50px;padding:0 20px}
+#community h3{margin-top:36px}
+.dove .presto{border-style:dashed;border-color:rgba(255,255,255,.14);background:none;backdrop-filter:none;-webkit-backdrop-filter:none;opacity:.72;cursor:default}
+.dove .presto b{color:var(--tenue)}
+.dove .presto span{font-style:italic}
+.dove .si{box-shadow:0 0 0 1px rgba(255,194,61,.25) inset}
+.sezione.altro{padding-top:20px}
+.gioca-fondo{margin:10px 0 70px}
+.voci{gap:18px}
+.voci a{white-space:nowrap}
+@media (max-width:1280px){.voci{gap:13px}.voci a{font-size:.85rem}.barra .btn-piccolo{padding-left:14px;padding-right:14px}}
+@media (min-width:1021px) and (max-width:1130px){.barra .marchio span{display:none}}
+.marchio .tm{font-size:.5em;vertical-align:super;line-height:0;margin-left:2px;opacity:.7}
+.avvisami{display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;margin-top:28px;margin-bottom:28px;padding:18px 24px;border:1px solid var(--ambra);border-radius:16px;background:rgba(255,194,61,.08)}
+.avvisami div{display:flex;align-items:center;gap:14px;flex:1 1 300px}.avvisami p{margin:0}.avvisami svg{flex:none;width:32px;height:32px;fill:none;stroke:var(--ambra);stroke-width:2}
+@media (max-width:700px){.avvisami{margin-left:16px;margin-right:16px;width:auto}.avvisami .btn{width:100%;justify-content:center}}</style>
   <script>try{localStorage.setItem('lingua','en')}catch(e){}</script>
-  <link rel="stylesheet" href="../assets/css/piste.css?v=0.77">
+  <style>.pagina-testo main.piste{padding:112px 0 80px}
+.briciole ol{list-style:none;display:flex;flex-wrap:wrap;gap:.2em .6em;padding:0;margin:0 0 1.4em;font-size:.86rem;color:var(--tenue)}
+.briciole li+li::before{content:"/";margin-right:.6em;opacity:.5}
+.briciole a{color:var(--tenue);text-decoration:none}.briciole a:hover{color:var(--ambra)}
+.briciole span{color:var(--testo)}
+.piste h1{font-size:clamp(2.6rem,6vw,4.4rem);text-transform:uppercase}
+.piste-intro{max-width:62ch}
+.piste-gruppo{margin-top:56px}
+.piste-gruppo h2{font-size:clamp(1.8rem,3.4vw,2.5rem);text-transform:uppercase;margin-bottom:.2em}
+.piste-gruppo .guida{font-size:1rem;margin:0 0 22px}
+.piste-griglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.pista-scheda{display:flex;flex-direction:column;gap:10px;padding:16px;background:var(--asfalto);border:1px solid var(--linea);border-radius:var(--raggio);
+text-decoration:none;color:var(--testo);transition:border-color .2s,transform .2s}
+.pista-scheda:hover{border-color:var(--arancio);transform:translateY(-3px)}
+.pista-scheda .mini{width:100%;height:130px;background:#121418;border-radius:12px;padding:8px}
+.pista-nome{font:800 1.35rem/1.1 var(--titoli);text-transform:uppercase;letter-spacing:.02em}
+.pista-dati{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--tenue);font-size:.92rem}
+.pista-dati b{color:var(--ambra);font-weight:700}
+.diff{font-style:normal;font:700 .74rem/1 var(--corpo);letter-spacing:.08em;text-transform:uppercase;padding:.45em .7em;border-radius:999px;white-space:nowrap}
+.diff.d0{background:rgba(76,175,80,.16);color:#8fdc93}
+.diff.d1{background:rgba(255,194,61,.16);color:var(--ambra)}
+.diff.d2{background:rgba(229,57,53,.18);color:#ff8a86}
+.pista-corpo{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:8px}
+.pista-mappa{margin:0;background:#121418;border:1px solid var(--linea);border-radius:var(--raggio);padding:22px}
+.pista-mappa .mappa{display:block;width:100%;height:auto;max-height:520px}
+.pista-numeri{margin:0 0 22px;border:1px solid var(--linea);border-radius:var(--raggio);overflow:hidden;background:var(--asfalto)}
+.pista-numeri div{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 18px;border-bottom:1px solid var(--linea)}
+.pista-numeri div:last-child{border-bottom:0}
+.pista-numeri dt{color:var(--tenue);font-size:.93rem}
+.pista-numeri dd{margin:0;font-weight:700;text-align:right}
+.pista-lato .btn{width:100%;justify-content:center}
+.pista-lato .btn svg{width:18px;height:18px}
+.pista-nota{color:var(--tenue);font-size:.9rem;margin:.9em 0 0}
+.pista-testo{max-width:70ch;margin-top:44px}
+.pista-testo h2{font-size:1.9rem;text-transform:uppercase;margin-top:1.3em}
+.pista-testo p{color:#d5d9de}
+.pista-testo a{color:var(--ambra)}
+.pista-vicine{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;margin:52px 0 26px;padding-top:26px;border-top:1px solid var(--linea)}
+.pista-vicine a{color:var(--testo);text-decoration:none;font:800 1.2rem/1.2 var(--titoli);text-transform:uppercase}
+.pista-vicine a:hover{color:var(--ambra)}
+.pista-vicine a:last-child{text-align:right}
+.pista-vicine small{display:block;font:500 .8rem/1.4 var(--corpo);color:var(--tenue);text-transform:none;letter-spacing:0}
+.piste .fonti{color:var(--tenue);font-size:.85rem;margin-top:30px}
+@media (max-width:820px){.pista-corpo{grid-template-columns:1fr}.pista-vicine{grid-template-columns:1fr 1fr}.pista-vicine a:nth-child(2){grid-column:1/-1;grid-row:2;text-align:center}
+.piste-griglia{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pista-scheda .mini{height:100px}.pista-nome{font-size:1.12rem}.pista-dati{flex-direction:column;align-items:flex-start}}
+.classifica{margin-top:28px;padding:20px;background:var(--asfalto);border:1px solid var(--linea);border-radius:var(--raggio);scroll-margin-top:90px}
+.classifica-testa{display:flex;gap:18px;align-items:center;margin-bottom:14px}
+.classifica-testa .mini{width:120px;height:74px;flex:none;background:#121418;border-radius:10px;padding:6px}
+.classifica-testa h3{font-size:1.7rem;text-transform:uppercase;margin:0}
+.classifica-testa p{margin:0;color:var(--tenue);font-size:.92rem}
+.classifica-testa a,.gara a:not(.btn):not(.pista-scheda){color:var(--ambra)}
+.tempi-scorri{overflow-x:auto}
+.tempi{width:100%;border-collapse:collapse;font-size:.96rem;min-width:520px}
+.tempi th{text-align:left;font:700 .74rem/1 var(--corpo);letter-spacing:.1em;text-transform:uppercase;color:var(--tenue);padding:10px 12px;border-bottom:1px solid var(--linea)}
+.tempi td{padding:11px 12px;border-bottom:1px solid var(--linea);font-variant-numeric:tabular-nums}
+.tempi tr:last-child td{border-bottom:0}
+.tempi tr.primo td{color:var(--ambra)}
+.tempi td:first-child{width:3.2em;color:var(--tenue)}
+.tempi .tenue{color:var(--tenue)}
+.avviso,.attesa{padding:16px 18px;border:1px dashed var(--linea);border-radius:14px;color:var(--tenue)}
+.pista-scheda{scroll-margin-top:90px}
+.pista-numeri small{display:block;color:var(--tenue);font-weight:400}
+.pista-numeri dd a{color:var(--ambra)}
+.pista-testo ol{padding-left:1.2em;color:#d5d9de}.pista-testo li{margin:.45em 0}
+.stati{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.stato{background:var(--asfalto);border:1px solid var(--linea);border-radius:var(--raggio);padding:22px}
+.stato h3{font-size:1.6rem;text-transform:uppercase;margin:0 0 .3em}
+.stato-etichetta{display:inline-block;font:700 .74rem/1 var(--corpo);letter-spacing:.08em;text-transform:uppercase;padding:.45em .7em;border-radius:999px;background:rgba(255,194,61,.16);color:var(--ambra);margin:0 0 .8em}
+.stato.on .stato-etichetta{background:rgba(76,175,80,.16);color:#8fdc93}
+.stato p{color:var(--tenue);margin:0 0 1em;font-size:.96rem}
+.versione{border-left:3px solid var(--linea);padding:2px 0 8px 22px;margin:26px 0;max-width:72ch;scroll-margin-top:90px}
+.versione:first-of-type{border-color:var(--arancio)}
+.versione h3{font-size:1.8rem;text-transform:uppercase;margin:0;display:flex;gap:12px;align-items:center}
+.versione-data{color:var(--tenue);font-size:.9rem;margin:.2em 0 .6em}
+.versione ul{padding-left:1.1em;margin:0;color:#d5d9de}.versione li{margin:.4em 0}
+.versione a{color:var(--ambra)}
+.stato-piede{color:var(--tenue)!important}
+@media (max-width:820px){.stati{grid-template-columns:1fr}.classifica{padding:14px}.classifica-testa .mini{width:84px;height:56px}}
+.classifica{min-width:0;overflow:hidden}
+.tempi td,.tempi th{white-space:nowrap}
+@media (max-width:820px){.tempi{min-width:0;font-size:.88rem}.tempi th:nth-child(4),.tempi td:nth-child(4),.tempi th:nth-child(6),.tempi td:nth-child(6){display:none}.tempi td,.tempi th{padding:9px 8px}}
+.pista-scheda{min-width:0}
+@media (max-width:820px){.pista-scheda .diff{white-space:normal;font-size:.64rem;letter-spacing:.03em;line-height:1.25;border-radius:10px}}
+.citta-griglia{grid-template-columns:repeat(4,minmax(0,1fr));margin:44px 0 34px}
+.citta-griglia .pista-dati i{font-style:normal;color:var(--tenue)}
+.ritrovi{padding-top:0}
+.carte.tre{margin-top:34px}
+a.ritrovo{display:block;text-decoration:none;color:var(--testo);position:relative}
+a.ritrovo:hover{border-color:var(--arancio);transform:translateY(-3px)}
+a.ritrovo h3{font-size:1.6rem;text-transform:uppercase}
+a.ritrovo span{color:var(--arancio);font-weight:700}
+.pista-vai{display:flex;flex-wrap:wrap;gap:8px 22px;margin:1.1em 0 0;font-size:.95rem}
+.pista-vai a{color:var(--ambra);text-decoration:none}.pista-vai a:hover{text-decoration:underline}
+@media (max-width:820px){.citta-griglia{grid-template-columns:repeat(2,minmax(0,1fr))}.carte.tre{grid-template-columns:1fr}}
+#citta .stretto{max-width:760px;margin-inline:auto}
+.pista-scheda.con-foto{padding:14px}
+.citta-foto{display:block;width:100%;height:150px;object-fit:contain;object-position:center bottom}
+.citta-foto.piena{object-fit:cover;border-radius:12px}
+.pista-foto{margin:0 0 18px;background:#121418;border:1px solid var(--linea);border-radius:var(--raggio);padding:16px 16px 10px}
+.pista-foto .citta-foto{height:auto;max-height:240px}
+.pista-foto figcaption,.crediti-foto{font-size:.78rem;color:var(--tenue);line-height:1.5}
+.pista-foto figcaption{margin-top:8px;text-align:center}
+.pista-foto a,.crediti-foto a{color:var(--tenue);text-decoration:underline}
+.crediti-foto{max-width:900px;margin:18px auto 0;text-align:center}
+@media (max-width:820px){.citta-foto{height:104px}}
+.impresa{height:18px;border-radius:9px;background:#1b1e23;border:1px solid var(--linea);overflow:hidden;max-width:640px}
+.impresa span{display:block;height:100%;background:linear-gradient(90deg,var(--arancio),#ffb347);border-radius:9px;min-width:0}
+.impresa-stato{margin-top:10px}</style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Italy Slot Car", "alternateName": [], "description": "A 1:32 slot car game on the real streets of Italy: twelve cities rebuilt, from Milan to Noto. Free in your browser, coming to Android and Quest 3.", "genre": ["Racing", "Simulation"], "gamePlatform": ["Web browser", "Android", "Meta Quest 3"], "applicationCategory": "Game", "operatingSystem": "Web, Android", "inLanguage": ["it", "en", "de"], "softwareVersion": "0.77", "playMode": ["SinglePlayer", "MultiPlayer"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "url": "https://italyslotcar.com/en/", "image": "https://italyslotcar.com/assets/img/og.jpg", "publisher": {"@type": "Organization", "name": "Italy Slot Car", "url": "https://italyslotcar.com/", "email": "info@italyslotcar.com", "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": "info@italyslotcar.com", "availableLanguage": ["it", "en", "de"]}}, "sameAs": ["https://www.instagram.com/italyslotcar/"]}</script>
 </head>
 <body id="top">
@@ -43,7 +443,7 @@
 </header>
 <main>
 <section class="hero">
-  <img class="hero-img" src="../assets/img/sestri-alto-1600.webp?i=4" srcset="../assets/img/sestri-alto-800.webp?i=4 800w, ../assets/img/sestri-alto-1600.webp?i=4 1600w" sizes="(max-width: 900px) 100vw, 60vw" alt="Sestri Levante from above" loading="eager" decoding="async">
+  <img class="hero-img" src="../assets/img/sestri-alto-1600.webp?i=4" srcset="../assets/img/sestri-alto-800.webp?i=4 800w, ../assets/img/sestri-alto-1280.webp?i=4 1280w, ../assets/img/sestri-alto-1600.webp?i=4 1600w" sizes="100vw" alt="Sestri Levante from above" loading="eager" fetchpriority="high" decoding="async">
   <div class="hero-velo"></div>
   <div class="contenitore hero-in">
     <p class="occhiello">Playtest Alpha in your browser · Android and Meta Quest 3 coming soon</p>
@@ -70,7 +470,7 @@
 <aside class="avvisami contenitore" aria-label="Want to test the app first?"><div><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="3" width="14" height="26" rx="3"/><path d="M14 25h4"/></svg><p><strong>Want to test the app first?</strong> Leave your email: we write when a version for Android or Quest 3 is ready.</p></div><a class="btn btn-piccolo" href="test-slot-car-app.html">Notify me</a></aside>
 <section class="sezione scura" id="vetrina">
   <article class="riga contenitore">
-    <figure class="riga-img"><a href="../assets/img/menu-italia-1600.webp?i=4" data-galleria="v" data-didascalia="The game menu: a map of Italy with the track linking the cities"><img class="" src="../assets/img/menu-italia-1600.webp?i=4" srcset="../assets/img/menu-italia-800.webp?i=4 800w, ../assets/img/menu-italia-1600.webp?i=4 1600w" sizes="(max-width: 900px) 100vw, 60vw" alt="The game menu: a map of Italy with the track linking the cities" loading="lazy" decoding="async"></a></figure>
+    <figure class="riga-img"><a href="../assets/img/menu-italia-1600.webp?i=4" data-galleria="v" data-didascalia="The game menu: a map of Italy with the track linking the cities"><img class="" src="../assets/img/menu-italia-1600.webp?i=4" srcset="../assets/img/menu-italia-800.webp?i=4 800w, ../assets/img/menu-italia-1280.webp?i=4 1280w, ../assets/img/menu-italia-1600.webp?i=4 1600w" sizes="(max-width: 900px) 100vw, (max-width: 1340px) 47vw, 632px" alt="The game menu: a map of Italy with the track linking the cities" loading="lazy" decoding="async"></a></figure>
     <div class="riga-testo">
       <p class="occhiello">Italian cities only</p>
       <h2>The menu is Italy. The track runs right across it.</h2>
@@ -79,7 +479,7 @@
     </div>
   </article>
   <article class="riga contenitore inversa">
-    <figure class="riga-img"><a href="../assets/img/sestri-tv-1600.webp?i=4" data-galleria="v" data-didascalia="Racing in Sestri, TV direction"><img class="" src="../assets/img/sestri-tv-1600.webp?i=4" srcset="../assets/img/sestri-tv-800.webp?i=4 800w, ../assets/img/sestri-tv-1600.webp?i=4 1600w" sizes="(max-width: 900px) 100vw, 60vw" alt="Racing in Sestri, TV direction" loading="lazy" decoding="async"></a></figure>
+    <figure class="riga-img"><a href="../assets/img/sestri-tv-1600.webp?i=4" data-galleria="v" data-didascalia="Racing in Sestri, TV direction"><img class="" src="../assets/img/sestri-tv-1600.webp?i=4" srcset="../assets/img/sestri-tv-800.webp?i=4 800w, ../assets/img/sestri-tv-1280.webp?i=4 1280w, ../assets/img/sestri-tv-1600.webp?i=4 1600w" sizes="(max-width: 900px) 100vw, (max-width: 1340px) 47vw, 632px" alt="Racing in Sestri, TV direction" loading="lazy" decoding="async"></a></figure>
     <div class="riga-testo">
       <p class="occhiello">Physics</p>
       <h2>The tail steps out. Holding it is up to you.</h2>
@@ -88,7 +488,7 @@
     </div>
   </article>
   <article class="riga contenitore">
-    <figure class="riga-img"><a href="../assets/img/verona-alto-1600.webp?i=4" data-galleria="v" data-didascalia="Verona from above"><img class="" src="../assets/img/verona-alto-1600.webp?i=4" srcset="../assets/img/verona-alto-800.webp?i=4 800w, ../assets/img/verona-alto-1600.webp?i=4 1600w" sizes="(max-width: 900px) 100vw, 60vw" alt="Verona from above" loading="lazy" decoding="async"></a></figure>
+    <figure class="riga-img"><a href="../assets/img/verona-alto-1600.webp?i=4" data-galleria="v" data-didascalia="Verona from above"><img class="" src="../assets/img/verona-alto-1600.webp?i=4" srcset="../assets/img/verona-alto-800.webp?i=4 800w, ../assets/img/verona-alto-1280.webp?i=4 1280w, ../assets/img/verona-alto-1600.webp?i=4 1600w" sizes="(max-width: 900px) 100vw, (max-width: 1340px) 47vw, 632px" alt="Verona from above" loading="lazy" decoding="async"></a></figure>
     <div class="riga-testo">
       <p class="occhiello">Online, on every device</p>
       <h2>Computer, phone and headset in the same race.</h2>
@@ -97,7 +497,7 @@
     </div>
   </article>
 </section>
-<section class="sezione" id="citta"><div class="contenitore"><div class="stretto centro"><p class="occhiello">The cities</p><h2>Twelve real cities, one track: the street.</h2><p class="guida">Every city has its own page with the lap map, the real metres and the metres at 1:32 scale.</p></div><div class="piste-griglia citta-griglia"><a class="pista-scheda con-foto" href="tracks/sestri-levante-slot-car-track.html"><img class="citta-foto" src="/assets/img/citta/sestri.webp?i=1" alt="Sestri Levante: cardboard cut-out made from a real photo" loading="lazy" decoding="async" width="800" height="430"><span class="pista-nome">Sestri Levante</span><span class="pista-dati"><b>1183 m</b><i>1:32 · 37.0 m</i></span></a><a class="pista-scheda con-foto" href="tracks/pisa-slot-car-track.html"><img class="citta-foto piena" src="/assets/img/pisa-strada-800.webp?i=4" alt="Pisa in the game" loading="lazy" decoding="async" width="800" height="450"><span class="pista-nome">Pisa</span><span class="pista-dati"><b>1353 m</b><i>1:32 · 42.3 m</i></span></a><a class="pista-scheda con-foto" href="tracks/verona-slot-car-track.html"><img class="citta-foto" src="/assets/img/citta/verona.webp?i=1" alt="Verona: cardboard cut-out made from a real photo" loading="lazy" decoding="async" width="800" height="430"><span class="pista-nome">Verona</span><span class="pista-dati"><b>1122 m</b><i>1:32 · 35.0 m</i></span></a><a class="pista-scheda con-foto" href="tracks/rome-slot-car-track.html"><img class="citta-foto" src="/assets/img/citta/roma.webp?i=1" alt="Rome: cardboard cut-out made from a real photo" loading="lazy" decoding="async" width="800" height="430"><span class="pista-nome">Rome</span><span class="pista-dati"><b>996 m</b><i>1:32 · 31.1 m</i></span></a><a class="pista-scheda con-foto" href="tracks/bologna-slot-car-track.html"><img class="citta-foto" src="/assets/img/citta/bologna.webp?i=1" alt="Bologna: cardboard cut-out made from a real photo" loading="lazy" decoding="async" width="800" height="430"><span class="pista-nome">Bologna</span><span class="pista-dati"><b>1320 m</b><i>1:32 · 41.2 m</i></span></a><a class="pista-scheda con-foto" href="tracks/sirmione-slot-car-track.html"><img class="citta-foto" src="/assets/img/citta/sirmione.webp?i=1" alt="Sirmione: cardboard cut-out made from a real photo" loading="lazy" decoding="async" width="800" height="430"><span class="pista-nome">Sirmione</span><span class="pista-dati"><b>1461 m</b><i>1:32 · 45.6 m</i></span></a><a class="pista-scheda con-foto" href="tracks/noto-slot-car-track.html"><img class="citta-foto" src="/assets/img/citta/noto.webp?i=1" alt="Noto: cardboard cut-out made from a real photo" loading="lazy" decoding="async" width="800" height="430"><span class="pista-nome">Noto</span><span class="pista-dati"><b>1258 m</b><i>1:32 · 39.3 m</i></span></a><a class="pista-scheda con-foto" href="tracks/assisi-slot-car-track.html"><img class="citta-foto" src="/assets/img/citta/assisi.webp?i=1" alt="Assisi: cardboard cut-out made from a real photo" loading="lazy" decoding="async" width="800" height="430"><span class="pista-nome">Assisi</span><span class="pista-dati"><b>1087 m</b><i>1:32 · 34.0 m</i></span></a><a class="pista-scheda con-foto" href="tracks/florence-slot-car-track.html"><img class="citta-foto" src="/assets/img/citta/firenze.webp?i=1" alt="Florence: cardboard cut-out made from a real photo" loading="lazy" decoding="async" width="800" height="430"><span class="pista-nome">Florence</span><span class="pista-dati"><b>1538 m</b><i>1:32 · 48.1 m</i></span></a><a class="pista-scheda con-foto" href="tracks/rome-st-peters-slot-car-track.html"><img class="citta-foto" src="/assets/img/citta/sanpietro.webp?i=1" alt="Rome St Peter&#x27;s: cardboard cut-out made from a real photo" loading="lazy" decoding="async" width="800" height="430"><span class="pista-nome">Rome St Peter&#x27;s</span><span class="pista-dati"><b>1091 m</b><i>1:32 · 34.1 m</i></span></a><a class="pista-scheda con-foto" href="tracks/milan-slot-car-track.html"><img class="citta-foto" src="/assets/img/citta/milano.webp?i=1" alt="Milan: cardboard cut-out made from a real photo" loading="lazy" decoding="async" width="800" height="430"><span class="pista-nome">Milan</span><span class="pista-dati"><b>1220 m</b><i>1:32 · 38.1 m</i></span></a><a class="pista-scheda con-foto" href="tracks/naples-slot-car-track.html"><img class="citta-foto" src="/assets/img/citta/napoli.webp?i=1" alt="Naples: cardboard cut-out made from a real photo" loading="lazy" decoding="async" width="800" height="430"><span class="pista-nome">Naples</span><span class="pista-dati"><b>2633 m</b><i>1:32 · 82.3 m</i></span></a></div><p class="centro"><a class="btn btn-vuoto" href="tracks/">All 12 tracks</a></p><p class="fonti crediti-foto">The city cut-outs are photos from Wikimedia Commons, cut out and retouched by us in the style of the game and reusable under the same licence. Sestri Levante: <a href="https://commons.wikimedia.org/wiki/File:Sestri_Levante_-_baia_del_silenzio.jpg" rel="noopener nofollow">Raffaele pagani</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener nofollow license">CC BY-SA 4.0</a>; Verona: <a href="https://commons.wikimedia.org/wiki/File:Arena-XE3F2406a.jpg" rel="noopener nofollow">Claconvr</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener nofollow license">CC BY-SA 4.0</a>; Rome: <a href="https://commons.wikimedia.org/wiki/File:Piazza_Navona_1.jpg" rel="noopener nofollow">Myrabella</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="noopener nofollow license">CC BY-SA 3.0</a>; Bologna: <a href="https://commons.wikimedia.org/wiki/File:Torri_di_Bologna,_Bologna.jpg" rel="noopener nofollow">Fabio Ciminelli</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener nofollow license">CC BY-SA 4.0</a>; Sirmione: <a href="https://commons.wikimedia.org/wiki/File:Castello_Scaligero_di_Sirmione.jpg" rel="noopener nofollow">Ivan 63</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener nofollow license">CC BY-SA 4.0</a>; Noto: <a href="https://commons.wikimedia.org/wiki/File:Il_Duomo_de_San_Nicol%C3%B2,_Noto_SR,_Sicily,_Italy_-_panoramio.jpg" rel="noopener nofollow">trolvag</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="noopener nofollow license">CC BY-SA 3.0</a>; Assisi: <a href="https://commons.wikimedia.org/wiki/File:Basilica_of_San_Francesco_d%27Assisi,_Assisi,_Province_of_Perugia,_Umbria,_Italy_-_panoramio.jpg" rel="noopener nofollow">trolvag</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="noopener nofollow license">CC BY-SA 3.0</a>; Florence: <a href="https://commons.wikimedia.org/wiki/File:Firenze_-_Cattedrale_di_Santa_Maria_del_Fiore_-_2023-09-21_20-43-59_001.jpg" rel="noopener nofollow">FrancescoSchiraldi85</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener nofollow license">CC BY-SA 4.0</a>; Rome St Peter&#x27;s: <a href="https://commons.wikimedia.org/wiki/File:Basilica_di_San_Pietro_in_Vaticano_September_2015-1a.jpg" rel="noopener nofollow">Alvesgaspar</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener nofollow license">CC BY-SA 4.0</a>; Milan: <a href="https://commons.wikimedia.org/wiki/File:Milan_Cathedral_from_Piazza_del_Duomo.jpg" rel="noopener nofollow">Jiuguang Wang</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="noopener nofollow license">CC BY-SA 3.0</a>; Naples: <a href="https://commons.wikimedia.org/wiki/File:Napoli_-_Maschio_Angioino_-_202209302342_3.jpg" rel="noopener nofollow">Richard Nevell</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener nofollow license">CC BY-SA 4.0</a>.</p></div></section>
+<section class="sezione" id="citta"><div class="contenitore"><div class="stretto centro"><p class="occhiello">The cities</p><h2>Twelve real cities, one track: the street.</h2><p class="guida">Every city has its own page with the lap map, the real metres and the metres at 1:32 scale.</p></div><div class="piste-griglia citta-griglia"><a class="pista-scheda con-foto" href="tracks/sestri-levante-slot-car-track.html"><img class="citta-foto" src="/assets/img/citta/sestri.webp?i=1" srcset="/assets/img/citta/sestri-320.webp?i=1 320w, /assets/img/citta/sestri-480.webp?i=1 480w, /assets/img/citta/sestri.webp?i=1 800w" sizes="(max-width: 700px) 42vw, (max-width: 900px) 344px, 258px" alt="Sestri Levante: cardboard cut-out made from a real photo" loading="lazy" decoding="async" width="800" height="430"><span class="pista-nome">Sestri Levante</span><span class="pista-dati"><b>1183 m</b><i>1:32 · 37.0 m</i></span></a><a class="pista-scheda con-foto" href="tracks/pisa-slot-car-track.html"><img class="citta-foto piena" src="/assets/img/pisa-strada-800.webp?i=4" srcset="/assets/img/pisa-strada-320.webp?i=4 320w, /assets/img/pisa-strada-480.webp?i=4 480w, /assets/img/pisa-strada-800.webp?i=4 800w" sizes="(max-width: 700px) 42vw, (max-width: 900px) 344px, 258px" alt="Pisa in the game" loading="lazy" decoding="async" width="800" height="450"><span class="pista-nome">Pisa</span><span class="pista-dati"><b>1353 m</b><i>1:32 · 42.3 m</i></span></a><a class="pista-scheda con-foto" href="tracks/verona-slot-car-track.html"><img class="citta-foto" src="/assets/img/citta/verona.webp?i=1" srcset="/assets/img/citta/verona-320.webp?i=1 320w, /assets/img/citta/verona-480.webp?i=1 480w, /assets/img/citta/verona.webp?i=1 800w" sizes="(max-width: 700px) 42vw, (max-width: 900px) 344px, 258px" alt="Verona: cardboard cut-out made from a real photo" loading="lazy" decoding="async" width="800" height="430"><span class="pista-nome">Verona</span><span class="pista-dati"><b>1122 m</b><i>1:32 · 35.0 m</i></span></a><a class="pista-scheda con-foto" href="tracks/rome-slot-car-track.html"><img class="citta-foto" src="/assets/img/citta/roma.webp?i=1" srcset="/assets/img/citta/roma-320.webp?i=1 320w, /assets/img/citta/roma-480.webp?i=1 480w, /assets/img/citta/roma.webp?i=1 800w" sizes="(max-width: 700px) 42vw, (max-width: 900px) 344px, 258px" alt="Rome: cardboard cut-out made from a real photo" loading="lazy" decoding="async" width="800" height="430"><span class="pista-nome">Rome</span><span class="pista-dati"><b>996 m</b><i>1:32 · 31.1 m</i></span></a><a class="pista-scheda con-foto" href="tracks/bologna-slot-car-track.html"><img class="citta-foto" src="/assets/img/citta/bologna.webp?i=1" srcset="/assets/img/citta/bologna-320.webp?i=1 320w, /assets/img/citta/bologna-480.webp?i=1 480w, /assets/img/citta/bologna.webp?i=1 800w" sizes="(max-width: 700px) 42vw, (max-width: 900px) 344px, 258px" alt="Bologna: cardboard cut-out made from a real photo" loading="lazy" decoding="async" width="800" height="430"><span class="pista-nome">Bologna</span><span class="pista-dati"><b>1320 m</b><i>1:32 · 41.2 m</i></span></a><a class="pista-scheda con-foto" href="tracks/sirmione-slot-car-track.html"><img class="citta-foto" src="/assets/img/citta/sirmione.webp?i=1" srcset="/assets/img/citta/sirmione-320.webp?i=1 320w, /assets/img/citta/sirmione-480.webp?i=1 480w, /assets/img/citta/sirmione.webp?i=1 800w" sizes="(max-width: 700px) 42vw, (max-width: 900px) 344px, 258px" alt="Sirmione: cardboard cut-out made from a real photo" loading="lazy" decoding="async" width="800" height="430"><span class="pista-nome">Sirmione</span><span class="pista-dati"><b>1461 m</b><i>1:32 · 45.6 m</i></span></a><a class="pista-scheda con-foto" href="tracks/noto-slot-car-track.html"><img class="citta-foto" src="/assets/img/citta/noto.webp?i=1" srcset="/assets/img/citta/noto-320.webp?i=1 320w, /assets/img/citta/noto-480.webp?i=1 480w, /assets/img/citta/noto.webp?i=1 800w" sizes="(max-width: 700px) 42vw, (max-width: 900px) 344px, 258px" alt="Noto: cardboard cut-out made from a real photo" loading="lazy" decoding="async" width="800" height="430"><span class="pista-nome">Noto</span><span class="pista-dati"><b>1258 m</b><i>1:32 · 39.3 m</i></span></a><a class="pista-scheda con-foto" href="tracks/assisi-slot-car-track.html"><img class="citta-foto" src="/assets/img/citta/assisi.webp?i=1" srcset="/assets/img/citta/assisi-320.webp?i=1 320w, /assets/img/citta/assisi-480.webp?i=1 480w, /assets/img/citta/assisi.webp?i=1 800w" sizes="(max-width: 700px) 42vw, (max-width: 900px) 344px, 258px" alt="Assisi: cardboard cut-out made from a real photo" loading="lazy" decoding="async" width="800" height="430"><span class="pista-nome">Assisi</span><span class="pista-dati"><b>1087 m</b><i>1:32 · 34.0 m</i></span></a><a class="pista-scheda con-foto" href="tracks/florence-slot-car-track.html"><img class="citta-foto" src="/assets/img/citta/firenze.webp?i=1" srcset="/assets/img/citta/firenze-320.webp?i=1 320w, /assets/img/citta/firenze-480.webp?i=1 480w, /assets/img/citta/firenze.webp?i=1 800w" sizes="(max-width: 700px) 42vw, (max-width: 900px) 344px, 258px" alt="Florence: cardboard cut-out made from a real photo" loading="lazy" decoding="async" width="800" height="430"><span class="pista-nome">Florence</span><span class="pista-dati"><b>1538 m</b><i>1:32 · 48.1 m</i></span></a><a class="pista-scheda con-foto" href="tracks/rome-st-peters-slot-car-track.html"><img class="citta-foto" src="/assets/img/citta/sanpietro.webp?i=1" srcset="/assets/img/citta/sanpietro-320.webp?i=1 320w, /assets/img/citta/sanpietro-480.webp?i=1 480w, /assets/img/citta/sanpietro.webp?i=1 800w" sizes="(max-width: 700px) 42vw, (max-width: 900px) 344px, 258px" alt="Rome St Peter&#x27;s: cardboard cut-out made from a real photo" loading="lazy" decoding="async" width="800" height="430"><span class="pista-nome">Rome St Peter&#x27;s</span><span class="pista-dati"><b>1091 m</b><i>1:32 · 34.1 m</i></span></a><a class="pista-scheda con-foto" href="tracks/milan-slot-car-track.html"><img class="citta-foto" src="/assets/img/citta/milano.webp?i=1" srcset="/assets/img/citta/milano-320.webp?i=1 320w, /assets/img/citta/milano-480.webp?i=1 480w, /assets/img/citta/milano.webp?i=1 800w" sizes="(max-width: 700px) 42vw, (max-width: 900px) 344px, 258px" alt="Milan: cardboard cut-out made from a real photo" loading="lazy" decoding="async" width="800" height="430"><span class="pista-nome">Milan</span><span class="pista-dati"><b>1220 m</b><i>1:32 · 38.1 m</i></span></a><a class="pista-scheda con-foto" href="tracks/naples-slot-car-track.html"><img class="citta-foto" src="/assets/img/citta/napoli.webp?i=1" srcset="/assets/img/citta/napoli-320.webp?i=1 320w, /assets/img/citta/napoli-480.webp?i=1 480w, /assets/img/citta/napoli.webp?i=1 800w" sizes="(max-width: 700px) 42vw, (max-width: 900px) 344px, 258px" alt="Naples: cardboard cut-out made from a real photo" loading="lazy" decoding="async" width="800" height="430"><span class="pista-nome">Naples</span><span class="pista-dati"><b>2633 m</b><i>1:32 · 82.3 m</i></span></a></div><p class="centro"><a class="btn btn-vuoto" href="tracks/">All 12 tracks</a></p><p class="fonti crediti-foto">The city cut-outs are photos from Wikimedia Commons, cut out and retouched by us in the style of the game and reusable under the same licence. Sestri Levante: <a href="https://commons.wikimedia.org/wiki/File:Sestri_Levante_-_baia_del_silenzio.jpg" rel="noopener nofollow">Raffaele pagani</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener nofollow license">CC BY-SA 4.0</a>; Verona: <a href="https://commons.wikimedia.org/wiki/File:Arena-XE3F2406a.jpg" rel="noopener nofollow">Claconvr</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener nofollow license">CC BY-SA 4.0</a>; Rome: <a href="https://commons.wikimedia.org/wiki/File:Piazza_Navona_1.jpg" rel="noopener nofollow">Myrabella</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="noopener nofollow license">CC BY-SA 3.0</a>; Bologna: <a href="https://commons.wikimedia.org/wiki/File:Torri_di_Bologna,_Bologna.jpg" rel="noopener nofollow">Fabio Ciminelli</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener nofollow license">CC BY-SA 4.0</a>; Sirmione: <a href="https://commons.wikimedia.org/wiki/File:Castello_Scaligero_di_Sirmione.jpg" rel="noopener nofollow">Ivan 63</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener nofollow license">CC BY-SA 4.0</a>; Noto: <a href="https://commons.wikimedia.org/wiki/File:Il_Duomo_de_San_Nicol%C3%B2,_Noto_SR,_Sicily,_Italy_-_panoramio.jpg" rel="noopener nofollow">trolvag</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="noopener nofollow license">CC BY-SA 3.0</a>; Assisi: <a href="https://commons.wikimedia.org/wiki/File:Basilica_of_San_Francesco_d%27Assisi,_Assisi,_Province_of_Perugia,_Umbria,_Italy_-_panoramio.jpg" rel="noopener nofollow">trolvag</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="noopener nofollow license">CC BY-SA 3.0</a>; Florence: <a href="https://commons.wikimedia.org/wiki/File:Firenze_-_Cattedrale_di_Santa_Maria_del_Fiore_-_2023-09-21_20-43-59_001.jpg" rel="noopener nofollow">FrancescoSchiraldi85</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener nofollow license">CC BY-SA 4.0</a>; Rome St Peter&#x27;s: <a href="https://commons.wikimedia.org/wiki/File:Basilica_di_San_Pietro_in_Vaticano_September_2015-1a.jpg" rel="noopener nofollow">Alvesgaspar</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener nofollow license">CC BY-SA 4.0</a>; Milan: <a href="https://commons.wikimedia.org/wiki/File:Milan_Cathedral_from_Piazza_del_Duomo.jpg" rel="noopener nofollow">Jiuguang Wang</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="noopener nofollow license">CC BY-SA 3.0</a>; Naples: <a href="https://commons.wikimedia.org/wiki/File:Napoli_-_Maschio_Angioino_-_202209302342_3.jpg" rel="noopener nofollow">Richard Nevell</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener nofollow license">CC BY-SA 4.0</a>.</p></div></section>
 <section class="sezione" id="piattaforme">
   <div class="contenitore stretto centro">
     <p class="occhiello">Platforms</p>
@@ -105,15 +505,15 @@
   </div>
   <div class="contenitore pias">
     <article class="pia web">
-      <div class="pia-img"><img class="" src="../assets/img/sestri-tv-1600.webp?i=4" srcset="../assets/img/sestri-tv-800.webp?i=4 800w, ../assets/img/sestri-tv-1600.webp?i=4 1600w" sizes="(max-width: 700px) 100vw, 33vw" alt="Racing in Sestri, TV direction" loading="lazy" decoding="async"></div>
+      <div class="pia-img"><img class="" src="../assets/img/sestri-tv-1600.webp?i=4" srcset="../assets/img/sestri-tv-800.webp?i=4 800w, ../assets/img/sestri-tv-1280.webp?i=4 1280w, ../assets/img/sestri-tv-1600.webp?i=4 1600w" sizes="(max-width: 700px) 100vw, (max-width: 1200px) 33vw, 400px" alt="Racing in Sestri, TV direction" loading="lazy" decoding="async"></div>
       <div class="pia-testo"><p class="occhiello">Playtest Alpha, play right now</p><h3>Browser</h3><ul class="spunte"><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Nothing to install</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>W throttle, S brake, A and D counter-steer</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>C changes lane, Space puts you back on track</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Recent Chrome, Edge, Firefox or Safari</li></ul></div>
     </article>
     <article class="pia tel">
-      <div class="pia-img"><img class="" src="../assets/img/bologna-portici-1600.webp?i=4" srcset="../assets/img/bologna-portici-800.webp?i=4 800w, ../assets/img/bologna-portici-1600.webp?i=4 1600w" sizes="(max-width: 700px) 100vw, 33vw" alt="Bologna, among the porticoes" loading="lazy" decoding="async"></div>
+      <div class="pia-img"><img class="" src="../assets/img/bologna-portici-1600.webp?i=4" srcset="../assets/img/bologna-portici-800.webp?i=4 800w, ../assets/img/bologna-portici-1280.webp?i=4 1280w, ../assets/img/bologna-portici-1600.webp?i=4 1600w" sizes="(max-width: 700px) 100vw, (max-width: 1200px) 33vw, 400px" alt="Bologna, among the porticoes" loading="lazy" decoding="async"></div>
       <div class="pia-testo"><p class="occhiello">In your pocket</p><h3>Android phone</h3><ul class="spunte"><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Throttle under your thumb</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Full screen</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Same tracks, same times</li></ul></div>
     </article>
     <article class="pia quest">
-      <div class="pia-img"><img class="" src="../assets/img/bologna-abitacolo-1600.webp?i=4" srcset="../assets/img/bologna-abitacolo-800.webp?i=4 800w, ../assets/img/bologna-abitacolo-1600.webp?i=4 1600w" sizes="(max-width: 700px) 100vw, 33vw" alt="Cockpit view in Bologna" loading="lazy" decoding="async"></div>
+      <div class="pia-img"><img class="" src="../assets/img/bologna-abitacolo-1600.webp?i=4" srcset="../assets/img/bologna-abitacolo-800.webp?i=4 800w, ../assets/img/bologna-abitacolo-1280.webp?i=4 1280w, ../assets/img/bologna-abitacolo-1600.webp?i=4 1600w" sizes="(max-width: 700px) 100vw, (max-width: 1200px) 33vw, 400px" alt="Cockpit view in Bologna" loading="lazy" decoding="async"></div>
       <div class="pia-testo"><p class="occhiello">Mixed reality and VR</p><h3>Meta Quest 3</h3><ul class="spunte"><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>The layout in your room, with passthrough</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Right trigger = throttle, like a real controller</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Smooth at 90 frames per second</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Or in VR, in a virtual setting</li></ul></div>
     </article>
   </div>
@@ -151,7 +551,7 @@
     </div>
   </div>
 </footer>
-<script src="../assets/js/sito.js?v=0.77.2" defer></script>
-<script src="../assets/js/consenso.js?v=0.77.2" defer></script>
+<script src="../assets/js/sito.js?v=0.77.3" defer></script>
+<script src="../assets/js/consenso.js?v=0.77.3" defer></script>
 </body>
 </html>

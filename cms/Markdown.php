@@ -76,7 +76,7 @@ final class Markdown
                 $fuori[] = "<h$liv id=\"$id\">" . self::inline($m[2]) . "</h$liv>";
             } elseif (preg_match('/^!\[([^\]]*)\]\(([^)\s]+)\)$/', $s, $m) && ($u = self::indirizzo($m[2])) !== null) {
                 $chiudi();
-                $fuori[] = '<figure><img src="' . e($u) . '" alt="' . e($m[1]) . '" loading="lazy" decoding="async">'
+                $fuori[] = '<figure><img src="' . e($u) . '"' . Pagine::misure($u) . ' alt="' . e($m[1]) . '" loading="lazy" decoding="async">'
                     . ($m[1] !== '' ? '<figcaption>' . e($m[1]) . '</figcaption>' : '') . '</figure>';
             } elseif (preg_match('/^[-*]\s+(.+)$/', $s, $m)) {
                 if ($par || $cit || ($lista && $lista['tipo'] !== 'ul')) {

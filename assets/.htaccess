@@ -21,3 +21,11 @@
     ExpiresByType text/javascript "access plus 1 hour"
   </FilesMatch>
 </IfModule>
+# Con ?v= il contenuto non cambia piu': si puo' tenere un anno.
+<IfModule mod_expires.c>
+  <If "%{QUERY_STRING} =~ /^v=/">
+    ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType text/javascript "access plus 1 year"
+    ExpiresByType text/css "access plus 1 year"
+  </If>
+</IfModule>

@@ -124,6 +124,20 @@ final class Pagine
         return is_file(CMS_RADICE . $p) ? $p : $img;
     }
 
+    /** srcset per le immagini del sito che hanno anche le misure 800 e 1280. */
+    public static function misure(string $img): string
+    {
+        $v = [];
+        foreach ([800, 1280, 1600] as $l) {
+            $p = preg_replace('/-1600\.webp$/', "-$l.webp", $img, 1, $n);
+            if ($n !== 1 || !is_file(CMS_RADICE . $p)) {
+                return '';
+            }
+            $v[] = e($p) . " {$l}w";
+        }
+        return ' srcset="' . implode(', ', $v) . '" sizes="(max-width: 860px) 100vw, 820px"';
+    }
+
     public static function elenco(string $lg, ?Articoli $art, int $pagina = 1): string
     {
         $perPagina = 12;
@@ -203,7 +217,7 @@ final class Pagine
         }
         $h .= '</header>';
         if ($a['immagine'] !== '') {
-            $h .= '<figure class="art-copertina"><img src="' . e($a['immagine']) . '" alt="' . e($a['immagine_alt'] !== '' ? $a['immagine_alt'] : $a['titolo']) . '" width="1600" height="900" fetchpriority="high" decoding="async"></figure>';
+            $h .= '<figure class="art-copertina"><img src="' . e($a['immagine']) . '"' . self::misure($a['immagine']) . ' alt="' . e($a['immagine_alt'] !== '' ? $a['immagine_alt'] : $a['titolo']) . '" width="1600" height="900" fetchpriority="high" decoding="async"></figure>';
         }
         $h .= '<div class="art-corpo">' . Markdown::html($a['corpo']) . '</div></article>' . self::invito($lg);
         $altri = $art->altri($lg, (int)$a['id']);
