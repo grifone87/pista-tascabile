@@ -170,6 +170,11 @@ svg.ic{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;str
 #scarico[hidden]{display:none}#scarico.fatto{opacity:0;transform:translateX(-50%) translateY(12px)}#scarico svg{width:46px;height:28px;overflow:visible;flex:none}#scarico.err{font-size:14px;font-weight:700;padding:8px 16px;white-space:normal;max-width:calc(100% - 24px)}#scarico.err svg{display:none}
 #rail button.att i{box-shadow:0 0 0 3px var(--a);animation:attende 1.1s ease-in-out infinite alternate}@keyframes attende{from{box-shadow:0 0 0 2px var(--a)}to{box-shadow:0 0 0 6px rgba(255,138,60,.25)}}
 @container g (max-width:700px){#scarico{bottom:auto;top:12px;left:auto;right:10px;transform:none;padding:5px 12px 5px 8px;font-size:15px}#scarico.fatto{transform:translateY(-10px)}#scarico.err{left:50%;right:auto;top:98px;transform:translateX(-50%)}}
+#fascia{position:absolute;left:124px;top:112px;width:min(440px,calc(100% - 144px));display:flex;align-items:center;gap:12px;padding:12px 6px 12px 18px;border-radius:22px;background:#ffc846;color:#14161e;z-index:5}
+#fascia[hidden],#g.corre #fascia,#g.scelta #fascia{display:none}#fascia div{flex:1;min-width:0}#fascia b{display:block;font-size:18px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}#fascia span{display:block;font-size:14px;line-height:1.3;margin-top:2px}
+#fascia .vai{flex:none;min-height:46px;font-size:16px;padding:0 16px}#fascia .x{flex:none;width:44px;height:44px;margin-left:-8px;color:#14161e;font-size:18px;font-weight:800}
+@container g (max-height:470px){#fascia{left:88px;top:62px;width:min(400px,calc(100% - 108px));padding:8px 4px 8px 14px}#fascia b{font-size:16px}#fascia span{font-size:13px}}
+@container g (max-width:700px){#fascia{left:10px;right:10px;top:104px;width:auto}}
 #fontimappa{position:absolute;right:8px;bottom:4px;font-size:10px;color:rgba(255,255,255,.75);text-shadow:0 1px 3px rgba(0,0,0,.6);z-index:4;pointer-events:auto}
 #fontimappa a{color:inherit}
 #crediti{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,92vw);max-height:82vh;overflow:auto;padding:18px 22px;z-index:9;font-size:13px;line-height:1.45}
@@ -201,6 +206,7 @@ svg.ic{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;str
   </section>
   <section id="altro" class="box" hidden><h2></h2><p></p><button class="gri">Torna alla mappa</button></section>
   <div id="avviso" class="box" role="status" hidden></div>
+  <div id="fascia" role="status" translate="no" hidden><div><b></b><span></span></div><button class="vai"></button><button class="x">✕</button></div>
   <section id="car" aria-label="Caricamento"><div class="im"><img alt=""></div><p id="fonte" style="margin:0">Vista dal modello del gioco. Dati: © OpenStreetMap contributors, rilievo LiDAR MASE (CC BY 4.0)</p><div id="perc">0%</div>
     <div class="giu"><div><h2></h2><p></p></div><svg aria-hidden="true"></svg><div id="strada"><div id="pieno"></div><svg id="macchina" viewBox="0 0 52 24" aria-hidden="true" style="width:52px;height:24px;overflow:visible;filter:none"><rect x="6" y="1" width="8" height="22" rx="2" fill="#111"/><rect x="36" y="1" width="8" height="22" rx="2" fill="#111"/><path d="M2 6q0-3 4-3h30q14 1 14 9t-14 9H6q-4 0-4-3z" fill="#d8281e"/><path d="M2 9h48q1 3 0 6H2z" fill="#fff"/><path d="M17 5h13q5 0 5 7t-5 7H17q-3-7 0-14z" fill="#151a22"/><rect x="-1" y="2" width="4" height="20" rx="1.5" fill="#151a22"/></svg></div></div>
     <div id="luci" hidden><div><i></i><i></i><i></i></div><button class="vai" id="fine" hidden>Torna alla mappa</button></div>
@@ -419,7 +425,14 @@ $('#chiudicrediti').onclick = () => { $('#crediti').hidden = true; };
 function prossima() { const l = STATO.scuola || []; return l.find(p => p.m < 1) || l.find(p => p.m < 3) || l[0] || { n: 'Primi giri', c: 'pisa' }; }
 // chi è entrato: il soprannome sotto l'icona del profilo
 function chiSono(n) { const b = document.querySelectorAll('#rail button')[3]; let c = b.querySelector('.chi'); if (!n) { if (c) c.replaceWith('Profilo'); return; } if (!c) { c = document.createElement('span'); c.className = 'chi'; c.translate = false; b.lastChild.replaceWith(c); } if (c.textContent !== n) c.textContent = n; }
-function applica(s) { STATO = s; if (s.avviso) { const t = String(s.avviso); avvisa(t, 7000); setTimeout(() => avvisa(t, 6500), 800); } chiSono(s.nome || ''); if (s.sfida) SFIDA = s.sfida; if (s.qui && INFO[s.qui]) qui = s.qui; for (const k in INFO) if (!INFO[k].nuova) INFO[k].s = (s.scuola || []).filter(p => p.c === k).map(p => p.n); scritte(); if (scelta) riempi(scelta); }
+// avviso del gioco sopra la mappa: chi ti ha battuto o invitato. Chiuso, non torna finché non ne arriva un altro
+let fasciaChiusa = '';
+function fascia(f) {
+  const e = $('#fascia'), k = f ? f.t + f.r : ''; e.hidden = !f || k === fasciaChiusa; if (e.hidden) return;
+  e.querySelector('b').textContent = f.t; e.querySelector('span').textContent = f.r; const v = e.querySelector('.vai'); v.textContent = f.b; v.onclick = () => manda(f.fai === 'rispondi' ? { tipo: 'rispondi' } : { tipo: 'pagina', k: f.fai });
+  const x = e.querySelector('.x'); x.setAttribute('aria-label', ['Chiudi', 'Close', 'Schließen'][sLingua()]); x.onclick = () => { fasciaChiusa = k; e.hidden = true; };
+}
+function applica(s) { STATO = s; fascia(s.fascia); if (s.avviso) { const t = String(s.avviso); avvisa(t, 7000); setTimeout(() => avvisa(t, 6500), 800); } chiSono(s.nome || ''); if (s.sfida) SFIDA = s.sfida; if (s.qui && INFO[s.qui]) qui = s.qui; for (const k in INFO) if (!INFO[k].nuova) INFO[k].s = (s.scuola || []).filter(p => p.c === k).map(p => p.n); scritte(); if (scelta) riempi(scelta); }
 // ---------- scarico del gioco: percentuale vera con una macchinina che gira sulla pistina (il giro è solo movimento, il tratto arancione e il numero sono lo scarico vero)
 const sLingua = () => { const l = String(STATO.lingua || navigator.language || 'en').slice(0, 2).toLowerCase(); return l === 'it' ? 0 : l === 'de' ? 2 : 1; };
 const SC = { vero: 0, visto: 0, giro: .05, v: .5, t0: 0, vivo: false, frase: '' };
