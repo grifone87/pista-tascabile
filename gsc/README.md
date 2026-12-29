@@ -1,17 +1,32 @@
 # Search Console: sc-domain:italyslotcar.com
 
-Aggiornato il 2026-12-29. Periodo: 2026-11-29 / 2026-12-26 (28 giorni), confronto con i 28 precedenti.
+Aggiornato il 2026-12-29. Periodo: 2026-12-01 / 2026-12-28 (28 giorni), confronto con i 28 precedenti. Gli ultimi 2-3 giorni sono dati freschi e possono ancora cambiare.
 
-- Clic **0** (prima: 0) · Impressioni **0** (prima: 0) · CTR **0%**
-- Ricerche diverse: 0 · Pagine con impressioni: 0
+- Clic **2** (prima: 0) · Impressioni **32** (prima: 0) · CTR **6.25%**
+- Ricerche diverse: 7 · Pagine con impressioni: 13
 
 ## Paesi
 
-_Nessun dato._
+| Paese | Clic | Impr. | CTR % | Pos. |
+|---|---|---|---|---|
+| deu | 1 | 8 | 12.5 | 19.5 |
+| usa | 0 | 8 | 0 | 9.1 |
+| ita | 0 | 4 | 0 | 16.2 |
+| can | 0 | 3 | 0 | 5.3 |
+| idn | 1 | 2 | 50.0 | 1 |
+| bgd | 0 | 1 | 0 | 8 |
+| bra | 0 | 1 | 0 | 3 |
+| dnk | 0 | 1 | 0 | 10 |
+| gbr | 0 | 1 | 0 | 10 |
+| nga | 0 | 1 | 0 | 11 |
 
 ## Dispositivi
 
-_Nessun dato._
+| Dispositivo | Clic | Impr. | CTR % | Pos. |
+|---|---|---|---|---|
+| MOBILE | 1 | 20 | 5.0 | 6.8 |
+| TABLET | 1 | 3 | 33.33 | 7.3 |
+| DESKTOP | 0 | 9 | 0 | 23.6 |
 
 ## Opportunita': ricerche in posizione 4-20
 
@@ -27,7 +42,10 @@ _Nessun dato._
 
 ## Pagine in crescita
 
-_Nessun dato._
+| Pagina | Clic | Prima | Diff. | Pos. |
+|---|---|---|---|---|
+| https://italyslotcar.com/de/artikel/slotcar-massstaebe-1-32-1-24-1-43/ | 1 | 0 | 1 | 6.8 |
+| https://italyslotcar.com/en/tracks/noto-slot-car-track.html | 1 | 0 | 1 | 1 |
 
 ## Pagine in calo
 
@@ -35,4 +53,18 @@ _Nessun dato._
 
 ## Tutte le pagine
 
-_Nessun dato._
+| Pagina | Impr. | Clic | CTR % | Pos. |
+|---|---|---|---|---|
+| https://italyslotcar.com/en/articles/what-is-a-slot-car/ | 14 | 0 | 0 | 8.4 |
+| https://italyslotcar.com/de/artikel/slotcar-massstaebe-1-32-1-24-1-43/ | 4 | 1 | 25.0 | 6.8 |
+| https://italyslotcar.com/en/articles/slot-car-keeps-coming-off-track/ | 4 | 0 | 0 | 8.8 |
+| https://italyslotcar.com/de/artikel/was-ist-ein-slotcar/ | 3 | 0 | 0 | 30 |
+| https://italyslotcar.com/en/tracks/noto-slot-car-track.html | 2 | 1 | 50.0 | 1 |
+| https://italyslotcar.com/de/ | 1 | 0 | 0 | 43 |
+| https://italyslotcar.com/de/artikel/ | 1 | 0 | 0 | 1 |
+| https://italyslotcar.com/en/ | 1 | 0 | 0 | 4 |
+| https://italyslotcar.com/en/tracks/ | 1 | 0 | 0 | 3 |
+| https://italyslotcar.com/en/tracks/italy-slot-car-track.html | 1 | 0 | 0 | 10 |
+| https://italyslotcar.com/it/ | 1 | 0 | 0 | 24 |
+| https://italyslotcar.com/it/index.html | 1 | 0 | 0 | 23 |
+| https://italyslotcar.com/it/sfida-della-settimana/ | 1 | 0 | 0 | 10 |
