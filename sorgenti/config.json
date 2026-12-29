@@ -7,6 +7,7 @@
   "dimensione_quest": "≈ 55 MB",
   "dimensione_telefono": "≈ 100 MB",
   "url_sito": "https://italyslotcar.com/",
+  "email": "info@italyslotcar.com",
   "gioco_web": "../gioca/",
   "social": {
     "instagram": "https://www.instagram.com/italyslotcar/",
@@ -17,8 +18,8 @@
     "telegram": ""
   },
   "ga4": "G-6K1RYKFKPG",
-  "avvisami": false,
+  "avvisami": true,
   "misure": true,
   "cloudflare": false,
-  "ritocco": 1
+  "ritocco": 2
 }

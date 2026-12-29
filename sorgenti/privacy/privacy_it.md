@@ -15,7 +15,7 @@ Italy Slot Car è un gioco di piste elettriche. Oggi si gioca nel browser, su it
 
 ### Chi è il titolare
 
-**Matteo Noceti**, Via Nazionale 565, 16039 Sestri Levante (GE), Italia. Contatto per la privacy: privacy@italyslotcar.com.
+**Matteo Noceti**, Via Nazionale 565, 16039 Sestri Levante (GE), Italia. Contatto per la privacy: privacy@italyslotcar.com. Per tutto il resto: info@italyslotcar.com. Se ci scrivi, usiamo il tuo indirizzo e il messaggio solo per risponderti; le caselle di posta sono su Register.it.
 
 ### Quali dati usiamo
 

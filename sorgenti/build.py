@@ -43,7 +43,7 @@ def inline(s):
     s = re.sub(r"(?<![\w*])\*(.+?)\*(?!\w)", r"<em>\1</em>", s)
     s = re.sub(r"\[([^\]]+)\](?!\()", r'<mark class="da-fare">[\1]</mark>', s)
     s = re.sub(r"(www\.[a-z0-9.-]+\.[a-z]{2,})", r'<a href="https://\1" rel="noopener">\1</a>', s)
-    s = re.sub(r"\b(privacy@italyslotcar\.com)\b", r'<a href="mailto:\1">\1</a>', s)
+    s = re.sub(r"\b((?:privacy|info)@italyslotcar\.com)\b", r'<a href="mailto:\1">\1</a>', s)
     return s
 
 
@@ -190,6 +190,8 @@ def dati_gioco(lg):
     if URL:
         d["url"] = f"{URL}/{lg}/"
         d["image"] = f"{URL}/assets/img/og.jpg"
+    d["publisher"] = {"@type": "Organization", "name": t("nome", lg), "url": f"{URL}/", "email": CFG["email"],
+                      "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": CFG["email"], "availableLanguage": LINGUE}}
     if social.profili(CFG):
         d["sameAs"] = [u for _, u in social.profili(CFG)]
     return f'\n  <script type="application/ld+json">{json.dumps(d, ensure_ascii=False)}</script>'
@@ -204,6 +206,7 @@ def dati_faq(lg):
 SEZIONE = {"it": "articoli", "en": "articles", "de": "artikel"}
 GUIDE = {"it": "Guide", "en": "Guides", "de": "Guides"}
 GUIDE_LUNGO = {"it": "Guide e novità", "en": "Guides and news", "de": "Guides und Neuigkeiten"}
+SCRIVICI = {"it": "Scrivici", "en": "Contact us", "de": "Schreib uns"}
 CORRENTE = ' aria-current="true"'
 GIOCA = CFG.get("gioco_web") or "index.html#piattaforme"
 # pagina "Come si gioca": tutto quello che non serve in prima pagina (dal 27/12/2026 la prima pagina ha metà delle parole)
@@ -259,6 +262,7 @@ def piede(lg):
       <a href="{SEZIONE[lg]}/">{esc(GUIDE_LUNGO[lg])}</a>
       <a href="{versioni.FILE[lg]}">{esc(versioni.VOCI["versioni"][LINGUE.index(lg)])}</a>
       <a href="{parere.FILE[lg]}">{esc(parere.TX["voce"][LINGUE.index(lg)])}</a>
+      <a href="mailto:{CFG['email']}">{SCRIVICI[lg]}: {CFG['email']}</a>
       <a href="privacy.html">{esc(t('privacy', lg))}</a>
       <span class="lingue-piede">{" · ".join(f'<a href="../{l}/index.html" lang="{l}">{NOMI_LINGUA[l]}</a>' for l in LINGUE)}</span>
       <small class="stato-piede">{esc(versioni.TX["piede"][LINGUE.index(lg)].format(v=CFG['versione']))}</small>
