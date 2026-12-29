@@ -24,11 +24,14 @@ if ($db === null) {
     echo adm_avviso('Il database non è configurato o non risponde: controlla config/locale.php sul server.', 'errore');
 }
 $conta = fn(string $sql) => $pronto ? (int)$db->valore($sql) : 0;
+// da quando si conta senza le nostre prove (task a_azzera_nostre_prove)
+$da = $pronto ? (string)$db->valore("SELECT MAX(eseguito_il) FROM deploy_tasks WHERE nome LIKE '%_azzera_nostre_prove'") : '';
+$da = $da !== '' ? date('d/m/Y, H:i', strtotime($da)) : '';
 ?>
 <div class="carte">
   <div class="carta"><b><?= $conta("SELECT COUNT(*) FROM articoli WHERE stato = 'pubblicato'") ?></b><span>articoli pubblicati</span></div>
   <div class="carta"><b><?= $conta("SELECT COUNT(*) FROM articoli WHERE stato <> 'pubblicato'") ?></b><span>bozze</span></div>
-  <div class="carta"><b><?= $conta('SELECT COALESCE(SUM(viste), 0) FROM articoli') ?></b><span>letture contate dal sito</span></div>
+  <div class="carta"><b><?= $conta('SELECT COALESCE(SUM(viste), 0) FROM articoli') ?></b><span>letture contate dal sito<?= $da !== '' ? ' dal ' . e($da) : '' ?></span></div>
   <div class="carta"><b><?= $conta('SELECT COUNT(*) FROM indexnow_pings') ?></b><span>avvisi ai motori di ricerca</span></div>
 </div>
 
@@ -42,7 +45,7 @@ $conta = fn(string $sql) => $pronto ? (int)$db->valore($sql) : 0;
   <tr><td><?= e($g['giorno']) ?></td><td><?= (int)$g['apre'] ?></td><td><?= (int)$g['tel'] ?></td><td><?= (int)$g['pronto'] ?></td><td><?= (int)$g['gara'] ?></td></tr>
 <?php endforeach; if (!$giorni): ?><tr><td colspan="5" class="aiuto">Ancora nessuna prova contata.</td></tr><?php endif; ?>
 </table></div>
-<p class="aiuto">Conta ogni apertura, non le persone: chi apre il gioco tre volte vale tre. Le prove fatte da questo browser non si contano. Per escludere anche telefono e visore, apri lì una volta <b>italyslotcar.com/it/?noncontare=1</b> (si annulla con <b>?noncontare=0</b>).<?php if ($citta): ?> Città più scelte in 30 giorni: <?= e(implode(', ', array_map(fn($c) => $c['citta'] . ' ' . (int)$c['n'], $citta))) ?>.<?php endif; ?></p>
+<p class="aiuto"><?php if ($da !== ''): ?><b>Si conta dal <?= e($da) ?></b>, quando i totali sono ripartiti da zero per togliere le nostre prove. <?php endif; ?>Conta ogni apertura, non le persone: chi apre il gioco tre volte vale tre. Le prove fatte da questo browser non si contano. Per escludere anche telefono e visore, apri lì una volta <b>italyslotcar.com/it/?noncontare=1</b> (si annulla con <b>?noncontare=0</b>).<?php if ($citta): ?> Città più scelte in 30 giorni: <?= e(implode(', ', array_map(fn($c) => $c['citta'] . ' ' . (int)$c['n'], $citta))) ?>.<?php endif; ?></p>
 <?php endif; ?>
 
 <?php if ($pronto && $db->tabellaEsiste('passaggi_robot')):
