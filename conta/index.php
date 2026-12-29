@@ -15,6 +15,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     exit;
 }
 http_response_code(204);
+header('X-Conta: no');
 $agente = $_SERVER['HTTP_USER_AGENT'] ?? 'bot';
 $origine = parse_url($_SERVER['HTTP_ORIGIN'] ?? '', PHP_URL_HOST);
 $mio = parse_url('http://' . ($_SERVER['HTTP_HOST'] ?? ''), PHP_URL_HOST);
@@ -34,6 +35,7 @@ try {
         'INSERT INTO prove_gioco (giorno, evento, citta, lingua, dispositivo, n) VALUES (:g, :e, :c, :l, :d, 1) ON DUPLICATE KEY UPDATE n = n + 1',
         ['g' => date('Y-m-d'), 'e' => $evento, 'c' => $citta, 'l' => $lingua, 'd' => $dispositivo]
     );
+    header('X-Conta: si'); // per controllare da fuori che il totale sia salito
 } catch (Throwable $ex) {
     error_log('[conta] ' . $ex->getMessage());
 }
