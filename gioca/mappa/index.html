@@ -215,7 +215,7 @@ svg.ic{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;str
 <script type="module">
 import { creaMondo, CITTA, THREE } from './mondo.js';
 const $ = s => document.querySelector(s), g = $('#g'), fermo = matchMedia('(prefers-reduced-motion:reduce)');
-let GIOCO = false, CARICO = 0, STATO = {};   // v53: il gioco Unity sotto la mappa
+let GIOCO = false, CARICO = 0, STATO = {}, SCIT = null;   // v53: il gioco Unity sotto la mappa
 const manda = m => { if (parent !== window) parent.postMessage(m, '*'); };
 const INFO = {
   sestri: { n: 'Sestri Levante', r: 'Liguria', f: 'Una lingua di terra fra due baie: si corre sul lungomare, con la spiaggia di fianco.', s: ['Primi giri', 'Cambio corsia'], g: 'Allievo' },
@@ -353,7 +353,7 @@ function curiosita(k) {
 }
 function carica(k, cosa = modo) {
   manda({ tipo: 'apri', k, modo: cosa });
-  const c = $('#car'), i = INFO[k]; c.querySelector('.im img').src = `img/${k}-s.webp`; c.querySelector('h2').textContent = i.n;  curiosita(k); const G = disegna(c.querySelector('.giu>svg'), k, true); $('#luci').hidden = true; $('#fine').hidden = true; $('#pin').style.opacity = 0; c.classList.add('on'); g.classList.add('corre'); qui = k; corsa = { t: 0, G, k };
+  const c = $('#car'), i = INFO[k]; c.querySelector('.im img').src = `img/${k}-s.webp`; c.querySelector('h2').textContent = i.n;  curiosita(k); const G = disegna(c.querySelector('.giu>svg'), k, true); $('#luci').hidden = true; $('#fine').hidden = true; $('#pin').style.opacity = 0; c.classList.add('on'); g.classList.add('corre'); qui = k; SCIT = null; corsa = { t: 0, G, k };
 }
 const attendi = ms => new Promise(r => setTimeout(r, ms));
 async function semaforo() { const L = $('#luci'), q = [...L.querySelectorAll('i')]; q.forEach(i => i.className = ''); L.hidden = false; for (const i of q) { await attendi(480); i.className = 'r'; } await attendi(900); q.forEach(i => i.className = 'v'); await attendi(500); $('#fine').hidden = false; $('#fine').focus({ preventScroll: true }); }
@@ -408,7 +408,7 @@ function passo(dt) {
   for (const k of new Set(V)) { const c = CITTA[k], u = W.min[k].userData, b = pin[k]; if (b.hidden || u.sc < .5) continue; cp.set(c.px ?? c.p[0], (c.y || .1) + c.alto * u.sc + .1, c.p[1]).project(W.cam); const f = { k, w: b.offsetWidth, h: b.offsetHeight, x: (cp.x + 1) / 2 * w, y: (1 - cp.y) / 2 * h - 10 }; f.x = Math.max(f.w / 2 + 6, Math.min(w - f.w / 2 - 6, f.x)); if (F.some(q => Math.abs(q.x - f.x) < (q.w + f.w) / 2 + 6 && Math.abs(q.y - f.y) < (q.h + f.h) / 2 + 12)) continue; F.push(f); b.style.transform = `translate(${f.x.toFixed(1)}px,${f.y.toFixed(1)}px) translate(-50%,-100%)`; }
   for (const k in pin) { pin[k].classList.toggle('su1', F.some(f => f.k === k)); pin[k].classList.toggle('sp', k === sopra); } $('#pin').inert = !!scelta;
   if (giro && scelta) { const f = fermo.matches ? 0 : (T * .09) % 1; giro.set(f); giro.P.style.strokeDashoffset = -(f - .12); }
-  if (corsa && corsa.t < 1) { corsa.t = Math.min(.99, GIOCO ? corsa.t + dt * .5 : Math.max(corsa.t, CARICO * .92)); const f = corsa.t; $('#perc').textContent = Math.round(f * 100) + '%'; $('#pieno').style.width = f * 100 + '%'; $('#macchina').style.left = Math.max(5, f * 100) + '%'; corsa.G?.set(Math.min(.9999, f)); corsa.G?.P.setAttribute('stroke-dasharray', f + ' 1'); }
+  if (corsa && corsa.t < 1) { corsa.t = Math.min(.99, GIOCO ? (SCIT === null ? corsa.t + dt * .5 : Math.max(corsa.t, SCIT * .99)) : Math.max(corsa.t, CARICO * .92)); const f = corsa.t; $('#perc').textContent = Math.round(f * 100) + '%'; $('#pieno').style.width = f * 100 + '%'; $('#macchina').style.left = Math.max(5, f * 100) + '%'; corsa.G?.set(Math.min(.9999, f)); corsa.G?.P.setAttribute('stroke-dasharray', f + ' 1'); }
   if (!$('#car').classList.contains('on') || vr || corsa?.t < .1) W.r.render(W.sc, W.cam);
 }
 W.svela(svela); scritte(); misura(); Object.assign(vista, meta); if (!fermo.matches) { vista.d *= 1.35; vista.yaw = -.35; }
@@ -419,7 +419,7 @@ $('#chiudicrediti').onclick = () => { $('#crediti').hidden = true; };
 function prossima() { const l = STATO.scuola || []; return l.find(p => p.m < 1) || l.find(p => p.m < 3) || l[0] || { n: 'Primi giri', c: 'pisa' }; }
 // chi è entrato: il soprannome sotto l'icona del profilo
 function chiSono(n) { const b = document.querySelectorAll('#rail button')[3]; let c = b.querySelector('.chi'); if (!n) { if (c) c.replaceWith('Profilo'); return; } if (!c) { c = document.createElement('span'); c.className = 'chi'; c.translate = false; b.lastChild.replaceWith(c); } if (c.textContent !== n) c.textContent = n; }
-function applica(s) { STATO = s; chiSono(s.nome || ''); if (s.sfida) SFIDA = s.sfida; if (s.qui && INFO[s.qui]) qui = s.qui; for (const k in INFO) if (!INFO[k].nuova) INFO[k].s = (s.scuola || []).filter(p => p.c === k).map(p => p.n); scritte(); if (scelta) riempi(scelta); }
+function applica(s) { STATO = s; if (s.avviso) { const t = String(s.avviso); avvisa(t, 7000); setTimeout(() => avvisa(t, 6500), 800); } chiSono(s.nome || ''); if (s.sfida) SFIDA = s.sfida; if (s.qui && INFO[s.qui]) qui = s.qui; for (const k in INFO) if (!INFO[k].nuova) INFO[k].s = (s.scuola || []).filter(p => p.c === k).map(p => p.n); scritte(); if (scelta) riempi(scelta); }
 // ---------- scarico del gioco: percentuale vera con una macchinina che gira sulla pistina (il giro è solo movimento, il tratto arancione e il numero sono lo scarico vero)
 const sLingua = () => { const l = String(STATO.lingua || navigator.language || 'en').slice(0, 2).toLowerCase(); return l === 'it' ? 0 : l === 'de' ? 2 : 1; };
 const SC = { vero: 0, visto: 0, giro: .05, v: .5, t0: 0, vivo: false, frase: '' };
@@ -444,10 +444,11 @@ function prenota(i, b) {
 function annullaPagina() { if (!prenotata || GIOCO) return; prenotata = 0; manda({ tipo: 'annulla' }); document.querySelectorAll('#rail button.att').forEach(b => b.classList.remove('att')); $('#avviso').hidden = true; }
 window.addEventListener('message', e => { const m = e.data || {};
   if (m.tipo === 'progresso') { CARICO = m.f; if (!GIOCO) scarico(m.f, m.t); }
+  else if (m.tipo === 'citta') { if (SCIT === null && corsa) corsa.t = Math.min(corsa.t, Math.max(m.f, .08)); SCIT = m.f; }
   else if (m.tipo === 'gioco') { GIOCO = true; CARICO = 1; scarico(1); }
   else if (m.tipo === 'errore') { const s = $('#scarico'); s.hidden = false; s.className = 'box err'; s.textContent = m.t; }
   else if (m.tipo === 'stato') { try { applica(JSON.parse(m.s)); } catch (x) { console.error(x); } }
-  else if (m.tipo === 'torna') { misura(); $('#car').classList.remove('on'); g.classList.remove('corre'); $('#pin').style.opacity = 1; corsa = null; scritte(); libera(); }
+  else if (m.tipo === 'torna') { SCIT = null; misura(); $('#car').classList.remove('on'); g.classList.remove('corre'); $('#pin').style.opacity = 1; corsa = null; scritte(); libera(); }
 });
 manda({ tipo: 'mappa' });
 W.r.setAnimationLoop(() => { const n = performance.now(), dt = Math.min(.05, (n - prima) / 1000); prima = n; passo(dt); });
