@@ -20,7 +20,12 @@ final class Articoli
     {
         $sql = 'SELECT * FROM articoli WHERE lingua = :l AND slug = :s' . ($ancheBozze ? '' : " AND stato = 'pubblicato' AND pubblicato_il <= :ora");
         $p = ['l' => $lingua, 's' => $slug] + ($ancheBozze ? [] : ['ora' => date('Y-m-d H:i:s')]);
-        return $this->db->riga($sql, $p);
+        $a = $this->db->riga($sql, $p);
+        // articolo programmato: per lettori e motori la data di modifica non puo' venire prima dell'uscita
+        if ($a !== null && $a['pubblicato_il'] !== null && $a['aggiornato_il'] < $a['pubblicato_il']) {
+            $a['aggiornato_il'] = $a['pubblicato_il'];
+        }
+        return $a;
     }
 
     public function perId(int $id): ?array
@@ -69,7 +74,7 @@ final class Articoli
 
     public function perSitemap(): array
     {
-        return $this->db->righe("SELECT gruppo, lingua, slug, aggiornato_il FROM articoli WHERE stato = 'pubblicato' AND pubblicato_il <= :ora ORDER BY pubblicato_il DESC",
+        return $this->db->righe("SELECT gruppo, lingua, slug, GREATEST(aggiornato_il, pubblicato_il) AS aggiornato_il FROM articoli WHERE stato = 'pubblicato' AND pubblicato_il <= :ora ORDER BY pubblicato_il DESC",
             ['ora' => date('Y-m-d H:i:s')]);
     }
 

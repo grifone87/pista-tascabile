@@ -23,11 +23,11 @@ $righe = $art->tutti($lingua);
 ?>
 <div class="tabella"><table>
 <tr><th>Titolo</th><th>Lingua</th><th>Stato</th><th>Pubblicato</th><th>Letture</th><th></th></tr>
-<?php foreach ($righe as $a): $pub = $a['stato'] === 'pubblicato'; ?>
+<?php foreach ($righe as $a): $pub = $a['stato'] === 'pubblicato'; $prog = $pub && $a['pubblicato_il'] > date('Y-m-d H:i:s'); ?>
 <tr>
   <td><a href="articolo.php?id=<?= (int)$a['id'] ?>"><?= e($a['titolo']) ?></a><br><span class="aiuto">/<?= e($a['lingua'] . '/' . cfg('sezione')[$a['lingua']] . '/' . $a['slug']) ?>/</span></td>
   <td><?= strtoupper(e($a['lingua'])) ?></td>
-  <td><span class="stato <?= $pub ? 'si' : 'forse' ?>"><?= $pub ? 'pubblicato' : 'bozza' ?></span></td>
+  <td><span class="stato <?= $pub && !$prog ? 'si' : 'forse' ?>"><?= $prog ? 'programmato' : ($pub ? 'pubblicato' : 'bozza') ?></span></td>
   <td><?= e(substr((string)$a['pubblicato_il'], 0, 16)) ?></td>
   <td><?= (int)$a['viste'] ?></td>
   <td><?= $pub ? '<a href="' . e(url_articolo($a['lingua'], $a['slug'])) . '">Apri</a>' : '<a href="anteprima.php?id=' . (int)$a['id'] . '">Anteprima</a>' ?></td>

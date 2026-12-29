@@ -1,0 +1,16 @@
+name: "Articoli programmati"
+
+# Un articolo programmato esce da solo alla sua ora: lo decide il sito. Questo lavoro apre l'elenco poco dopo,
+# cosi' il sito avvisa subito i motori di ricerca (IndexNow) anche se nessuno e' ancora passato.
+on:
+  schedule:
+    - cron: "10 7 * * 1,3,5"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  apri:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS --retry 3 --max-time 60 -o /dev/null -w '%{http_code}\n' https://italyslotcar.com/it/articoli/

@@ -14,6 +14,7 @@ Variabili d'ambiente:
 
 File prodotti:
   latest/queries-28d.csv, pages-28d.csv   ultimi 28 giorni, con il confronto ai 28 precedenti
+  latest/queries-7d.csv, pages-7d.csv     ultimi 7 giorni, con il confronto ai 7 precedenti
   latest/page-query-28d.csv               coppie pagina/ricerca
   latest/countries-28d.csv, devices-28d.csv, daily-90d.csv
   history/<data>/queries.csv, pages.csv   copia del giorno (baseline degli esperimenti di docs/seo-log.md)
@@ -30,7 +31,7 @@ SITO = os.environ.get("GSC_SITO", "").strip() or "italyslotcar"
 AMBITO = ["https://www.googleapis.com/auth/webmasters.readonly"]
 OAUTH = ("GSC_OAUTH_CLIENT_ID", "GSC_OAUTH_CLIENT_SECRET", "GSC_OAUTH_REFRESH_TOKEN")
 API = "https://www.googleapis.com/webmasters/v3"
-RITARDO = 3  # Search Console pubblica i dati con 2-3 giorni di ritardo
+RITARDO = 1  # si arriva a ieri: con dataState "all" ci sono anche i dati freschi, che nei 2-3 giorni dopo possono ancora cambiare
 
 
 def con_oauth():
@@ -76,7 +77,7 @@ def interroga(s, sito, inizio, fine, dimensioni, limite=5000):
     while True:
         r = s.post(f"{API}/sites/{quote(sito, safe='')}/searchAnalytics/query", timeout=120, json={
             "startDate": inizio.isoformat(), "endDate": fine.isoformat(), "dimensions": dimensioni,
-            "rowLimit": min(limite - da, 25000), "startRow": da, "dataState": "final"})
+            "rowLimit": min(limite - da, 25000), "startRow": da, "dataState": "all"})
         r.raise_for_status()
         blocco = r.json().get("rows", [])
         for x in blocco:
@@ -135,7 +136,7 @@ def riepilogo(sito, oggi, inizio, fine, giorni, ricerche, pagine, paesi, disposi
     su = sorted([r for r in pagine if r["clicks_diff"] > 0], key=lambda r: -r["clicks_diff"])[:10]
     giu = sorted([r for r in pagine if r["clicks_diff"] < 0], key=lambda r: r["clicks_diff"])[:10]
     m = f"# Search Console: {sito}\n\n"
-    m += f"Aggiornato il {oggi.isoformat()}. Periodo: {inizio.isoformat()} / {fine.isoformat()} (28 giorni), confronto con i 28 precedenti.\n\n"
+    m += f"Aggiornato il {oggi.isoformat()}. Periodo: {inizio.isoformat()} / {fine.isoformat()} (28 giorni), confronto con i 28 precedenti. Gli ultimi 2-3 giorni sono dati freschi e possono ancora cambiare.\n\n"
     m += f"- Clic **{c}** (prima: {cp}) · Impressioni **{i}** (prima: {ip}) · CTR **{ctr}%**\n"
     m += f"- Ricerche diverse: {len(ricerche)} · Pagine con impressioni: {len(pagine)}\n\n"
     m += "## Paesi\n\n" + tabella(sorted(paesi, key=lambda r: -r["impressions"])[:10], ["country", "clicks", "impressions", "ctr", "position"], ["Paese", "Clic", "Impr.", "CTR %", "Pos."])
@@ -158,6 +159,12 @@ def esporta(s, sito, uscita, oggi):
 
     ricerche = con_confronto(interroga(s, sito, inizio, fine, ["query"]), interroga(s, sito, inizio_p, fine_p, ["query"]), "query")
     pagine = con_confronto(interroga(s, sito, inizio, fine, ["page"]), interroga(s, sito, inizio_p, fine_p, ["page"]), "page")
+    settimana = {}
+    for dim in ("query", "page"):
+        settimana[dim] = con_confronto(
+            interroga(s, sito, fine - dt.timedelta(days=6), fine, [dim]),
+            interroga(s, sito, fine - dt.timedelta(days=13), fine - dt.timedelta(days=7), [dim]), dim)
+        settimana[dim].sort(key=lambda r: (-r["clicks"], -r["impressions"]))
     coppie = interroga(s, sito, inizio, fine, ["page", "query"], 10000)
     paesi = interroga(s, sito, inizio, fine, ["country"])
     dispositivi = interroga(s, sito, inizio, fine, ["device"])
@@ -169,6 +176,8 @@ def esporta(s, sito, uscita, oggi):
     pagine.sort(key=lambda r: (-r["clicks"], -r["impressions"]))
     scrivi(f"{uscita}/latest/queries-28d.csv", ricerche, ["query"] + confronto)
     scrivi(f"{uscita}/latest/pages-28d.csv", pagine, ["page"] + confronto)
+    scrivi(f"{uscita}/latest/queries-7d.csv", settimana["query"], ["query"] + confronto)
+    scrivi(f"{uscita}/latest/pages-7d.csv", settimana["page"], ["page"] + confronto)
     scrivi(f"{uscita}/latest/page-query-28d.csv", sorted(coppie, key=lambda r: -r["impressions"]), ["page", "query"] + misure)
     scrivi(f"{uscita}/latest/countries-28d.csv", paesi, ["country"] + misure)
     scrivi(f"{uscita}/latest/devices-28d.csv", dispositivi, ["device"] + misure)

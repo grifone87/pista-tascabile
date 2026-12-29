@@ -45,3 +45,9 @@ _Nessuno ancora. Modello:_
 - 26/12/2026: sito spostato su italyslotcar.com; indirizzi, mappa del sito e dati
   strutturati aggiornati. Aggiunta l'infrastruttura per articoli, avviso ai motori di
   ricerca e scarico di Search Console.
+- 30/12/2026: tre articoli a settimana, lunedì, mercoledì e venerdì alle 8 (sì di Matteo). Si
+  scrivono in anticipo con `pubblicato_il` futuro: escono da soli e il sito avvisa i motori.
+  Primi tre: velocità in scala (30/12), giochi di guida ambientati in Italia (1/1), senza
+  magnete (4/1). I collegamenti dagli articoli vecchi si aggiungono dopo l'uscita.
+- 30/12/2026: lo scarico di Search Console arriva a ieri (dati freschi, ancora provvisori) e
+  ha anche i file a 7 giorni.

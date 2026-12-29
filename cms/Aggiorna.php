@@ -68,6 +68,9 @@ final class Aggiorna
                 break;
             }
         }
+        if (!$prova) {
+            Ping::usciti($db);
+        }
         return ['fatti' => $fatti, 'errori' => $errori, 'in_attesa' => $attesa];
     }
 
@@ -87,7 +90,7 @@ final class Aggiorna
             $p['pubblicato_il'] = $esiste['pubblicato_il'];
         }
         $id = $articoli->salva($p, $esiste ? (int)$esiste['id'] : null);
-        if ($p['stato'] === 'pubblicato') {
+        if ($p['stato'] === 'pubblicato' && $p['pubblicato_il'] <= date('Y-m-d H:i:s')) { // i programmati si avvisano all'uscita
             Ping::articolo($p);
         }
         return ($esiste ? 'aggiornato ' : 'creato ') . $p['lingua'] . '/' . $p['slug'] . " (#$id)";

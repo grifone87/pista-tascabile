@@ -62,6 +62,21 @@ if ($resto === '') {
     }
     $pagina = max(1, (int)($_GET['p'] ?? 1));
     echo Pagine::elenco($lingua, $pronto ? $art : null, $pagina);
+    // articoli programmati appena usciti: l'avviso ai motori parte dopo aver risposto a chi visita
+    if ($pronto && db()->tabellaEsiste('indexnow_pings')) {
+        if (function_exists('fastcgi_finish_request')) {
+            fastcgi_finish_request();
+        }
+        $blocco = @fopen(sys_get_temp_dir() . '/pt_ping_' . md5(__DIR__) . '.lock', 'c');
+        if ($blocco && flock($blocco, LOCK_EX | LOCK_NB)) {
+            try {
+                Ping::usciti(db());
+            } catch (Throwable $ex) {
+                error_log('[cms] avviso programmati: ' . $ex->getMessage());
+            }
+            flock($blocco, LOCK_UN);
+        }
+    }
     exit;
 }
 

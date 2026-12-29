@@ -41,7 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $vecchio = $id ? url_articolo($a['lingua'], $a['slug']) : null;
         $id = $art->salva($p, $id);
         $q = 'salvato=1';
-        if ($p['stato'] === 'pubblicato') {
+        if ($p['stato'] === 'pubblicato' && $p['pubblicato_il'] <= date('Y-m-d H:i:s')) { // i programmati si avvisano all'uscita
             $nuovo = url_articolo($p['lingua'], $p['slug']);
             $r = Ping::indexNow(array_filter([$nuovo, url_articolo($p['lingua']), $vecchio !== $nuovo ? $vecchio : null]));
             $q .= '&ping=' . ($r['ok'] ? 'ok' : (int)$r['codice']);

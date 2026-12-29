@@ -29,7 +29,8 @@ $da = $pronto ? (string)$db->valore("SELECT MAX(eseguito_il) FROM deploy_tasks W
 $da = $da !== '' ? date('d/m/Y, H:i', strtotime($da)) : '';
 ?>
 <div class="carte">
-  <div class="carta"><b><?= $conta("SELECT COUNT(*) FROM articoli WHERE stato = 'pubblicato'") ?></b><span>articoli pubblicati</span></div>
+  <div class="carta"><b><?= $conta("SELECT COUNT(*) FROM articoli WHERE stato = 'pubblicato' AND pubblicato_il <= '" . date('Y-m-d H:i:s') . "'") ?></b><span>articoli pubblicati</span></div>
+  <div class="carta"><b><?= $conta("SELECT COUNT(*) FROM articoli WHERE stato = 'pubblicato' AND pubblicato_il > '" . date('Y-m-d H:i:s') . "'") ?></b><span>articoli programmati</span></div>
   <div class="carta"><b><?= $conta("SELECT COUNT(*) FROM articoli WHERE stato <> 'pubblicato'") ?></b><span>bozze</span></div>
   <div class="carta"><b><?= $conta('SELECT COALESCE(SUM(viste), 0) FROM articoli') ?></b><span>letture contate dal sito<?= $da !== '' ? ' dal ' . e($da) : '' ?></span></div>
   <div class="carta"><b><?= $conta('SELECT COUNT(*) FROM indexnow_pings') ?></b><span>avvisi ai motori di ricerca</span></div>

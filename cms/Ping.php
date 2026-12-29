@@ -42,6 +42,25 @@ final class Ping
         return $esito;
     }
 
+    /** Articoli programmati usciti negli ultimi giorni e non ancora segnalati: un solo avviso per tutti. */
+    public static function usciti(Database $db): int
+    {
+        $ora = date('Y-m-d H:i:s');
+        $urls = [];
+        foreach ($db->righe("SELECT lingua, slug, pubblicato_il FROM articoli WHERE stato = 'pubblicato' AND pubblicato_il <= :o AND pubblicato_il > :d",
+            ['o' => $ora, 'd' => date('Y-m-d H:i:s', strtotime('-7 days'))]) as $a) {
+            $u = url_articolo($a['lingua'], $a['slug']);
+            if ($db->valore('SELECT id FROM indexnow_pings WHERE url = :u AND quando >= :p LIMIT 1', ['u' => $u, 'p' => $a['pubblicato_il']]) === null) {
+                $urls[] = $u;
+                $urls[] = url_articolo($a['lingua']);
+            }
+        }
+        if ($urls) {
+            self::indexNow($urls);
+        }
+        return count($urls);
+    }
+
     /** Avvisa per un articolo: la sua pagina, l'elenco della lingua e la mappa del sito degli articoli. */
     public static function articolo(array $a): array
     {
