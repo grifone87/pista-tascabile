@@ -31,6 +31,26 @@
     var u = new URL(l.getAttribute('href'), location.href);
     if (u.origin === location.origin && !u.searchParams.has('lg')) { u.searchParams.set('lg', lingua); l.setAttribute('href', u.pathname + u.search + u.hash); }
   });
+  // obiettivi di Analytics (ptMisura sta in consenso.js e manda qualcosa solo dopo "Accetta")
+  function misura(nome, dati) { if (window.ptMisura) window.ptMisura(nome, dati); }
+  var via = location.pathname, tipo = /\/(articoli|articles|artikel)\//.test(via) ? 'articolo' : /\/(piste|tracks|strecken)\//.test(via) ? 'citta'
+    : /\/(classifiche|leaderboards|bestenlisten|sfida-della-settimana|weekly-challenge|wochen-challenge)\//.test(via) ? 'gara' : /^\/(it|en|de)\/(index\.html)?$/.test(via) ? 'home' : 'altro';
+  document.addEventListener('click', function (ev) {
+    var l = ev.target.closest && ev.target.closest('a, [data-copia-pagina]'); if (!l) return;
+    var h = l.getAttribute('href') || '';
+    if (l.hasAttribute('data-condividi') || l.hasAttribute('data-copia-pagina')) misura('condivisione', { tipo_pagina: tipo });
+    else if (/\/gioca\/|\/telefono\.html$/.test(h) && !/^\.\.\/(it|en|de)\//.test(h)) misura('clic_gioca', { tipo_pagina: tipo, citta: (/[?&]pista=([a-z0-9-]+)/.exec(h) || [])[1] || '' });
+  }, true);
+  // articolo letto: fondo del testo raggiunto e almeno 20 secondi con la pagina in vista
+  var testoArt = tipo === 'articolo' && document.querySelector('main.art > article');
+  if (testoArt) {
+    var visti = 0, orologio = setInterval(function () {
+      if (document.visibilityState === 'visible') visti++;
+      if (visti >= 20 && fondo) { clearInterval(orologio); misura('articolo_letto', { tipo_pagina: tipo }); }
+    }, 1000), fondo = false;
+    var guarda = function () { if (testoArt.getBoundingClientRect().bottom <= innerHeight * 1.15) { fondo = true; window.removeEventListener('scroll', guarda); } };
+    window.addEventListener('scroll', guarda, { passive: true }); guarda();
+  }
   document.querySelectorAll('[data-copia]').forEach(function (b) {
     b.addEventListener('click', function () {
       var campo = b.parentNode.querySelector('input'), testo = b.textContent;

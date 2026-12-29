@@ -16,6 +16,8 @@
   function togli(){document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n.indexOf('_ga')===0){
     var h=location.hostname;[h,'.'+h,'.'+h.split('.').slice(-2).join('.')].forEach(function(d){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain='+d});
     document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'}})}
+  // eventi per gli obiettivi: partono solo dopo il consenso, altrimenti non resta traccia di niente
+  window.ptMisura=function(nome,dati){if(partito)gtag('event',nome,dati||{})};
   var box=null;
   function chiudi(){if(box){box.remove();box=null}}
   function mostra(){if(box)return;

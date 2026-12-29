@@ -92,3 +92,11 @@ per aggiungerne una nuova va messa nel repository.
 ## Google Analytics e consenso (27/12/2026)
 
 Acceso dal 27/12/2026 con `"ga4": "G-6K1RYKFKPG" (ID di misurazione del flusso web italyslotcar; prima prova con GTM-5DFCRP3S)` in `sorgenti/config.json` (id del tag Google dato da Matteo; vale anche un id di misura `G-...`). Con il valore vuoto tutto resta spento. Con l'id, `build.py` aggiunge a ogni pagina `assets/js/consenso.js` (generato da `sorgenti/consenso.py`): riquadro con "Rifiuta" e "Accetta" alla pari, niente verso Google prima del sì, scelta salvata nel browser per sei mesi, voce "Preferenze cookie" nel piede per cambiarla. La sezione "Cookie" della privacy cambia testo da sola. Il gioco (`/gioca/`) e l'area riservata non lo caricano. In Analytics lasciare la conservazione dei dati a 2 mesi e i segnali Google spenti, come dice la privacy.
+
+### Obiettivi (29/12/2026)
+Eventi mandati ad Analytics solo dopo il consenso (`window.ptMisura` in consenso.js):
+- `clic_gioca`: clic su un collegamento al gioco (`tipo_pagina`: articolo, citta, gara, home, altro; `citta`)
+- `articolo_letto`: fondo dell'articolo raggiunto e almeno 20 secondi in vista
+- `condivisione`: tasti di condivisione
+- `gioco_caricato`, `gara_partita` (`citta`): dal gioco nel browser, assets/js/prove.js
+In Analytics vanno segnati come eventi chiave (Amministrazione -> Eventi chiave).

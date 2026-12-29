@@ -7,7 +7,7 @@
   function manda(e, c) {
     var d = JSON.stringify({ e: e, c: c || '', l: lg });
     try { if (!navigator.sendBeacon || !navigator.sendBeacon('/conta/index.php', d)) fetch('/conta/index.php', { method: 'POST', body: d, keepalive: true }).catch(function () {}); } catch (x) {}
-    if (window.gtag) window.gtag('event', 'gioco_' + e, c ? { citta: c } : {});
+    if (e !== 'apre' && window.ptMisura) window.ptMisura(e === 'gara' ? 'gara_partita' : 'gioco_caricato', c ? { citta: c } : {});
   }
   window.PT_CONSENSO_MUTO = true;
   var s = document.createElement('script'); s.src = '/assets/js/consenso.js'; s.async = true; document.head.appendChild(s);

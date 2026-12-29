@@ -34,6 +34,8 @@ JS = r"""// Italy Slot Car · consenso ai cookie di misura. Generato da sorgenti
   function togli(){document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n.indexOf('_ga')===0){
     var h=location.hostname;[h,'.'+h,'.'+h.split('.').slice(-2).join('.')].forEach(function(d){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain='+d});
     document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'}})}
+  // eventi per gli obiettivi: partono solo dopo il consenso, altrimenti non resta traccia di niente
+  window.ptMisura=function(nome,dati){if(partito)gtag('event',nome,dati||{})};
   var box=null;
   function chiudi(){if(box){box.remove();box=null}}
   function mostra(){if(box)return;
@@ -101,7 +103,7 @@ CON = {
 - I dati legati al singolo visitatore si cancellano dopo 2 mesi; restano solo i numeri d'insieme.
 - Per cambiare idea in qualsiasi momento: "Preferenze cookie" in fondo a ogni pagina. La domanda torna comunque dopo sei mesi.
 
-Le misure riguardano le pagine del sito. Il gioco non usa Google Analytics.""",
+Oltre alle pagine viste misuriamo alcuni passi: il clic su "Gioca", un articolo letto fino in fondo, una condivisione, il gioco caricato e una gara partita. Nel gioco aperto dal browser Google Analytics parte solo se hai già premuto "Accetta" sul sito; le app non lo usano.""",
     "en": """**Visit measurement (Google Analytics 4).** Only if you press "Accept" in the box shown on your first visit does the site load the Google tag with Google Analytics 4, services of Google Ireland Limited. It tells us how many people visit the pages, from which country and kind of device, and where they come from. The legal basis is your consent (Article 6(1)(a) GDPR). Until you accept, the service is not loaded and stores no cookie. "Reject" carries the same weight as "Accept" and the site works the same way.
 
 - Cookies used: `_ga` and `_ga_<number>`, lasting up to 2 years.
@@ -110,7 +112,7 @@ Le misure riguardano le pagine del sito. Il gioco non usa Google Analytics.""",
 - Data tied to an individual visitor are deleted after 2 months; only aggregate figures remain.
 - To change your mind at any time: "Cookie preferences" at the bottom of every page. The question comes back after six months in any case.
 
-Measurement covers the pages of the site. The game does not use Google Analytics.""",
+Besides page views we measure a few steps: a click on "Play", an article read to the end, a share, the game loaded and a race started. In the browser game Google Analytics starts only if you have already pressed "Accept" on the site; the apps do not use it.""",
     "de": """**Besuchsmessung (Google Analytics 4).** Nur wenn du im Fenster beim ersten Besuch auf "Akzeptieren" drückst, lädt die Website das Google-Tag mit Google Analytics 4, Dienste der Google Ireland Limited. Er zeigt uns, wie viele Menschen die Seiten besuchen, aus welchem Land und mit welcher Art von Gerät, und woher sie kommen. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Solange du nicht zustimmst, wird der Dienst nicht geladen und setzt kein Cookie. "Ablehnen" wiegt genauso viel wie "Akzeptieren", und die Website funktioniert genauso.
 
 - Verwendete Cookies: `_ga` und `_ga_<Nummer>`, Laufzeit bis zu 2 Jahre.
@@ -119,7 +121,7 @@ Measurement covers the pages of the site. The game does not use Google Analytics
 - Daten zu einzelnen Besuchern werden nach 2 Monaten gelöscht; es bleiben nur Gesamtzahlen.
 - Deine Entscheidung kannst du jederzeit ändern: "Cookie-Einstellungen" am Ende jeder Seite. Nach sechs Monaten fragen wir ohnehin erneut.
 
-Gemessen werden die Seiten der Website. Das Spiel nutzt kein Google Analytics.""",
+Neben Seitenaufrufen messen wir einige Schritte: den Klick auf "Spielen", einen zu Ende gelesenen Artikel, das Teilen, das geladene Spiel und ein gestartetes Rennen. Im Browserspiel startet Google Analytics nur, wenn du auf der Website bereits "Akzeptieren" gedrückt hast; die Apps nutzen es nicht.""",
 }
 
 
