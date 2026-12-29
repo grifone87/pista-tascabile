@@ -104,3 +104,7 @@ In Analytics vanno segnati come eventi chiave (Amministrazione -> Eventi chiave)
 ## Pareri dei giocatori (29/12/2026)
 
 Pagina `sorgenti/parere.py` (tre lingue, tre faccine e una riga facoltativa) → `assets/js/parere.js` → `conta/parere.php` → tabella `pareri` (`cms/Pareri.php`). Si leggono e si cancellano in `adminV1/pareri.php`. Nessun nome, email o indirizzo IP; cancellazione automatica dopo dodici mesi; al massimo 300 al giorno; testi con collegamenti rifiutati. Il gioco può aprire la pagina con `?da=gioco`. Evento di Analytics, solo dopo il consenso: `parere_inviato` (voto, da).
+
+## Avviso per provare le app (29/12/2026)
+
+`sorgenti/avvisami.py` → `assets/js/avvisami.js` → `conta/avvisami.php` → tabella `avvisami` (`cms/Avvisami.php`), elenco in `adminV1/avvisami.php`. L'email è quella verificata da Google (token controllato dal server). Interruttore: `"avvisami"` in `sorgenti/config.json`. Spento, la pagina esiste ma è noindex e non collegata; acceso, compaiono i banner (prima pagina, "Come si gioca", pagina del telefono) e la pagina entra nella sitemap. Ogni email mandata agli iscritti deve avere in fondo `https://italyslotcar.com/conta/avvisami.php?via=<chiave>`. Se cambia il testo del consenso, cambiare anche `Avvisami::TESTO`.

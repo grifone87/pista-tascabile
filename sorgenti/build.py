@@ -16,6 +16,7 @@ import consenso  # noqa: E402
 import versioni  # noqa: E402
 import social  # noqa: E402
 import parere  # noqa: E402
+import avvisami  # noqa: E402
 
 LINGUE = ["it", "en", "de"]
 BOT_AI = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User", "Claude-SearchBot", "PerplexityBot", "Perplexity-User",
@@ -98,15 +99,16 @@ def privacy_html(lg):
     # la sezione sui cookie viene da consenso.py (cambia se le misure di visita sono accese) e sta prima di "I tuoi diritti"
     titoli = [m.start() for m in re.finditer(r"^### ", testo, flags=re.M)]
     dove = titoli[-2] if len(titoli) >= 2 else len(testo)
-    testo = testo[:dove] + parere.PRIVACY[lg] + "\n\n" + consenso.sezione(lg, CFG.get("ga4")) + "\n" + testo[dove:]
+    testo = testo[:dove] + parere.PRIVACY[lg] + "\n\n" + avvisami.PRIVACY[lg] + "\n\n" + consenso.sezione(lg, CFG.get("ga4")) + "\n" + testo[dove:]
     testo = re.sub(r"^### ", "## ", testo, flags=re.M)
     corpo = md(testo)
     titolo_cookie = md(consenso.BASE[lg].split("\n")[0].replace("### ", "## ")).strip()
     assert titolo_cookie in corpo, titolo_cookie
     corpo = corpo.replace(titolo_cookie, titolo_cookie.replace("<h2>", '<h2 id="cookie">', 1), 1)
-    titolo_pareri = md(parere.PRIVACY[lg].split("\n")[0].replace("### ", "## ")).strip()
-    assert titolo_pareri in corpo, titolo_pareri
-    corpo = corpo.replace(titolo_pareri, titolo_pareri.replace("<h2>", '<h2 id="pareri">', 1), 1)
+    for ancora, modulo in (("pareri", parere), ("avvisami", avvisami)):
+        tit = md(modulo.PRIVACY[lg].split("\n")[0].replace("### ", "## ")).strip()
+        assert tit in corpo, tit
+        corpo = corpo.replace(tit, tit.replace("<h2>", f'<h2 id="{ancora}">', 1), 1)
     corpo = corpo.replace("<h2>", "<h1>", 1).replace("</h2>", "</h1>", 1)
     return avviso + corpo
 
@@ -302,6 +304,7 @@ def pagina_telefono(lg):
     <div class="tel-copia"><input type="text" readonly value="{indirizzo}" aria-label="{esc(t('tel_pc_t', lg))}"><button class="btn btn-piccolo" type="button" data-copia="{indirizzo}" data-fatto="{esc(t('tel_copiato', lg))}">{esc(t('tel_copia', lg))}</button></div>
     <p><button class="btn btn-vuoto btn-piccolo" type="button" data-invia="{indirizzo}" data-titolo="{esc(t('nome', lg))}" hidden>{esc(t('tel_invia', lg))}</button></p>
   </section>
+  {avvisami.banner(sys.modules[__name__], lg)}
   {comunque}
 </main>""", piede(lg)])
 
@@ -319,6 +322,7 @@ ICONE = {
 }
 PLAY = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l11 6-11 6z" fill="currentColor"/></svg>'
 I_WEB = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="17" rx="2.500"/><path d="M11 28h10M16 23v5M3 11h26"/></svg>'
+ICONA_VISORE = '<svg viewBox="0 0 32 32" aria-hidden="true">' + ICONE["f5"] + '</svg>'
 I_TEL = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="3" width="14" height="26" rx="3"/><path d="M14 25h4"/></svg>'
 I_QUEST = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-5l-2-3h-4l-2 3H7a3 3 0 0 1-3-3z"/></svg>'
 I_ONLINE = '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M4 16h24M16 4c4 3.500 4 20.500 0 24M16 4c-4 3.500-4 20.500 0 24"/></svg>'
@@ -370,7 +374,7 @@ def pagina_home(lg):
         head(lg, t("titolo_pagina", lg), t("descrizione", lg), "index.html",
              f'\n  <link rel="stylesheet" href="../assets/css/piste.css?v={CFG["versione"]}">' + dati_gioco(lg)),
         '<body id="top">', barra(lg, "index.html"), "<main>",
-        z["hero"], z["stats"], z["vetrina_prima"], z["citta"], z["piattaforme"], altro, z["ritrovi"], "</main>", piede(lg)])
+        z["hero"], z["stats"], avvisami.banner(sys.modules[__name__], lg), z["vetrina_prima"], z["citta"], z["piattaforme"], altro, z["ritrovi"], "</main>", piede(lg)])
 
 
 def pagina_come(lg):
@@ -537,7 +541,7 @@ def _tutto(lg):
       {inst_t}
     </div>
   </div>
-  <div class="contenitore stretto centro">{nota}</div>
+  <div class="contenitore stretto centro">{nota}</div>{avvisami.banner(sys.modules[__name__], lg)}
 </section>""")
     domande = "".join(f"<details><summary>{esc(d)}</summary><p>{esc(r)}</p></details>" for d, r in t("faq", lg))
     p.append(f"""
@@ -664,6 +668,7 @@ def main():
         open(os.path.join(SITO, lg, COME[lg]), "w", encoding="utf-8").write(pagina_come(lg))
         open(os.path.join(SITO, lg, "privacy.html"), "w", encoding="utf-8").write(pagina_privacy(lg))
         open(os.path.join(SITO, lg, "telefono.html"), "w", encoding="utf-8").write(pagina_telefono(lg))
+        open(os.path.join(SITO, lg, avvisami.FILE[lg]), "w", encoding="utf-8").write(avvisami.pagina(sys.modules[__name__], lg))
         open(os.path.join(SITO, lg, parere.FILE[lg]), "w", encoding="utf-8").write(parere.pagina(sys.modules[__name__], lg))
         open(os.path.join(SITO, lg, versioni.FILE[lg]), "w", encoding="utf-8").write(pagina_versioni(lg))
         open(os.path.join(SITO, lg, t("ses_file", lg)), "w", encoding="utf-8").write(pagina_sestri(lg))
@@ -680,7 +685,7 @@ def main():
             for lg in LINGUE:
                 alt = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{URL}/{l}/{pg}"/>' for l in LINGUE)
                 righe.append(f"<url><loc>{URL}/{lg}/{pg}</loc><lastmod>{CFG['data']}</lastmod>{alt}</url>")
-        fisse = [{l: f"/{l}/{COME[l]}" for l in LINGUE}, {l: f"/{l}/{versioni.FILE[l]}" for l in LINGUE}, {l: f"/{l}/{parere.FILE[l]}" for l in LINGUE}] + [{l: f"/{l}/{versioni.GARA[k][l]}/" for l in LINGUE} for k in ("classifiche", "sfida")]
+        fisse = [{l: f"/{l}/{COME[l]}" for l in LINGUE}, {l: f"/{l}/{versioni.FILE[l]}" for l in LINGUE}, {l: f"/{l}/{parere.FILE[l]}" for l in LINGUE}] + ([{l: f"/{l}/{avvisami.FILE[l]}" for l in LINGUE}] if avvisami.attivo(sys.modules[__name__]) else []) + [{l: f"/{l}/{versioni.GARA[k][l]}/" for l in LINGUE} for k in ("classifiche", "sfida")]
         for qui, tutte in [(v[l], v) for v in fisse for l in LINGUE] + piste.genera(sys.modules[__name__]):
             alt = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{URL}{tutte[l]}"/>' for l in LINGUE)
             righe.append(f"<url><loc>{URL}{qui}</loc><lastmod>{CFG['data']}</lastmod>{alt}</url>")

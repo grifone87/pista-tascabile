@@ -331,3 +331,7 @@ h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
 @media (min-width:1021px) and (max-width:1130px){.barra .marchio span{display:none}}
 
 .marchio .tm{font-size:.5em;vertical-align:super;line-height:0;margin-left:2px;opacity:.7}
+/* invito a provare le app (sorgenti/avvisami.py) */
+.avvisami{display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;margin-top:28px;margin-bottom:28px;padding:18px 24px;border:1px solid var(--ambra);border-radius:16px;background:rgba(255,194,61,.08)}
+.avvisami div{display:flex;align-items:center;gap:14px;flex:1 1 300px}.avvisami p{margin:0}.avvisami svg{flex:none;width:32px;height:32px;fill:none;stroke:var(--ambra);stroke-width:2}
+@media (max-width:700px){.avvisami{margin-left:16px;margin-right:16px;width:auto}.avvisami .btn{width:100%;justify-content:center}}

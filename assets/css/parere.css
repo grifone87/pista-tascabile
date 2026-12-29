@@ -17,3 +17,7 @@
 .p-esito{color:var(--ambra);font-weight:600;min-height:1.5em;margin:.4em 0}.p-mai{margin-top:2.6em}
 .p-grazie{margin-top:2em;padding:28px;border:1px solid var(--linea);border-radius:16px;background:var(--asfalto2)}.p-grazie h2{margin-top:0}
 @media (max-width:480px){.facce{gap:8px}.faccia svg{width:52px;height:52px}.faccia{font-size:.92rem}}
+/* pagina "Prova l'app per primo" */
+.parere legend{font-weight:700;margin-bottom:.8em}.facce.due{grid-template-columns:repeat(2,1fr)}.facce.due svg{width:52px;height:52px;stroke-width:2}
+.spunta{display:flex;gap:12px;align-items:flex-start;margin:0 0 14px;cursor:pointer}.spunta input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--ambra)}
+.come-link{background:none;border:0;padding:8px 0;font:inherit;color:var(--ambra);text-decoration:underline;cursor:pointer}
