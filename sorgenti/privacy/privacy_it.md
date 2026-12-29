@@ -55,7 +55,7 @@ Non usiamo i dati per pubblicità o profilazione.
 
 - **Google Firebase** (Google Ireland Ltd): accesso (anonimo, con email o con Google), invio delle email di conferma e di recupero, database. Il database è in Europa (zona eur3). Il servizio di accesso può trattare dati anche fuori dall'Unione Europea, con le garanzie previste dal GDPR (clausole contrattuali standard e, dove vale, EU-US Data Privacy Framework).
 - **Unity Gaming Services** (Unity Technologies): accesso anonimo per l'online e server che collegano i giocatori durante le gare (Relay). I dati della gara passano dai server solo mentre giochi e noi non li salviamo. Unity può trattare dati anche fuori dall'Unione Europea, con le stesse garanzie.
-- **Aruba S.p.A.** (Italia): il server che ospita il sito, il gioco nel browser, i pareri e le iscrizioni alle prove. Come ogni server web può annotare in un registro tecnico l'indirizzo IP, la pagina richiesta e l'ora, per sicurezza e per trovare i guasti.
+- **Aruba S.p.A.** (Italia): il server che ospita il sito, il gioco nel browser, i pareri e le iscrizioni alle prove. Come ogni server web può annotare in un registro tecnico l'indirizzo IP, la pagina richiesta e l'ora, per sicurezza e per trovare i guasti. Per fermare gli abusi, conteggi e pareri hanno un limite di invii al giorno: dall'indirizzo IP ricaviamo un codice breve, che non basta a riconoscerti, vale solo per quel giorno e poi viene cancellato.
 - **Google Analytics** (Google Ireland Ltd): le misure di visita, solo se le accetti.
 - **Store da cui scaricherai le app** (Meta Horizon Store, Google Play), quando saranno disponibili: trattano i dati del tuo account con le loro informative, che non dipendono da noi.
 

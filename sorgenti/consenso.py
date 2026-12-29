@@ -77,21 +77,21 @@ BASE = {
 
 Il sito salva nel tuo browser solo quello che serve a funzionare: la lingua scelta, un segno per contare una sola volta per visita la lettura di un articolo e, se ci sono le misure di visita, la tua risposta sul consenso. Sono dati tecnici: restano sul tuo dispositivo e non servono a riconoscerti. Il gioco nel browser e la pagina di accesso salvano il tuo profilo e l'accesso, come descritto sopra. Per non riscaricarli a ogni visita, il gioco tiene nel browser anche i propri file: non contengono dati personali e vengono sostituiti quando esce una versione nuova.
 
-**Quante volte si gioca.** Quando apri il gioco nel browser, quando finisce di caricarsi e quando parte una gara, il nostro server aggiunge uno al totale del giorno, diviso per città, lingua e tipo di dispositivo (computer, telefono o visore). Sono solo totali: per contare non salviamo niente sul tuo dispositivo e non registriamo indirizzo IP, nome o codici.
+**Quante volte si gioca.** Quando apri il gioco nel browser, quando finisce di caricarsi e quando parte una gara, il nostro server aggiunge uno al totale del giorno, diviso per città, lingua e tipo di dispositivo (computer, telefono o visore). Sono solo totali: per contare non salviamo niente sul tuo dispositivo e insieme al totale non registriamo indirizzo IP, nome o codici.
 
 Non usiamo cookie di pubblicità né di profilazione.""",
     "en": """### Cookies and data stored in your browser
 
 The site stores in your browser only what it needs to work: your chosen language, a marker so that reading an article is counted once per visit and, where visit measurement exists, your consent answer. These are technical data: they stay on your device and are not used to recognise you. The browser game and the sign-in page store your profile and sign-in, as described above. So that they are not downloaded again on every visit, the game also keeps its own files in the browser: they hold no personal data and are replaced when a new version comes out.
 
-**How often the game is played.** When you open the browser game, when it finishes loading and when a race starts, our server adds one to the day's total, split by city, language and type of device (computer, phone or headset). These are totals only: to count, we store nothing on your device and record no IP address, name or code.
+**How often the game is played.** When you open the browser game, when it finishes loading and when a race starts, our server adds one to the day's total, split by city, language and type of device (computer, phone or headset). These are totals only: to count, we store nothing on your device, and we record no IP address, name or code with the totals.
 
 We use no advertising or profiling cookies.""",
     "de": """### Cookies und im Browser gespeicherte Daten
 
 Die Website speichert in deinem Browser nur, was sie zum Funktionieren braucht: die gewählte Sprache, eine Markierung, damit das Lesen eines Artikels nur einmal pro Besuch gezählt wird, und, sofern Besuche gemessen werden, deine Antwort zur Einwilligung. Das sind technische Daten: Sie bleiben auf deinem Gerät und dienen nicht dazu, dich wiederzuerkennen. Das Browserspiel und die Anmeldeseite speichern dein Profil und deine Anmeldung, wie oben beschrieben. Damit sie nicht bei jedem Besuch neu geladen werden, behält das Spiel auch seine eigenen Dateien im Browser: Sie enthalten keine personenbezogenen Daten und werden ersetzt, wenn eine neue Version erscheint.
 
-**Wie oft gespielt wird.** Wenn du das Browserspiel öffnest, wenn es fertig geladen ist und wenn ein Rennen startet, erhöht unser Server die Tagessumme um eins, getrennt nach Stadt, Sprache und Gerätetyp (Computer, Handy oder Headset). Es sind nur Summen: Zum Zählen speichern wir nichts auf deinem Gerät und erfassen weder IP-Adresse noch Namen oder Kennungen.
+**Wie oft gespielt wird.** Wenn du das Browserspiel öffnest, wenn es fertig geladen ist und wenn ein Rennen startet, erhöht unser Server die Tagessumme um eins, getrennt nach Stadt, Sprache und Gerätetyp (Computer, Handy oder Headset). Es sind nur Summen: Zum Zählen speichern wir nichts auf deinem Gerät und erfassen zu den Summen weder IP-Adresse noch Namen oder Kennungen.
 
 Wir verwenden keine Werbe- oder Profiling-Cookies.""",
 }

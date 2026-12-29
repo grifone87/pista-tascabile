@@ -7,6 +7,7 @@ declare(strict_types=1);
  */
 require_once __DIR__ . '/../cms/avvio.php';
 require_once __DIR__ . '/../cms/Pareri.php';
+require_once __DIR__ . '/../cms/Limite.php';
 intestazioni_sicurezza();
 header('Cache-Control: no-store');
 header('X-Robots-Tag: noindex');
@@ -37,6 +38,9 @@ if (($d['sito'] ?? '') !== '' || (int)($d['ms'] ?? 0) < 1000) {
 $testo = Pareri::pulisci($d['t'] ?? '');
 if (Pareri::haCollegamenti($testo)) {
     $esci(422);
+}
+if (!Limite::passa('parere', 10)) { // cosi' uno solo non puo' riempire i 300 posti del giorno
+    $esci(429);
 }
 if (db() === null) {
     $esci(503);

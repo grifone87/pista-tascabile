@@ -5,6 +5,7 @@ declare(strict_types=1);
  * niente cookie, niente indirizzo IP, nessun codice della persona o del dispositivo.
  */
 require_once __DIR__ . '/../cms/avvio.php';
+require_once __DIR__ . '/../cms/Limite.php';
 intestazioni_sicurezza();
 header('Cache-Control: no-store');
 header('X-Robots-Tag: noindex');
@@ -22,12 +23,20 @@ $mio = parse_url('http://' . ($_SERVER['HTTP_HOST'] ?? ''), PHP_URL_HOST);
 if (!$origine || $origine !== $mio || preg_match('/bot|crawl|spider|slurp|preview|monitor|curl|wget|headless/i', $agente)) {
     exit;
 }
+if (!Limite::passa('conta', 600)) { // una scuola o una casa intera ci sta larga, un programma no
+    header('X-Conta: limite');
+    exit;
+}
 $d = json_decode((string)file_get_contents('php://input', false, null, 0, 500), true);
 $evento = is_array($d) ? ($d['e'] ?? '') : '';
 if (!in_array($evento, ['apre', 'pronto', 'gara'], true) || db() === null) {
     exit;
 }
-$citta = is_string($d['c'] ?? null) && preg_match('/^[a-z0-9-]{1,40}$/', $d['c']) ? $d['c'] : '';
+// solo le citta' del gioco (cms/piste.json, chiave senza "-nos"): un nome inventato conta come gara senza citta'
+$citta = is_string($d['c'] ?? null) ? preg_replace('/-nos$/', '', $d['c']) : '';
+$note = array_map(static fn(array $p): string => preg_replace('/-nos$/', '', (string)$p['chiave']),
+    json_decode((string)@file_get_contents(CMS_RADICE . '/cms/piste.json'), true)['piste'] ?? []);
+$citta = in_array($citta, $note, true) ? $citta : '';
 $lingua = in_array($d['l'] ?? '', cfg('lingue'), true) ? $d['l'] : '';
 $dispositivo = preg_match('/Quest|OculusBrowser|Pico/i', $agente) ? 'visore' : (preg_match('/Android|iPhone|iPad|iPod|Mobile/i', $agente) ? 'telefono' : 'computer');
 try {

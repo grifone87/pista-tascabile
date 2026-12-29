@@ -111,3 +111,8 @@ Pagina `sorgenti/parere.py` (tre lingue, tre faccine e una riga facoltativa) →
 ## Avviso per provare le app (29/12/2026)
 
 `sorgenti/avvisami.py` → `assets/js/avvisami.js` → `conta/avvisami.php` → tabella `avvisami` (`cms/Avvisami.php`), elenco in `adminV1/avvisami.php`. L'email è quella verificata da Google (token controllato dal server). Interruttore: `"avvisami"` in `sorgenti/config.json` (acceso dal 30/12/2026). Spento, la pagina esiste ma è noindex e non collegata; acceso, compaiono i banner (prima pagina, "Come si gioca", pagina del telefono) e la pagina entra nella sitemap. Ogni email mandata agli iscritti deve avere in fondo `https://italyslotcar.com/conta/avvisami.php?via=<chiave>`. Se cambia il testo del consenso, cambiare anche `Avvisami::TESTO`.
+
+### Protezioni (30/12/2026)
+- `.htaccess` in radice: chiude al web `sorgenti/`, `modelli-blender/`, `gioco-web/`, `.github/` e i file di lavoro; mette nosniff, Referrer-Policy e X-Frame-Options (non su `/__/`, che serve all'accesso Google). HSTS lo mette Plesk.
+- `cms/Limite.php`: al giorno e per visitatore al massimo 600 invii a `conta/index.php` e 10 pareri, senza salvare l'IP. `X-Conta: limite` = tetto raggiunto. Le città contate sono solo quelle di `cms/piste.json`.
+- `conta/totali.php`: totali in JSON per il report del mattino. Entra solo la GitHub Action del repository privato (id in `cms/GitHubOidc.php`), riconosciuta dal token OIDC: nessun segreto da custodire.

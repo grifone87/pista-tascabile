@@ -55,7 +55,7 @@ We do not use data for advertising or profiling.
 
 - **Google Firebase** (Google Ireland Ltd): sign-in (anonymous, by email or with Google), sending confirmation and recovery emails, and database. The database is in Europe (eur3 region). The sign-in service may process data outside the European Union, with the safeguards required by the GDPR (standard contractual clauses and, where applicable, the EU-US Data Privacy Framework).
 - **Unity Gaming Services** (Unity Technologies): anonymous sign-in for online play and the servers that connect players during races (Relay). Race data only passes through the servers while you play, and we do not store it. Unity may process data outside the European Union, with the same safeguards.
-- **Aruba S.p.A.** (Italy): the server that hosts the website, the browser game, the feedback and the test sign-ups. Like any web server, it may record the IP address, the page requested and the time in a technical log, for security and to find faults.
+- **Aruba S.p.A.** (Italy): the server that hosts the website, the browser game, the feedback and the test sign-ups. Like any web server, it may record the IP address, the page requested and the time in a technical log, for security and to find faults. To stop abuse, counts and feedback have a daily limit: from the IP address we derive a short code that is not enough to identify you, is valid for that day only and is then deleted.
 - **Google Analytics** (Google Ireland Ltd): visit statistics, only if you accept them.
 - **The stores you will download the apps from** (Meta Horizon Store, Google Play), once they are available: they process your account data under their own privacy policies, which we do not control.
 

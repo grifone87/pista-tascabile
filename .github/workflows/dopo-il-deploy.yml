@@ -23,6 +23,9 @@ on:
       - "cli/**"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
   group: dopo-il-deploy
   cancel-in-progress: false

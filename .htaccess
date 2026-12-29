@@ -1,0 +1,13 @@
+# Radice del sito. Le cartelle cms, cli, config e docs hanno gia' il loro divieto.
+
+# File di lavoro: stanno nel repository ma non servono a chi visita
+RedirectMatch 404 ^/(sorgenti|modelli-blender|gioco-web|\.github|in-attesa)(/|$)
+RedirectMatch 404 ^/(README\.md|\.gitignore|\.nojekyll)$
+
+# Protezioni del browser. HSTS lo mette gia' Plesk.
+# /__/auth/ (accesso Google di Firebase) deve potersi aprire dentro altre pagine: niente X-Frame-Options.
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set X-Frame-Options "SAMEORIGIN" "expr=%{REQUEST_URI} !~ m#^/__/#"
+</IfModule>
