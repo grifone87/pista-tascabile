@@ -36,6 +36,9 @@ TX = {
 }
 DATE = {"2026-12-26": ("26 dicembre 2026", "26 December 2026", "26. Dezember 2026"), "2026-12-27": ("27 dicembre 2026", "27 December 2026", "27. Dezember 2026"), "2026-12-28": ("28 dicembre 2026", "28 December 2026", "28. Dezember 2026"), "2026-12-29": ("29 dicembre 2026", "29 December 2026", "29. Dezember 2026")}
 VERSIONI = [
+    {"n": "0.77", "data": "2026-12-29", "punti": [
+        ("Nelle Opzioni puoi spegnere i «Conteggi anonimi» anche nel browser.", "You can now switch off \"Anonymous counts\" in Options in the browser too.", "In den Optionen kannst du die „Anonyme Zählung“ jetzt auch im Browser ausschalten."),
+    ]},
     {"n": "0.76", "data": "2026-12-29", "punti": [
         ("Il gioco nel browser ora si chiama Playtest Alpha: lo leggi sulla mappa e durante il caricamento.", "The browser game is now called Playtest Alpha: you see it on the map and while loading.", "Das Browserspiel heißt jetzt Playtest Alpha: Du siehst es auf der Karte und beim Laden."),
         ("Guida ai tasti prima della gara. Con «Non mostrare più» sparisce, e la riapri dalle Opzioni con «Rivedi i comandi».", "A guide to the controls before the race. You can hide it for good and open it again from Options.", "Eine Anleitung zur Steuerung vor dem Rennen. Du kannst sie dauerhaft ausblenden und in den Optionen wieder öffnen."),
