@@ -42,7 +42,7 @@ $conta = fn(string $sql) => $pronto ? (int)$db->valore($sql) : 0;
   <tr><td><?= e($g['giorno']) ?></td><td><?= (int)$g['apre'] ?></td><td><?= (int)$g['tel'] ?></td><td><?= (int)$g['pronto'] ?></td><td><?= (int)$g['gara'] ?></td></tr>
 <?php endforeach; if (!$giorni): ?><tr><td colspan="5" class="aiuto">Ancora nessuna prova contata.</td></tr><?php endif; ?>
 </table></div>
-<p class="aiuto">Conta ogni apertura, non le persone: chi apre il gioco tre volte vale tre. Comprende anche le tue prove.<?php if ($citta): ?> Città più scelte in 30 giorni: <?= e(implode(', ', array_map(fn($c) => $c['citta'] . ' ' . (int)$c['n'], $citta))) ?>.<?php endif; ?></p>
+<p class="aiuto">Conta ogni apertura, non le persone: chi apre il gioco tre volte vale tre. Le prove fatte da questo browser non si contano. Per escludere anche telefono e visore, apri lì una volta <b>italyslotcar.com/it/?noncontare=1</b> (si annulla con <b>?noncontare=0</b>).<?php if ($citta): ?> Città più scelte in 30 giorni: <?= e(implode(', ', array_map(fn($c) => $c['citta'] . ' ' . (int)$c['n'], $citta))) ?>.<?php endif; ?></p>
 <?php endif; ?>
 
 <?php if ($pronto && $db->tabellaEsiste('passaggi_robot')):

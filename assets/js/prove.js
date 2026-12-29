@@ -3,6 +3,7 @@
 // Con il consenso già dato sul sito parte anche Google Analytics; qui il riquadro del consenso non compare mai.
 (function () {
   if (navigator.webdriver || /[?&](subito|prova-)/.test(location.search)) return; // prove automatiche
+  try { if (localStorage.getItem('pt_redazione')) { window.contaProva = function () {}; return; } } catch (x) {} // browser di chi lavora al sito (area riservata o ?noncontare=1)
   var q = new URLSearchParams(location.search), lg = (document.documentElement.lang || '').slice(0, 2);
   function manda(e, c) {
     var d = JSON.stringify({ e: e, c: c || '', l: lg });

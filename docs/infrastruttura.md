@@ -101,6 +101,9 @@ Eventi mandati ad Analytics solo dopo il consenso (`window.ptMisura` in consenso
 - `gioco_caricato`, `gara_partita` (`citta`): dal gioco nel browser, assets/js/prove.js
 In Analytics vanno segnati come eventi chiave (Amministrazione -> Eventi chiave).
 
+### Non contare chi lavora al sito (29/12/2026)
+Il segno `pt_redazione` nel browser esclude da letture degli articoli, prove del gioco e Analytics. Lo mette l'area riservata, oppure una pagina qualunque aperta con `?noncontare=1` (si toglie con `?noncontare=0`; aprendo l'area riservata torna).
+
 ## Pareri dei giocatori (29/12/2026)
 
 Pagina `sorgenti/parere.py` (tre lingue, tre faccine e una riga facoltativa) → `assets/js/parere.js` → `conta/parere.php` → tabella `pareri` (`cms/Pareri.php`). Si leggono e si cancellano in `adminV1/pareri.php`. Nessun nome, email o indirizzo IP; cancellazione automatica dopo dodici mesi; al massimo 300 al giorno; testi con collegamenti rifiutati. Il gioco può aprire la pagina con `?da=gioco`. Evento di Analytics, solo dopo il consenso: `parere_inviato` (voto, da).

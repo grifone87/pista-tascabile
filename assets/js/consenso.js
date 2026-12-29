@@ -1,6 +1,12 @@
 // Italy Slot Car · consenso ai cookie di misura. Generato da sorgenti/consenso.py: non modificare a mano.
 (function(){
   var ID="G-6K1RYKFKPG",T={"it": {"t": "Possiamo contare le visite?", "d": "Usiamo Google Analytics per capire quali pagine servono, solo se accetti. Senza il tuo sì non parte niente e il sito funziona uguale.", "si": "Accetta", "no": "Rifiuta", "p": "Privacy e cookie", "pref": "Preferenze cookie"}, "en": {"t": "May we count visits?", "d": "We use Google Analytics to learn which pages are useful, only if you accept. Without your yes nothing starts and the site works the same.", "si": "Accept", "no": "Reject", "p": "Privacy and cookies", "pref": "Cookie preferences"}, "de": {"t": "Dürfen wir Besuche zählen?", "d": "Wir nutzen Google Analytics, um zu sehen, welche Seiten nützlich sind, nur wenn du zustimmst. Ohne dein Ja startet nichts und die Seite funktioniert genauso.", "si": "Akzeptieren", "no": "Ablehnen", "p": "Datenschutz und Cookies", "pref": "Cookie-Einstellungen"}},K='pt_consenso',MESI6=180*864e5;
+  // browser di chi lavora al sito: segnato dall'area riservata o da ?noncontare=1 (si toglie con ?noncontare=0). Niente misure, nessun riquadro.
+  var fuori=false,NC=(location.search.match(/[?&]noncontare=([01])/)||[])[1];
+  try{if(NC==='1')localStorage.setItem('pt_redazione','1');if(NC==='0')localStorage.removeItem('pt_redazione');fuori=!!localStorage.getItem('pt_redazione')}catch(e){}
+  if(NC){var dillo=function(){var n=document.createElement('p');n.setAttribute('role','status');n.style.cssText='position:fixed;left:16px;right:16px;bottom:16px;z-index:10000;max-width:560px;margin:0 auto;background:#ffc23d;color:#16191d;border-radius:14px;padding:14px 18px;font:700 1rem/1.4 Inter,system-ui,sans-serif';
+    n.textContent=fuori?'Fatto: le visite e le prove di questo browser non vengono più contate.':'Questo browser viene contato come gli altri.';document.body.appendChild(n);setTimeout(function(){n.remove()},9000)};
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',dillo);else dillo()}
   if(!ID)return;
   var lg=(document.documentElement.lang||'it').slice(0,2);var t=T[lg]||T.it;
   window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;
@@ -35,7 +41,7 @@
     no.onclick=function(){var prima=leggi();scrivi('no');chiudi();if(prima==='si'||partito){togli();location.reload()}};
     si.onclick=function(){scrivi('si');chiudi();parti()};
     r.appendChild(no);r.appendChild(si);r.appendChild(a);box.appendChild(h);box.appendChild(p);box.appendChild(r);document.body.appendChild(box)}
-  function avvia(){var v=leggi();if(v==='si')parti();else if(v===null&&!window.PT_CONSENSO_MUTO)mostra();
+  function avvia(){var v=leggi();if(fuori)togli();else if(v==='si')parti();else if(v===null&&!window.PT_CONSENSO_MUTO)mostra();
     var piede=document.querySelector('.piede-link');if(piede&&!piede.querySelector('[data-consenso-pref]')){var l=document.createElement('a');l.href='#';l.textContent=t.pref;l.setAttribute('data-consenso-pref','1');
       l.onclick=function(e){e.preventDefault();mostra()};var pr=piede.querySelector('a[href$="privacy.html"]');if(pr&&pr.nextSibling)piede.insertBefore(l,pr.nextSibling);else piede.appendChild(l)}}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',avvia);else avvia();
