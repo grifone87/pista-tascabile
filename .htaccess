@@ -7,7 +7,10 @@ RedirectMatch 404 ^/(README\.md|\.gitignore|\.nojekyll)$
 # Protezioni del browser. HSTS lo mette gia' Plesk.
 # /__/auth/ (accesso Google di Firebase) deve potersi aprire dentro altre pagine: niente X-Frame-Options.
 <IfModule mod_headers.c>
-  Header set X-Content-Type-Options "nosniff"
-  Header set Referrer-Policy "strict-origin-when-cross-origin"
-  Header set X-Frame-Options "SAMEORIGIN" "expr=%{REQUEST_URI} !~ m#^/__/#"
+  # le pagine PHP mandano gia' le stesse intestazioni da sole (cms/avvio.php)
+  <FilesMatch "^(?!.*\.php$)">
+    Header set X-Content-Type-Options "nosniff"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header set X-Frame-Options "SAMEORIGIN" "expr=%{REQUEST_URI} !~ m#^/__/#"
+  </FilesMatch>
 </IfModule>
