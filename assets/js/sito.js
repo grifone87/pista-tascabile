@@ -25,6 +25,12 @@
       document.querySelectorAll('.tel-app .btn, .tel-app .tel-nota:not(.tel-iphone)').forEach(function (e) { e.hidden = true; });
     }
   }
+  // il gioco parte nella lingua della pagina: gli indirizzi scritti nelle pagine restano /gioca/, qui si aggiunge ?lg=
+  var lingua = (document.documentElement.lang || '').slice(0, 2);
+  if (/^(it|en|de)$/.test(lingua)) document.querySelectorAll('a[href*="/gioca/"]').forEach(function (l) {
+    var u = new URL(l.getAttribute('href'), location.href);
+    if (u.origin === location.origin && !u.searchParams.has('lg')) { u.searchParams.set('lg', lingua); l.setAttribute('href', u.pathname + u.search + u.hash); }
+  });
   document.querySelectorAll('[data-copia]').forEach(function (b) {
     b.addEventListener('click', function () {
       var campo = b.parentNode.querySelector('input'), testo = b.textContent;
