@@ -8,6 +8,23 @@ declare(strict_types=1);
  */
 final class Markdown
 {
+    /** Domande e risposte della sezione "## Domande frequenti" (### domanda, poi la risposta), per i dati strutturati. */
+    public static function domande(string $testo): array
+    {
+        if (!preg_match('/^##\s+(?:Domande frequenti|Frequently asked questions|Häufige Fragen)\s*$(.*?)(?=^##\s|\z)/msu', str_replace("\r", '', $testo), $m)) {
+            return [];
+        }
+        $d = [];
+        foreach (array_slice(preg_split('/^###\s+/m', $m[1]), 1) as $pezzo) {
+            [$domanda, $risposta] = explode("\n", $pezzo, 2) + [1 => ''];
+            $risposta = trim((string)preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags(self::html($risposta)), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+            if ($risposta !== '') {
+                $d[trim($domanda)] = $risposta;
+            }
+        }
+        return $d;
+    }
+
     public static function html(string $testo): string
     {
         $righe = preg_split('/\R/', str_replace("\t", '    ', trim($testo)));

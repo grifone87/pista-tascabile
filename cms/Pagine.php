@@ -183,6 +183,10 @@ final class Pagine
             'author' => ['@type' => 'Organization', 'name' => $nome, 'url' => cfg('url') . "/$lg/"],
             'publisher' => ['@type' => 'Organization', 'name' => $nome, 'logo' => ['@type' => 'ImageObject', 'url' => cfg('url') . '/assets/logo.svg']]];
         $extra = self::ld($ld) . self::ld(self::briciole_ld($b, $url));
+        if ($domande = Markdown::domande($a['corpo'])) {
+            $extra .= self::ld(['@context' => 'https://schema.org', '@type' => 'FAQPage', 'inLanguage' => $lg, 'mainEntity' => array_map(
+                fn($q, $r) => ['@type' => 'Question', 'name' => $q, 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $r]], array_keys($domande), $domande)]);
+        }
         $h = self::testa($lg, $titolo, $descr, $url, $alt, $a['immagine'], 'article', $extra
             . "\n  <meta property=\"article:published_time\" content=\"" . e(date('c', strtotime($pub))) . '">'
             . "\n  <meta property=\"article:modified_time\" content=\"" . e(date('c', strtotime($a['aggiornato_il']))) . '">', !$anteprima);

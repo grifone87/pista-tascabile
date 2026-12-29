@@ -45,6 +45,15 @@ if ($resto === '' && db() !== null) {
     }
 }
 
+// passaggi dei robot AI e dei motori sulle pagine degli articoli: solo totali del giorno (si leggono nel Riepilogo)
+if (db() !== null && preg_match('/GPTBot|OAI-SearchBot|ChatGPT-User|ClaudeBot|Claude-User|Claude-SearchBot|PerplexityBot|Perplexity-User|Googlebot|bingbot|Applebot|meta-externalagent|CCBot/i', $_SERVER['HTTP_USER_AGENT'] ?? '', $mb)) {
+    try {
+        db()->esegui('INSERT INTO passaggi_robot (giorno, robot, n) VALUES (:g, :r, 1) ON DUPLICATE KEY UPDATE n = n + 1', ['g' => date('Y-m-d'), 'r' => strtolower($mb[0])]);
+    } catch (Throwable $ex) {
+        error_log('[cms] passaggi_robot: ' . $ex->getMessage());
+    }
+}
+
 if ($resto === '') {
     // l'indirizzo dell'elenco finisce sempre con la barra
     if ($pos !== false && !str_ends_with($percorso, '/')) {

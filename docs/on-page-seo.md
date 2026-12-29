@@ -23,6 +23,10 @@ I controlli principali compaiono anche accanto all'editor dell'area riservata.
 - Elenchi dove aiutano. Grassetto con parsimonia.
 - Solo fatti veri del gioco, della versione online in quel momento. Cio' che non e' ancora uscito si dice "in arrivo".
 
+## 4 bis. Domande frequenti
+- Ogni articolo nuovo chiude con `## Domande frequenti` (en `## Frequently asked questions`, de `## Häufige Fragen`): 3-5 domande vere, ognuna `### Domanda` e una risposta di 2-3 frasi che si capisce da sola.
+- Il sito ne ricava da solo i dati strutturati `FAQPage`. I titoli vanno scritti esattamente cosi'.
+
 ## 5. Collegamenti
 - Almeno 2 link ad altre pagine del sito (un luogo, un altro articolo, le domande frequenti) e uno al gioco (`/gioca/`).
 - Testo del link descrittivo, mai "clicca qui".

@@ -45,6 +45,17 @@ $conta = fn(string $sql) => $pronto ? (int)$db->valore($sql) : 0;
 <p class="aiuto">Conta ogni apertura, non le persone: chi apre il gioco tre volte vale tre. Comprende anche le tue prove.<?php if ($citta): ?> Città più scelte in 30 giorni: <?= e(implode(', ', array_map(fn($c) => $c['citta'] . ' ' . (int)$c['n'], $citta))) ?>.<?php endif; ?></p>
 <?php endif; ?>
 
+<?php if ($pronto && $db->tabellaEsiste('passaggi_robot')):
+    $robot = $db->righe('SELECT robot, SUM(n) AS n, MAX(giorno) AS ultimo FROM passaggi_robot WHERE giorno >= :da GROUP BY robot ORDER BY n DESC', ['da' => date('Y-m-d', strtotime('-27 days'))]); ?>
+<h2>Robot dei motori e delle AI (28 giorni)</h2>
+<div class="tabella"><table><tr><th>Robot</th><th>Pagine lette</th><th>Ultima volta</th></tr>
+<?php foreach ($robot as $r): ?>
+  <tr><td><?= e($r['robot']) ?></td><td><?= (int)$r['n'] ?></td><td><?= e($r['ultimo']) ?></td></tr>
+<?php endforeach; if (!$robot): ?><tr><td colspan="3" class="aiuto">Ancora nessuno.</td></tr><?php endif; ?>
+</table></div>
+<p class="aiuto">Conta solo gli articoli, non le pagine fisse. Il nome lo dichiara il robot: qualcuno può fingersi un altro.</p>
+<?php endif; ?>
+
 <h2>Stato dei collegamenti</h2>
 <div class="tabella"><table>
   <tr><td>Database</td><td><span class="stato <?= $pronto ? 'si' : 'no' ?>"><?= $pronto ? 'collegato' : 'non pronto' ?></span></td><td class="aiuto">Articoli, registro dei task e degli avvisi.</td></tr>

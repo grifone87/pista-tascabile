@@ -18,6 +18,8 @@ import social  # noqa: E402
 import parere  # noqa: E402
 
 LINGUE = ["it", "en", "de"]
+BOT_AI = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User", "Claude-SearchBot", "PerplexityBot", "Perplexity-User",
+          "Google-Extended", "Applebot", "Applebot-Extended", "CCBot", "cohere-ai", "meta-externalagent"]
 NOMI_LINGUA = {"it": "Italiano", "en": "English", "de": "Deutsch"}
 CFG = json.load(open(os.path.join(QUI, "config.json"), encoding="utf-8"))
 STILE = f"{CFG['versione']}.{CFG.get('ritocco', 0)}"  # alzare "ritocco" quando cambiano CSS o JS a parità di versione
@@ -687,7 +689,11 @@ def main():
             '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
             + "\n".join(righe) + "\n</urlset>\n")
         open(os.path.join(SITO, "robots.txt"), "w", encoding="utf-8").write(
-            f"User-agent: *\nAllow: /\nDisallow: /gioco-web/\nDisallow: /adminV1/\nSitemap: {URL}/sitemap.xml\nSitemap: {URL}/sitemap-articoli.php\n")
+            # chi ha un gruppo suo non legge quello di "*": per questo i divieti sono ripetuti
+            "User-agent: *\nAllow: /\nDisallow: /gioco-web/\nDisallow: /adminV1/\n\n# Assistenti e motori AI: benvenuti\n"
+            + "".join(f"User-agent: {b}\n" for b in BOT_AI) + "Allow: /\nDisallow: /gioco-web/\nDisallow: /adminV1/\n\n"
+            "# Scarica molto e non porta visitatori (come su duepassisestrilevante.it)\nUser-agent: Bytespider\nDisallow: /\n\n"
+            f"Sitemap: {URL}/sitemap.xml\nSitemap: {URL}/sitemap-articoli.php\n")
     os.makedirs(os.path.join(SITO, "cms"), exist_ok=True)
     json.dump(parti_cms(), open(os.path.join(SITO, "cms", "parti.json"), "w", encoding="utf-8"), ensure_ascii=False)
     print("ok:", ", ".join(LINGUE))

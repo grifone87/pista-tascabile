@@ -2,5 +2,29 @@ User-agent: *
 Allow: /
 Disallow: /gioco-web/
 Disallow: /adminV1/
+
+# Assistenti e motori AI: benvenuti
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: cohere-ai
+User-agent: meta-externalagent
+Allow: /
+Disallow: /gioco-web/
+Disallow: /adminV1/
+
+# Scarica molto e non porta visitatori (come su duepassisestrilevante.it)
+User-agent: Bytespider
+Disallow: /
+
 Sitemap: https://italyslotcar.com/sitemap.xml
 Sitemap: https://italyslotcar.com/sitemap-articoli.php
