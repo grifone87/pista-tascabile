@@ -34,8 +34,12 @@ TX = {
     "piede": ("Browser: online, versione {v} · Android: in arrivo · Meta Quest 3: in arrivo", "Browser: live, version {v} · Android: coming soon · Meta Quest 3: coming soon",
               "Browser: online, Version {v} · Android: demnächst · Meta Quest 3: demnächst"),
 }
-DATE = {"2026-12-26": ("26 dicembre 2026", "26 December 2026", "26. Dezember 2026"), "2026-12-27": ("27 dicembre 2026", "27 December 2026", "27. Dezember 2026"), "2026-12-28": ("28 dicembre 2026", "28 December 2026", "28. Dezember 2026")}
+DATE = {"2026-12-26": ("26 dicembre 2026", "26 December 2026", "26. Dezember 2026"), "2026-12-27": ("27 dicembre 2026", "27 December 2026", "27. Dezember 2026"), "2026-12-28": ("28 dicembre 2026", "28 December 2026", "28. Dezember 2026"), "2026-12-29": ("29 dicembre 2026", "29 December 2026", "29. Dezember 2026")}
 VERSIONI = [
+    {"n": "0.73", "data": "2026-12-29", "punti": [
+        ("Primo scarico più leggero: da 459 a 193 MB. Le città arrivano una alla volta quando le scegli (da 26 a 41 MB l'una) e poi restano nel browser.", "A lighter first download: from 459 down to 193 MB. Cities now arrive one at a time when you pick them (26 to 41 MB each) and then stay in the browser.", "Leichterer erster Download: von 459 auf 193 MB. Die Städte kommen einzeln, wenn du sie wählst (je 26 bis 41 MB), und bleiben dann im Browser."),
+        ("Nelle sfide «Annulla» riporta all'elenco.", "In challenges, \"Cancel\" takes you back to the list.", "Bei Herausforderungen führt „Abbrechen“ zurück zur Liste."),
+    ]},
     {"n": "0.72", "data": "2026-12-28", "punti": [
         ("La sfida di un amico compare ovunque (mappa, menu, profilo, Amici) in pochi secondi.", "A friend's challenge now shows up everywhere (map, menu, profile, Friends) within seconds.", "Die Herausforderung eines Freundes erscheint in wenigen Sekunden überall (Karte, Menü, Profil, Freunde)."),
         ("Caricamento con la percentuale; dalla seconda visita il gioco non si riscarica.", "Loading shows a percentage; from the second visit the game is not downloaded again.", "Ladeanzeige mit Prozent; ab dem zweiten Besuch wird das Spiel nicht erneut heruntergeladen."),
