@@ -18,6 +18,6 @@
   },
   "ga4": "G-6K1RYKFKPG",
   "avvisami": false,
-  "misure": false,
+  "misure": true,
   "ritocco": 9
 }
