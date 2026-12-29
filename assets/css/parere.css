@@ -1,0 +1,19 @@
+/* pagina "Il tuo parere" */
+.parere{padding-top:120px;padding-bottom:80px}
+.parere form{margin-top:2em}.parere fieldset{border:0;padding:0;margin:0 0 1.8em}
+.parere .nascosto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+.facce{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.faccia{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 8px 16px;border:2px solid var(--linea);border-radius:16px;background:var(--asfalto);cursor:pointer;text-align:center;font-weight:600}
+.faccia input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.faccia svg{width:64px;height:64px;fill:none;stroke:var(--tenue);stroke-width:3;stroke-linecap:round}.faccia .occhio{fill:var(--tenue);stroke:none}
+.faccia:hover{border-color:var(--tenue)}
+.faccia:has(input:checked){border-color:var(--ambra);background:rgba(255,194,61,.1)}
+.faccia:has(input:checked) svg{stroke:var(--ambra)}.faccia:has(input:checked) .occhio{fill:var(--ambra)}
+.faccia:has(input:focus-visible){outline:3px solid var(--ambra);outline-offset:3px}
+.cosa{display:block;font-weight:700;margin-bottom:.5em}.cosa small{font-weight:400;color:var(--tenue)}
+.parere textarea{width:100%;box-sizing:border-box;padding:14px;font:inherit;color:var(--testo);background:var(--asfalto);border:2px solid var(--linea);border-radius:12px;resize:vertical}
+.parere textarea:focus-visible{outline:3px solid var(--ambra);outline-offset:2px}
+.p-aiuto,.p-mai{color:var(--tenue);font-size:.92rem}.p-aiuto a,.p-mai a{color:var(--ambra)}
+.p-esito{color:var(--ambra);font-weight:600;min-height:1.5em;margin:.4em 0}.p-mai{margin-top:2.6em}
+.p-grazie{margin-top:2em;padding:28px;border:1px solid var(--linea);border-radius:16px;background:var(--asfalto2)}.p-grazie h2{margin-top:0}
+@media (max-width:480px){.facce{gap:8px}.faccia svg{width:52px;height:52px}.faccia{font-size:.92rem}}

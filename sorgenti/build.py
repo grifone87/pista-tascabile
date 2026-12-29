@@ -15,6 +15,7 @@ import piste  # noqa: E402
 import consenso  # noqa: E402
 import versioni  # noqa: E402
 import social  # noqa: E402
+import parere  # noqa: E402
 
 LINGUE = ["it", "en", "de"]
 NOMI_LINGUA = {"it": "Italiano", "en": "English", "de": "Deutsch"}
@@ -95,12 +96,15 @@ def privacy_html(lg):
     # la sezione sui cookie viene da consenso.py (cambia se le misure di visita sono accese) e sta prima di "I tuoi diritti"
     titoli = [m.start() for m in re.finditer(r"^### ", testo, flags=re.M)]
     dove = titoli[-2] if len(titoli) >= 2 else len(testo)
-    testo = testo[:dove] + consenso.sezione(lg, CFG.get("ga4")) + "\n" + testo[dove:]
+    testo = testo[:dove] + parere.PRIVACY[lg] + "\n\n" + consenso.sezione(lg, CFG.get("ga4")) + "\n" + testo[dove:]
     testo = re.sub(r"^### ", "## ", testo, flags=re.M)
     corpo = md(testo)
     titolo_cookie = md(consenso.BASE[lg].split("\n")[0].replace("### ", "## ")).strip()
     assert titolo_cookie in corpo, titolo_cookie
     corpo = corpo.replace(titolo_cookie, titolo_cookie.replace("<h2>", '<h2 id="cookie">', 1), 1)
+    titolo_pareri = md(parere.PRIVACY[lg].split("\n")[0].replace("### ", "## ")).strip()
+    assert titolo_pareri in corpo, titolo_pareri
+    corpo = corpo.replace(titolo_pareri, titolo_pareri.replace("<h2>", '<h2 id="pareri">', 1), 1)
     corpo = corpo.replace("<h2>", "<h1>", 1).replace("</h2>", "</h1>", 1)
     return avviso + corpo
 
@@ -247,6 +251,7 @@ def piede(lg):
       <a href="{versioni.GARA["sfida"][lg]}/">{esc(versioni.VOCI["sfida_lungo"][LINGUE.index(lg)])}</a>
       <a href="{SEZIONE[lg]}/">{esc(GUIDE_LUNGO[lg])}</a>
       <a href="{versioni.FILE[lg]}">{esc(versioni.VOCI["versioni"][LINGUE.index(lg)])}</a>
+      <a href="{parere.FILE[lg]}">{esc(parere.TX["voce"][LINGUE.index(lg)])}</a>
       <a href="privacy.html">{esc(t('privacy', lg))}</a>
       <span class="lingue-piede">{" · ".join(f'<a href="../{l}/index.html" lang="{l}">{NOMI_LINGUA[l]}</a>' for l in LINGUE)}</span>
       <small class="stato-piede">{esc(versioni.TX["piede"][LINGUE.index(lg)].format(v=CFG['versione']))}</small>
@@ -377,7 +382,7 @@ def pagina_come(lg):
              f'\n  <link rel="stylesheet" href="../assets/css/piste.css?v={CFG["versione"]}">' + dati_faq(lg)),
         '<body id="top" class="pagina-come">', barra(lg, "__COME__", home=False), "<main>",
         testa, z["vetrina_resto"], z["caratteristiche"], z["immagini"], z["in-arrivo"], z["scarica"], z["chi"], z.get("community", ""), z["domande"],
-        f'<p class="centro gioca-fondo"><a class="btn btn-grande" href="{GIOCA}">{PLAY}{esc(t("cta_gioca", lg))}</a></p>', "</main>", piede(lg)])
+        f'<p class="centro gioca-fondo"><a class="btn btn-grande" href="{GIOCA}">{PLAY}{esc(t("cta_gioca", lg))}</a> <a class="btn btn-vuoto" href="{parere.FILE[lg]}">{esc(parere.TX["voce"][LINGUE.index(lg)])}</a></p>', "</main>", piede(lg)])
     for l in LINGUE:
         h = h.replace(f"{URL}/{l}/__COME__", f"{URL}/{l}/{COME[l]}").replace(f'href="../{l}/__COME__"', f'href="../{l}/{COME[l]}"')
     assert "__COME__" not in h
@@ -657,6 +662,7 @@ def main():
         open(os.path.join(SITO, lg, COME[lg]), "w", encoding="utf-8").write(pagina_come(lg))
         open(os.path.join(SITO, lg, "privacy.html"), "w", encoding="utf-8").write(pagina_privacy(lg))
         open(os.path.join(SITO, lg, "telefono.html"), "w", encoding="utf-8").write(pagina_telefono(lg))
+        open(os.path.join(SITO, lg, parere.FILE[lg]), "w", encoding="utf-8").write(parere.pagina(sys.modules[__name__], lg))
         open(os.path.join(SITO, lg, versioni.FILE[lg]), "w", encoding="utf-8").write(pagina_versioni(lg))
         open(os.path.join(SITO, lg, t("ses_file", lg)), "w", encoding="utf-8").write(pagina_sestri(lg))
     open(os.path.join(SITO, "index.html"), "w", encoding="utf-8").write(RADICE)
@@ -672,7 +678,7 @@ def main():
             for lg in LINGUE:
                 alt = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{URL}/{l}/{pg}"/>' for l in LINGUE)
                 righe.append(f"<url><loc>{URL}/{lg}/{pg}</loc><lastmod>{CFG['data']}</lastmod>{alt}</url>")
-        fisse = [{l: f"/{l}/{COME[l]}" for l in LINGUE}, {l: f"/{l}/{versioni.FILE[l]}" for l in LINGUE}] + [{l: f"/{l}/{versioni.GARA[k][l]}/" for l in LINGUE} for k in ("classifiche", "sfida")]
+        fisse = [{l: f"/{l}/{COME[l]}" for l in LINGUE}, {l: f"/{l}/{versioni.FILE[l]}" for l in LINGUE}, {l: f"/{l}/{parere.FILE[l]}" for l in LINGUE}] + [{l: f"/{l}/{versioni.GARA[k][l]}/" for l in LINGUE} for k in ("classifiche", "sfida")]
         for qui, tutte in [(v[l], v) for v in fisse for l in LINGUE] + piste.genera(sys.modules[__name__]):
             alt = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{URL}{tutte[l]}"/>' for l in LINGUE)
             righe.append(f"<url><loc>{URL}{qui}</loc><lastmod>{CFG['data']}</lastmod>{alt}</url>")
