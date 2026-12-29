@@ -21,9 +21,9 @@ TX = {
               "Hier siehst du, wo man heute spielt und was sich geändert hat, Version für Version. Wir nennen nur, was schon online ist."),
     "stato_t": ("Dove si gioca oggi", "Where to play today", "Wo man heute spielt"),
     "browser": ("Browser", "Browser", "Browser"), "android": ("Android", "Android", "Android"), "quest": ("Meta Quest 3", "Meta Quest 3", "Meta Quest 3"),
-    "attivo": ("Online · versione {v}", "Live · version {v}", "Online · Version {v}"),
+    "attivo": ("Playtest Alpha · versione {v}", "Playtest Alpha · version {v}", "Playtest Alpha · Version {v}"),
     "arrivo": ("In arrivo", "Coming soon", "Demnächst"),
-    "browser_d": ("Gratis, senza installare nulla, da computer.", "Free, nothing to install, on a computer.", "Kostenlos, ohne Installation, am Computer."),
+    "browser_d": ("Versione di prova, gratis e senza installare nulla. La versione completa è in arrivo per Meta Quest 3 e Android.", "Test version, free and with nothing to install. The full version is coming to Meta Quest 3 and Android.", "Testversion, kostenlos und ohne Installation. Die Vollversion kommt für Meta Quest 3 und Android."),
     "android_d": ("L'app per telefono è in preparazione.", "The phone app is in the works.", "Die App fürs Handy ist in Arbeit."),
     "quest_d": ("La pista sul tavolo di casa, nel visore.", "The track on your own table, in the headset.", "Die Bahn auf dem eigenen Tisch, im Headset."),
     "gioca": ("Gioca nel browser", "Play in the browser", "Im Browser spielen"),
@@ -31,8 +31,8 @@ TX = {
     "versione": ("Versione", "Version", "Version"),
     "attuale": ("attuale", "current", "aktuell"),
     "leggi": ("Leggi l'articolo", "Read the article", "Artikel lesen"),
-    "piede": ("Browser: online, versione {v} · Android: in arrivo · Meta Quest 3: in arrivo", "Browser: live, version {v} · Android: coming soon · Meta Quest 3: coming soon",
-              "Browser: online, Version {v} · Android: demnächst · Meta Quest 3: demnächst"),
+    "piede": ("Browser: Playtest Alpha {v} · Android: in arrivo · Meta Quest 3: in arrivo", "Browser: Playtest Alpha {v} · Android: coming soon · Meta Quest 3: coming soon",
+              "Browser: Playtest Alpha {v} · Android: demnächst · Meta Quest 3: demnächst"),
 }
 DATE = {"2026-12-26": ("26 dicembre 2026", "26 December 2026", "26. Dezember 2026"), "2026-12-27": ("27 dicembre 2026", "27 December 2026", "27. Dezember 2026"), "2026-12-28": ("28 dicembre 2026", "28 December 2026", "28. Dezember 2026"), "2026-12-29": ("29 dicembre 2026", "29 December 2026", "29. Dezember 2026")}
 VERSIONI = [

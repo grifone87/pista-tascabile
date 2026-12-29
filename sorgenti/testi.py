@@ -652,3 +652,21 @@ T.update({
               "Der Plan von Straßen, Plätzen und Küste stammt von OpenStreetMap. Gebäude und Bäume entstehen aus der Ein-Meter-LiDAR-Vermessung des italienischen Umweltministeriums, das Gelände aus dem TINITALY-Modell des INGV. Alles ist auf 1:32 gebracht, den Maßstab der Autorennbahnen, mit den echten Höhen von Häusern und Straßen."),
 })
 
+
+# 29/12/2026 (deciso da Matteo): il gioco nel browser si chiama "Playtest Alpha"; la versione completa è per Meta Quest 3 e Android, in arrivo. Mai date, mai "PC".
+T.update({
+ "hero_occhiello": ("Playtest Alpha nel browser · Android e Meta Quest 3 in arrivo",
+                    "Playtest Alpha in your browser · Android and Meta Quest 3 coming soon",
+                    "Playtest Alpha im Browser · Android und Meta Quest 3 demnächst"),
+ "web_sub": ("Playtest Alpha, si gioca subito", "Playtest Alpha, play right now", "Playtest Alpha, sofort spielbar"),
+ "dl_testo": ("Nel browser provi subito il Playtest Alpha, gratis: è una versione di prova che cresce a ogni aggiornamento. La versione completa è in arrivo per Meta Quest 3 e Android.",
+              "Try the Playtest Alpha in your browser right now, for free: it is a test version that grows with every update. The full version is coming to Meta Quest 3 and Android.",
+              "Im Browser spielst du sofort und kostenlos den Playtest Alpha: eine Testversion, die mit jedem Update wächst. Die Vollversion kommt für Meta Quest 3 und Android."),
+ "dl_web_nota": ("Playtest Alpha, versione {v}. Senza installare nulla. Meglio su computer, con la tastiera.",
+                 "Playtest Alpha, version {v}. Nothing to install. Best on a computer, with a keyboard.",
+                 "Playtest Alpha, Version {v}. Ohne Installation. Am besten am Computer mit Tastatur."),
+})
+_FAQ_ALPHA = (("Cos'è il Playtest Alpha?", "È la versione di prova che giochi gratis nel browser. Serve a provare il gioco mentre lo costruiamo: qualcosa può cambiare o non funzionare, e puoi dircelo nella pagina \"Il tuo parere\". La versione completa è in arrivo per Meta Quest 3 e Android."),
+              ("What is the Playtest Alpha?", "It is the test version you play for free in your browser. It lets you try the game while we build it: some things may change or not work, and you can tell us on the feedback page. The full version is coming to Meta Quest 3 and Android."),
+              ("Was ist der Playtest Alpha?", "Das ist die Testversion, die du kostenlos im Browser spielst. Damit probierst du das Spiel, während wir es bauen: Manches kann sich ändern oder nicht funktionieren, und du kannst es uns auf der Feedback-Seite sagen. Die Vollversion kommt für Meta Quest 3 und Android."))
+T["faq"] = tuple(type(f)([q]) + f for q, f in zip(_FAQ_ALPHA, T["faq"]))

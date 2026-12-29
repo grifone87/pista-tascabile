@@ -17,6 +17,7 @@ import versioni  # noqa: E402
 import social  # noqa: E402
 import parere  # noqa: E402
 import avvisami  # noqa: E402
+import misure
 
 LINGUE = ["it", "en", "de"]
 BOT_AI = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User", "Claude-SearchBot", "PerplexityBot", "Perplexity-User",
@@ -100,13 +101,13 @@ def privacy_html(lg):
     # la sezione sui cookie viene da consenso.py (cambia se le misure di visita sono accese) e sta prima di "I tuoi diritti"
     titoli = [m.start() for m in re.finditer(r"^### ", testo, flags=re.M)]
     dove = titoli[-2] if len(titoli) >= 2 else len(testo)
-    testo = testo[:dove] + parere.PRIVACY[lg] + "\n\n" + avvisami.PRIVACY[lg] + "\n\n" + consenso.sezione(lg, CFG.get("ga4")) + "\n" + testo[dove:]
+    testo = testo[:dove] + parere.PRIVACY[lg] + "\n\n" + avvisami.PRIVACY[lg] + "\n\n" + (misure.PRIVACY[lg] + "\n\n" if CFG.get("misure") else "") + consenso.sezione(lg, CFG.get("ga4")) + "\n" + testo[dove:]
     testo = re.sub(r"^### ", "## ", testo, flags=re.M)
     corpo = md(testo)
     titolo_cookie = md(consenso.BASE[lg].split("\n")[0].replace("### ", "## ")).strip()
     assert titolo_cookie in corpo, titolo_cookie
     corpo = corpo.replace(titolo_cookie, titolo_cookie.replace("<h2>", '<h2 id="cookie">', 1), 1)
-    for ancora, modulo in (("pareri", parere), ("avvisami", avvisami)):
+    for ancora, modulo in (("pareri", parere), ("avvisami", avvisami)) + ((("misure", misure),) if CFG.get("misure") else ()):
         tit = md(modulo.PRIVACY[lg].split("\n")[0].replace("### ", "## ")).strip()
         assert tit in corpo, tit
         corpo = corpo.replace(tit, tit.replace("<h2>", f'<h2 id="{ancora}">', 1), 1)
