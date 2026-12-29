@@ -17,7 +17,8 @@ import versioni  # noqa: E402
 import social  # noqa: E402
 import parere  # noqa: E402
 import avvisami  # noqa: E402
-import misure
+import misure  # noqa: E402
+import cloudflare  # noqa: E402
 
 LINGUE = ["it", "en", "de"]
 BOT_AI = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User", "Claude-SearchBot", "PerplexityBot", "Perplexity-User",
@@ -89,7 +90,7 @@ def md(testo):
 def privacy_html(lg):
     # testi copiati da pista-tascabile-store (thread "pagina store e privacy")
     f = os.path.join(QUI, "privacy", f"privacy_{lg}.md")
-    testo = open(f, encoding="utf-8").read()
+    testo = cloudflare.aggiungi(open(f, encoding="utf-8").read(), lg, CFG)
     # tolgo il titolo interno "## Informativa privacy in ..." e tengo il resto
     testo = re.sub(r"^## .*\n", "", testo, count=1)
     # la riga in corsivo "Bozza ..." diventa un avviso

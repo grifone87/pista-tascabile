@@ -19,5 +19,6 @@
   "ga4": "G-6K1RYKFKPG",
   "avvisami": false,
   "misure": true,
+  "cloudflare": false,
   "ritocco": 1
 }
