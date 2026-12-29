@@ -3,7 +3,8 @@ name: "Search Console: export giornaliero"
 # Scarica ogni giorno i dati di Google Search Console e li salva nel ramo `seo-data`
 # (non va su main, quindi niente deploy e niente file pubblici sul sito).
 #
-# Secret richiesto (Settings -> Secrets and variables -> Actions):
+# Secret richiesti (Settings -> Secrets and variables -> Actions), una delle due strade:
+#   GSC_OAUTH_CLIENT_ID, GSC_OAUTH_CLIENT_SECRET, GSC_OAUTH_REFRESH_TOKEN  (utente Google, sola lettura)
 #   GSC_SERVICE_ACCOUNT_JSON  contenuto del file JSON dell'account di servizio
 # Facoltativo:
 #   GSC_SITE_URL              es. sc-domain:italyslotcar.com (altrimenti rilevata da sola)
@@ -28,13 +29,17 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+      GSC_OAUTH_CLIENT_ID: ${{ secrets.GSC_OAUTH_CLIENT_ID }}
+      GSC_OAUTH_CLIENT_SECRET: ${{ secrets.GSC_OAUTH_CLIENT_SECRET }}
+      GSC_OAUTH_REFRESH_TOKEN: ${{ secrets.GSC_OAUTH_REFRESH_TOKEN }}
       GSC_SITE_URL: ${{ secrets.GSC_SITE_URL }}
+      GSC_SITO: ${{ vars.GSC_SITO }}
     steps:
       - name: Secret presente?
         id: pronto
         run: |
-          if [ -z "${GSC_SERVICE_ACCOUNT_JSON}" ]; then
-            echo "::notice::GSC_SERVICE_ACCOUNT_JSON non configurato: passo saltato. Vedi docs/search-console-api.md"
+          if [ -z "${GSC_SERVICE_ACCOUNT_JSON}" ] && [ -z "${GSC_OAUTH_REFRESH_TOKEN}" ]; then
+            echo "::notice::Accesso a Search Console non configurato: passo saltato. Vedi docs/search-console-api.md"
             echo "si=no" >> "$GITHUB_OUTPUT"
           else
             echo "si=si" >> "$GITHUB_OUTPUT"

@@ -4,7 +4,11 @@
 Uso: python gsc_export.py <cartella di uscita>
 
 Variabili d'ambiente:
-  GSC_SERVICE_ACCOUNT_JSON  contenuto del file JSON dell'account di servizio (obbligatoria)
+  Accesso, una delle due strade (se ci sono tutte e due vince OAuth):
+  GSC_OAUTH_CLIENT_ID, GSC_OAUTH_CLIENT_SECRET, GSC_OAUTH_REFRESH_TOKEN
+                            accesso OAuth in sola lettura con l'utente Google proprietario dei siti
+  GSC_SERVICE_ACCOUNT_JSON  contenuto del file JSON dell'account di servizio
+  GSC_SITO                  parola da cercare tra le proprieta' (se vuota: "italyslotcar")
   GSC_SITE_URL              proprieta', es. "sc-domain:italyslotcar.com" oppure "https://italyslotcar.com/"
                             (se vuota: la prima proprieta' visibile che contiene SITO)
 
@@ -22,19 +26,29 @@ import os
 import sys
 from urllib.parse import quote
 
-SITO = "italyslotcar"
+SITO = os.environ.get("GSC_SITO", "").strip() or "italyslotcar"
+AMBITO = ["https://www.googleapis.com/auth/webmasters.readonly"]
+OAUTH = ("GSC_OAUTH_CLIENT_ID", "GSC_OAUTH_CLIENT_SECRET", "GSC_OAUTH_REFRESH_TOKEN")
 API = "https://www.googleapis.com/webmasters/v3"
 RITARDO = 3  # Search Console pubblica i dati con 2-3 giorni di ritardo
 
 
+def con_oauth():
+    return all(os.environ.get(k, "").strip() for k in OAUTH)
+
+
 def sessione():
-    from google.oauth2 import service_account
     from google.auth.transport.requests import AuthorizedSession
 
+    if con_oauth():
+        from google.oauth2.credentials import Credentials
+        ident, segreto, rinnovo = (os.environ[k].strip() for k in OAUTH)
+        cred = Credentials(None, refresh_token=rinnovo, client_id=ident, client_secret=segreto,
+                           token_uri="https://oauth2.googleapis.com/token", scopes=AMBITO)
+        return AuthorizedSession(cred)
+    from google.oauth2 import service_account
     info = json.loads(os.environ["GSC_SERVICE_ACCOUNT_JSON"])
-    cred = service_account.Credentials.from_service_account_info(
-        info, scopes=["https://www.googleapis.com/auth/webmasters.readonly"])
-    return AuthorizedSession(cred)
+    return AuthorizedSession(service_account.Credentials.from_service_account_info(info, scopes=AMBITO))
 
 
 def proprieta(s):
@@ -49,6 +63,8 @@ def proprieta(s):
             return sito
     # Non e' un errore del lavoro: l'account non e' ancora utente della proprieta' (dal 2026 Search Console
     # rifiuta per giorni gli account di servizio nuovi). Si esce puliti e si riprova al giro di domani.
+    if con_oauth():
+        sys.exit(f"Nessuna proprieta' {SITO} visibile all'utente OAuth (visibili: {siti or 'nessuna'}).")
     print(f"::notice::Nessuna proprieta' {SITO} visibile all'account di servizio (visibili: {siti or 'nessuna'}). "
           "Aggiungi l'email dell'account in Search Console -> Impostazioni -> Utenti e autorizzazioni. Riprovo domani.")
     sys.exit(0)
@@ -167,8 +183,8 @@ def esporta(s, sito, uscita, oggi):
 def main():
     if len(sys.argv) != 2:
         sys.exit(__doc__)
-    if not os.environ.get("GSC_SERVICE_ACCOUNT_JSON", "").strip():
-        print("::notice::GSC_SERVICE_ACCOUNT_JSON non configurato: niente da scaricare. Vedi docs/search-console-api.md")
+    if not con_oauth() and not os.environ.get("GSC_SERVICE_ACCOUNT_JSON", "").strip():
+        print("::notice::Accesso a Search Console non configurato: niente da scaricare. Vedi docs/search-console-api.md")
         return
     s = sessione()
     esporta(s, proprieta(s), sys.argv[1], dt.date.today())

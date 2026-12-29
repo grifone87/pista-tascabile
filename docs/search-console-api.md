@@ -28,6 +28,21 @@ Repository `pista-tascabile` -> Settings -> Secrets and variables -> Actions -> 
 - `GSC_SERVICE_ACCOUNT_JSON`: tutto il contenuto del file JSON.
 - (facoltativo) `GSC_SITE_URL`: `sc-domain:italyslotcar.com`. Se manca viene rilevata da sola.
 
+## 4 bis. Strada di riserva: OAuth con il tuo utente Google (sola lettura)
+Serve quando Search Console rifiuta l'account di servizio ("indirizzo email non trovato").
+Il lavoro entra come il tuo utente, quindi vede tutte le tue proprieta', solo in lettura.
+1. Google Cloud -> Google Auth Platform -> Pubblico: stato **In produzione** (in "Test" l'accesso scade dopo 7 giorni).
+2. Google Auth Platform -> Client -> Crea client: tipo **Applicazione web**, URI di reindirizzamento autorizzato
+   `https://developers.google.com/oauthplayground`. Tieni da parte ID client e segreto.
+3. https://developers.google.com/oauthplayground -> ingranaggio -> "Use your own OAuth credentials" -> incolla ID e segreto.
+   Nel campo degli ambiti scrivi `https://www.googleapis.com/auth/webmasters.readonly` -> Authorize APIs ->
+   scegli l'utente proprietario -> "Exchange authorization code for tokens" -> copia il **Refresh token**.
+4. Secret su GitHub: `GSC_OAUTH_CLIENT_ID`, `GSC_OAUTH_CLIENT_SECRET`, `GSC_OAUTH_REFRESH_TOKEN`.
+   Se ci sono, hanno la precedenza sull'account di servizio. Mai in chat, mai nei file.
+Per un altro sito: stessi tre secret nel suo repository, piu' la variabile `GSC_SITO` (Settings -> Variables)
+con una parola del dominio, e gli stessi due file `.github/scripts/gsc_export.py` e `.github/workflows/gsc-export.yml`.
+Per togliere l'accesso: https://myaccount.google.com/permissions oppure elimina il client.
+
 ## 5. Primo giro
 Repository -> Actions -> "Search Console: export giornaliero" -> Run workflow.
 Dopo un minuto nel ramo `seo-data` ci sono `gsc/README.md` e i CSV. Poi gira da sola ogni giorno.
