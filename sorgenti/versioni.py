@@ -36,6 +36,10 @@ TX = {
 }
 DATE = {"2026-12-26": ("26 dicembre 2026", "26 December 2026", "26. Dezember 2026"), "2026-12-27": ("27 dicembre 2026", "27 December 2026", "27. Dezember 2026"), "2026-12-28": ("28 dicembre 2026", "28 December 2026", "28. Dezember 2026"), "2026-12-29": ("29 dicembre 2026", "29 December 2026", "29. Dezember 2026")}
 VERSIONI = [
+    {"n": "0.74", "data": "2026-12-29", "punti": [
+        ("Sulla mappa d'Italia una fascia gialla ti dice chi ha battuto il tuo tempo o chi ti ha invitato, con il tasto «Rispondi».", "On the map of Italy a yellow band tells you who beat your time or who invited you, with a \"Reply\" button.", "Auf der Italienkarte zeigt ein gelbes Band, wer deine Zeit geschlagen oder dich eingeladen hat, mit der Taste „Antworten“."),
+        ("Quando sfidi un amico vedi se sta ancora scaricando la città.", "When you challenge a friend you can see if they are still downloading the city.", "Wenn du einen Freund herausforderst, siehst du, ob er die Stadt noch herunterlädt."),
+    ]},
     {"n": "0.73", "data": "2026-12-29", "punti": [
         ("Primo scarico più leggero: da 459 a 193 MB. Le città arrivano una alla volta quando le scegli (da 26 a 41 MB l'una) e poi restano nel browser.", "A lighter first download: from 459 down to 193 MB. Cities now arrive one at a time when you pick them (26 to 41 MB each) and then stay in the browser.", "Leichterer erster Download: von 459 auf 193 MB. Die Städte kommen einzeln, wenn du sie wählst (je 26 bis 41 MB), und bleiben dann im Browser."),
         ("Nelle sfide «Annulla» riporta all'elenco.", "In challenges, \"Cancel\" takes you back to the list.", "Bei Herausforderungen führt „Abbrechen“ zurück zur Liste."),
