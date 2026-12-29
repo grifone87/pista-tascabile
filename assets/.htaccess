@@ -14,3 +14,10 @@
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/css application/javascript text/javascript image/svg+xml
 </IfModule>
+# La pagina del gioco chiama questi due senza ?v=: vanno riletti ogni ora.
+<IfModule mod_expires.c>
+  <FilesMatch "^(prove|consenso)\.js$">
+    ExpiresByType application/javascript "access plus 1 hour"
+    ExpiresByType text/javascript "access plus 1 hour"
+  </FilesMatch>
+</IfModule>
