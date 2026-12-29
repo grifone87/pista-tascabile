@@ -33,7 +33,7 @@
     no.onclick=function(){var prima=leggi();scrivi('no');chiudi();if(prima==='si'||partito){togli();location.reload()}};
     si.onclick=function(){scrivi('si');chiudi();parti()};
     r.appendChild(no);r.appendChild(si);r.appendChild(a);box.appendChild(h);box.appendChild(p);box.appendChild(r);document.body.appendChild(box)}
-  function avvia(){var v=leggi();if(v==='si')parti();else if(v===null)mostra();
+  function avvia(){var v=leggi();if(v==='si')parti();else if(v===null&&!window.PT_CONSENSO_MUTO)mostra();
     var piede=document.querySelector('.piede-link');if(piede&&!piede.querySelector('[data-consenso-pref]')){var l=document.createElement('a');l.href='#';l.textContent=t.pref;l.setAttribute('data-consenso-pref','1');
       l.onclick=function(e){e.preventDefault();mostra()};var pr=piede.querySelector('a[href$="privacy.html"]');if(pr&&pr.nextSibling)piede.insertBefore(l,pr.nextSibling);else piede.appendChild(l)}}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',avvia);else avvia();

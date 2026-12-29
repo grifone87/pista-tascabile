@@ -32,6 +32,19 @@ $conta = fn(string $sql) => $pronto ? (int)$db->valore($sql) : 0;
   <div class="carta"><b><?= $conta('SELECT COUNT(*) FROM indexnow_pings') ?></b><span>avvisi ai motori di ricerca</span></div>
 </div>
 
+<?php if ($pronto && $db->tabellaEsiste('prove_gioco')):
+    $giorni = $db->righe("SELECT giorno, SUM(IF(evento='apre',n,0)) AS apre, SUM(IF(evento='pronto',n,0)) AS pronto, SUM(IF(evento='gara',n,0)) AS gara,
+        SUM(IF(evento='apre' AND dispositivo='telefono',n,0)) AS tel FROM prove_gioco GROUP BY giorno ORDER BY giorno DESC LIMIT 14");
+    $citta = $db->righe("SELECT citta, SUM(n) AS n FROM prove_gioco WHERE evento='gara' AND citta <> '' AND giorno >= :da GROUP BY citta ORDER BY n DESC", ['da' => date('Y-m-d', strtotime('-29 days'))]); ?>
+<h2>Prove del gioco nel browser</h2>
+<div class="tabella"><table><tr><th>Giorno</th><th>Gioco aperto</th><th>di cui da telefono</th><th>Gioco caricato</th><th>Gare partite</th></tr>
+<?php foreach ($giorni as $g): ?>
+  <tr><td><?= e($g['giorno']) ?></td><td><?= (int)$g['apre'] ?></td><td><?= (int)$g['tel'] ?></td><td><?= (int)$g['pronto'] ?></td><td><?= (int)$g['gara'] ?></td></tr>
+<?php endforeach; if (!$giorni): ?><tr><td colspan="5" class="aiuto">Ancora nessuna prova contata.</td></tr><?php endif; ?>
+</table></div>
+<p class="aiuto">Conta ogni apertura, non le persone: chi apre il gioco tre volte vale tre. Comprende anche le tue prove.<?php if ($citta): ?> Città più scelte in 30 giorni: <?= e(implode(', ', array_map(fn($c) => $c['citta'] . ' ' . (int)$c['n'], $citta))) ?>.<?php endif; ?></p>
+<?php endif; ?>
+
 <h2>Stato dei collegamenti</h2>
 <div class="tabella"><table>
   <tr><td>Database</td><td><span class="stato <?= $pronto ? 'si' : 'no' ?>"><?= $pronto ? 'collegato' : 'non pronto' ?></span></td><td class="aiuto">Articoli, registro dei task e degli avvisi.</td></tr>
