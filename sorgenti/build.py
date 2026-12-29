@@ -41,6 +41,7 @@ def inline(s):
     s = re.sub(r"(?<![\w*])\*(.+?)\*(?!\w)", r"<em>\1</em>", s)
     s = re.sub(r"\[([^\]]+)\](?!\()", r'<mark class="da-fare">[\1]</mark>', s)
     s = re.sub(r"(www\.[a-z0-9.-]+\.[a-z]{2,})", r'<a href="https://\1" rel="noopener">\1</a>', s)
+    s = re.sub(r"\b(privacy@italyslotcar\.com)\b", r'<a href="mailto:\1">\1</a>', s)
     return s
 
 

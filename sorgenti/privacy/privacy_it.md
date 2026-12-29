@@ -1,12 +1,10 @@
 ## Informativa privacy in italiano
 
-*Bozza del 14/12/2026 da far controllare a un esperto. Le parti tra [parentesi quadre] sono da completare.*
-
 ### Informativa sulla privacy di Italy Slot Car
 
-Ultimo aggiornamento: [DATA]
+Ultimo aggiornamento: 29 dicembre 2026
 
-Italy Slot Car è un gioco di piste elettriche per visori di realtà mista e per telefoni Android. Questa informativa spiega quali dati usa il gioco, perché e quali diritti hai. L'abbiamo scritta in modo semplice perché tra i giocatori ci sono anche ragazzi.
+Italy Slot Car è un gioco di piste elettriche. Oggi si gioca nel browser, su italyslotcar.com; le app per telefoni Android e per il visore Meta Quest 3 sono in arrivo. Questa informativa vale per il sito, per il gioco e per le app, e spiega quali dati usiamo, perché e quali diritti hai. L'abbiamo scritta in modo semplice perché tra i giocatori ci sono anche ragazzi.
 
 **In breve**
 
@@ -17,7 +15,7 @@ Italy Slot Car è un gioco di piste elettriche per visori di realtà mista e per
 
 ### Chi è il titolare
 
-[NOME E COGNOME oppure RAGIONE SOCIALE], [INDIRIZZO], [PARTITA IVA se c'è]. Contatto per la privacy: [EMAIL].
+**Matteo Noceti**, Via Nazionale 565, 16039 Sestri Levante (GE), Italia. Contatto per la privacy: privacy@italyslotcar.com.
 
 ### Quali dati usiamo
 
@@ -49,33 +47,34 @@ Restano solo sul tuo dispositivo, e non ci vengono inviati: impostazioni, lingua
 
 - Per fornirti il gioco che hai scelto di usare: profilo, salvataggi, classifiche e gare online (art. 6, par. 1, lett. b del Regolamento UE 2016/679, "GDPR").
 - Per tenere il servizio sicuro ed evitare abusi, per esempio tempi falsi in classifica (art. 6, par. 1, lett. f GDPR, nostro legittimo interesse).
+- Con il tuo consenso, che puoi ritirare quando vuoi, per l'avviso sulle versioni da provare e per le misure di visita con Google Analytics (art. 6, par. 1, lett. a GDPR). Trovi i dettagli più sotto.
 
-Non usiamo i dati per pubblicità, profilazione o statistiche di marketing.
+Non usiamo i dati per pubblicità o profilazione.
 
 ### Fornitori che ci aiutano
 
 - **Google Firebase** (Google Ireland Ltd): accesso (anonimo, con email o con Google), invio delle email di conferma e di recupero, database. Il database è in Europa (zona eur3). Il servizio di accesso può trattare dati anche fuori dall'Unione Europea, con le garanzie previste dal GDPR (clausole contrattuali standard e, dove vale, EU-US Data Privacy Framework).
 - **Unity Gaming Services** (Unity Technologies): accesso anonimo per l'online e server che collegano i giocatori durante le gare (Relay). I dati della gara passano dai server solo mentre giochi e noi non li salviamo. Unity può trattare dati anche fuori dall'Unione Europea, con le stesse garanzie.
-- **Store da cui scarichi il gioco** (Meta Horizon Store, Google Play): trattano i dati del tuo account con le loro informative, che non dipendono da noi.
-
-[DA VERIFICARE: elenco aggiornato dei fornitori e delle loro sedi, e accordi sul trattamento dei dati accettati nelle console di Firebase e Unity.]
+- **Aruba S.p.A.** (Italia): il server che ospita il sito, il gioco nel browser, i pareri e le iscrizioni alle prove. Come ogni server web può annotare in un registro tecnico l'indirizzo IP, la pagina richiesta e l'ora, per sicurezza e per trovare i guasti.
+- **Google Analytics** (Google Ireland Ltd): le misure di visita, solo se le accetti.
+- **Store da cui scaricherai le app** (Meta Horizon Store, Google Play), quando saranno disponibili: trattano i dati del tuo account con le loro informative, che non dipendono da noi.
 
 ### Per quanto tempo
 
-- Profilo, progressi e tempi in classifica: finché non chiedi di cancellarli, oppure [DA DECIDERE, per esempio 24 mesi] dopo l'ultimo accesso.
+- Profilo, progressi e tempi in classifica: finché non li cancelli dal gioco o non ci chiedi di farlo.
 - Email e collegamento a Google: finché non li elimini tu o cancelli il profilo.
 - Codice per unire i dispositivi: 10 minuti.
 - Dati della gara online: solo per la durata della gara.
 
 ### Ragazzi
 
-Il gioco è pensato anche per ragazzi dai [ETÀ MINIMA, per esempio 13] anni in su. Chiediamo solo un soprannome e consigliamo di non usare il nome vero. Chi è minorenne può lasciare vuota l'email e giocare lo stesso. Se sei un genitore e vuoi far cancellare il profilo di tuo figlio, scrivici a [EMAIL].
+Al gioco giocano anche ragazzi. Per giocare chiediamo solo un soprannome e consigliamo di non usare il nome vero. L'email non è obbligatoria: puoi lasciarla vuota e giocare lo stesso. Se hai meno di 14 anni (in altri Paesi il limite può arrivare a 16), chiedi a un genitore prima di lasciare un'email, entrare con Google, iscriverti agli avvisi o accettare le misure di visita. Se sei un genitore e vuoi far cancellare il profilo di tuo figlio, scrivici a privacy@italyslotcar.com.
 
 ### I tuoi diritti
 
 Puoi chiederci di vedere, correggere o cancellare i tuoi dati, di limitarne l'uso, di riceverne una copia e di opporti al loro uso. Il soprannome puoi cambiarlo tu nel gioco.
 
-Per cancellare il profilo: nel gioco, Profilo > Cancella il mio profilo; oppure scrivi a [EMAIL] indicando il tuo soprannome; per trovare il profilo ti chiederemo un codice che il gioco ti mostra. Cancelliamo profilo, progressi e tempi in classifica entro 30 giorni. Per togliere solo l'email o il collegamento a Google apri italyslotcar.com/entra/ e scegli "Elimina il mio accesso". "Cancella il mio profilo" toglie anche amici, presenza, giri registrati, il tuo pilota, i punti portati alla tua città, i giri dell'impresa comune e l'invito con cui sei entrato.
+Per cancellare il profilo: nel gioco, Profilo > Cancella il mio profilo; oppure scrivi a privacy@italyslotcar.com indicando il tuo soprannome; per trovare il profilo ti chiederemo un codice che il gioco ti mostra. Cancelliamo profilo, progressi e tempi in classifica entro 30 giorni. Per togliere solo l'email o il collegamento a Google apri italyslotcar.com/entra/ e scegli "Elimina il mio accesso". "Cancella il mio profilo" toglie anche amici, presenza, giri registrati, il tuo pilota, i punti portati alla tua città, i giri dell'impresa comune e l'invito con cui sei entrato.
 
 Puoi anche fare reclamo al Garante per la protezione dei dati personali (www.garanteprivacy.it) o all'autorità del tuo Paese.
 
