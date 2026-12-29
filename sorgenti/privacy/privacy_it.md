@@ -27,7 +27,7 @@ Italy Slot Car è un gioco di piste elettriche per visori di realtà mista e per
 | Soprannome (massimo 16 caratteri) | Lo scegli tu | Mostrarlo in classifica e nelle gare online | Tutti i giocatori |
 | Email (facoltativa) | La scrivi tu, poi la confermi col link che ricevi | Farti ritrovare il profilo su un altro dispositivo; niente pubblicità né newsletter | Nessun altro giocatore |
 | Accesso con Google (facoltativo): email, nome e indirizzo della foto del tuo account | Google, quando scegli "Continua con Google" | Farti ritrovare il profilo. Se non hai ancora un soprannome, il tuo primo nome diventa quello di partenza e puoi cambiarlo subito. Cognome e foto non compaiono nel gioco | Il soprannome: tutti i giocatori. Il resto: nessun altro giocatore |
-| Progressi: coppe, scuola piloti, auto sbloccate | Il gioco mentre giochi | Salvarli e averli uguali su visore e telefono | Solo i tuoi dispositivi |
+| Progressi: coppe, scuola piloti, auto sbloccate, Spazzole e premi già presi | Il gioco mentre giochi | Salvarli e averli uguali su visore e telefono | Solo i tuoi dispositivi |
 | Tempo migliore per ogni pista, auto usata e data | Il gioco quando migliori un tempo | Classifica dei tempi di ogni pista | Tutti i giocatori (con il soprannome) |
 | Codice a 6 cifre per unire due dispositivi | Lo chiedi tu in Opzioni | Collegare telefono e visore allo stesso profilo | Chi lo riceve da te; vale 10 minuti |
 | Dati della gara online: nome della stanza ("Pista di" + soprannome), auto, posizione e velocità in pista | Il gioco durante una gara online | Far correre insieme più giocatori | I giocatori della stanza; la stanza compare nell'elenco delle stanze aperte |

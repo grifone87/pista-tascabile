@@ -27,7 +27,7 @@ Italy Slot Car ist ein Slotcar-Rennspiel für Mixed-Reality-Headsets und Android
 | Spitzname (bis 16 Zeichen) | Wählst du selbst | Anzeige in Bestenlisten und Online-Rennen | Alle Spieler |
 | E-Mail (freiwillig) | Gibst du ein und bestätigst sie über den Link, den du bekommst | Dein Profil auf einem anderen Gerät wiederfinden; keine Werbung, kein Newsletter | Keine anderen Spieler |
 | Anmeldung mit Google (freiwillig): E-Mail, Name und Fotoadresse deines Kontos | Google, wenn du "Weiter mit Google" wählst | Damit du dein Profil wiederfindest. Hast du noch keinen Spitznamen, wird dein Vorname zum ersten Spitznamen, und du kannst ihn sofort ändern. Nachname und Foto erscheinen nicht im Spiel | Der Spitzname: alle Spieler. Der Rest: kein anderer Spieler |
-| Fortschritt: Pokale, Fahrschule, freigeschaltete Autos | Das Spiel, während du spielst | Speichern und auf Headset und Handy gleich halten | Nur deine Geräte |
+| Fortschritt: Pokale, Fahrschule, freigeschaltete Autos, Bürsten und schon erhaltene Prämien | Das Spiel, während du spielst | Speichern und auf Headset und Handy gleich halten | Nur deine Geräte |
 | Beste Rundenzeit je Strecke, genutztes Auto und Datum | Das Spiel, wenn du eine Zeit verbesserst | Bestenliste jeder Strecke | Alle Spieler (mit Spitzname) |
 | 6-stelliger Code zum Verbinden zweier Geräte | Forderst du in den Optionen an | Handy und Headset mit demselben Profil verbinden | Wem du ihn gibst; gilt 10 Minuten |
 | Daten des Online-Rennens: Raumname ("Pista di" + Spitzname), Auto, Position und Tempo auf der Strecke | Das Spiel, während eines Online-Rennens | Mehrere Spieler gemeinsam fahren lassen | Spieler im Raum; der Raum erscheint in der Liste offener Räume |
