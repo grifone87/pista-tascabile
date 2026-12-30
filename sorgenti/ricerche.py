@@ -7,7 +7,7 @@ import json
 
 import piste
 
-APERTO_IN_GIOCO = False
+APERTO_IN_GIOCO = True  # dalla 0.80 (30/12/2026)
 OTTO = "XSLLllLLULLLUrrrDrRRRRrrDl"  # trovato provando: chiuso, con 6 cm di ponte, controllato con le regole del gioco
 LINGUE = ["it", "en", "de"]
 FILE = {
@@ -94,7 +94,7 @@ DISEGNA = {
         "tra": ["Ovale", "Ovale largo", "Gomito", "Esse", "Grande giro", "Otto con ponte"], "apri": "Apri nel disegno", "riga": "{m} m, {n} pezzi, spazio {a} × {b} m",
         "con_t": "Tre consigli per un tracciato che diverte", "con": ["Metti il rettilineo più lungo prima di una curva stretta: è lì che si frena e si sorpassa.", "Prova un otto con il ponte. In un anello la corsia esterna è sempre un po’ più lunga, nell’otto le due corsie si pareggiano.", "Lascia un bordo libero all’esterno delle curve: è da lì che le auto escono."],
         "gio_t": "Dal disegno al gioco", "gio": "Il disegno usa gli stessi pezzi e le stesse regole del costruttore «La mia pista» di Italy Slot Car. Copia il codice, incollalo nel costruttore del gioco e guida sulla tua pista. Nel gioco il costruttore si apre al livello 6.",
-        "gio_ap": "Il disegno usa gli stessi pezzi e le stesse regole del costruttore «La mia pista» di Italy Slot Car. Premi «Guida su questa pista» e il gioco si apre con il tuo tracciato.",
+        "gio_ap": "Il disegno usa gli stessi pezzi e le stesse regole del costruttore «La mia pista» di Italy Slot Car. Premi «Guida su questa pista» e il gioco si apre con il tuo tracciato. Poi tocca «Prova in pista» e parti.",
         "guida": "Guida su questa pista",
         "faq_t": "Domande frequenti",
         "faq": [("Quanto spazio serve per una pista elettrica di macchinine?", "Un ovale semplice in scala 1:32 sta in circa {ov} metri. Per curve in più conviene partire da almeno 2 per 2 metri e lasciare un po’ di spazio attorno."),
@@ -114,7 +114,7 @@ DISEGNA = {
         "tra": ["Oval", "Wide oval", "Elbow", "S-bend", "Grand loop", "Figure eight with bridge"], "apri": "Open in the planner", "riga": "{m} m ({f} ft), {n} pieces, {a} × {b} m of space",
         "con_t": "Three tips for a layout that stays fun", "con": ["Put your longest straight before a tight corner: that is where braking and overtaking happen.", "Try a figure eight with a bridge. On a plain loop the outside lane is always a little longer; on a figure eight the two lanes even out.", "Leave a border on the outside of the corners: that is where the cars come off."],
         "gio_t": "From the planner to the game", "gio": "The planner uses the same pieces and the same rules as “My track”, the builder in Italy Slot Car. Copy the code, paste it into the builder in the game and drive your own layout. In the game the builder opens at level 6.",
-        "gio_ap": "The planner uses the same pieces and the same rules as “My track”, the builder in Italy Slot Car. Press “Drive this track” and the game opens with your layout.",
+        "gio_ap": "The planner uses the same pieces and the same rules as “My track”, the builder in Italy Slot Car. Press “Drive this track” and the game opens with your layout. Then tap “Try on track” and go.",
         "guida": "Drive this track",
         "faq_t": "Frequently asked questions",
         "faq": [("How much space do you need for a slot car track?", "A simple 1:32 oval fits in about {ov} metres. If you want more corners, start from at least 2 by 2 metres and leave some room around it."),
@@ -134,7 +134,7 @@ DISEGNA = {
         "tra": ["Oval", "Weites Oval", "Ellbogen", "S-Kurve", "Große Runde", "Acht mit Brücke"], "apri": "Im Planer öffnen", "riga": "{m} m, {n} Teile, Platz {a} × {b} m",
         "con_t": "Drei Tipps für eine Strecke, die Spaß macht", "con": ["Leg die längste Gerade vor eine enge Kurve: Dort wird gebremst und überholt.", "Probier eine Acht mit Brücke. Bei einer einfachen Runde ist die Außenspur immer etwas länger, bei der Acht gleichen sich beide Spuren aus.", "Lass außen an den Kurven einen Rand frei: Dort fliegen die Autos ab."],
         "gio_t": "Vom Plan ins Spiel", "gio": "Der Planer nutzt dieselben Teile und dieselben Regeln wie „Meine Strecke“, der Baukasten in Italy Slot Car. Kopiere den Code, füge ihn im Baukasten des Spiels ein und fahr auf deiner eigenen Strecke. Im Spiel öffnet sich der Baukasten ab Level 6.",
-        "gio_ap": "Der Planer nutzt dieselben Teile und dieselben Regeln wie „Meine Strecke“, der Baukasten in Italy Slot Car. Mit „Diese Strecke fahren“ öffnet sich das Spiel mit deiner Strecke.",
+        "gio_ap": "Der Planer nutzt dieselben Teile und dieselben Regeln wie „Meine Strecke“, der Baukasten in Italy Slot Car. Mit „Diese Strecke fahren“ öffnet sich das Spiel mit deiner Strecke. Dann tippst du auf „Auf der Strecke testen“ und fährst los.",
         "guida": "Diese Strecke fahren",
         "faq_t": "Häufige Fragen",
         "faq": [("Kann ich damit eine Carrera Bahn planen?", "Der Planer rechnet mit den Maßen auf dieser Seite: Geraden von 34,5 cm und Kurven mit 30 Grad. Stimmen sie mit deinen Schienen überein, passt der Plan. Wir sind unabhängig und gehören nicht zu Carrera."),
@@ -277,7 +277,7 @@ def pagina_disegna(B, lg):
     <button type="button" class="forte" data-f="chiudi">{esc(k["chiudi"])}</button><button type="button" data-f="togli">{esc(k["togli"])}</button>
     <button type="button" data-f="capo">{esc(k["capo"])}</button><button type="button" data-f="stampa">{esc(k["stampa"])}</button>
   </div>
-  <div class="d-codice"><label>{esc(k["cod"])}<input class="d-cod" type="text" autocomplete="off" spellcheck="false"></label><button type="button" data-f="apri">{esc(k["apri"])}</button><button type="button" data-f="link" class="forte">{esc(k["link"])}</button></div>
+  <div class="d-codice"><label>{esc(k["cod"])}<input class="d-cod" type="text" autocomplete="off" spellcheck="false"></label><button type="button" data-f="apri">{esc(k["apri"])}</button><button type="button" data-f="link" class="forte">{esc(k["link"])}</button>{f'<a class="btn d-guida" href="{B.GIOCA}">{B.PLAY}{esc(d["guida"])}</a>' if APERTO_IN_GIOCO else ""}</div>
 </section>
 <script type="application/json" id="disegna-testi">{json.dumps(k["js"], ensure_ascii=False)}</script>
 <h2>{esc(d["usa_t"])}</h2>

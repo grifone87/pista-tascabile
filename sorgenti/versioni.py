@@ -36,6 +36,11 @@ TX = {
 }
 DATE = {"2026-12-26": ("26 dicembre 2026", "26 December 2026", "26. Dezember 2026"), "2026-12-27": ("27 dicembre 2026", "27 December 2026", "27. Dezember 2026"), "2026-12-28": ("28 dicembre 2026", "28 December 2026", "28. Dezember 2026"), "2026-12-29": ("29 dicembre 2026", "29 December 2026", "29. Dezember 2026"), "2026-12-30": ("30 dicembre 2026", "30 December 2026", "30. Dezember 2026")}
 VERSIONI = [
+    {"n": "0.80", "data": "2026-12-30", "punti": [
+        ("Nel browser il costruttore «La mia pista» è aperto a tutti dal primo livello, e un collegamento può aprirlo con una pista già caricata.", "In the browser the \"My track\" builder is now open to everyone from level one, and a link can open it with a layout already loaded.", "Im Browser ist der Baukasten „Meine Strecke“ jetzt für alle ab Level eins offen, und ein Link kann ihn mit einer fertigen Strecke öffnen."),
+        ("Mentre costruisci, la città non copre più la pista.", "While you build, the city no longer covers the track.", "Beim Bauen verdeckt die Stadt die Strecke nicht mehr."),
+        ("Muri chiari meno abbagliati e bandiere che non coprono la vista.", "Light walls are less glaring and flags no longer block the view.", "Helle Mauern blenden weniger, und Fahnen verdecken die Sicht nicht mehr."),
+    ]},
     {"n": "0.79", "data": "2026-12-30", "punti": [
         ("Cielo aperto fino all'orizzonte al posto dei rami: di giorno, al tramonto e di notte.", "Open sky all the way to the horizon instead of branches: by day, at sunset and at night.", "Freier Himmel bis zum Horizont statt der Äste: am Tag, bei Sonnenuntergang und in der Nacht."),
         ("Facciate più ricche in dieci città.", "Richer building fronts in ten cities.", "Reichere Fassaden in zehn Städten."),
