@@ -16,6 +16,7 @@ import consenso  # noqa: E402
 import versioni  # noqa: E402
 import social  # noqa: E402
 import parere  # noqa: E402
+import ricerche  # noqa: E402
 import avvisami  # noqa: E402
 import misure  # noqa: E402
 import cloudflare  # noqa: E402
@@ -264,7 +265,9 @@ def piede(lg):
       {social.blocco_piede(t, lg, CFG, f"{URL}/{lg}/")}
     </div>
     <div class="piede-link">
+      <a href="{ricerche.FILE['gioco'][lg]}">{esc(ricerche.VOCE['gioco'][LINGUE.index(lg)])}</a>
       <a href="{COME[lg]}">{esc(t('nav_come', lg))}</a>
+      <a href="{ricerche.FILE['disegna'][lg]}">{esc(ricerche.VOCE['disegna'][LINGUE.index(lg)])}</a>
       <a href="{t('ses_file', lg)}">{esc(t('nav_luoghi', lg))}</a>
       <a href="{piste.CARTELLA[lg]}/">{esc(piste.tx("h1_elenco", lg))}</a>
       <a href="{versioni.GARA["classifiche"][lg]}/">{esc(versioni.VOCI["classifiche"][LINGUE.index(lg)])}</a>
@@ -689,6 +692,7 @@ def main():
         open(os.path.join(SITO, lg, avvisami.FILE[lg]), "w", encoding="utf-8").write(avvisami.pagina(sys.modules[__name__], lg))
         open(os.path.join(SITO, lg, parere.FILE[lg]), "w", encoding="utf-8").write(parere.pagina(sys.modules[__name__], lg))
         open(os.path.join(SITO, lg, versioni.FILE[lg]), "w", encoding="utf-8").write(pagina_versioni(lg))
+        ricerche.scrivi(sys.modules[__name__], lg)
         open(os.path.join(SITO, lg, t("ses_file", lg)), "w", encoding="utf-8").write(pagina_sestri(lg))
     open(os.path.join(SITO, "index.html"), "w", encoding="utf-8").write(RADICE)
     consenso.scrivi(os.path.join(SITO, "assets", "js", "consenso.js"), CFG.get("ga4"))
@@ -703,7 +707,7 @@ def main():
             for lg in LINGUE:
                 alt = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{URL}/{l}/{pg}"/>' for l in LINGUE)
                 righe.append(f"<url><loc>{URL}/{lg}/{pg}</loc><lastmod>{CFG['data']}</lastmod>{alt}</url>")
-        fisse = [{l: f"/{l}/{COME[l]}" for l in LINGUE}, {l: f"/{l}/{versioni.FILE[l]}" for l in LINGUE}, {l: f"/{l}/{parere.FILE[l]}" for l in LINGUE}] + ([{l: f"/{l}/{avvisami.FILE[l]}" for l in LINGUE}] if avvisami.attivo(sys.modules[__name__]) else []) + [{l: f"/{l}/{versioni.GARA[k][l]}/" for l in LINGUE} for k in ("classifiche", "sfida")]
+        fisse = [{l: f"/{l}/{ricerche.FILE[k][l]}" for l in LINGUE} for k in ("gioco", "disegna")] + [{l: f"/{l}/{COME[l]}" for l in LINGUE}, {l: f"/{l}/{versioni.FILE[l]}" for l in LINGUE}, {l: f"/{l}/{parere.FILE[l]}" for l in LINGUE}] + ([{l: f"/{l}/{avvisami.FILE[l]}" for l in LINGUE}] if avvisami.attivo(sys.modules[__name__]) else []) + [{l: f"/{l}/{versioni.GARA[k][l]}/" for l in LINGUE} for k in ("classifiche", "sfida")]
         for qui, tutte in [(v[l], v) for v in fisse for l in LINGUE] + piste.genera(sys.modules[__name__]):
             alt = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{URL}{tutte[l]}"/>' for l in LINGUE)
             righe.append(f"<url><loc>{URL}{qui}</loc><lastmod>{CFG['data']}</lastmod>{alt}</url>")

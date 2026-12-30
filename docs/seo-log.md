@@ -51,3 +51,9 @@ _Nessuno ancora. Modello:_
   magnete (4/1). I collegamenti dagli articoli vecchi si aggiungono dopo l'uscita.
 - 30/12/2026: lo scarico di Search Console arriva a ieri (dati freschi, ancora provvisori) e
   ha anche i file a 7 giorni.
+- 30/12/2026: piano SEO approvato (punti 1-5). Pagine nuove in `sorgenti/ricerche.py`: il gioco
+  col nome che la gente cerca (it/gioco-pista-macchinine-online, en/slot-car-racing-game,
+  de/autorennbahn-spiel-online) e il disegnatore di piste (it/disegnare-pista-macchinine,
+  en/slot-car-track-layouts, de/autorennbahn-streckenplaner). Marche solo nel testo, mai nei
+  titoli. Negli articoli italiani nuovi "macchinine" e "pista elettrica" accanto a "slot car".
+  Quelli già online non si toccano fino a 30 impressioni e due settimane di dati.
