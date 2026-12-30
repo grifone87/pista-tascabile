@@ -23,6 +23,9 @@
     'Il tuo tempo: ancora da fare.': ['Your time: still to set.', 'Deine Zeit: noch offen.'],
     'Crea una stanza e manda il codice agli amici, oppure entra in una stanza aperta su questa città.': ['Create a room and send the code to your friends, or join an open room in this city.', 'Erstelle einen Raum und schick den Code an deine Freunde, oder tritt einem offenen Raum in dieser Stadt bei.'],
     'Primi giri': ['First laps', 'Erste Runden'],
+    'con iscrizione': ['with sign-up', 'mit Anmeldung'], 'ISCRIVITI': ['SIGN UP', 'ANMELDEN'],
+    "Questa città si apre con l'iscrizione: soprannome ed email, oppure Google.": ['Sign up to open this city: nickname and email, or Google.', 'Diese Stadt öffnet sich mit der Anmeldung: Spitzname und E-Mail oder Google.'],
+    'Pisa e Roma San Pietro sono sempre aperte.': ["Pisa and Rome St Peter's are always open.", 'Pisa und Rom Petersplatz sind immer offen.'],
     // avvisi
     'Torna alla mappa': ['Back to the map', 'Zurück zur Karte'], 'Monto la pista…': ['Building the track…', 'Die Strecke wird aufgebaut…'],
     'La mappa 3D non parte su questo dispositivo. Prova con un altro browser.': ["The 3D map won't start on this device. Try another browser.", 'Die 3D-Karte startet auf diesem Gerät nicht. Versuch es mit einem anderen Browser.'],
