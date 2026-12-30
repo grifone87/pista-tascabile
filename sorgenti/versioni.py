@@ -36,6 +36,11 @@ TX = {
 }
 DATE = {"2026-12-26": ("26 dicembre 2026", "26 December 2026", "26. Dezember 2026"), "2026-12-27": ("27 dicembre 2026", "27 December 2026", "27. Dezember 2026"), "2026-12-28": ("28 dicembre 2026", "28 December 2026", "28. Dezember 2026"), "2026-12-29": ("29 dicembre 2026", "29 December 2026", "29. Dezember 2026"), "2026-12-30": ("30 dicembre 2026", "30 December 2026", "30. Dezember 2026")}
 VERSIONI = [
+    {"n": "0.82", "data": "2026-12-30", "punti": [
+        ("Il fantasma non copre più lo schermo, e bandiere e alberi si fanno da parte vicino alla telecamera.", "The ghost car no longer covers the screen, and flags and trees move out of the way near the camera.", "Das Geisterauto verdeckt den Bildschirm nicht mehr, und Fahnen und Bäume machen vor der Kamera Platz."),
+        ("La vista d'inseguimento resta nella via quasi ovunque, invece di salire sopra i tetti.", "The chase view stays in the street almost everywhere instead of rising above the roofs.", "Die Verfolgerkamera bleibt fast überall in der Straße, statt über die Dächer zu steigen."),
+        ("La regia TV sceglie il punto da cui l'auto si vede meglio.", "The TV view picks the spot where you see the car best.", "Die TV-Regie wählt die Stelle, von der man das Auto am besten sieht."),
+    ]},
     {"n": "0.81", "data": "2026-12-30", "punti": [
         ("Nel browser Pisa e Roma San Pietro sono aperte a tutti. Le altre dieci città si aprono con l'iscrizione gratuita: un soprannome e un'email da confermare, oppure Google. Sotto i 14 anni serve l'email di un genitore.", "In the browser, Pisa and Rome St Peter's are open to everyone. The other ten cities open with a free sign-up: a nickname and an email to confirm, or Google. Under 16 we need a parent's email.", "Im Browser sind Pisa und Rom Petersplatz für alle offen. Die anderen zehn Städte öffnen sich mit der kostenlosen Anmeldung: ein Spitzname und eine E-Mail zum Bestätigen oder Google. Unter 16 brauchen wir die E-Mail eines Elternteils."),
         ("Gara a eliminazione: chi esce per primo ora è in fondo alla classifica.", "Elimination race: whoever goes out first is now last in the results.", "Ausscheidungsrennen: Wer zuerst ausscheidet, steht jetzt am Ende der Wertung."),
