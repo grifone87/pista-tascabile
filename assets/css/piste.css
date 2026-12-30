@@ -113,3 +113,5 @@ a.ritrovo span{color:var(--arancio);font-weight:700}
 .impresa{height:18px;border-radius:9px;background:#1b1e23;border:1px solid var(--linea);overflow:hidden;max-width:640px}
 .impresa span{display:block;height:100%;background:linear-gradient(90deg,var(--arancio),#ffb347);border-radius:9px;min-width:0}
 .impresa-stato{margin-top:10px}
+
+.piste-manca{margin:2.4em 0 0;font-size:1.1rem}.piste-manca a{color:var(--ambra)}

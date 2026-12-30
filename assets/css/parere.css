@@ -11,12 +11,14 @@
 .faccia:has(input:checked) svg{stroke:var(--ambra)}.faccia:has(input:checked) .occhio{fill:var(--ambra)}
 .faccia:has(input:focus-visible){outline:3px solid var(--ambra);outline-offset:3px}
 .cosa{display:block;font-weight:700;margin-bottom:.5em}.cosa small{font-weight:400;color:var(--tenue)}
-.parere textarea{width:100%;box-sizing:border-box;padding:14px;font:inherit;color:var(--testo);background:var(--asfalto);border:2px solid var(--linea);border-radius:12px;resize:vertical}
-.parere textarea:focus-visible{outline:3px solid var(--ambra);outline-offset:2px}
+.parere textarea,.parere #c-nome{width:100%;box-sizing:border-box;padding:14px;font:inherit;color:var(--testo);background:var(--asfalto);border:2px solid var(--linea);border-radius:12px;resize:vertical}
+.parere textarea:focus-visible,.parere #c-nome:focus-visible{outline:3px solid var(--ambra);outline-offset:2px}
 .p-aiuto,.p-mai{color:var(--tenue);font-size:.92rem}.p-aiuto a,.p-mai a{color:var(--ambra)}
 .p-esito{color:var(--ambra);font-weight:600;min-height:1.5em;margin:.4em 0}.p-mai{margin-top:2.6em}
 .p-grazie{margin-top:2em;padding:28px;border:1px solid var(--linea);border-radius:16px;background:var(--asfalto2)}.p-grazie h2{margin-top:0}
 @media (max-width:480px){.facce{gap:8px}.faccia svg{width:52px;height:52px}.faccia{font-size:.92rem}}
+/* pagina "Richiedi la tua città" */
+.parere #c-nome{min-height:56px;font-size:1.1rem}.p-esito a,.c-ora a{color:var(--ambra)}.p-tasti{display:flex;flex-wrap:wrap;gap:12px}.c-come{margin-top:3.4em}.c-ora{line-height:2.1}
 /* pagina "Prova l'app per primo" */
 .parere legend{font-weight:700;margin-bottom:.8em}.facce.due{grid-template-columns:repeat(2,1fr)}.facce.due svg{width:52px;height:52px;stroke-width:2}
 .spunta{display:flex;gap:12px;align-items:flex-start;margin:0 0 14px;cursor:pointer}.spunta input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--ambra)}

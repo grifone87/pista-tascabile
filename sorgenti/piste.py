@@ -390,6 +390,7 @@ def sezione_citta(B, lg):
 
 def genera(B):
     """B = modulo build.py (per testata, piede, impostazioni). Scrive le pagine e ritorna gli indirizzi per la mappa del sito."""
+    import richiesta
     URL, CFG, esc, SITO = B.URL, B.CFG, B.esc, B.SITO
     piste = prepara()
     n = len(piste)
@@ -458,10 +459,12 @@ def genera(B):
             testa(lg, f'{tx("titolo_elenco", lg)}', tx("descr_elenco", lg).format(n=n), perc, ld(elenco_ld)),
             '<body id="top" class="pagina-testo">', barra(lg, perc),
             f'<main class="contenitore piste">{bh}<h1>{esc(tx("h1_elenco", lg))}</h1><p class="guida piste-intro">{esc(tx("intro_elenco", lg).format(n=n))}</p>{gruppi}'
+            f'<p class="piste-manca">{esc(richiesta.tx("invito", lg))} <a href="/{lg}/{richiesta.FILE[lg]}">{esc(richiesta.tx("voce", lg))} →</a></p>'
             f'<p class="fonti">{esc(tx("stima_c", lg))}</p></main>',
             assoluti(B.piede(lg), lg)])
         open(os.path.join(cart, "index.html"), "w", encoding="utf-8").write(html)
         indirizzi.append((perc[lg], perc))
+        open(os.path.join(SITO, lg, richiesta.FILE[lg]), "w", encoding="utf-8").write(richiesta.pagina(B, lg, piste))
 
         # ---- una pagina per pista ----
         for k, p in enumerate(piste):
