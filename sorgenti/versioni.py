@@ -36,6 +36,10 @@ TX = {
 }
 DATE = {"2026-12-26": ("26 dicembre 2026", "26 December 2026", "26. Dezember 2026"), "2026-12-27": ("27 dicembre 2026", "27 December 2026", "27. Dezember 2026"), "2026-12-28": ("28 dicembre 2026", "28 December 2026", "28. Dezember 2026"), "2026-12-29": ("29 dicembre 2026", "29 December 2026", "29. Dezember 2026"), "2026-12-30": ("30 dicembre 2026", "30 December 2026", "30. Dezember 2026")}
 VERSIONI = [
+    {"n": "0.81", "data": "2026-12-30", "punti": [
+        ("Nel browser Pisa e Roma San Pietro sono aperte a tutti. Le altre dieci città si aprono con l'iscrizione gratuita: un soprannome e un'email da confermare, oppure Google. Sotto i 14 anni serve l'email di un genitore.", "In the browser, Pisa and Rome St Peter's are open to everyone. The other ten cities open with a free sign-up: a nickname and an email to confirm, or Google. Under 16 we need a parent's email.", "Im Browser sind Pisa und Rom Petersplatz für alle offen. Die anderen zehn Städte öffnen sich mit der kostenlosen Anmeldung: ein Spitzname und eine E-Mail zum Bestätigen oder Google. Unter 16 brauchen wir die E-Mail eines Elternteils."),
+        ("Gara a eliminazione: chi esce per primo ora è in fondo alla classifica.", "Elimination race: whoever goes out first is now last in the results.", "Ausscheidungsrennen: Wer zuerst ausscheidet, steht jetzt am Ende der Wertung."),
+    ]},
     {"n": "0.80", "data": "2026-12-30", "punti": [
         ("Nel browser il costruttore «La mia pista» è aperto a tutti dal primo livello, e un collegamento può aprirlo con una pista già caricata.", "In the browser the \"My track\" builder is now open to everyone from level one, and a link can open it with a layout already loaded.", "Im Browser ist der Baukasten „Meine Strecke“ jetzt für alle ab Level eins offen, und ein Link kann ihn mit einer fertigen Strecke öffnen."),
         ("Mentre costruisci, la città non copre più la pista.", "While you build, the city no longer covers the track.", "Beim Bauen verdeckt die Stadt die Strecke nicht mehr."),

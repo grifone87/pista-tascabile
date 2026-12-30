@@ -449,7 +449,7 @@ T.update({
    ("Posso giocare con gli amici?", "Sì, online fino a 5 nella stessa stanza, anche con dispositivi diversi: browser, telefono e visore."),
    ("È adatto ai ragazzi?", "È nato per allenarsi alla pista elettrica. Scuola piloti, aiuto frenata e aiuto gas accompagnano chi comincia."),
    ("In che lingue è il gioco?", "Italiano, inglese e tedesco. Al primo avvio segue la lingua del dispositivo, poi la cambi dalle Opzioni."),
-   ("Quali dati vengono salvati?", "Il soprannome che scegli, i progressi e i tempi in classifica. L'email è facoltativa. Niente pubblicità. I dettagli sono nella pagina privacy."),
+   ("Quali dati vengono salvati?", "Il soprannome che scegli, i progressi e i tempi in classifica. Se ti iscrivi per aprire tutte le città, anche l'email. Niente pubblicità. I dettagli sono nella pagina privacy."),
   ], [
    ("Do I need to install anything?", "No. The browser version runs from this site, on a computer. Apps for Android phones and Meta Quest 3 will follow later."),
    ("Are the places really the real ones?", "Yes. In Sestri Levante the street plan comes from OpenStreetMap and the buildings from public aerial survey data, at 1:32 scale. Shop signs and business names are invented."),
@@ -457,7 +457,7 @@ T.update({
    ("Can I play with friends?", "Yes, online with up to 5 in the same room, even on different devices: browser, phone and headset."),
    ("Is it suitable for kids?", "It was made to practise slot car racing. Driving school, braking aid and throttle help guide beginners."),
    ("Which languages are supported?", "Italian, English and German. On first launch it follows your device language; change it any time in Options."),
-   ("What data is stored?", "The nickname you choose, your progress and your leaderboard times. Email is optional. No ads. Details are on the privacy page."),
+   ("What data is stored?", "The nickname you choose, your progress and your leaderboard times. If you sign up to open all the cities, your email too. No ads. Details are on the privacy page."),
   ], [
    ("Muss ich etwas installieren?", "Nein. Die Browser-Version läuft direkt von dieser Website, am Computer. Apps für Android-Handys und Meta Quest 3 folgen später."),
    ("Sind die Orte wirklich echt?", "Ja. In Sestri Levante stammt der Straßenplan von OpenStreetMap und die Gebäude aus öffentlichen Luftvermessungsdaten, im Maßstab 1:32. Ladenschilder und Namen von Lokalen sind erfunden."),
@@ -465,7 +465,7 @@ T.update({
    ("Kann ich mit Freunden spielen?", "Ja, online mit bis zu 5 im selben Raum, auch mit verschiedenen Geräten: Browser, Handy und Brille."),
    ("Ist es für Kinder geeignet?", "Es wurde zum Üben für die Autorennbahn gemacht. Fahrschule, Bremshilfe und Gashilfe begleiten Einsteiger."),
    ("In welchen Sprachen gibt es das Spiel?", "Italienisch, Englisch und Deutsch. Beim ersten Start folgt es der Gerätesprache, danach änderst du sie in den Optionen."),
-   ("Welche Daten werden gespeichert?", "Dein Spitzname, dein Fortschritt und deine Bestzeiten. Die E-Mail ist freiwillig. Keine Werbung. Details auf der Datenschutzseite."),
+   ("Welche Daten werden gespeichert?", "Dein Spitzname, dein Fortschritt und deine Bestzeiten. Wenn du dich anmeldest, um alle Städte zu öffnen, auch die E-Mail. Keine Werbung. Details auf der Datenschutzseite."),
   ]),
 
  "piede_testo": ("Gioco di pista elettrica in scala 1:32. Auto e livree originali, insegne inventate: nessun legame con produttori di auto, di piste elettriche o con campionati reali.",
@@ -525,7 +525,7 @@ T.update({
               "The plan of streets, squares and coastline comes from OpenStreetMap. Buildings and trees are built from the one-metre LiDAR survey of the Italian Ministry of the Environment, the terrain from INGV's TINITALY model. Everything is brought to 1:32 scale, the same as slot car tracks. Houses are kept low so the track is always visible from above.",
               "Der Plan von Straßen, Plätzen und Küste stammt von OpenStreetMap. Gebäude und Bäume entstehen aus der Ein-Meter-LiDAR-Vermessung des italienischen Umweltministeriums, das Gelände aus dem TINITALY-Modell des INGV. Alles ist auf 1:32 gebracht, den Maßstab der Autorennbahnen. Die Häuser sind niedrig gehalten, damit die Strecke von oben immer sichtbar bleibt."),
  "ses_cta_t": ("Fai un giro a Sestri.", "Take a lap around Sestri.", "Dreh eine Runde durch Sestri."),
- "ses_cta_d": ("Si apre nel browser, senza installare nulla.", "It opens in your browser, nothing to install.", "Öffnet im Browser, ohne Installation."),
+ "ses_cta_d": ("Si apre nel browser, senza installare nulla. Per correre a Sestri Levante serve l'iscrizione gratuita; Pisa e Roma San Pietro sono aperte a tutti.", "It opens in your browser, nothing to install. Racing in Sestri Levante needs a free sign-up; Pisa and Rome St Peter's are open to everyone.", "Öffnet im Browser, ohne Installation. Für Sestri Levante brauchst du die kostenlose Anmeldung; Pisa und Rom Petersplatz sind für alle offen."),
  "nav_luoghi": ("Sestri Levante", "Sestri Levante", "Sestri Levante"),
 })
 
@@ -669,4 +669,8 @@ T.update({
 _FAQ_ALPHA = (("Cos'è il Playtest Alpha?", "È la versione di prova che giochi gratis nel browser. Serve a provare il gioco mentre lo costruiamo: qualcosa può cambiare o non funzionare, e puoi dircelo nella pagina \"Il tuo parere\". La versione completa è in arrivo per Meta Quest 3 e Android."),
               ("What is the Playtest Alpha?", "It is the test version you play for free in your browser. It lets you try the game while we build it: some things may change or not work, and you can tell us on the feedback page. The full version is coming to Meta Quest 3 and Android."),
               ("Was ist der Playtest Alpha?", "Das ist die Testversion, die du kostenlos im Browser spielst. Damit probierst du das Spiel, während wir es bauen: Manches kann sich ändern oder nicht funktionieren, und du kannst es uns auf der Feedback-Seite sagen. Die Vollversion kommt für Meta Quest 3 und Android."))
-T["faq"] = tuple(type(f)([q]) + f for q, f in zip(_FAQ_ALPHA, T["faq"]))
+# 0.81: due città aperte, le altre con l'iscrizione (scelta di Matteo)
+_FAQ_ISCRIVI = (("Serve iscriversi?", "Per Pisa e Roma San Pietro no: apri il gioco e corri. Le altre dieci città nel browser si aprono con l'iscrizione, gratuita: un soprannome e un'email da confermare, oppure Google. Sotto i 14 anni serve l'email di un genitore."),
+                ("Do I need to sign up?", "Not for Pisa and Rome St Peter's: open the game and race. The other ten cities in the browser open when you sign up, which is free: a nickname and an email to confirm, or Google. Under 16 we need a parent's email."),
+                ("Muss ich mich anmelden?", "Für Pisa und Rom Petersplatz nicht: Spiel öffnen und losfahren. Die anderen zehn Städte öffnen sich im Browser mit der kostenlosen Anmeldung: ein Spitzname und eine E-Mail zum Bestätigen oder Google. Unter 16 brauchen wir die E-Mail eines Elternteils."))
+T["faq"] = tuple(type(f)([q, i]) + f for q, i, f in zip(_FAQ_ALPHA, _FAQ_ISCRIVI, T["faq"]))

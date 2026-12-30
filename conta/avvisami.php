@@ -2,7 +2,8 @@
 declare(strict_types=1);
 /**
  * Iscrizione all'avviso per le versioni di prova (assets/js/avvisami.js).
- * POST JSON {token, azione: iscrivi|togli, d: [android, quest], eta, ok, l}: l'email è quella verificata da Google, mai quella scritta a mano.
+ * POST JSON {token, azione: iscrivi|togli, d: [android, quest], eta, ok, l, da}: l'email è quella verificata da Firebase (con Google, o col link di conferma per chi si iscrive nel gioco), mai quella scritta a mano.
+ * da = "gioco": il sì viene dalla casella facoltativa del gioco, che ha un testo suo (Avvisami::TESTO_GIOCO).
  * GET ?via=<chiave>: collegamento in fondo alle email; chiede conferma e poi cancella.
  */
 require_once __DIR__ . '/../cms/avvio.php';
@@ -58,7 +59,7 @@ if (($dati['email_verified'] ?? false) !== true || strlen($email) > 190 || !filt
 }
 try {
     $azione === 'togli' ? Avvisami::togli(db(), $email)
-        : Avvisami::iscrivi(db(), $email, $dove, in_array($d['l'] ?? '', cfg('lingue'), true) ? $d['l'] : 'it');
+        : Avvisami::iscrivi(db(), $email, $dove, in_array($d['l'] ?? '', cfg('lingue'), true) ? $d['l'] : 'it', ($d['da'] ?? '') === 'gioco');
     $esci(204);
 } catch (Throwable $ex) {
     error_log('[avvisami] ' . $ex->getMessage());

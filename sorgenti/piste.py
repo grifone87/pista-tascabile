@@ -24,6 +24,7 @@ VECCHI = {"it": r"RewriteRule ^(?!index\.html$)(?!pista-slot-car-)([a-z0-9-]+)\.
 # Dalla versione 0.52 il gioco ha solo le città: le piste a pezzi restano in piste.json ma non hanno più pagine.
 # Le loro pagine vecchie vanno all'elenco con un 301 (vedi tolte()).
 SOLO_CITTA = True
+APERTE = ("pisa", "roma-san-pietro")  # dalla 0.81: nel browser le altre città si aprono con l'iscrizione
 RETT, R1, R2, A30, LARGA = 0.345, 0.30, 0.50, math.pi / 6, 0.198
 
 
@@ -170,6 +171,10 @@ TX = {
     "scala": ("In scala 1:32", "At 1:32 scale", "Im Maßstab 1:32"),
     "gioca": ("Gioca questa pista", "Play this track", "Diese Strecke spielen"),
     "gioca_nota": ("Si apre il gioco nel browser: scegli {nome} dall'elenco delle piste.", "The game opens in your browser: pick {nome} from the track list.", "Das Spiel öffnet sich im Browser: Wähle {nome} in der Streckenliste."),
+    "iscr_no": ("Questa città è aperta a tutti: si gioca senza iscriversi.", "This city is open to everyone: no sign-up needed.", "Diese Stadt ist für alle offen: ohne Anmeldung."),
+    "iscr_si": ("Per correre qui serve iscriversi, gratis: un soprannome e un'email da confermare, oppure Google. Puoi provare subito Pisa e Roma San Pietro.",
+                "To race here you need to sign up, for free: a nickname and an email to confirm, or Google. You can try Pisa and Rome St Peter's right away.",
+                "Um hier zu fahren, meldest du dich kostenlos an: ein Spitzname und eine E-Mail zum Bestätigen oder Google. Pisa und Rom Petersplatz kannst du sofort ausprobieren."),
     "gioca_nota_c": ("Il gioco si apre nel browser direttamente a {nome}.", "The game opens in your browser straight in {nome}.", "Das Spiel öffnet sich im Browser direkt in {nome}."),
     "tutte": ("Tutte le piste", "All tracks", "Alle Strecken"),
     "prec": ("Pista precedente", "Previous track", "Vorherige Strecke"),
@@ -512,7 +517,8 @@ def genera(B):
   <div class="pista-lato">{(f'<figure class="pista-foto">{foto_citta(p, esc(nome), lg, misure="(max-width: 900px) 100vw, 480px")}<figcaption>{credito(p["foto"], lg)}, {tx("foto_mod", lg)}.</figcaption></figure>' if p.get("foto") else "")}
     <dl class="pista-numeri">{"".join(f"<div><dt>{esc(a)}</dt><dd>{b}</dd></div>" for a, b in dati)}</dl>
     <a class="btn btn-grande" href="/gioca/?pista={p["base"][0]}">{B.PLAY}{esc(tx("gioca", lg))}</a>
-    <p class="pista-nota">{esc(tx("gioca_nota_c" if p["gruppo"] == "citta" else "gioca_nota", lg).format(nome=nome))}</p>
+    {"" if p["gruppo"] == "citta" and p["base"][0] not in APERTE else f'<p class="pista-nota">{esc(tx("gioca_nota_c" if p["gruppo"] == "citta" else "gioca_nota", lg).format(nome=nome))}</p>'}
+    {f'<p class="pista-nota">{esc(tx("iscr_no" if p["base"][0] in APERTE else "iscr_si", lg))}</p>' if p["gruppo"] == "citta" else ""}
     <p class="pista-vai"><a href="/{lg}/{GARA["classifiche"][lg]}/#{re.sub(r"-+", "-", p["chiave"][:-4]).strip("-")}">{esc(tx("classifica", lg))} →</a><a href="/{lg}/{GARA["sfida"][lg]}/">{esc(tx("sfida", lg))} →</a></p>
   </div>
 </div>

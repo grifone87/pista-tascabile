@@ -2,13 +2,13 @@
 
 ### Informativa sulla privacy di Italy Slot Car
 
-Ultimo aggiornamento: 29 dicembre 2026
+Ultimo aggiornamento: 30 dicembre 2026
 
 Italy Slot Car è un gioco di piste elettriche. Oggi si gioca nel browser, su italyslotcar.com; le app per telefoni Android e per il visore Meta Quest 3 sono in arrivo. Questa informativa vale per il sito, per il gioco e per le app, e spiega quali dati usiamo, perché e quali diritti hai. L'abbiamo scritta in modo semplice perché tra i giocatori ci sono anche ragazzi.
 
 **In breve**
 
-- Per giocare non serve registrarsi. Se vuoi puoi aggiungere un'email, o entrare con Google, per ritrovare i tuoi progressi: è facoltativo. Non chiediamo password, nome vero, numero di telefono o posizione.
+- Per giocare a Pisa e a Roma San Pietro non serve registrarsi. Nel browser le altre città si aprono con l’iscrizione: un soprannome e un’email da confermare, oppure l’accesso con Google. Se hai meno di 14 anni, l’email deve essere quella di un genitore. Non chiediamo password, nome vero, numero di telefono o posizione.
 - Il gioco crea da solo un profilo anonimo. I tuoi tempi vanno in classifica solo dopo che hai scelto un soprannome.
 - Il tuo soprannome e i tuoi tempi migliori sono visibili agli altri giocatori nelle classifiche e nelle gare online. Non usare il tuo nome vero.
 - Non mostriamo pubblicità e non vendiamo dati a nessuno.
@@ -23,8 +23,9 @@ Italy Slot Car è un gioco di piste elettriche. Oggi si gioca nel browser, su it
 | --- | --- | --- | --- |
 | Codice anonimo del dispositivo (creato dal servizio di accesso) | Creato in automatico al primo avvio | Riconoscere il tuo profilo e proteggerlo | Nessun altro giocatore |
 | Soprannome (massimo 16 caratteri) | Lo scegli tu | Mostrarlo in classifica e nelle gare online | Tutti i giocatori |
-| Email (facoltativa) | La scrivi tu, poi la confermi col link che ricevi | Farti ritrovare il profilo su un altro dispositivo; niente pubblicità né newsletter | Nessun altro giocatore |
-| Accesso con Google (facoltativo): email, nome e indirizzo della foto del tuo account | Google, quando scegli "Continua con Google" | Farti ritrovare il profilo. Se non hai ancora un soprannome, il tuo primo nome diventa quello di partenza e puoi cambiarlo subito. Cognome e foto non compaiono nel gioco | Il soprannome: tutti i giocatori. Il resto: nessun altro giocatore |
+| Email: la tua o, se hai meno di 14 anni, quella di un genitore | La scrivete voi, poi si conferma con il link che arriva | Aprire tutte le città nel browser e ritrovare il profilo su un altro dispositivo; niente pubblicità né newsletter | Nessun altro giocatore |
+| Accesso con Google, al posto dell’email: email, nome e indirizzo della foto del tuo account | Google, quando scegli "Continua con Google" | Aprire tutte le città nel browser e ritrovare il profilo. Se non hai ancora un soprannome, il tuo primo nome diventa quello di partenza e puoi cambiarlo subito. Cognome e foto non compaiono nel gioco | Il soprannome: tutti i giocatori. Il resto: nessun altro giocatore |
+| Fascia d’età: almeno 14 anni oppure meno | La scegli tu quando ti iscrivi | Sapere se chiedere l’email a te o a un genitore | Nessuno: resta sul tuo dispositivo e non ci viene inviata |
 | Progressi: coppe, scuola piloti, auto sbloccate, Spazzole e premi già presi | Il gioco mentre giochi | Salvarli e averli uguali su visore e telefono | Solo i tuoi dispositivi |
 | Tempo migliore per ogni pista, auto usata e data | Il gioco quando migliori un tempo | Classifica dei tempi di ogni pista | Tutti i giocatori (con il soprannome) |
 | Codice a 6 cifre per unire due dispositivi | Lo chiedi tu in Opzioni | Collegare telefono e visore allo stesso profilo | Chi lo riceve da te; vale 10 minuti |
@@ -46,6 +47,7 @@ Restano solo sul tuo dispositivo, e non ci vengono inviati: impostazioni, lingua
 ### Perché e su quale base
 
 - Per fornirti il gioco che hai scelto di usare: profilo, salvataggi, classifiche e gare online (art. 6, par. 1, lett. b del Regolamento UE 2016/679, "GDPR").
+- Per iscriverti e aprire tutte le città usiamo l’email perché serve a fornirti il profilo che chiedi (art. 6, par. 1, lett. b GDPR). Se hai meno di 14 anni, l’iscrizione la autorizza un genitore.
 - Per tenere il servizio sicuro ed evitare abusi, per esempio tempi falsi in classifica (art. 6, par. 1, lett. f GDPR, nostro legittimo interesse).
 - Con il tuo consenso, che puoi ritirare quando vuoi, per l'avviso sulle versioni da provare e per le misure di visita con Google Analytics (art. 6, par. 1, lett. a GDPR). Trovi i dettagli più sotto.
 
@@ -68,7 +70,9 @@ Non usiamo i dati per pubblicità o profilazione.
 
 ### Ragazzi
 
-Al gioco giocano anche ragazzi. Per giocare chiediamo solo un soprannome e consigliamo di non usare il nome vero. L'email non è obbligatoria: puoi lasciarla vuota e giocare lo stesso. Se hai meno di 14 anni (in altri Paesi il limite può arrivare a 16), chiedi a un genitore prima di lasciare un'email, entrare con Google, iscriverti agli avvisi o accettare le misure di visita. Se sei un genitore e vuoi far cancellare il profilo di tuo figlio, scrivici a privacy@italyslotcar.com.
+Al gioco giocano anche ragazzi. Il soprannome lo vedono tutti: consigliamo di non usare il nome vero. A Pisa e a Roma San Pietro si gioca senza iscriversi. Per aprire le altre città nel browser, dai 14 anni puoi usare la tua email o Google. Se hai meno di 14 anni (in altri Paesi il limite può arrivare a 16), serve l’email di un genitore, che legge questa pagina, autorizza l’iscrizione e apre il link di conferma. Chiedi a un genitore anche prima di iscriverti agli avvisi o di accettare le misure di visita.
+
+Se sei un genitore, puoi chiederci in ogni momento di vedere, correggere o cancellare i dati di tuo figlio: scrivici a privacy@italyslotcar.com.
 
 ### I tuoi diritti
 

@@ -2,13 +2,13 @@
 
 ### Datenschutzerklärung für Italy Slot Car
 
-Stand: 29. Dezember 2026
+Stand: 30. Dezember 2026
 
 Italy Slot Car ist ein Slotcar-Rennspiel. Heute spielst du es im Browser auf italyslotcar.com; die Apps für Android-Handys und das Headset Meta Quest 3 folgen bald. Diese Erklärung gilt für die Website, das Spiel und die Apps und zeigt, welche Daten wir nutzen, wozu, und welche Rechte du hast. Wir haben sie einfach geschrieben, weil auch junge Menschen bei uns spielen.
 
 **Kurz gesagt**
 
-- Zum Spielen musst du dich nicht registrieren. Wenn du möchtest, kannst du eine E-Mail hinzufügen oder dich mit Google anmelden, um deinen Fortschritt wiederzufinden: Das ist freiwillig. Wir fragen nicht nach Passwort, echtem Namen, Telefonnummer oder Standort.
+- In Pisa und Rom Petersplatz kannst du ohne Anmeldung spielen. Im Browser öffnen sich die anderen Städte mit der Anmeldung: ein Spitzname und eine E-Mail zum Bestätigen oder die Anmeldung mit Google. Wenn du unter 16 bist, muss es die E-Mail eines Elternteils sein. Wir fragen nicht nach Passwort, echtem Namen, Telefonnummer oder Standort.
 - Das Spiel legt selbst ein anonymes Profil an. Deine Zeiten kommen erst in die Bestenliste, wenn du einen Spitznamen gewählt hast.
 - Dein Spitzname und deine besten Rundenzeiten sind für andere Spieler in Bestenlisten und Online-Rennen sichtbar. Verwende nicht deinen echten Namen.
 - Wir zeigen keine Werbung und verkaufen keine Daten.
@@ -23,8 +23,9 @@ Italy Slot Car ist ein Slotcar-Rennspiel. Heute spielst du es im Browser auf ita
 | --- | --- | --- | --- |
 | Anonyme Geräte-ID (vom Anmeldedienst erzeugt) | Automatisch beim ersten Start | Dein Profil erkennen und schützen | Keine anderen Spieler |
 | Spitzname (bis 16 Zeichen) | Wählst du selbst | Anzeige in Bestenlisten und Online-Rennen | Alle Spieler |
-| E-Mail (freiwillig) | Gibst du ein und bestätigst sie über den Link, den du bekommst | Dein Profil auf einem anderen Gerät wiederfinden; keine Werbung, kein Newsletter | Keine anderen Spieler |
-| Anmeldung mit Google (freiwillig): E-Mail, Name und Fotoadresse deines Kontos | Google, wenn du "Weiter mit Google" wählst | Damit du dein Profil wiederfindest. Hast du noch keinen Spitznamen, wird dein Vorname zum ersten Spitznamen, und du kannst ihn sofort ändern. Nachname und Foto erscheinen nicht im Spiel | Der Spitzname: alle Spieler. Der Rest: kein anderer Spieler |
+| E-Mail: deine oder, wenn du unter 16 bist, die eines Elternteils | Du oder deine Eltern geben sie ein, dann wird sie über den zugeschickten Link bestätigt | Alle Städte im Browser öffnen und dein Profil auf einem anderen Gerät wiederfinden; keine Werbung, kein Newsletter | Keine anderen Spieler |
+| Anmeldung mit Google statt E-Mail: E-Mail, Name und Fotoadresse deines Kontos | Google, wenn du "Weiter mit Google" wählst | Alle Städte im Browser öffnen und dein Profil wiederfinden. Hast du noch keinen Spitznamen, wird dein Vorname zum ersten Spitznamen, und du kannst ihn sofort ändern. Nachname und Foto erscheinen nicht im Spiel | Der Spitzname: alle Spieler. Der Rest: kein anderer Spieler |
+| Altersgruppe: mindestens 16 oder jünger | Du wählst sie bei der Anmeldung | Wissen, ob wir nach deiner E-Mail oder der deiner Eltern fragen | Niemand: Sie bleibt auf deinem Gerät und wird uns nicht geschickt |
 | Fortschritt: Pokale, Fahrschule, freigeschaltete Autos, Bürsten und schon erhaltene Prämien | Das Spiel, während du spielst | Speichern und auf Headset und Handy gleich halten | Nur deine Geräte |
 | Beste Rundenzeit je Strecke, genutztes Auto und Datum | Das Spiel, wenn du eine Zeit verbesserst | Bestenliste jeder Strecke | Alle Spieler (mit Spitzname) |
 | 6-stelliger Code zum Verbinden zweier Geräte | Forderst du in den Optionen an | Handy und Headset mit demselben Profil verbinden | Wem du ihn gibst; gilt 10 Minuten |
@@ -46,6 +47,7 @@ Nur auf deinem Gerät bleiben und werden nicht an uns gesendet: Einstellungen, S
 ### Zweck und Rechtsgrundlage
 
 - Um dir das Spiel bereitzustellen, das du nutzen möchtest: Profil, Spielstände, Bestenlisten und Online-Rennen (Art. 6 Abs. 1 lit. b der Verordnung (EU) 2016/679, "DSGVO").
+- Für die Anmeldung und um alle Städte zu öffnen, nutzen wir die E-Mail, weil sie nötig ist, um dir das gewünschte Profil bereitzustellen (Art. 6 Abs. 1 Buchst. b DSGVO). Wenn du unter 16 bist, erlaubt ein Elternteil die Anmeldung.
 - Um den Dienst sicher zu halten und Missbrauch zu verhindern, etwa gefälschte Zeiten in Bestenlisten (Art. 6 Abs. 1 lit. f DSGVO, unser berechtigtes Interesse).
 - Mit deiner Einwilligung, die du jederzeit widerrufen kannst, für den Hinweis auf Testversionen und für die Besuchsmessung mit Google Analytics (Art. 6 Abs. 1 Buchst. a DSGVO). Einzelheiten stehen weiter unten.
 
@@ -68,7 +70,8 @@ Wir nutzen die Daten nicht für Werbung oder Profilbildung.
 
 ### Junge Spieler
 
-Das Spiel spielen auch junge Menschen. Zum Spielen fragen wir nur nach einem Spitznamen und empfehlen, keinen echten Namen zu verwenden. Die E-Mail ist freiwillig: Du kannst das Feld leer lassen und trotzdem spielen. Wenn du unter 16 bist (in Italien unter 14), frag deine Eltern, bevor du eine E-Mail angibst, dich mit Google anmeldest, dich für Hinweise einträgst oder die Besuchsmessung annimmst. Wenn du als Elternteil das Profil deines Kindes löschen lassen möchtest, schreib uns an privacy@italyslotcar.com.
+Das Spiel spielen auch junge Menschen. Den Spitznamen sehen alle: Wir empfehlen, keinen echten Namen zu verwenden. In Pisa und Rom Petersplatz spielst du ohne Anmeldung. Um die anderen Städte im Browser zu öffnen, kannst du ab 16 Jahren (in Italien ab 14) deine eigene E-Mail oder Google verwenden. Wenn du jünger bist, brauchen wir die E-Mail eines Elternteils, der diese Seite liest, die Anmeldung erlaubt und den Bestätigungslink öffnet. Frag deine Eltern auch, bevor du dich für Hinweise einträgst oder die Besuchsmessung annimmst.
+Als Elternteil kannst du uns jederzeit bitten, die Daten deines Kindes einzusehen, zu berichtigen oder zu löschen: Schreib an privacy@italyslotcar.com.
 
 ### Deine Rechte
 

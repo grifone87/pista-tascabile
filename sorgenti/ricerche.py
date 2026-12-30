@@ -6,6 +6,7 @@ APERTO_IN_GIOCO: metterlo a True solo quando il costruttore nel browser è apert
 import json
 
 import piste
+import testi
 
 APERTO_IN_GIOCO = True  # dalla 0.80 (30/12/2026)
 OTTO = "XSLLllLLULLLUrrrDrRRRRrrDl"  # trovato provando: chiuso, con 6 cm di ponte, controllato con le regole del gioco
@@ -34,6 +35,7 @@ GIOCO = {
         "citta": "Scegli la città",
         "faq_t": "Domande frequenti",
         "faq": [("Il gioco della pista macchinine è gratis?", "Sì. Si gioca gratis nel browser, senza installare nulla e senza pubblicità. È un Playtest Alpha, cioè una versione di prova che migliora di continuo."),
+                testi._FAQ_ISCRIVI[0],
                 ("Funziona sul telefono?", "Per ora si gioca meglio su computer, con la tastiera. L’app per Android e quella per Meta Quest 3 sono in arrivo."),
                 ("Serve essere bravi?", "Per partire no, basta un tasto. Per andare forte sì: vince chi frena al punto giusto, non chi tiene sempre il gas premuto."),
                 ("È adatto ai bambini?", "Sì, non ci sono violenza né pubblicità. La scuola piloti e l’aiuto alla frenata accompagnano chi comincia."),
@@ -54,6 +56,7 @@ GIOCO = {
         "citta": "Pick your city",
         "faq_t": "Frequently asked questions",
         "faq": [("Is this slot car racing game free?", "Yes. It is free to play in your browser, with nothing to install and no ads. It is a Playtest Alpha, a test version that keeps improving."),
+                testi._FAQ_ISCRIVI[1],
                 ("Can I play it on my phone?", "For now it plays best on a computer with a keyboard. Apps for Android and Meta Quest 3 are on the way."),
                 ("Is there any skill to slot cars?", "Yes, plenty. Anyone can hold the throttle down. The fast drivers are the ones who brake at the right point, stay smooth and still finish every lap on the track."),
                 ("Can I race against friends?", "Yes. Up to five players can race online in the same room."),
@@ -74,6 +77,7 @@ GIOCO = {
         "citta": "Wähle deine Stadt",
         "faq_t": "Häufige Fragen",
         "faq": [("Ist das Autorennbahn Spiel kostenlos?", "Ja. Du spielst kostenlos im Browser, ohne Installation und ohne Werbung. Es ist ein Playtest Alpha, also eine Testversion, die laufend besser wird."),
+                testi._FAQ_ISCRIVI[2],
                 ("Läuft es auf dem Handy?", "Am besten spielst du zurzeit am Computer mit Tastatur. Die Apps für Android und Meta Quest 3 kommen noch."),
                 ("Hat das Spiel etwas mit Carrera zu tun?", "Nein. Carrera ist eine Marke eines anderen Unternehmens. Wir nennen den Namen nur, weil viele die Autorennbahn so kennen. Autos und Strecken im Spiel sind unsere eigenen."),
                 ("Was heißt Slotcar auf Deutsch?", "Slot heißt Schlitz, ein Slotcar ist also ein Auto, das in einem Schlitz fährt. Im Alltag sagt man meist einfach Autorennbahn."),

@@ -29,11 +29,11 @@ $solo = fn(string $k) => array_column(array_filter($righe, fn($r) => (int)$r[$k]
 <?php foreach (['android' => 'Android (da incollare nell’elenco dei tester di Google Play)', 'quest' => 'Quest 3'] as $k => $n): if ($solo($k)): ?>
 <p><label>Indirizzi <?= e($n) ?><br><textarea readonly rows="3" style="width:100%" onclick="this.select()"><?= e(implode(', ', $solo($k))) ?></textarea></label></p>
 <?php endif; endforeach; ?>
-<div class="tabella"><table><tr><th>Iscritto il</th><th>Email</th><th>Dove</th><th>Lingua</th><th></th></tr>
+<div class="tabella"><table><tr><th>Iscritto il</th><th>Email</th><th>Dove</th><th>Lingua</th><th>Da</th><th></th></tr>
 <?php foreach ($righe as $r): ?>
-  <tr><td><?= e(substr($r['iscritto_il'], 0, 16)) ?></td><td><?= e($r['email']) ?></td><td><?= e(implode(', ', array_filter([(int)$r['android'] ? 'Android' : '', (int)$r['quest'] ? 'Quest 3' : '']))) ?></td><td><?= e($r['lingua']) ?></td>
+  <tr><td><?= e(substr($r['iscritto_il'], 0, 16)) ?></td><td><?= e($r['email']) ?></td><td><?= e(implode(', ', array_filter([(int)$r['android'] ? 'Android' : '', (int)$r['quest'] ? 'Quest 3' : '']))) ?></td><td><?= e($r['lingua']) ?></td><td><?= $r['testo'] === Avvisami::TESTO_GIOCO ? 'gioco' : 'sito' ?></td>
   <td><form method="post"><?= Accesso::campoCsrf() ?><button class="link" name="togli" value="<?= e($r['email']) ?>">Cancella</button></form></td></tr>
-<?php endforeach; if (!$righe): ?><tr><td colspan="5" class="aiuto">Ancora nessuno.</td></tr><?php endif; ?>
+<?php endforeach; if (!$righe): ?><tr><td colspan="6" class="aiuto">Ancora nessuno.</td></tr><?php endif; ?>
 </table></div>
 <p class="aiuto">Hanno detto sì solo agli avvisi sulle versioni di prova: niente altre email. Se scrivi a mano, metti gli indirizzi in copia nascosta (Ccn).</p>
 <?= adm_piede() ?>

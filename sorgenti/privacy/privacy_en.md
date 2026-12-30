@@ -2,13 +2,13 @@
 
 ### Italy Slot Car Privacy Policy
 
-Last updated: 29 December 2026
+Last updated: 30 December 2026
 
 Italy Slot Car is a slot car racing game. Today you play it in the browser, at italyslotcar.com; the apps for Android phones and the Meta Quest 3 headset are coming soon. This policy covers the website, the game and the apps, and explains what data we use, why, and what your rights are. We wrote it in plain language because some of our players are young people.
 
 **In short**
 
-- You don't need to register to play. If you like, you can add an email or sign in with Google to get your progress back: this is optional. We don't ask for a password, your real name, phone number or location.
+- You don't need to register to play in Pisa and Rome St Peter's. In the browser, the other cities open once you sign up: a nickname and an email to confirm, or sign in with Google. If you are under 16, the email must be a parent's. We don't ask for a password, your real name, phone number or location.
 - The game creates an anonymous profile by itself. Your times only go on the leaderboard after you choose a nickname.
 - Your nickname and best lap times are visible to other players in leaderboards and online races. Don't use your real name.
 - We show no ads and we don't sell data to anyone.
@@ -23,8 +23,9 @@ Italy Slot Car is a slot car racing game. Today you play it in the browser, at i
 | --- | --- | --- | --- |
 | Anonymous device ID (created by the sign-in service) | Created automatically on first launch | Recognising and protecting your profile | No other players |
 | Nickname (up to 16 characters) | You choose it | Showing it in leaderboards and online races | All players |
-| Email (optional) | You enter it, then confirm it with the link you receive | Getting your profile back on another device; no advertising or newsletters | No other players |
-| Sign-in with Google (optional): email, name and photo address of your account | Google, when you choose "Continue with Google" | Letting you find your profile again. If you have no nickname yet, your first name becomes the starting one and you can change it right away. Your surname and photo do not appear in the game | The nickname: all players. The rest: no other player |
+| Email: yours or, if you are under 16, a parent's | You or your parent enter it, then it is confirmed with the link that arrives | Opening all the cities in the browser and getting your profile back on another device; no advertising or newsletters | No other players |
+| Google sign-in, instead of the email: your account's email, name and photo address | Google, when you choose "Continue with Google" | Opening all the cities in the browser and getting your profile back. If you don't have a nickname yet, your first name becomes your starting one and you can change it right away. Surname and photo do not appear in the game | The nickname: all players. The rest: no other players |
+| Age group: at least 16, or under | You choose it when you sign up | Knowing whether to ask for your email or a parent's | Nobody: it stays on your device and is not sent to us |
 | Progress: trophies, driving school, unlocked cars, Brushes and rewards already collected | The game, as you play | Saving it and keeping it the same on headset and phone | Only your devices |
 | Best lap time on each track, car used and date | The game, when you improve a time | The leaderboard of each track | All players (with your nickname) |
 | 6-digit code to link two devices | You request it in Options | Linking your phone and headset to the same profile | Whoever you give it to; valid for 10 minutes |
@@ -46,6 +47,7 @@ These stay on your device only and are not sent to us: settings, language, works
 ### Why, and on what legal basis
 
 - To provide the game you chose to use: profile, saves, leaderboards and online races (Article 6(1)(b) of EU Regulation 2016/679, "GDPR").
+- To sign you up and open all the cities we use the email because it is needed to provide the profile you ask for (Art. 6(1)(b) GDPR). If you are under 16, a parent authorises the sign-up.
 - To keep the service secure and prevent abuse, such as fake leaderboard times (Article 6(1)(f) GDPR, our legitimate interest).
 - With your consent, which you can withdraw at any time, for the notice about test versions and for visit statistics with Google Analytics (Art. 6(1)(a) GDPR). See the details below.
 
@@ -68,7 +70,8 @@ We do not use data for advertising or profiling.
 
 ### Young players
 
-Young people play the game too. To play, we only ask for a nickname and recommend not using a real name. The email is not required: you can leave it empty and still play. If you are under 14 (in some countries the limit can be as high as 16), ask a parent before leaving an email, signing in with Google, signing up for notices or accepting visit statistics. If you are a parent and want your child's profile deleted, write to us at privacy@italyslotcar.com.
+Young people play the game too. Everyone can see your nickname: we recommend not using your real name. You can play in Pisa and Rome St Peter's without signing up. To open the other cities in the browser, from the age of 16 (14 in Italy) you can use your own email or Google. If you are younger, we need the email of a parent, who reads this page, authorises the sign-up and opens the confirmation link. Ask a parent too before signing up for notices or accepting visit statistics.
+If you are a parent, you can ask us at any time to see, correct or delete your child's data: write to privacy@italyslotcar.com.
 
 ### Your rights
 
