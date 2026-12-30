@@ -36,6 +36,11 @@ TX = {
 }
 DATE = {"2026-12-26": ("26 dicembre 2026", "26 December 2026", "26. Dezember 2026"), "2026-12-27": ("27 dicembre 2026", "27 December 2026", "27. Dezember 2026"), "2026-12-28": ("28 dicembre 2026", "28 December 2026", "28. Dezember 2026"), "2026-12-29": ("29 dicembre 2026", "29 December 2026", "29. Dezember 2026"), "2026-12-30": ("30 dicembre 2026", "30 December 2026", "30. Dezember 2026")}
 VERSIONI = [
+    {"n": "0.85", "data": "2026-12-30", "punti": [
+        ("A Milano e Roma San Pietro i palazzi che avevano fianchi lisci ora hanno le finestre, e a Milano il marciapiede arriva fino alla strada.", "In Milan and Rome St Peter's, buildings that had blank sides now have windows, and in Milan the pavement reaches the road.", "In Mailand und Rom Petersplatz haben Gebäude mit bisher glatten Seiten jetzt Fenster, und in Mailand reicht der Gehweg bis an die Straße."),
+        ("La regia TV cambia inquadratura prima di perdere l'auto.", "The TV view changes shot before it loses the car.", "Die TV-Regie wechselt die Einstellung, bevor sie das Auto verliert."),
+        ("La vista d'inseguimento sta in mezzo alla strada, più lontana dai muri.", "The chase view stays in the middle of the road, further from the walls.", "Die Verfolgerkamera bleibt in der Straßenmitte, weiter weg von den Wänden."),
+    ]},
     {"n": "0.84", "data": "2026-12-30", "punti": [
         ("La telecamera non finisce più dentro la giostra di Firenze e tiene conto di chioschi, fontane e basamenti.", "The camera no longer ends up inside the Florence carousel, and it takes kiosks, fountains and plinths into account.", "Die Kamera landet nicht mehr im Karussell von Florenz und berücksichtigt Kioske, Brunnen und Sockel."),
         ("La regia TV sta più lontana da pali e cartelli, e nelle riprese ravvicinate l'auto resta in vista più a lungo.", "The TV view keeps further away from poles and signs, and in close-ups the car stays in view for longer.", "Die TV-Regie hält mehr Abstand zu Masten und Schildern, und bei Nahaufnahmen bleibt das Auto länger im Bild."),
