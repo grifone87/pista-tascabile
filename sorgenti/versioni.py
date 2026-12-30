@@ -36,6 +36,11 @@ TX = {
 }
 DATE = {"2026-12-26": ("26 dicembre 2026", "26 December 2026", "26. Dezember 2026"), "2026-12-27": ("27 dicembre 2026", "27 December 2026", "27. Dezember 2026"), "2026-12-28": ("28 dicembre 2026", "28 December 2026", "28. Dezember 2026"), "2026-12-29": ("29 dicembre 2026", "29 December 2026", "29. Dezember 2026"), "2026-12-30": ("30 dicembre 2026", "30 December 2026", "30. Dezember 2026")}
 VERSIONI = [
+    {"n": "0.84", "data": "2026-12-30", "punti": [
+        ("La telecamera non finisce più dentro la giostra di Firenze e tiene conto di chioschi, fontane e basamenti.", "The camera no longer ends up inside the Florence carousel, and it takes kiosks, fountains and plinths into account.", "Die Kamera landet nicht mehr im Karussell von Florenz und berücksichtigt Kioske, Brunnen und Sockel."),
+        ("La regia TV sta più lontana da pali e cartelli, e nelle riprese ravvicinate l'auto resta in vista più a lungo.", "The TV view keeps further away from poles and signs, and in close-ups the car stays in view for longer.", "Die TV-Regie hält mehr Abstand zu Masten und Schildern, und bei Nahaufnahmen bleibt das Auto länger im Bild."),
+        ("L'auto fantasma sparisce quando è davanti alla telecamera.", "The ghost car disappears when it is right in front of the camera.", "Das Geisterauto verschwindet, wenn es direkt vor der Kamera ist."),
+    ]},
     {"n": "0.83", "data": "2026-12-30", "punti": [
         ("Regia TV più calma: le telecamere seguono l'auto più a lungo e lo zoom è più morbido.", "Calmer TV view: the cameras follow the car for longer and the zoom is smoother.", "Ruhigere TV-Regie: Die Kameras folgen dem Auto länger, und der Zoom ist weicher."),
         ("Vista d'inseguimento più pulita nei vicoli.", "Cleaner chase view in narrow streets.", "Sauberere Verfolgerkamera in engen Gassen."),
