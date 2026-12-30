@@ -38,7 +38,7 @@ DATE = {"2026-12-26": ("26 dicembre 2026", "26 December 2026", "26. Dezember 202
 VERSIONI = [
     {"n": "0.83", "data": "2026-12-30", "punti": [
         ("Regia TV più calma: le telecamere seguono l'auto più a lungo e lo zoom è più morbido.", "Calmer TV view: the cameras follow the car for longer and the zoom is smoother.", "Ruhigere TV-Regie: Die Kameras folgen dem Auto länger, und der Zoom ist weicher."),
-        ("Vista d'inseguimento più pulita nei vicoli; a Firenze la giostra non copre più l'auto.", "Cleaner chase view in narrow streets; in Florence the carousel no longer covers the car.", "Sauberere Verfolgerkamera in engen Gassen; in Florenz verdeckt das Karussell das Auto nicht mehr."),
+        ("Vista d'inseguimento più pulita nei vicoli.", "Cleaner chase view in narrow streets.", "Sauberere Verfolgerkamera in engen Gassen."),
         ("In salita, dall'abitacolo si vede la strada.", "Going uphill, the cockpit view now looks at the road.", "Bergauf blickt die Cockpit-Ansicht jetzt auf die Straße."),
     ]},
     {"n": "0.82", "data": "2026-12-30", "punti": [
