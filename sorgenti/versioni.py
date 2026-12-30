@@ -34,8 +34,13 @@ TX = {
     "piede": ("Browser: Playtest Alpha {v} · Android: in arrivo · Meta Quest 3: in arrivo", "Browser: Playtest Alpha {v} · Android: coming soon · Meta Quest 3: coming soon",
               "Browser: Playtest Alpha {v} · Android: demnächst · Meta Quest 3: demnächst"),
 }
-DATE = {"2026-12-26": ("26 dicembre 2026", "26 December 2026", "26. Dezember 2026"), "2026-12-27": ("27 dicembre 2026", "27 December 2026", "27. Dezember 2026"), "2026-12-28": ("28 dicembre 2026", "28 December 2026", "28. Dezember 2026"), "2026-12-29": ("29 dicembre 2026", "29 December 2026", "29. Dezember 2026")}
+DATE = {"2026-12-26": ("26 dicembre 2026", "26 December 2026", "26. Dezember 2026"), "2026-12-27": ("27 dicembre 2026", "27 December 2026", "27. Dezember 2026"), "2026-12-28": ("28 dicembre 2026", "28 December 2026", "28. Dezember 2026"), "2026-12-29": ("29 dicembre 2026", "29 December 2026", "29. Dezember 2026"), "2026-12-30": ("30 dicembre 2026", "30 December 2026", "30. Dezember 2026")}
 VERSIONI = [
+    {"n": "0.79", "data": "2026-12-30", "punti": [
+        ("Cielo aperto fino all'orizzonte al posto dei rami: di giorno, al tramonto e di notte.", "Open sky all the way to the horizon instead of branches: by day, at sunset and at night.", "Freier Himmel bis zum Horizont statt der Äste: am Tag, bei Sonnenuntergang und in der Nacht."),
+        ("Facciate più ricche in dieci città.", "Richer building fronts in ten cities.", "Reichere Fassaden in zehn Städten."),
+        ("Cambiare città è più chiaro: il tasto è in cima a «Gioca» e lo ritrovi a fine gara.", "Changing city is clearer: the button is at the top of the play menu and at the end of each race.", "Der Städtewechsel ist klarer: Die Taste steht oben im Spielmenü und am Ende jedes Rennens."),
+    ]},
     {"n": "0.77", "data": "2026-12-29", "punti": [
         ("Nelle Opzioni puoi spegnere i «Conteggi anonimi» anche nel browser.", "You can now switch off \"Anonymous counts\" in Options in the browser too.", "In den Optionen kannst du die „Anonyme Zählung“ jetzt auch im Browser ausschalten."),
     ]},
