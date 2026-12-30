@@ -36,6 +36,11 @@ TX = {
 }
 DATE = {"2026-12-26": ("26 dicembre 2026", "26 December 2026", "26. Dezember 2026"), "2026-12-27": ("27 dicembre 2026", "27 December 2026", "27. Dezember 2026"), "2026-12-28": ("28 dicembre 2026", "28 December 2026", "28. Dezember 2026"), "2026-12-29": ("29 dicembre 2026", "29 December 2026", "29. Dezember 2026"), "2026-12-30": ("30 dicembre 2026", "30 December 2026", "30. Dezember 2026")}
 VERSIONI = [
+    {"n": "0.83", "data": "2026-12-30", "punti": [
+        ("Regia TV più calma: le telecamere seguono l'auto più a lungo e lo zoom è più morbido.", "Calmer TV view: the cameras follow the car for longer and the zoom is smoother.", "Ruhigere TV-Regie: Die Kameras folgen dem Auto länger, und der Zoom ist weicher."),
+        ("Vista d'inseguimento più pulita nei vicoli; a Firenze la giostra non copre più l'auto.", "Cleaner chase view in narrow streets; in Florence the carousel no longer covers the car.", "Sauberere Verfolgerkamera in engen Gassen; in Florenz verdeckt das Karussell das Auto nicht mehr."),
+        ("In salita, dall'abitacolo si vede la strada.", "Going uphill, the cockpit view now looks at the road.", "Bergauf blickt die Cockpit-Ansicht jetzt auf die Straße."),
+    ]},
     {"n": "0.82", "data": "2026-12-30", "punti": [
         ("Il fantasma non copre più lo schermo, e bandiere e alberi si fanno da parte vicino alla telecamera.", "The ghost car no longer covers the screen, and flags and trees move out of the way near the camera.", "Das Geisterauto verdeckt den Bildschirm nicht mehr, und Fahnen und Bäume machen vor der Kamera Platz."),
         ("La vista d'inseguimento resta nella via quasi ovunque, invece di salire sopra i tetti.", "The chase view stays in the street almost everywhere instead of rising above the roofs.", "Die Verfolgerkamera bleibt fast überall in der Straße, statt über die Dächer zu steigen."),
