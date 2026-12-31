@@ -36,6 +36,11 @@ TX = {
 }
 DATE = {"2026-12-26": ("26 dicembre 2026", "26 December 2026", "26. Dezember 2026"), "2026-12-27": ("27 dicembre 2026", "27 December 2026", "27. Dezember 2026"), "2026-12-28": ("28 dicembre 2026", "28 December 2026", "28. Dezember 2026"), "2026-12-29": ("29 dicembre 2026", "29 December 2026", "29. Dezember 2026"), "2026-12-30": ("30 dicembre 2026", "30 December 2026", "30. Dezember 2026"), "2026-12-31": ("31 dicembre 2026", "31 December 2026", "31. Dezember 2026")}
 VERSIONI = [
+    {"n": "0.88", "data": "2026-12-31", "punti": [
+        ("Sestri Levante, Bologna, Noto, Assisi, Roma e Roma San Pietro rifinite: porte, negozi, finestre e pietre come nelle città più curate.", "Sestri Levante, Bologna, Noto, Assisi, Rome and Rome St Peter's refined: doors, shops, windows and stonework to match the most detailed cities.", "Sestri Levante, Bologna, Noto, Assisi, Rom und Rom Petersplatz verfeinert: Türen, Läden, Fenster und Steine wie in den am besten ausgearbeiteten Städten."),
+        ("L'Arno a Firenze ha le onde.", "The Arno in Florence now has waves.", "Der Arno in Florenz hat jetzt Wellen."),
+        ("La vista dall'alto resta sempre sopra l'auto, anche nei vicoli.", "The top view always stays above the car, even in narrow streets.", "Die Ansicht von oben bleibt immer über dem Auto, auch in engen Gassen."),
+    ]},
     {"n": "0.87", "data": "2026-12-31", "punti": [
         ("Sulla mappa le città chiuse sono grigie con il lucchetto. Pisa e Roma San Pietro sono aperte a tutti.", "On the map, locked cities are grey with a padlock. Pisa and Rome St Peter's are open to everyone.", "Auf der Karte sind geschlossene Städte grau und haben ein Schloss. Pisa und Rom Petersplatz sind für alle offen."),
         ("Senza iscriverti: finisci una gara, lascia un parere e scegli una città da aprire. Con l'iscrizione le apri tutte.", "Without signing up: finish a race, leave your opinion and pick a city to open. Sign up and they all open.", "Ohne Anmeldung: Beende ein Rennen, gib deine Meinung ab und wähle eine Stadt zum Öffnen. Mit der Anmeldung öffnest du alle."),
