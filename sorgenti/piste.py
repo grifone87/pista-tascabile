@@ -243,9 +243,9 @@ GIRI = {
     "Milano": ("piazza del Duomo davanti alla Galleria, via Mengoni, via Santa Margherita, piazza della Scala, via Case Rotte, largo Mattioli, via Catena, piazza Meda, via San Paolo e corso Vittorio Emanuele II",
                "Piazza del Duomo in front of the Galleria, Via Mengoni, Via Santa Margherita, Piazza della Scala, Via Case Rotte, Largo Mattioli, Via Catena, Piazza Meda, Via San Paolo and Corso Vittorio Emanuele II",
                "Piazza del Duomo vor der Galleria, Via Mengoni, Via Santa Margherita, Piazza della Scala, Via Case Rotte, Largo Mattioli, Via Catena, Piazza Meda, Via San Paolo und Corso Vittorio Emanuele II"),
-    "Napoli": ("via Partenope sul lungomare davanti a Castel dell'Ovo, via Nazario Sauro, via Cesario Console, via Santa Lucia, via Chiatamone e piazza Vittoria",
-               "Via Partenope on the seafront facing Castel dell'Ovo, Via Nazario Sauro, Via Cesario Console, Via Santa Lucia, Via Chiatamone and Piazza Vittoria",
-               "Via Partenope an der Uferpromenade vor dem Castel dell'Ovo, Via Nazario Sauro, Via Cesario Console, Via Santa Lucia, Via Chiatamone und Piazza Vittoria"),
+    "Napoli": ("via Santa Lucia, via Partenope sul lungomare davanti a Castel dell'Ovo, la Fontana del Gigante, via Nazario Sauro e le traverse del rione Santa Lucia",
+               "Via Santa Lucia, Via Partenope on the seafront facing Castel dell'Ovo, the Fontana del Gigante, Via Nazario Sauro and the side streets of the Santa Lucia district",
+               "Via Santa Lucia, Via Partenope an der Uferpromenade vor dem Castel dell'Ovo, die Fontana del Gigante, Via Nazario Sauro und die Seitenstraßen des Viertels Santa Lucia"),
 }
 
 

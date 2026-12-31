@@ -25,9 +25,12 @@ final class Gara
     /** Dalla 0.56 le città con le salite vere scrivono in una chiave che finisce in "-vere"; dalla 0.60 anche Sestri. */
     private const SENZA_VERE = [];   // dalla 0.60 anche Sestri è alle quote vere
 
+    /** Città che hanno cambiato giro: la classifica nuova ha una chiave sua, quella vecchia resta sul server e non si mostra. Napoli dalla 0.86. */
+    private const GIRO_NUOVO = ['napoli-nos' => '-lucia'];
+
     private static function chiaveGioco(string $chiave): string
     {
-        return $chiave . self::PARI . (in_array($chiave, self::SENZA_VERE, true) ? '' : '-vere');
+        return $chiave . self::PARI . (in_array($chiave, self::SENZA_VERE, true) ? '' : '-vere') . (self::GIRO_NUOVO[$chiave] ?? '');
     }
 
     /** Piste e auto del gioco, scritte da sorgenti/build.py in cms/piste.json. */
@@ -115,7 +118,7 @@ final class Gara
         if ($memo !== false) {
             return $memo;
         }
-        $f = self::file('tempi');
+        $f = self::file('tempi_086');   // nome nuovo a ogni cambio di giro: i tempi letti prima erano di un'altra strada
         $vecchi = json_decode((string)@file_get_contents($f), true) ?: null;
         if ($vecchi !== null && time() - (int)$vecchi['quando'] < self::DURATA) {
             return $memo = $vecchi;
