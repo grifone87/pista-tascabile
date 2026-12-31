@@ -23,6 +23,13 @@
     'Il tuo tempo: ancora da fare.': ['Your time: still to set.', 'Deine Zeit: noch offen.'],
     'Crea una stanza e manda il codice agli amici, oppure entra in una stanza aperta su questa città.': ['Create a room and send the code to your friends, or join an open room in this city.', 'Erstelle einen Raum und schick den Code an deine Freunde, oder tritt einem offenen Raum in dieser Stadt bei.'],
     'Primi giri': ['First laps', 'Erste Runden'],
+    'chiusa': ['locked', 'gesperrt'], 'Questa città è ancora chiusa': ['This city is still locked', 'Diese Stadt ist noch gesperrt'],
+    'Hai già lasciato un parere: puoi aprirla adesso.': ['You already gave feedback: you can open it now.', 'Du hast schon Feedback gegeben: Du kannst sie jetzt öffnen.'],
+    'Inizia da': ['Start from', 'Starte in'], 'SBLOCCA TUTTO': ['UNLOCK ALL', 'FREISCHALTEN'], 'Iscriviti gratis e sblocchi': ['Sign up free and unlock', 'Gratis anmelden und freischalten'],
+    'Tutte e dodici le città, subito': ['All twelve cities, right away', 'Alle zwölf Städte, sofort'], 'Il voto per la prossima città': ['Your vote for the next city', 'Deine Stimme für die nächste Stadt'],
+    'Il tuo tempo in classifica contro tutti': ['Your time on the leaderboard against everyone', 'Deine Zeit in der Bestenliste gegen alle'], 'Il distintivo di Pilota fondatore': ['The Founding driver badge', 'Das Abzeichen Gründungsfahrer'],
+    'I progressi salvati su ogni dispositivo': ['Progress saved on every device', 'Fortschritt auf jedem Gerät gespeichert'],
+    'Oppure gioca': ['Or just play', 'Oder spiel einfach'], 'APRI LA CITTÀ': ['OPEN THE CITY', 'STADT ÖFFNEN'], 'Aprile tutte': ['Open them all', 'Alle öffnen'],
     'con iscrizione': ['with sign-up', 'mit Anmeldung'], 'ISCRIVITI': ['SIGN UP', 'ANMELDEN'],
     "Questa città si apre con l'iscrizione: soprannome ed email, oppure Google.": ['Sign up to open this city: nickname and email, or Google.', 'Diese Stadt öffnet sich mit der Anmeldung: Spitzname und E-Mail oder Google.'],
     'Pisa e Roma San Pietro sono sempre aperte.': ["Pisa and Rome St Peter's are always open.", 'Pisa und Rom Petersplatz sind immer offen.'],
@@ -65,6 +72,8 @@
   const gradi = (s, l) => s.split(/ ed? /).map(x => d(x, l)).join(l ? ' und ' : ' and ');
   // modelli: [espressione, (pezzi, l) => testo]   l: 0 inglese, 1 tedesco
   const P = [
+    [/^: finisci una gara a (.+), lascia un parere e apri una città a scelta\.$/, (m, l) => [`: finish a race in ${d(m[1], l)}, give feedback and open a city of your choice.`, `: Beende ein Rennen in ${d(m[1], l)}, gib Feedback und öffne eine Stadt deiner Wahl.`][l]],
+    [/^Corri a (.+)$/, (m, l) => [`Race in ${d(m[1], l)}`, `Fahr in ${d(m[1], l)}`][l]],
     [/^(.+), un avversario\. Il tuo giro migliore: ancora da fare\.$/, (m, l) => [`${m[1]}, one opponent. Your best lap: still to set.`, `${m[1]}, ein Gegner. Deine beste Runde: noch offen.`][l]],
     [/^(.+), un avversario$/, (m, l) => [`${m[1]}, one opponent`, `${m[1]}, ein Gegner`][l]],
     [/^(\d+) prove$/, (m, l) => [`${m[1]} tests`, `${m[1]} Prüfungen`][l]],

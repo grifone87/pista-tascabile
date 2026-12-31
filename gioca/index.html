@@ -33,11 +33,11 @@
   @media (max-height:430px){#perc{font-size:38px}}
   #mappa{position:fixed;inset:0;width:100vw;height:100vh;border:0;z-index:10;background:#2f93a8}
   /* v75 riga "Playtest Alpha" (chiesta da Matteo 29/12): il browser è un assaggio, non il gioco finito */
-  #alfa{position:fixed;top:6px;left:50%;transform:translateX(-50%);z-index:20;pointer-events:none;white-space:nowrap;max-width:96vw;overflow:hidden;text-overflow:ellipsis;padding:4px 12px;border-radius:12px;background:rgba(17,21,28,.72);font:700 12px/1.3 Nunito,system-ui,sans-serif;color:rgba(255,255,255,.92);transition:opacity 1.2s}
+  #alfa{position:fixed;top:78px;left:50%;transform:translateX(-50%);z-index:20;pointer-events:none;white-space:nowrap;max-width:96vw;overflow:hidden;text-overflow:ellipsis;padding:4px 12px;border-radius:12px;background:rgba(17,21,28,.72);font:700 12px/1.3 Nunito,system-ui,sans-serif;color:rgba(255,255,255,.92);transition:opacity 1.2s}
   #alfa b{color:#ffb02b}
   #alfa.piano{opacity:.5}
   #alfa.gara{opacity:0}
-  @media (max-width:640px){#alfa{font-size:10px;padding:3px 9px}}
+  @media (max-width:640px){#alfa{top:98px;font-size:10px;padding:3px 9px}}
   @media (max-width:1250px){#alfa span{display:none}}
 </style>
 </head>
@@ -47,11 +47,11 @@
 <div id="carica"><div id="pannello"><svg id="logo" viewBox="0 0 64 64" role="img" aria-label="Italy Slot Car"><rect width="64" height="64" rx="15" fill="#16191d"/><rect x="9" y="17" width="46" height="30" rx="15" fill="none" stroke="#2f343b" stroke-width="12"/><path id="via1" d="M32 17H40A15 15 0 0 1 40 47H24A15 15 0 0 1 24 17Z" fill="none" stroke="#ff6a2b" stroke-width="1.6"/><path id="via2" d="M32 23H40A9 9 0 0 1 40 41H24A9 9 0 0 1 24 23Z" fill="none" stroke="#ffc23d" stroke-width="1.6"/><path d="M32 11v18" stroke="#fff" stroke-width="2" stroke-dasharray="2 2"/><g id="auto1"><rect x="-4.6" y="-2.5" width="9.2" height="5" rx="2.2" fill="#ff6a2b" stroke="#fff" stroke-width=".7"/><rect x="-1.6" y="-1.7" width="3.2" height="3.4" rx="1" fill="#16191d"/></g><g id="auto2"><rect x="-4.6" y="-2.5" width="9.2" height="5" rx="2.2" fill="#ffc23d" stroke="#fff" stroke-width=".7"/><rect x="-1.6" y="-1.7" width="3.2" height="3.4" rx="1" fill="#16191d"/></g></svg><h1>Italy <b>Slot Car</b></h1><div id="perc" aria-hidden="true">0%</div><div id="barra" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div id="pieno"></div><svg id="testa" viewBox="0 0 52 24" aria-hidden="true"><rect x="6" y="1" width="8" height="22" rx="2" fill="#111"/><rect x="36" y="1" width="8" height="22" rx="2" fill="#111"/><path d="M2 6q0-3 4-3h30q14 1 14 9t-14 9H6q-4 0-4-3z" fill="#d8281e"/><path d="M2 9h48q1 3 0 6H2z" fill="#fff"/><path d="M17 5h13q5 0 5 7t-5 7H17q-3-7 0-14z" fill="#151a22"/></svg></div><div id="testo" role="status"></div></div></div>
 <script>
 // Il file dei dati è diviso in parti sotto i 100 MB (limite di GitHub): le scarico, le riunisco e le passo a Unity.
-const B="Build", PARTI=[["Web.data.parte_aa",94371840],["Web.data.parte_ab",72118825]];
+const B="Build", PARTI=[["Web.data.parte_aa",94371840],["Web.data.parte_ab",72124369]];
 // v49: lingua del browser, come nel gioco
 const LGQ=(new URLSearchParams(location.search).get('lg')||'').toLowerCase(), LGS=localStorage.getItem('pt_lingua'), LGN=LGS||(/^(it|en|de)$/.test(LGQ)?LGQ:navigator.language); const LG=/^de/i.test(LGN)?2:/^it/i.test(LGN)?0:1; document.documentElement.lang=['it','en','de'][LG];
 const T=(it,en,de)=>[it,en,de][LG];
-(()=>{const e=document.getElementById('alfa'); const b=document.createElement('b'); b.textContent='PLAYTEST ALPHA 0.86'; e.appendChild(b); const sp=document.createElement('span'); e.appendChild(sp); sp.appendChild(document.createTextNode(' · '+T('versione completa per Meta Quest 3 e Android in arrivo','full version for Meta Quest 3 and Android coming soon','Vollversion für Meta Quest 3 und Android in Arbeit'))); const tt=document.getElementById('testo'); if(tt&&!tt.textContent)tt.textContent=sp.textContent.slice(3); setTimeout(()=>e.classList.add('piano'),12000); if(/[?&](subito|pista=|maestro=)/.test(location.search)){const cc=document.getElementById('carica'); const iv=setInterval(()=>{if(!cc.isConnected||getComputedStyle(cc).opacity<0.1||cc.style.display==='none'){clearInterval(iv); e.classList.add('gara');}},500);}})();
+(()=>{const e=document.getElementById('alfa'); const b=document.createElement('b'); b.textContent='PLAYTEST ALPHA 0.87'; e.appendChild(b); const sp=document.createElement('span'); e.appendChild(sp); sp.appendChild(document.createTextNode(' · '+T('versione completa per Meta Quest 3 e Android in arrivo','full version for Meta Quest 3 and Android coming soon','Vollversion für Meta Quest 3 und Android in Arbeit'))); const tt=document.getElementById('testo'); if(tt&&!tt.textContent)tt.textContent=sp.textContent.slice(3); setTimeout(()=>e.classList.add('piano'),12000); if(/[?&](subito|pista=|maestro=)/.test(location.search)){const cc=document.getElementById('carica'); const iv=setInterval(()=>{if(!cc.isConnected||getComputedStyle(cc).opacity<0.1||cc.style.display==='none'){clearInterval(iv); e.classList.add('gara');}},500);}})();
 document.title=T('Italy Slot Car · gioca nel browser','Italy Slot Car · play in your browser','Italy Slot Car · im Browser spielen');
 // le macchinine rallentano in curva e accelerano sul dritto; si fermano quando il gioco è pronto (e per chi ha chiesto meno movimento)
 (()=>{
@@ -109,7 +109,7 @@ function barra(f,t){vero=Math.max(vero,Math.min(1,f)); if(t) frase=t; aMappa({ti
 (function disegna(){ if(!document.getElementById('carica'))return; visto+=(vero-visto)*0.1; if(vero-visto<0.0006)visto=vero; const p=Math.floor(visto*100+0.0001), w=barraEl.clientWidth-4;
   perc.textContent=p+'%'; barraEl.setAttribute('aria-valuenow',p); pieno.style.width=(visto*w).toFixed(1)+'px'; testa.style.left=(2+Math.max(17,Math.min(w-17,visto*w))).toFixed(1)+'px'; if(testo.textContent!==frase)testo.textContent=frase; requestAnimationFrame(disegna); })();
 async function scarica(){
-  const tot=PARTI.reduce((a,p)=>a+p[1],0), NOME='isc-gioco-0.86-'+tot; let preso=0, c=null; const pezzi=[];
+  const tot=PARTI.reduce((a,p)=>a+p[1],0), NOME='isc-gioco-0.87-'+tot; let preso=0, c=null; const pezzi=[];
   // memoria del browser (Cache Storage): una per versione, le vecchie si cancellano. Se il browser non la dà (navigazione privata, spazio finito) si scarica come prima.
   try{ c=await caches.open(NOME); for(const k of await caches.keys()) if(k.indexOf('isc-gioco-')===0&&k!==NOME) caches.delete(k); }catch(e){ c=null; }
   for(const [nome,lung] of PARTI){
@@ -130,7 +130,7 @@ async function scarica(){
     const s=document.createElement('script'); s.src=B+'/Web.loader.js';
     s.onload=()=>createUnityInstance(document.getElementById('c'),{
       dataUrl:dati, frameworkUrl:B+'/Web.framework.js.unityweb', codeUrl:B+'/Web.wasm.unityweb',
-      streamingAssetsUrl:'StreamingAssets', companyName:'Pista Tascabile', productName:'Pista Tascabile', productVersion:'0.86',
+      streamingAssetsUrl:'StreamingAssets', companyName:'Pista Tascabile', productName:'Pista Tascabile', productVersion:'0.87',
       cacheControl:u=>/\/citta\//.test(u)?'no-store':(u===dati||/\.bundle/.test(u)?'must-revalidate':'no-store'), matchWebGLToCanvasSize:true, devicePixelRatio:Math.min(window.devicePixelRatio||1,2)
     },p=>barra(0.8+0.2*p,T('Avvio il gioco…','Starting the game…','Das Spiel startet…'))).then(inst=>{unity=inst; aMappa({tipo:'gioco'}); if(MAPPA)try{inst.SendMessage('MappaWeb','Stato','');}catch(x){} if(attesa){const m=attesa; attesa=null; alGioco(m);} const k=document.getElementById('carica'); k.style.opacity=0; setTimeout(()=>k.remove(),600);})
      .catch(e=>{testo.textContent=T('Il browser non riesce ad avviare il gioco: ','Your browser could not start the game: ','Der Browser konnte das Spiel nicht starten: ')+e;});
