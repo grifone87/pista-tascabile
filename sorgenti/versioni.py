@@ -36,6 +36,16 @@ TX = {
 }
 DATE = {"2026-12-26": ("26 dicembre 2026", "26 December 2026", "26. Dezember 2026"), "2026-12-27": ("27 dicembre 2026", "27 December 2026", "27. Dezember 2026"), "2026-12-28": ("28 dicembre 2026", "28 December 2026", "28. Dezember 2026"), "2026-12-29": ("29 dicembre 2026", "29 December 2026", "29. Dezember 2026"), "2026-12-30": ("30 dicembre 2026", "30 December 2026", "30. Dezember 2026"), "2026-12-31": ("31 dicembre 2026", "31 December 2026", "31. Dezember 2026")}
 VERSIONI = [
+    {"n": "0.93", "data": "2026-12-31", "punti": [
+        ("Le gare online con gli amici sono aperte dal primo ingresso. Se hai il codice di una stanza, lo scrivi direttamente sulla mappa.", "Online races with friends are open from your first visit. If you have a room code, type it straight on the map.", "Online-Rennen mit Freunden sind ab dem ersten Besuch offen. Hast du einen Raumcode, gibst du ihn direkt auf der Karte ein."),
+        ("Se la rete cade durante il caricamento, il gioco riprende da solo oppure mostra il tasto Riprova.", "If the connection drops while loading, the game resumes by itself or shows a Retry button.", "Bricht die Verbindung beim Laden ab, macht das Spiel von selbst weiter oder zeigt eine Taste zum Wiederholen."),
+    ]},
+    {"n": "0.92", "data": "2026-12-31", "punti": [
+        ("Quando l'auto rientra in pista e a fine gara, la telecamera non passa più attraverso le case.", "When the car returns to the track and at the end of a race, the camera no longer passes through houses.", "Wenn das Auto auf die Strecke zurückkehrt und am Rennende fährt die Kamera nicht mehr durch Häuser."),
+    ]},
+    {"n": "0.91", "data": "2026-12-31", "punti": [
+        ("Il giro guidato arriva fino al traguardo.", "The guided lap now runs all the way to the finish line.", "Die geführte Runde geht jetzt bis ins Ziel."),
+    ]},
     {"n": "0.90", "data": "2026-12-31", "punti": [
         ("Al primo ingresso puoi fare il giro guidato con Nonno Gino: circa due minuti a Pisa per imparare i comandi.", "On your first visit you can take the guided lap with Nonno Gino: about two minutes in Pisa to learn the controls.", "Beim ersten Besuch kannst du die geführte Runde mit Nonno Gino fahren: etwa zwei Minuten in Pisa, um die Steuerung zu lernen."),
         ("Mentre guidi leggi il nome della via vera. Lungo la pista ci sono cartelloni con i cibi del posto.", "As you drive you see the name of the real street. Billboards along the track show local food.", "Beim Fahren siehst du den Namen der echten Straße. Plakate an der Strecke zeigen Spezialitäten aus der Gegend."),
