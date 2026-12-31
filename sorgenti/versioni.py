@@ -36,6 +36,14 @@ TX = {
 }
 DATE = {"2026-12-26": ("26 dicembre 2026", "26 December 2026", "26. Dezember 2026"), "2026-12-27": ("27 dicembre 2026", "27 December 2026", "27. Dezember 2026"), "2026-12-28": ("28 dicembre 2026", "28 December 2026", "28. Dezember 2026"), "2026-12-29": ("29 dicembre 2026", "29 December 2026", "29. Dezember 2026"), "2026-12-30": ("30 dicembre 2026", "30 December 2026", "30. Dezember 2026"), "2026-12-31": ("31 dicembre 2026", "31 December 2026", "31. Dezember 2026")}
 VERSIONI = [
+    {"n": "0.87", "data": "2026-12-31", "punti": [
+        ("Sulla mappa le città chiuse sono grigie con il lucchetto. Pisa e Roma San Pietro sono aperte a tutti.", "On the map, locked cities are grey with a padlock. Pisa and Rome St Peter's are open to everyone.", "Auf der Karte sind geschlossene Städte grau und haben ein Schloss. Pisa und Rom Petersplatz sind für alle offen."),
+        ("Senza iscriverti: finisci una gara, lascia un parere e scegli una città da aprire. Con l'iscrizione le apri tutte.", "Without signing up: finish a race, leave your opinion and pick a city to open. Sign up and they all open.", "Ohne Anmeldung: Beende ein Rennen, gib deine Meinung ab und wähle eine Stadt zum Öffnen. Mit der Anmeldung öffnest du alle."),
+        ("Se sei iscritto voti la prossima città fra Torino, Cortina e Palermo.", "Registered players vote for the next city: Turin, Cortina or Palermo.", "Angemeldete Spieler stimmen über die nächste Stadt ab: Turin, Cortina oder Palermo."),
+        ("Premi che scendono col paracadute sulla pista, e la nuova gara Festa.", "Prizes that parachute down onto the track, and the new Party race.", "Preise, die am Fallschirm auf die Strecke schweben, und das neue Party-Rennen."),
+        ("Ogni gara parte dalla vista di inseguimento.", "Every race starts in the chase view.", "Jedes Rennen startet in der Verfolgeransicht."),
+        ("Mappa d'Italia più brillante, con una base sotto ogni città.", "A brighter map of Italy, with a base under each city.", "Eine leuchtendere Italienkarte, mit einem Sockel unter jeder Stadt."),
+    ]},
     {"n": "0.86", "data": "2026-12-31", "punti": [
         ("Napoli ha un giro nuovo nel rione Santa Lucia, con una classifica nuova.", "Naples has a new lap in the Santa Lucia district, with a new leaderboard.", "Neapel hat eine neue Runde im Viertel Santa Lucia, mit einer neuen Bestenliste."),
         ("La vista d'inseguimento resta nei vicoli invece di salire sui tetti.", "The chase view stays in the narrow streets instead of climbing above the roofs.", "Die Verfolgerkamera bleibt in den Gassen, statt über die Dächer zu steigen."),
