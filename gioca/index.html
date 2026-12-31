@@ -49,6 +49,8 @@
 <script>
 // Il file dei dati è diviso in parti sotto i 100 MB (limite di GitHub): le scarico, le riunisco e le passo a Unity.
 const B="Build", PARTI=[["Web.data.parte_aa",94371840],["Web.data.parte_ab",72303485]];
+// magazzino veloce dei file pesanti (Cloudflare). Vuoto = tutto dalla VPS. Acceso: "https://file.italyslotcar.com"; se non risponde si torna da soli alla VPS.
+let CDN="https://file.italyslotcar.com";
 // v49: lingua del browser, come nel gioco
 const LGQ=(new URLSearchParams(location.search).get('lg')||'').toLowerCase(), LGS=localStorage.getItem('pt_lingua'), LGN=LGS||(/^(it|en|de)$/.test(LGQ)?LGQ:navigator.language); const LG=/^de/i.test(LGN)?2:/^it/i.test(LGN)?0:1; document.documentElement.lang=['it','en','de'][LG];
 const T=(it,en,de)=>[it,en,de][LG];
@@ -83,14 +85,20 @@ function alGioco(m){if(!unity){attesa=m;return;} if(m.tipo==='apri')unity.SendMe
     if(c) try{const r=await c.match(u); if(r){dice(1); return r;}}catch(e){}
     // rete: leggo io per dare la percentuale vera; se cade a metà il tentativo dopo riprende da dove era
     const m=meta[u]||(meta[u]={pezzi:[],n:0,tot:0}); dice(m.tot?m.n/m.tot:0);
-    let r=await F(u,m.n?{headers:{Range:'bytes='+m.n+'-'}}:undefined);
-    if(m.n&&r.status!==206){m.pezzi=[];m.n=0;}
-    if(!r.ok) return r;
-    if(r.status===206){const cr=/\/(\d+)$/.exec(r.headers.get('Content-Range')||''); if(cr)m.tot=+cr[1];}
-    else if(!r.headers.get('Content-Encoding')) m.tot=+r.headers.get('Content-Length')||0;
-    const l=r.body.getReader();
-    for(;;){const {done,value}=await l.read(); if(done)break; m.pezzi.push(value); m.n+=value.length; if(m.tot)dice(Math.min(.99,m.n/m.tot));}
-    if(m.tot&&m.n!==m.tot) throw new TypeError('città scaricata a metà');
+    for(let giro=0;;giro++){
+      const ac=new AbortController(); let tm=setTimeout(()=>ac.abort(),20000), daCdn=!!CDN;   // venti secondi senza un byte: la do per caduta
+      try{
+        const r=await F(daCdn?CDN+'/citta/'+u.split('/').pop():u,{signal:ac.signal,headers:m.n?{Range:'bytes='+m.n+'-'}:{}});
+        if(!r.ok){ if(!daCdn&&(r.status===404||giro>=4)){clearTimeout(tm); return r;} if(r.status===416){m.pezzi=[];m.n=0;} throw new Error('città '+r.status); }
+        if(m.n&&r.status!==206){m.pezzi=[];m.n=0;}
+        if(r.status===206){const cr=/\/(\d+)$/.exec(r.headers.get('Content-Range')||''); if(cr)m.tot=+cr[1];}
+        else if(!r.headers.get('Content-Encoding')) m.tot=+r.headers.get('Content-Length')||0;
+        const l=r.body.getReader();
+        for(;;){const {done,value}=await l.read(); if(done)break; clearTimeout(tm); tm=setTimeout(()=>ac.abort(),20000); m.pezzi.push(value); m.n+=value.length; if(m.tot)dice(Math.min(.99,m.n/m.tot));}
+        clearTimeout(tm); if(m.tot&&m.n!==m.tot){ if(m.n>m.tot){m.pezzi=[];m.n=0;} throw new TypeError('città scaricata a metà'); }
+        break;
+      }catch(e){ clearTimeout(tm); console.warn('scarico città',m.n,String(e)); if(daCdn){CDN=''; continue;} if(giro>=4) throw e; await new Promise(k=>setTimeout(k,700*(giro+1))); }
+    }
     const b=new Blob(m.pezzi,{type:'application/octet-stream'}); delete meta[u]; dice(1);
     const h={'Content-Type':'application/octet-stream','Content-Length':String(b.size)};
     if(c) try{c.put(u,new Response(b,{headers:h})).catch(()=>{});}catch(e){}
@@ -121,14 +129,14 @@ async function pezzo(u,nome,lung,dimmi){
   for(;;){
     let prima=n, st=null; const ac=new AbortController(); let tm=setTimeout(()=>ac.abort(),20000);   // venti secondi senza un byte: la do per caduta
     try{
-      const r=await fetch(u,{signal:ac.signal,headers:n?{Range:'bytes='+n+'-'}:{}}); st=r.status;
+      const r=await fetch(CDN?CDN+'/0.93/'+nome:u,{signal:ac.signal,headers:n?{Range:'bytes='+n+'-'}:{}}); st=r.status;
       if(!r.ok) throw new Error(nome+' '+r.status);
       if(n&&(r.status!==206||r.headers.get('Content-Encoding'))){parti=[];n=0;prima=0;}
       const rd=r.body.getReader(); for(;;){const {done,value}=await rd.read(); if(done)break; clearTimeout(tm); tm=setTimeout(()=>ac.abort(),20000); parti.push(value); n+=value.length; dimmi(Math.min(n,lung)); if(vuoti||rete.su){rete.su=false; rete('');}}
       clearTimeout(tm); if(n===lung) return new Blob(parti);
       if(n>lung){parti=[];n=0;prima=0;} throw new Error(nome+' a metà');
     }catch(e){
-      clearTimeout(tm); console.warn('scarico',nome,n,String(e)); if(st===416){parti=[];n=0;}
+      clearTimeout(tm); console.warn('scarico',nome,n,String(e)); if(CDN){CDN=''; if(st===416){parti=[];n=0;} continue;}   // prima caduta: si passa alla VPS, da dove si era arrivati if(st===416){parti=[];n=0;}
       vuoti=n>prima?1:vuoti+1;
       if(vuoti>=5){ rete.su=false; await new Promise(k=>rete(T('Il gioco non arriva: la connessione è caduta. Quello già scaricato resta.','The game is not coming through: the connection dropped. What you already downloaded is kept.','Das Spiel kommt nicht an: Die Verbindung ist abgebrochen. Bereits Geladenes bleibt erhalten.'),T('Riprova','Try again','Erneut versuchen'),k)); vuoti=0; }
       else { rete(T('La connessione è caduta: riprovo da solo…','The connection dropped: trying again…','Verbindung unterbrochen: neuer Versuch…')); rete.su=true; await dormi([500,1500,3000,6000][vuoti-1]||500); }
