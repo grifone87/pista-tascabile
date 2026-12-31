@@ -77,6 +77,7 @@ function alGioco(m){if(!unity){attesa=m;return;} if(m.tipo==='apri')unity.SendMe
   window.fetch=async function(req,opt){
     const u0=typeof req==='string'?req:(req&&req.url)||'', met=((opt&&opt.method)||(req&&req.method)||'GET').toUpperCase();
     let u; try{u=pulito(u0);}catch(e){return F(req,opt);}
+    if(met==='GET'&&/\.unityweb$/.test(u)) for(let i=0;i<4;i++) try{return await F(req,opt);}catch(e){await new Promise(k=>setTimeout(k,1000*(i+1)));}
     if(met!=='GET'||!RE.test(u)) return F(req,opt);
     let c=null; try{c=await caches.open(NOME);}catch(e){}
     if(c) try{const r=await c.match(u); if(r){dice(1); return r;}}catch(e){}
@@ -102,7 +103,7 @@ function alGioco(m){if(!unity){attesa=m;return;} if(m.tipo==='apri')unity.SendMe
     const c=await caches.open(NOME); for(const k of await c.keys()){const n=k.url.split('/').pop(); if(!buoni.has(n))c.delete(k);}
   }catch(x){}})();
 })();
-window.addEventListener('message',e=>{if(!fr||e.source!==fr.contentWindow)return; const m=e.data||{}; if(m.tipo==='apri'||m.tipo==='pagina'||m.tipo==='rispondi')alGioco(m); else if(m.tipo==='annulla')attesa=null; else if(m.tipo==='mappa'&&unity){aMappa({tipo:'gioco'}); unity.SendMessage('MappaWeb','Stato','');}});
+window.addEventListener('message',e=>{if(!fr||e.source!==fr.contentWindow)return; const m=e.data||{}; if(m.tipo==='apri'||m.tipo==='pagina'||m.tipo==='rispondi')alGioco(m); else if(m.tipo==='annulla')attesa=null; else if(m.tipo==='riprova')riprova(); else if(m.tipo==='mappa'&&unity){aMappa({tipo:'gioco'}); unity.SendMessage('MappaWeb','Stato','');}});
 const pieno=document.getElementById('pieno'), testo=document.getElementById('testo');
 const perc=document.getElementById('perc'), testa=document.getElementById('testa'), barraEl=document.getElementById('barra');
 let vero=0, visto=0, frase=T('Preparo il gioco…','Getting the game ready…','Das Spiel wird vorbereitet…'); testo.textContent=frase;
@@ -110,6 +111,33 @@ const megaEl=document.getElementById('mega'); function mega(n,t){const a=Math.fl
 function barra(f,t){vero=Math.max(vero,Math.min(1,f)); if(t) frase=t; aMappa({tipo:'progresso',f:vero,t:frase});}
 (function disegna(){ if(!document.getElementById('carica'))return; visto+=(vero-visto)*0.1; if(vero-visto<0.0006)visto=vero; const p=Math.floor(visto*100+0.0001), w=barraEl.clientWidth-4;
   perc.textContent=p+'%'; barraEl.setAttribute('aria-valuenow',p); pieno.style.width=(visto*w).toFixed(1)+'px'; testa.style.left=(2+Math.max(17,Math.min(w-17,visto*w))).toFixed(1)+'px'; if(testo.textContent!==frase)testo.textContent=frase; requestAnimationFrame(disegna); })();
+// 0.93b: se la rete cade il pezzo riprende da dove era, da solo; se proprio non va, avviso con il tasto Riprova
+function rete(t,b,fai){ rete.fai=fai||null; aMappa({tipo:'rete',t:t||'',b:b||''}); let e=document.getElementById('avvrete'); if(e)e.remove(); if(!t||MAPPA||!document.getElementById('pannello'))return;
+  e=document.createElement('div'); e.id='avvrete'; e.setAttribute('role','status'); e.style.cssText='margin-top:14px;font-weight:700;line-height:1.35'; e.textContent=t; if(b){const k=document.createElement('button'); k.type='button'; k.textContent=b; k.style.cssText='display:block;margin:10px auto 0;padding:11px 22px;min-height:44px;border:0;border-radius:99px;background:#ff8a3c;color:#16191d;font:inherit;font-weight:800;cursor:pointer'; k.onclick=riprova; e.appendChild(k);} document.getElementById('pannello').appendChild(e); }
+function riprova(){ const f=rete.fai; if(!f)return; rete(''); f(); }
+const dormi=ms=>new Promise(k=>{const t=setTimeout(k,ms); addEventListener('online',()=>{clearTimeout(t);k();},{once:true});});
+async function pezzo(u,nome,lung,dimmi){
+  let parti=[], n=0, vuoti=0;
+  for(;;){
+    let prima=n, st=null; const ac=new AbortController(); let tm=setTimeout(()=>ac.abort(),20000);   // venti secondi senza un byte: la do per caduta
+    try{
+      const r=await fetch(u,{signal:ac.signal,headers:n?{Range:'bytes='+n+'-'}:{}}); st=r.status;
+      if(!r.ok) throw new Error(nome+' '+r.status);
+      if(n&&(r.status!==206||r.headers.get('Content-Encoding'))){parti=[];n=0;prima=0;}
+      const rd=r.body.getReader(); for(;;){const {done,value}=await rd.read(); if(done)break; clearTimeout(tm); tm=setTimeout(()=>ac.abort(),20000); parti.push(value); n+=value.length; dimmi(Math.min(n,lung)); if(vuoti||rete.su){rete.su=false; rete('');}}
+      clearTimeout(tm); if(n===lung) return new Blob(parti);
+      if(n>lung){parti=[];n=0;prima=0;} throw new Error(nome+' a metà');
+    }catch(e){
+      clearTimeout(tm); console.warn('scarico',nome,n,String(e)); if(st===416){parti=[];n=0;}
+      vuoti=n>prima?1:vuoti+1;
+      if(vuoti>=5){ rete.su=false; await new Promise(k=>rete(T('Il gioco non arriva: la connessione è caduta. Quello già scaricato resta.','The game is not coming through: the connection dropped. What you already downloaded is kept.','Das Spiel kommt nicht an: Die Verbindung ist abgebrochen. Bereits Geladenes bleibt erhalten.'),T('Riprova','Try again','Erneut versuchen'),k)); vuoti=0; }
+      else { rete(T('La connessione è caduta: riprovo da solo…','The connection dropped: trying again…','Verbindung unterbrochen: neuer Versuch…')); rete.su=true; await dormi([500,1500,3000,6000][vuoti-1]||500); }
+    }
+  }
+}
+// l'avvio dopo lo scarico: se per 60 secondi non si muove niente, lo dice e propone di ricaricare (i dati sono già in memoria)
+let mosso=0; function sorveglia(){ mosso=Date.now(); const iv=setInterval(()=>{ if(unity){clearInterval(iv); rete('');} else if(Date.now()-mosso>60000){clearInterval(iv); fermo();} },2000); }
+function fermo(e){ rete(T('Il gioco non riesce ad avviarsi.','The game could not start.','Das Spiel konnte nicht starten.')+(e?' '+String(e).slice(0,90):''),T('Ricarica','Reload','Neu laden'),()=>location.reload()); }
 async function scarica(){
   const tot=PARTI.reduce((a,p)=>a+p[1],0), NOME='isc-gioco-0.93-'+tot; let preso=0, c=null; const pezzi=[];
   // memoria del browser (Cache Storage): una per versione, le vecchie si cancellano. Se il browser non la dà (navigazione privata, spazio finito) si scarica come prima.
@@ -118,10 +146,7 @@ async function scarica(){
     const u=B+'/'+nome; let r=null;
     if(c) try{ r=await c.match(u); }catch(e){ r=null; }
     if(r){ let b=null; try{ b=await r.blob(); }catch(e){} if(b&&b.size===lung){ pezzi.push(b); preso+=lung; barra(0.8*preso/tot,T('Apro il gioco…','Opening the game…','Das Spiel wird geöffnet…')); continue; } try{ await c.delete(u); }catch(e){} }
-    r=await fetch(u); if(!r.ok) throw new Error(nome+' '+r.status);
-    const rd=r.body.getReader(); const buf=[];
-    for(;;){const {done,value}=await rd.read(); if(done)break; buf.push(value); preso+=value.length; mega(preso,tot); barra(0.8*preso/tot,T('Scarico il gioco…','Downloading the game…','Das Spiel wird geladen…'));}
-    const b=new Blob(buf); pezzi.push(b);
+    const b=await pezzo(u,nome,lung,n=>{ mega(preso+n,tot); barra(0.8*(preso+n)/tot,T('Scarico il gioco…','Downloading the game…','Das Spiel wird geladen…')); }); preso+=lung; pezzi.push(b);
     if(c&&b.size===lung) try{ c.put(u,new Response(b,{headers:{'Content-Type':'application/octet-stream','Content-Length':String(lung)}})).catch(()=>{}); }catch(e){}
   }
   return URL.createObjectURL(new Blob(pezzi));
@@ -130,14 +155,14 @@ async function scarica(){
   try{
     const dati=await scarica();
     const s=document.createElement('script'); s.src=B+'/Web.loader.js';
-    s.onload=()=>createUnityInstance(document.getElementById('c'),{
+    s.onerror=()=>fermo(); sorveglia(); s.onload=()=>createUnityInstance(document.getElementById('c'),{
       dataUrl:dati, frameworkUrl:B+'/Web.framework.js.unityweb', codeUrl:B+'/Web.wasm.unityweb',
       streamingAssetsUrl:'StreamingAssets', companyName:'Pista Tascabile', productName:'Pista Tascabile', productVersion:'0.93',
       cacheControl:u=>/\/citta\//.test(u)?'no-store':(u===dati||/\.bundle/.test(u)?'must-revalidate':'no-store'), matchWebGLToCanvasSize:true, devicePixelRatio:Math.min(window.devicePixelRatio||1,2)
-    },p=>barra(0.8+0.2*p,T('Avvio il gioco…','Starting the game…','Das Spiel startet…'))).then(inst=>{unity=inst; aMappa({tipo:'gioco'}); if(MAPPA)try{inst.SendMessage('MappaWeb','Stato','');}catch(x){} if(attesa){const m=attesa; attesa=null; alGioco(m);} const k=document.getElementById('carica'); k.style.opacity=0; setTimeout(()=>k.remove(),600);})
-     .catch(e=>{testo.textContent=T('Il browser non riesce ad avviare il gioco: ','Your browser could not start the game: ','Der Browser konnte das Spiel nicht starten: ')+e;});
+    },p=>{if(0.8+0.2*p>vero)mosso=Date.now(); barra(0.8+0.2*p,T('Avvio il gioco…','Starting the game…','Das Spiel startet…'));}).then(inst=>{unity=inst; aMappa({tipo:'gioco'}); if(MAPPA)try{inst.SendMessage('MappaWeb','Stato','');}catch(x){} if(attesa){const m=attesa; attesa=null; alGioco(m);} const k=document.getElementById('carica'); k.style.opacity=0; setTimeout(()=>k.remove(),600);})
+     .catch(e=>{fermo(e); testo.textContent=T('Il browser non riesce ad avviare il gioco: ','Your browser could not start the game: ','Der Browser konnte das Spiel nicht starten: ')+e;});
     document.body.appendChild(s);
-  }catch(e){testo.textContent=T('Scaricamento non riuscito: ','Download failed: ','Download fehlgeschlagen: ')+e;}
+  }catch(e){fermo(e); testo.textContent=T('Scaricamento non riuscito: ','Download failed: ','Download fehlgeschlagen: ')+e;}
 })();
 </script>
 <script src="../assets/js/prove.js" defer></script>
