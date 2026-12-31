@@ -29,7 +29,7 @@
     'Tutte e dodici le città, subito': ['All twelve cities, right away', 'Alle zwölf Städte, sofort'], 'Il voto per la prossima città': ['Your vote for the next city', 'Deine Stimme für die nächste Stadt'],
     'Il tuo tempo in classifica contro tutti': ['Your time on the leaderboard against everyone', 'Deine Zeit in der Bestenliste gegen alle'], 'Il distintivo di Pilota fondatore': ['The Founding driver badge', 'Das Abzeichen Gründungsfahrer'],
     'I progressi salvati su ogni dispositivo': ['Progress saved on every device', 'Fortschritt auf jedem Gerät gespeichert'],
-    'Oppure gioca': ['Or just play', 'Oder spiel einfach'], 'APRI LA CITTÀ': ['OPEN THE CITY', 'STADT ÖFFNEN'], 'Aprile tutte': ['Open them all', 'Alle öffnen'],
+    'Oppure': ['Or', 'Oder'], 'Lascia il parere': ['Give feedback', 'Feedback geben'], 'Oppure gioca': ['Or just play', 'Oder spiel einfach'], 'APRI LA CITTÀ': ['OPEN THE CITY', 'STADT ÖFFNEN'], 'Aprile tutte': ['Open them all', 'Alle öffnen'],
     'con iscrizione': ['with sign-up', 'mit Anmeldung'], 'ISCRIVITI': ['SIGN UP', 'ANMELDEN'],
     "Questa città si apre con l'iscrizione: soprannome ed email, oppure Google.": ['Sign up to open this city: nickname and email, or Google.', 'Diese Stadt öffnet sich mit der Anmeldung: Spitzname und E-Mail oder Google.'],
     'Pisa e Roma San Pietro sono sempre aperte.': ["Pisa and Rome St Peter's are always open.", 'Pisa und Rom Petersplatz sind immer offen.'],
@@ -73,7 +73,8 @@
   // modelli: [espressione, (pezzi, l) => testo]   l: 0 inglese, 1 tedesco
   const P = [
     [/^: finisci una gara a (.+), lascia un parere e apri una città a scelta\.$/, (m, l) => [`: finish a race in ${d(m[1], l)}, give feedback and open a city of your choice.`, `: Beende ein Rennen in ${d(m[1], l)}, gib Feedback und öffne eine Stadt deiner Wahl.`][l]],
-    [/^Due minuti a (.+) per imparare i comandi$/, (m, l) => [`Two minutes in ${d(m[1], l)} to learn the controls`, `Zwei Minuten in ${d(m[1], l)}, um die Steuerung zu lernen`][l]],
+    [/^: hai già corso a (.+)\. Lascia un parere e apri una città a scelta\.$/, (m, l) => [`: you have already raced in ${d(m[1], l)}. Give feedback and open a city of your choice.`, `: Du bist schon in ${d(m[1], l)} gefahren. Gib Feedback und öffne eine Stadt deiner Wahl.`][l]],
+    [/^Un minuto a (.+) per imparare i comandi$/, (m, l) => [`One minute in ${d(m[1], l)} to learn the controls`, `Eine Minute in ${d(m[1], l)}, um die Steuerung zu lernen`][l]],
     [/^Corri a (.+)$/, (m, l) => [`Race in ${d(m[1], l)}`, `Fahr in ${d(m[1], l)}`][l]],
     [/^(.+), un avversario\. Il tuo giro migliore: ancora da fare\.$/, (m, l) => [`${m[1]}, one opponent. Your best lap: still to set.`, `${m[1]}, ein Gegner. Deine beste Runde: noch offen.`][l]],
     [/^(.+), un avversario$/, (m, l) => [`${m[1]}, one opponent`, `${m[1]}, ein Gegner`][l]],
