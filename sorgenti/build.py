@@ -21,6 +21,7 @@ import ricerche  # noqa: E402
 import avvisami  # noqa: E402
 import misure  # noqa: E402
 import cloudflare  # noqa: E402
+import scarica  # noqa: E402
 
 LINGUE = ["it", "en", "de"]
 BOT_AI = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User", "Claude-SearchBot", "PerplexityBot", "Perplexity-User",
@@ -92,7 +93,7 @@ def md(testo):
 def privacy_html(lg):
     # testi copiati da pista-tascabile-store (thread "pagina store e privacy")
     f = os.path.join(QUI, "privacy", f"privacy_{lg}.md")
-    testo = cloudflare.aggiungi(open(f, encoding="utf-8").read(), lg, CFG)
+    testo = scarica.inizio(sys.modules[__name__], lg, cloudflare.aggiungi(open(f, encoding="utf-8").read(), lg, CFG))
     # tolgo il titolo interno "## Informativa privacy in ..." e tengo il resto
     testo = re.sub(r"^## .*\n", "", testo, count=1)
     # la riga in corsivo "Bozza ..." diventa un avviso
@@ -104,7 +105,7 @@ def privacy_html(lg):
     # la sezione sui cookie viene da consenso.py (cambia se le misure di visita sono accese) e sta prima di "I tuoi diritti"
     titoli = [m.start() for m in re.finditer(r"^### ", testo, flags=re.M)]
     dove = titoli[-2] if len(titoli) >= 2 else len(testo)
-    testo = testo[:dove] + parere.PRIVACY[lg] + "\n\n" + richiesta.PRIVACY[lg] + "\n\n" + avvisami.PRIVACY[lg] + "\n\n" + (misure.PRIVACY[lg] + "\n\n" if CFG.get("misure") else "") + consenso.sezione(lg, CFG.get("ga4")) + "\n" + testo[dove:]
+    testo = testo[:dove] + parere.PRIVACY[lg] + "\n\n" + richiesta.PRIVACY[lg] + "\n\n" + avvisami.PRIVACY[lg] + "\n\n" + (scarica.privacy(sys.modules[__name__], lg) + "\n\n" if scarica.attivo(sys.modules[__name__]) else "") + (misure.PRIVACY[lg] + "\n\n" if CFG.get("misure") else "") + consenso.sezione(lg, CFG.get("ga4")) + "\n" + testo[dove:]
     testo = re.sub(r"^### ", "## ", testo, flags=re.M)
     corpo = md(testo)
     titolo_cookie = md(consenso.BASE[lg].split("\n")[0].replace("### ", "## ")).strip()
@@ -114,6 +115,10 @@ def privacy_html(lg):
         tit = md(modulo.PRIVACY[lg].split("\n")[0].replace("### ", "## ")).strip()
         assert tit in corpo, tit
         corpo = corpo.replace(tit, tit.replace("<h2>", f'<h2 id="{ancora}">', 1), 1)
+    if scarica.attivo(sys.modules[__name__]):
+        tit = md(scarica._TIT[lg].replace("### ", "## ")).strip()
+        assert tit in corpo, tit
+        corpo = corpo.replace(tit, tit.replace("<h2>", '<h2 id="scarica">', 1), 1)
     corpo = corpo.replace("<h2>", "<h1>", 1).replace("</h2>", "</h1>", 1)
     return avviso + corpo
 
@@ -270,7 +275,7 @@ def piede(lg):
       <a href="{COME[lg]}">{esc(t('nav_come', lg))}</a>
       <a href="{ricerche.FILE['disegna'][lg]}">{esc(ricerche.VOCE['disegna'][LINGUE.index(lg)])}</a>
       <a href="{t('ses_file', lg)}">{esc(t('nav_luoghi', lg))}</a>
-      <a href="{piste.CARTELLA[lg]}/">{esc(piste.tx("h1_elenco", lg))}</a>
+      <a href="{piste.CARTELLA[lg]}/">{esc(piste.tx("h1_elenco", lg))}</a>{f'<a href="{scarica.FILE[lg]}">{esc(scarica.TX["voce"][LINGUE.index(lg)])}</a>' if scarica.attivo(sys.modules[__name__]) else ""}
       <a href="{richiesta.FILE[lg]}">{esc(richiesta.tx("voce", lg))}</a>
       <a href="{versioni.GARA["classifiche"][lg]}/">{esc(versioni.VOCI["classifiche"][LINGUE.index(lg)])}</a>
       <a href="{versioni.GARA["sfida"][lg]}/">{esc(versioni.VOCI["sfida_lungo"][LINGUE.index(lg)])}</a>
@@ -294,10 +299,10 @@ def piede(lg):
 # ---------- avviso per chi apre dal telefono ----------
 def pagina_telefono(lg):
     indirizzo = f"{URL}/gioca/" if URL else GIOCA
-    aperto = CFG["download_aperto"]
+    aperto = scarica.attivo(sys.modules[__name__])
     if aperto:
-        app = (f'<a class="btn btn-grande" href="{CFG["apk_telefono"]}">{esc(t("dl_btn", lg))}</a>'
-               f'<p class="tel-nota">{esc(t("dl_versione", lg))} {CFG["versione"]} · {CFG["dimensione_telefono"]}</p>'
+        app = (f'<a class="btn btn-grande" href="{scarica.FILE[lg]}#android">{esc(t("dl_btn", lg))}</a>'
+               f'<p class="tel-nota">{esc(t("dl_versione", lg))} {CFG["scarica"]["versione"]} · {round(CFG["scarica"]["android"]["byte"] / 1e6)} MB</p>'
                f'<p class="tel-nota">{esc(t("tel_app_aperta", lg))}</p>')
     else:
         app = f'<span class="btn btn-spento">{esc(t("dl_presto", lg))}</span><p class="tel-nota">{esc(t("tel_app_presto", lg))}</p>'
@@ -439,8 +444,8 @@ def _tutto(lg):
     </div>
     <ul class="dove">
       <li class="si"><a href="{GIOCA}">{I_WEB}<span><b>{esc(t('ico_web', lg))}</b>{esc(t('ico_ora', lg))}</span></a></li>
-      <li class="presto">{I_TEL}<span><b>{esc(t('ico_tel', lg))}</b>{esc(t('dl_presto', lg))}</span></li>
-      <li class="presto">{I_QUEST}<span><b>{esc(t('ico_quest', lg))}</b>{esc(t('dl_presto', lg))}</span></li>
+      {'<li><a href="' + scarica.FILE[lg] + '#android">' if scarica.attivo(sys.modules[__name__]) else '<li class="presto">'}{I_TEL}<span><b>{esc(t('ico_tel', lg))}</b>{esc(t('dl_presto', lg))}</span>{'</a>' if scarica.attivo(sys.modules[__name__]) else ''}</li>
+      {'<li><a href="' + scarica.FILE[lg] + '#quest">' if scarica.attivo(sys.modules[__name__]) else '<li class="presto">'}{I_QUEST}<span><b>{esc(t('ico_quest', lg))}</b>{esc(t('dl_presto', lg))}</span>{'</a>' if scarica.attivo(sys.modules[__name__]) else ''}</li>
       <li class="si"><a href="{GIOCA}">{I_ONLINE}<span><b>Online</b>{esc(t('ico_online', lg))}</span></a></li>
     </ul>
   </div>
@@ -524,22 +529,18 @@ def _tutto(lg):
   </div>
 </section>""")
 
-    aperto = CFG["download_aperto"]
+    aperto = scarica.attivo(sys.modules[__name__])
 
-    def bottone(url, dim):
+    def bottone(app):
         if aperto:
-            return (f'<a class="btn" href="{esc(url)}" download>{esc(t("dl_btn", lg))}</a>'
-                    f'<small>{esc(t("dl_versione", lg))} {CFG["versione"]} · APK {esc(dim)}</small>')
+            return (f'<a class="btn" href="{scarica.FILE[lg]}#{app}">{esc(t("dl_btn", lg))}</a>'
+                    f'<small>{esc(t("dl_versione", lg))} {CFG["scarica"]["versione"]} · {round(CFG["scarica"][app]["byte"] / 1e6)} MB</small>')
         return f'<span class="btn btn-spento" aria-disabled="true">{esc(t("dl_presto", lg))}</span>'
-    passi_q = "".join(f"<li>{esc(x)}</li>" for x in t("inst_quest", lg))
-    passi_t = "".join(f"<li>{esc(x)}</li>" for x in t("inst_tel", lg))
     # pulsante "Gioca nel browser": compare solo se config.json ha gioco_web
     web = ""
     if CFG.get("gioco_web"):
         web = (f'<div class="contenitore web-gioca">{I_WEB}<div><h3>{esc(t("dl_web", lg))}</h3><p>{esc(t("dl_web_nota", lg).format(v=CFG["versione"]))}</p></div>'
                f'<a class="btn btn-grande" href="{esc(CFG["gioco_web"])}">{PLAY}{esc(t("cta_gioca", lg))}</a></div>')
-    inst_q = f"<details><summary>{esc(t('inst_titolo', lg))}</summary><ol>{passi_q}</ol></details>" if aperto else ""
-    inst_t = f"<details><summary>{esc(t('inst_titolo', lg))}</summary><ol>{passi_t}</ol></details>" if aperto else ""
     nota = "" if aperto else f'<p class="nota">{esc(t("dl_nota_presto", lg))}</p>'
     p.append(f"""
 <section class="sezione scarica" id="scarica">
@@ -554,14 +555,12 @@ def _tutto(lg):
     <div class="dl">
       <svg viewBox="0 0 48 32" aria-hidden="true"><path d="M6 6h36a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H32l-4-5h-8l-4 5H6a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z"/></svg>
       <h3>{esc(t('dl_quest', lg))}</h3>
-      {bottone(CFG['apk_quest'], CFG['dimensione_quest'])}
-      {inst_q}
+      {bottone('quest')}
     </div>
     <div class="dl">
       <svg viewBox="0 0 48 32" aria-hidden="true"><rect x="16" y="1" width="16" height="30" rx="3"/><path d="M22 27h4"/></svg>
       <h3>{esc(t('dl_tel', lg))}</h3>
-      {bottone(CFG['apk_telefono'], CFG['dimensione_telefono'])}
-      {inst_t}
+      {bottone('android')}
     </div>
   </div>
   <div class="contenitore stretto centro">{nota}</div>{avvisami.banner(sys.modules[__name__], lg)}
@@ -685,6 +684,9 @@ def parti_cms():
 
 
 def main():
+    qui_b = sys.modules[__name__]
+    scarica.accendi(qui_b, T, versioni.TX, ricerche.GIOCO, avvisami.TX)
+    json.dump(CFG["scarica"] if scarica.attivo(qui_b) else {"modo": "spento"}, open(os.path.join(SITO, "cms", "scarica.json"), "w", encoding="utf-8"), indent=1)
     for lg in LINGUE:
         os.makedirs(os.path.join(SITO, lg), exist_ok=True)
         open(os.path.join(SITO, lg, "index.html"), "w", encoding="utf-8").write(pagina_home(lg))
@@ -692,6 +694,8 @@ def main():
         open(os.path.join(SITO, lg, "privacy.html"), "w", encoding="utf-8").write(pagina_privacy(lg))
         open(os.path.join(SITO, lg, "telefono.html"), "w", encoding="utf-8").write(pagina_telefono(lg))
         open(os.path.join(SITO, lg, avvisami.FILE[lg]), "w", encoding="utf-8").write(avvisami.pagina(sys.modules[__name__], lg))
+        if scarica.attivo(qui_b):
+            open(os.path.join(SITO, lg, scarica.FILE[lg]), "w", encoding="utf-8").write(scarica.pagina(qui_b, lg))
         open(os.path.join(SITO, lg, parere.FILE[lg]), "w", encoding="utf-8").write(parere.pagina(sys.modules[__name__], lg))
         open(os.path.join(SITO, lg, versioni.FILE[lg]), "w", encoding="utf-8").write(pagina_versioni(lg))
         ricerche.scrivi(sys.modules[__name__], lg)
@@ -709,7 +713,7 @@ def main():
             for lg in LINGUE:
                 alt = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{URL}/{l}/{pg}"/>' for l in LINGUE)
                 righe.append(f"<url><loc>{URL}/{lg}/{pg}</loc><lastmod>{CFG['data']}</lastmod>{alt}</url>")
-        fisse = [{l: f"/{l}/{ricerche.FILE[k][l]}" for l in LINGUE} for k in ("gioco", "disegna")] + [{l: f"/{l}/{COME[l]}" for l in LINGUE}, {l: f"/{l}/{versioni.FILE[l]}" for l in LINGUE}, {l: f"/{l}/{parere.FILE[l]}" for l in LINGUE}, {l: f"/{l}/{richiesta.FILE[l]}" for l in LINGUE}] + ([{l: f"/{l}/{avvisami.FILE[l]}" for l in LINGUE}] if avvisami.attivo(sys.modules[__name__]) else []) + [{l: f"/{l}/{versioni.GARA[k][l]}/" for l in LINGUE} for k in ("classifiche", "sfida")]
+        fisse = [{l: f"/{l}/{ricerche.FILE[k][l]}" for l in LINGUE} for k in ("gioco", "disegna")] + [{l: f"/{l}/{COME[l]}" for l in LINGUE}, {l: f"/{l}/{versioni.FILE[l]}" for l in LINGUE}, {l: f"/{l}/{parere.FILE[l]}" for l in LINGUE}, {l: f"/{l}/{richiesta.FILE[l]}" for l in LINGUE}] + ([{l: f"/{l}/{avvisami.FILE[l]}" for l in LINGUE}] if avvisami.attivo(sys.modules[__name__]) else []) + ([{l: f"/{l}/{scarica.FILE[l]}" for l in LINGUE}] if scarica.attivo(qui_b) else []) + [{l: f"/{l}/{versioni.GARA[k][l]}/" for l in LINGUE} for k in ("classifiche", "sfida")]
         for qui, tutte in [(v[l], v) for v in fisse for l in LINGUE] + piste.genera(sys.modules[__name__]):
             alt = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{URL}{tutte[l]}"/>' for l in LINGUE)
             righe.append(f"<url><loc>{URL}{qui}</loc><lastmod>{CFG['data']}</lastmod>{alt}</url>")

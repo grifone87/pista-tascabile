@@ -33,6 +33,7 @@ function cfg(?string $chiave = null, mixed $predefinito = null): mixed
             'db'        => null,
             'firebase'  => null,
             'admin'     => [],
+            'r2'        => null,
         ];
         $locale = CMS_RADICE . '/config/locale.php';
         if (is_file($locale)) {
@@ -44,6 +45,13 @@ function cfg(?string $chiave = null, mixed $predefinito = null): mixed
                     }
                 }
             }
+        }
+        // chiavi di sola lettura del magazzino con le app: file a parte, così un errore di battitura lì non ferma il sito
+        try {
+            $r2 = is_file(CMS_RADICE . '/config/r2.php') ? require CMS_RADICE . '/config/r2.php' : null;
+            $c['r2'] = is_array($r2) ? array_map(static fn($v): string => trim((string)$v), $r2) : null;
+        } catch (Throwable $ex) {
+            error_log('[r2] config/r2.php non si legge');
         }
     }
     return $chiave === null ? $c : ($c[$chiave] ?? $predefinito);
