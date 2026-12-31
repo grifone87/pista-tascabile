@@ -21,7 +21,7 @@
     'Medaglia da prendere': ['Medal to win', 'Medaille zu holen'],
     'Qui le prove della scuola arrivano più avanti.': ['School tests will come here later.', 'Die Prüfungen der Schule kommen hier später.'],
     'Il tuo tempo: ancora da fare.': ['Your time: still to set.', 'Deine Zeit: noch offen.'],
-    'Crea una stanza e manda il codice agli amici, oppure entra in una stanza aperta su questa città.': ['Create a room and send the code to your friends, or join an open room in this city.', 'Erstelle einen Raum und schick den Code an deine Freunde, oder tritt einem offenen Raum in dieser Stadt bei.'],
+    'Crea una stanza e manda il codice agli amici. Se il codice lo hai ricevuto tu, tocca «Ho un codice».': ['Create a room and send the code to your friends. If someone sent you a code, tap “I have a code”.', 'Erstelle einen Raum und schick den Code an deine Freunde. Hast du einen Code bekommen, tippe auf „Ich habe einen Code“.'], 'Ho un codice': ['I have a code', 'Ich habe einen Code'],
     'Primi giri': ['First laps', 'Erste Runden'],
     'chiusa': ['locked', 'gesperrt'], 'Questa città è ancora chiusa': ['This city is still locked', 'Diese Stadt ist noch gesperrt'],
     'Hai già lasciato un parere: puoi aprirla adesso.': ['You already gave feedback: you can open it now.', 'Du hast schon Feedback gegeben: Du kannst sie jetzt öffnen.'],
