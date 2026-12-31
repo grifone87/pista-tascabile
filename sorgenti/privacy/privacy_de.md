@@ -15,7 +15,7 @@ Italy Slot Car ist ein Slotcar-Rennspiel. Heute spielst du es im Browser auf ita
 
 ### Verantwortlicher
 
-**Matteo Noceti**, Via Nazionale 565, 16039 Sestri Levante (GE), Italien. Kontakt für Datenschutz: privacy@italyslotcar.com. Für alles andere: info@italyslotcar.com. Wenn du uns schreibst, nutzen wir deine Adresse und die Nachricht nur, um dir zu antworten; unsere Postfächer liegen bei Register.it.
+**Matteo Noceti**, Via Nazionale 565, 16039 Sestri Levante (GE), Italien. Kontakt für Datenschutz: privacy@italyslotcar.com. Für alles andere: info@italyslotcar.com. Wenn du uns schreibst, nutzen wir deine Adresse und die Nachricht nur, um dir zu antworten. Die E-Mails laufen über Cloudflare (Cloudflare, Inc.), das sie an unser Gmail-Postfach (Google) weiterleitet. Beide können Daten auch außerhalb der Europäischen Union verarbeiten, mit den Garantien der DSGVO.
 
 ### Welche Daten wir nutzen
 
