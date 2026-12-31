@@ -9,7 +9,7 @@
     'Le 12 prove seguono la pista, da Sestri a Sirmione': ['The 12 tests follow the track, from Sestri to Sirmione', 'Die 12 Prüfungen folgen der Strecke, von Sestri bis Sirmione'],
     'Una città a settimana, uguale per tutti': ['One city a week, the same for everyone', 'Jede Woche eine Stadt, für alle gleich'],
     'Scegli la città e trova una stanza': ['Choose the city and find a room', 'Wähle die Stadt und finde einen Raum'],
-    'Riparti da': ['Start again from', 'Weiter in'], 'La prossima prova': ['Your next test', 'Deine nächste Prüfung'], 'Sfida della settimana': ['Weekly challenge', 'Wochen-Challenge'],
+    'Riparti da': ['Start again from', 'Weiter in'], 'È la prima volta?': ['First time here?', 'Zum ersten Mal hier?'], 'Giro guidato con Nonno Gino': ['Guided lap with Grandpa Gino', 'Geführte Runde mit Opa Gino'], 'GUIDAMI': ['GUIDE ME', 'STARTEN'], 'Subito in gara': ['Straight to the race', 'Direkt ins Rennen'], 'La prossima prova': ['Your next test', 'Deine nächste Prüfung'], 'Sfida della settimana': ['Weekly challenge', 'Wochen-Challenge'],
     'Gioca con un amico': ['Play with a friend', 'Spiel mit einem Freund'], 'Crea la stanza e manda il codice': ['Create the room and send the code', 'Erstelle den Raum und schick den Code'],
     'GARA!': ['RACE!', 'RENNEN!'], 'PROVA!': ['TEST!', 'PRÜFUNG!'], 'SFIDA!': ['CHALLENGE!', 'CHALLENGE!'], 'CREA': ['CREATE', 'ERSTELLEN'],
     'Gara': ['Race', 'Rennen'], 'Scuola': ['School', 'Schule'], 'Sfida': ['Challenge', 'Challenge'],
@@ -73,6 +73,7 @@
   // modelli: [espressione, (pezzi, l) => testo]   l: 0 inglese, 1 tedesco
   const P = [
     [/^: finisci una gara a (.+), lascia un parere e apri una città a scelta\.$/, (m, l) => [`: finish a race in ${d(m[1], l)}, give feedback and open a city of your choice.`, `: Beende ein Rennen in ${d(m[1], l)}, gib Feedback und öffne eine Stadt deiner Wahl.`][l]],
+    [/^Due minuti a (.+) per imparare i comandi$/, (m, l) => [`Two minutes in ${d(m[1], l)} to learn the controls`, `Zwei Minuten in ${d(m[1], l)}, um die Steuerung zu lernen`][l]],
     [/^Corri a (.+)$/, (m, l) => [`Race in ${d(m[1], l)}`, `Fahr in ${d(m[1], l)}`][l]],
     [/^(.+), un avversario\. Il tuo giro migliore: ancora da fare\.$/, (m, l) => [`${m[1]}, one opponent. Your best lap: still to set.`, `${m[1]}, ein Gegner. Deine beste Runde: noch offen.`][l]],
     [/^(.+), un avversario$/, (m, l) => [`${m[1]}, one opponent`, `${m[1]}, ein Gegner`][l]],

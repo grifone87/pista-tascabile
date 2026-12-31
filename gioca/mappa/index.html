@@ -53,6 +53,7 @@ svg.ic{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;str
 /* in basso: si riparte con un tocco */
 #via{position:absolute;left:124px;bottom:18px;display:flex;align-items:center;gap:16px;padding:12px 12px 12px 20px;z-index:4;max-width:calc(100% - 36px)}
 #via p{font-size:14px;color:var(--g);line-height:1.25}#via strong{display:block;font-weight:800;font-size:19px;color:#fff}
+#via.primo{background:#ffc846;padding:16px 16px 16px 24px}#via.primo p{color:#14161e;font-size:15px}#via.primo strong{color:#14161e;font-size:23px;margin:2px 0}#via.primo .gri{background:#14161e;color:#fff;min-height:56px;white-space:nowrap}
 .vai{background:var(--a);border-radius:20px;min-height:56px;padding:0 28px;font-weight:800;font-size:22px;transition:transform .12s}
 .vai:hover{background:#ea6218}.vai:active,.gri:active{transform:scale(.96)}
 .gri{background:var(--p2);border-radius:20px;min-height:56px;padding:0 18px;font-size:16px;transition:transform .12s}
@@ -160,6 +161,7 @@ svg.ic{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;str
  #testa{left:16px!important;top:12px}#testa p{display:none}#testa h1{font-size:24px}#modi{top:46px;left:10px;right:10px;transform:none}#modi button{flex:1;padding:0 4px;font-size:15px}
  #via{left:10px!important;right:10px;bottom:100px!important;justify-content:space-between;max-width:none}#sch{left:10px;right:10px!important;top:auto!important;bottom:10px!important;width:auto;max-height:68cqh;transform:none!important}#sch.via{transform:translateY(112%)!important}#foto{flex-basis:130px}
  #g.scelta #rail{visibility:hidden}
+ #via.primo{flex-wrap:wrap;gap:10px;padding:14px}#via.primo p{flex:1 0 100%}#via.primo button{flex:1;padding:0 10px}
  .c{font-size:14px;padding:0 9px;min-height:40px;border-radius:15px}.c small{font-size:12px}
  #altro{left:10px!important;right:10px;width:auto;top:auto;bottom:100px;transform:none}#avviso{top:108px}
  #car .giu{grid-template-columns:1fr}#car svg{grid-row:1;height:120px;width:170px}#g.vr #car{inset:14cqh 4cqw}#car #fonte{max-width:66%}
@@ -190,6 +192,12 @@ svg.ic{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;str
 @container g (min-width:701px){#scarico{bottom:34px}}
 #sch.chiusa #b1{white-space:nowrap;font-size:19px;padding:0 14px}#testa h1{white-space:nowrap}
 #sch h3.sbl{font-size:1.12em;font-weight:800;margin:2px 0 6px;color:#ffb02b}#sch ul.sbl{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:5px}#sch ul.sbl li{position:relative;padding-left:30px;font-weight:700;line-height:1.3}#sch ul.sbl li::before{content:'';position:absolute;left:0;top:.02em;width:20px;height:20px;border-radius:50%;background:#1c8a45 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.3l3 3 6-6.4' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain}
+/* v90: titolo, voci e tasto principale in carattere stretto e grande; i colori restano due, scuro e arancio */
+@font-face{font-family:Stretto;font-weight:800;src:url(lib/BarlowCondensed-ExtraBold.ttf);font-display:swap}
+@font-face{font-family:Stretto;font-weight:600;src:url(lib/BarlowCondensed-SemiBold.ttf);font-display:swap}
+#testa h1,#modi button,.vai,#via strong,#foto h2{font-family:Stretto,Nunito,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+#modi button{font-weight:600;font-size:1.22em}.vai{letter-spacing:.05em}
+@container g (min-width:1251px){#testa h1{font-size:clamp(34px,calc(8.2cqw - 62px),64px);line-height:.88}#testa p{font-size:clamp(16px,1.5cqw,20px);margin-top:8px}#modi button{font-size:22px;padding:0 22px}.vai{font-size:30px}#via strong{font-size:26px}#foto h2{font-size:1.25em}}
 </style>
 </head>
 <body>
@@ -200,7 +208,7 @@ svg.ic{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;str
   <div id="testa"><h1>Italy Slot Car</h1><p>Scegli la città dove correre</p></div>
   <div id="modi" class="box" role="group" aria-label="Cosa vuoi fare"><b></b></div>
   <nav id="rail" class="box" aria-label="Menu"></nav>
-  <div id="via" class="box"><p id="viat"></p><button class="vai" id="viab">GARA!</button></div>
+  <div id="via" class="box"><p id="viat"></p><button class="gri" id="viag" hidden>Subito in gara</button><button class="vai" id="viab">GARA!</button></div>
   <section id="sch" class="box via" aria-live="polite">
     <div id="foto"><button id="chiudi" aria-label="Torna alla mappa"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2></h2><div class="sag"><img alt=""></div><small id="cred"></small></div>
     <div id="corpo"><div id="riga"><svg id="giro" aria-hidden="true"></svg><p></p></div><div id="cosa"></div><div id="tasti"><button class="gri" id="b2"></button><button class="vai" id="b1"></button></div></div>
@@ -269,6 +277,7 @@ let sopra = null, nuovaDa = 0; const pin = {}; for (const k in INFO) { const b =
 const chiusa = k => (STATO.chiuse || []).includes(k);   // v81: città che si aprono con l'iscrizione (le dice il gioco)
 const km = k => GIRI[k] ? String(Math.round(GIRI[k].m)) + ' m in scala 1:32' : '';
 let corso = false; try { corso = !!localStorage.getItem('pt_corso'); } catch (e) {}
+const primo = () => modo === 'gara' && !corso && STATO.guida !== true && !chiusa(qui);
 function scritte() {
   W.targhe?.(k => window.TRADUZIONI ? TRADUZIONI.tr(INFO[k].n) : INFO[k].n, k => chiusa(k) && !INFO[k].nuova);
   for (const k in INFO) { const i = INFO[k]; let s = '', su = false;
@@ -276,10 +285,13 @@ function scritte() {
     pin[k].innerHTML = i.n + (s ? `<small>${s}</small>` : ''); pin[k].className = 'c' + (su ? ' su' : '') + (i.nuova ? ' nuova' : '') + (pin[k].classList.contains('su1') ? ' su1' : ''); pin[k].hidden = i.nuova && !torino; }
   const bs = [...document.querySelectorAll('#modi button')], x = bs.find(b => b.dataset.m === modo), b = $('#modi b'); bs.forEach(q => q.setAttribute('aria-pressed', q === x)); b.style.width = x.offsetWidth + 'px'; b.style.transform = `translateX(${x.offsetLeft}px)`;
   const T = { gara: ['Scegli la città dove correre', `${corso ? 'Riparti da' : 'Inizia da'}<strong>${INFO[qui].n}</strong>${STATO.auto || 'Grifo'}, un avversario`, 'GARA!'], scuola: ['Le 12 prove seguono la pista, da Sestri a Sirmione', `La prossima prova<strong>${prossima().n}</strong>${INFO[prossima().c]?.n || ''}${STATO.patente ? ', patente ' + STATO.patente : ''}`, 'PROVA!'], sfida: ['Una città a settimana, uguale per tutti', `Sfida della settimana<strong>${INFO[SFIDA].n}</strong>${STATO.sfidaGiri || 3} giri da soli${STATO.sfidaAuto ? ' con la ' + STATO.sfidaAuto : ''}, fino a domenica`, 'SFIDA!'], online: ['Scegli la città e trova una stanza', `Gioca con un amico<strong>${INFO[qui].n}</strong>Crea la stanza e manda il codice`, 'CREA'] }[modo];
+  const pr = primo(); $('#via').classList.toggle('primo', pr); $('#viag').hidden = !pr;   // v89 (Matteo 31/12): al primo ingresso si propone subito il giro guidato
+  if (pr) { T[1] = `È la prima volta?<strong>Giro guidato con Nonno Gino</strong>Due minuti a ${INFO[qui].n} per imparare i comandi`; T[2] = 'GUIDAMI'; }
   $('#testa p').textContent = T[0]; $('#viat').innerHTML = T[1]; $('#viab').textContent = T[2];
 }
 document.querySelectorAll('#modi button').forEach(b => b.onclick = () => { modo = b.dataset.m; altro(0); scritte(); if (scelta) riempi(scelta); });
-$('#viab').onclick = () => { const k = modo === 'sfida' ? SFIDA : modo === 'scuola' ? prossima().c : qui; scegli(k); };
+$('#viag').onclick = () => scegli(qui);
+$('#viab').onclick = () => { if (primo()) return carica(qui, 'guida'); const k = modo === 'sfida' ? SFIDA : modo === 'scuola' ? prossima().c : qui; scegli(k); };
 
 // ---------- giro disegnato
 function disegna(svg, k, ombra) { const p = GIRI[k]?.p; if (!p) { svg.innerHTML = ''; return null; } let a = 1e9, b = 1e9, c = -1e9, d = -1e9, s = ''; for (let i = 0; i < p.length; i += 2) { a = Math.min(a, p[i]); c = Math.max(c, p[i]); b = Math.min(b, p[i + 1]); d = Math.max(d, p[i + 1]); s += (i ? 'L' : 'M') + p[i] + ' ' + p[i + 1]; } const m = Math.max(c - a, d - b) * .06, w = Math.max(c - a, d - b) / 30; svg.setAttribute('viewBox', `${a - m} ${b - m} ${c - a + 2 * m} ${d - b + 2 * m}`);
