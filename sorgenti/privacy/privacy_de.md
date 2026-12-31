@@ -2,13 +2,13 @@
 
 ### Datenschutzerklärung für Italy Slot Car
 
-Stand: 30. Dezember 2026
+Stand: 31. Dezember 2026
 
 Italy Slot Car ist ein Slotcar-Rennspiel. Heute spielst du es im Browser auf italyslotcar.com; die Apps für Android-Handys und das Headset Meta Quest 3 folgen bald. Diese Erklärung gilt für die Website, das Spiel und die Apps und zeigt, welche Daten wir nutzen, wozu, und welche Rechte du hast. Wir haben sie einfach geschrieben, weil auch junge Menschen bei uns spielen.
 
 **Kurz gesagt**
 
-- In Pisa und Rom Petersplatz kannst du ohne Anmeldung spielen. Im Browser öffnen sich die anderen Städte mit der Anmeldung: ein Spitzname und eine E-Mail zum Bestätigen oder die Anmeldung mit Google. Wenn du unter 16 bist, muss es die E-Mail eines Elternteils sein. Wir fragen nicht nach Passwort, echtem Namen, Telefonnummer oder Standort.
+- In Pisa und Rom Petersplatz kannst du ohne Anmeldung spielen. Im Browser öffnest du die anderen Städte auf zwei Wegen: eine nach der anderen, wenn du anonym deine Meinung zu einer Stadt abgibst, in der du gefahren bist, oder alle zusammen mit der Anmeldung: ein Spitzname und eine E-Mail zum Bestätigen oder die Anmeldung mit Google. Wenn du unter 16 bist, muss es die E-Mail eines Elternteils sein. Wir fragen nicht nach Passwort, echtem Namen, Telefonnummer oder Standort.
 - Das Spiel legt selbst ein anonymes Profil an. Deine Zeiten kommen erst in die Bestenliste, wenn du einen Spitznamen gewählt hast.
 - Dein Spitzname und deine besten Rundenzeiten sind für andere Spieler in Bestenlisten und Online-Rennen sichtbar. Verwende nicht deinen echten Namen.
 - Wir zeigen keine Werbung und verkaufen keine Daten.
@@ -70,7 +70,7 @@ Wir nutzen die Daten nicht für Werbung oder Profilbildung.
 
 ### Junge Spieler
 
-Das Spiel spielen auch junge Menschen. Den Spitznamen sehen alle: Wir empfehlen, keinen echten Namen zu verwenden. In Pisa und Rom Petersplatz spielst du ohne Anmeldung. Um die anderen Städte im Browser zu öffnen, kannst du ab 16 Jahren (in Italien ab 14) deine eigene E-Mail oder Google verwenden. Wenn du jünger bist, brauchen wir die E-Mail eines Elternteils, der diese Seite liest, die Anmeldung erlaubt und den Bestätigungslink öffnet. Frag deine Eltern auch, bevor du dich für Hinweise einträgst oder die Besuchsmessung annimmst.
+Das Spiel spielen auch junge Menschen. Den Spitznamen sehen alle: Wir empfehlen, keinen echten Namen zu verwenden. In Pisa und Rom Petersplatz spielst du ohne Anmeldung, und mit einer anonymen Meinung öffnest du weitere Städte ohne E-Mail, in jedem Alter. Um dich anzumelden und alle im Browser zu öffnen, kannst du ab 16 Jahren (in Italien ab 14) deine eigene E-Mail oder Google verwenden. Wenn du jünger bist, brauchen wir die E-Mail eines Elternteils, der diese Seite liest, die Anmeldung erlaubt und den Bestätigungslink öffnet. Frag deine Eltern auch, bevor du dich für Hinweise einträgst oder die Besuchsmessung annimmst.
 Als Elternteil kannst du uns jederzeit bitten, die Daten deines Kindes einzusehen, zu berichtigen oder zu löschen: Schreib an privacy@italyslotcar.com.
 
 ### Deine Rechte

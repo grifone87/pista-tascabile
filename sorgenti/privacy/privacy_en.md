@@ -2,13 +2,13 @@
 
 ### Italy Slot Car Privacy Policy
 
-Last updated: 30 December 2026
+Last updated: 31 December 2026
 
 Italy Slot Car is a slot car racing game. Today you play it in the browser, at italyslotcar.com; the apps for Android phones and the Meta Quest 3 headset are coming soon. This policy covers the website, the game and the apps, and explains what data we use, why, and what your rights are. We wrote it in plain language because some of our players are young people.
 
 **In short**
 
-- You don't need to register to play in Pisa and Rome St Peter's. In the browser, the other cities open once you sign up: a nickname and an email to confirm, or sign in with Google. If you are under 16, the email must be a parent's. We don't ask for a password, your real name, phone number or location.
+- You don't need to register to play in Pisa and Rome St Peter's. In the browser, the other cities open in two ways: one at a time, by leaving an anonymous opinion on a city you have raced in, or all together when you sign up with a nickname and an email to confirm, or with Google. If you are under 16, the email must be a parent's. We don't ask for a password, your real name, phone number or location.
 - The game creates an anonymous profile by itself. Your times only go on the leaderboard after you choose a nickname.
 - Your nickname and best lap times are visible to other players in leaderboards and online races. Don't use your real name.
 - We show no ads and we don't sell data to anyone.
@@ -70,7 +70,7 @@ We do not use data for advertising or profiling.
 
 ### Young players
 
-Young people play the game too. Everyone can see your nickname: we recommend not using your real name. You can play in Pisa and Rome St Peter's without signing up. To open the other cities in the browser, from the age of 16 (14 in Italy) you can use your own email or Google. If you are younger, we need the email of a parent, who reads this page, authorises the sign-up and opens the confirmation link. Ask a parent too before signing up for notices or accepting visit statistics.
+Young people play the game too. Everyone can see your nickname: we recommend not using your real name. You can play in Pisa and Rome St Peter's without signing up, and by leaving an anonymous opinion you open more cities without giving an email, at any age. To sign up and open them all in the browser, from the age of 16 (14 in Italy) you can use your own email or Google. If you are younger, we need the email of a parent, who reads this page, authorises the sign-up and opens the confirmation link. Ask a parent too before signing up for notices or accepting visit statistics.
 If you are a parent, you can ask us at any time to see, correct or delete your child's data: write to privacy@italyslotcar.com.
 
 ### Your rights

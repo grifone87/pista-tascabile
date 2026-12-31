@@ -2,13 +2,13 @@
 
 ### Informativa sulla privacy di Italy Slot Car
 
-Ultimo aggiornamento: 30 dicembre 2026
+Ultimo aggiornamento: 31 dicembre 2026
 
 Italy Slot Car è un gioco di piste elettriche. Oggi si gioca nel browser, su italyslotcar.com; le app per telefoni Android e per il visore Meta Quest 3 sono in arrivo. Questa informativa vale per il sito, per il gioco e per le app, e spiega quali dati usiamo, perché e quali diritti hai. L'abbiamo scritta in modo semplice perché tra i giocatori ci sono anche ragazzi.
 
 **In breve**
 
-- Per giocare a Pisa e a Roma San Pietro non serve registrarsi. Nel browser le altre città si aprono con l’iscrizione: un soprannome e un’email da confermare, oppure l’accesso con Google. Se hai meno di 14 anni, l’email deve essere quella di un genitore. Non chiediamo password, nome vero, numero di telefono o posizione.
+- Per giocare a Pisa e a Roma San Pietro non serve registrarsi. Nel browser le altre città si aprono in due modi: una alla volta, lasciando un parere anonimo su una città in cui hai corso, oppure tutte insieme con l’iscrizione, cioè un soprannome e un’email da confermare o l’accesso con Google. Se hai meno di 14 anni, l’email deve essere quella di un genitore. Non chiediamo password, nome vero, numero di telefono o posizione.
 - Il gioco crea da solo un profilo anonimo. I tuoi tempi vanno in classifica solo dopo che hai scelto un soprannome.
 - Il tuo soprannome e i tuoi tempi migliori sono visibili agli altri giocatori nelle classifiche e nelle gare online. Non usare il tuo nome vero.
 - Non mostriamo pubblicità e non vendiamo dati a nessuno.
@@ -70,7 +70,7 @@ Non usiamo i dati per pubblicità o profilazione.
 
 ### Ragazzi
 
-Al gioco giocano anche ragazzi. Il soprannome lo vedono tutti: consigliamo di non usare il nome vero. A Pisa e a Roma San Pietro si gioca senza iscriversi. Per aprire le altre città nel browser, dai 14 anni puoi usare la tua email o Google. Se hai meno di 14 anni (in altri Paesi il limite può arrivare a 16), serve l’email di un genitore, che legge questa pagina, autorizza l’iscrizione e apre il link di conferma. Chiedi a un genitore anche prima di iscriverti agli avvisi o di accettare le misure di visita.
+Al gioco giocano anche ragazzi. Il soprannome lo vedono tutti: consigliamo di non usare il nome vero. A Pisa e a Roma San Pietro si gioca senza iscriversi, e lasciando un parere anonimo si aprono altre città senza dare l’email, a qualsiasi età. Per iscriverti e aprirle tutte nel browser, dai 14 anni puoi usare la tua email o Google. Se hai meno di 14 anni (in altri Paesi il limite può arrivare a 16), serve l’email di un genitore, che legge questa pagina, autorizza l’iscrizione e apre il link di conferma. Chiedi a un genitore anche prima di iscriverti agli avvisi o di accettare le misure di visita.
 
 Se sei un genitore, puoi chiederci in ogni momento di vedere, correggere o cancellare i dati di tuo figlio: scrivici a privacy@italyslotcar.com.
 

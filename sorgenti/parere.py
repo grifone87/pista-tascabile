@@ -72,11 +72,23 @@ def pagina(B, lg):
 PRIVACY = {
     "it": """### I pareri che ci mandi
 
-Nella pagina "Il tuo parere" puoi scegliere una faccina e scrivere, se vuoi, una riga. Salviamo la faccina, il testo, il giorno, la lingua, il tipo di dispositivo (computer, telefono o visore) e se arrivi dal gioco o dal sito. Non chiediamo nome né email e insieme al parere non registriamo l'indirizzo IP: per questo non possiamo sapere chi l'ha scritto. Ti chiediamo di non mettere dati personali nel testo; se li troviamo, cancelliamo il parere. I pareri li legge solo chi gestisce il gioco, servono a migliorarlo e si cancellano dopo dodici mesi.""",
+Nella pagina "Il tuo parere" puoi scegliere una faccina e scrivere, se vuoi, una riga. Salviamo la faccina, il testo, il giorno, la lingua, il tipo di dispositivo (computer, telefono o visore) e se arrivi dal gioco o dal sito. Non chiediamo nome né email e insieme al parere non registriamo l'indirizzo IP: per questo non possiamo sapere chi l'ha scritto. Ti chiediamo di non mettere dati personali nel testo; se li troviamo, cancelliamo il parere.
+
+Nel gioco puoi lasciare un parere anche su una città in cui hai corso: per ogni città ne apri un'altra senza iscriverti. In questo caso salviamo la città, il voto (bella, così così o da rifare), cosa sistemeresti, il testo se lo scrivi, il giorno, la lingua, il tipo di dispositivo e la versione del gioco. Anche qui niente nome, email o indirizzo IP insieme al parere. Quali città hai aperto lo ricorda solo il tuo browser: se ne cancelli i dati, tornano chiuse.
+
+I pareri li legge solo chi gestisce il gioco, servono a migliorarlo e si cancellano dopo dodici mesi.""",
     "en": """### The feedback you send us
 
-On the "Your feedback" page you can pick a face and, if you like, write one line. We store the face, the text, the day, the language, the type of device (computer, phone or headset) and whether you came from the game or the site. We ask for no name or email, and we do not record the IP address with your feedback, so we cannot tell who wrote it. Please do not put personal data in the text; if we find any, we delete that feedback. Only the people who run the game read it, it is used to improve the game, and it is deleted after twelve months.""",
+On the "Your feedback" page you can pick a face and, if you like, write one line. We store the face, the text, the day, the language, the type of device (computer, phone or headset) and whether you came from the game or the site. We ask for no name or email, and we do not record the IP address with your feedback, so we cannot tell who wrote it. Please do not put personal data in the text; if we find any, we delete that feedback.
+
+In the game you can also leave an opinion on a city you have raced in: each city lets you open another one without signing up. In that case we store the city, your rating (great, so-so or needs redoing), what you would fix, the text if you write one, the day, the language, the type of device and the game version. Here too, no name, email or IP address is stored with the opinion. Only your browser remembers which cities you have opened: if you clear its data, they close again.
+
+Only the people who run the game read it, it is used to improve the game, and it is deleted after twelve months.""",
     "de": """### Die Meinungen, die du uns schickst
 
-Auf der Seite "Deine Meinung" kannst du ein Gesicht wählen und, wenn du magst, eine Zeile schreiben. Wir speichern das Gesicht, den Text, den Tag, die Sprache, den Gerätetyp (Computer, Handy oder Headset) und ob du aus dem Spiel oder von der Website kommst. Wir fragen weder nach Namen noch nach E-Mail und speichern zur Meinung keine IP-Adresse: Deshalb können wir nicht wissen, wer sie geschrieben hat. Bitte schreibe keine personenbezogenen Daten in den Text; finden wir welche, löschen wir die Meinung. Nur die Betreiber des Spiels lesen sie, sie dienen der Verbesserung des Spiels und werden nach zwölf Monaten gelöscht.""",
+Auf der Seite "Deine Meinung" kannst du ein Gesicht wählen und, wenn du magst, eine Zeile schreiben. Wir speichern das Gesicht, den Text, den Tag, die Sprache, den Gerätetyp (Computer, Handy oder Headset) und ob du aus dem Spiel oder von der Website kommst. Wir fragen weder nach Namen noch nach E-Mail und speichern zur Meinung keine IP-Adresse: Deshalb können wir nicht wissen, wer sie geschrieben hat. Bitte schreibe keine personenbezogenen Daten in den Text; finden wir welche, löschen wir die Meinung.
+
+Im Spiel kannst du auch deine Meinung zu einer Stadt abgeben, in der du gefahren bist: Für jede Stadt öffnest du eine weitere ohne Anmeldung. Dabei speichern wir die Stadt, die Bewertung (schön, geht so oder überarbeiten), was du verbessern würdest, den Text, falls du einen schreibst, den Tag, die Sprache, den Gerätetyp und die Spielversion. Auch hier speichern wir zur Meinung weder Namen noch E-Mail oder IP-Adresse. Welche Städte du geöffnet hast, merkt sich nur dein Browser: Löschst du seine Daten, sind sie wieder geschlossen.
+
+Nur die Betreiber des Spiels lesen sie, sie dienen der Verbesserung des Spiels und werden nach zwölf Monaten gelöscht.""",
 }

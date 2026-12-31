@@ -2,6 +2,7 @@
 declare(strict_types=1);
 require __DIR__ . '/_comune.php';
 require_once __DIR__ . '/../cms/CittaRichieste.php';
+require_once __DIR__ . '/../cms/VotiCitta.php';
 $utente = Accesso::richiedi();
 $db = db();
 $pronto = $db !== null && $db->tabellaEsiste('citta_richieste');
@@ -19,7 +20,16 @@ if (!$pronto) {
 }
 CittaRichieste::cancellaVecchie($db);
 $righe = CittaRichieste::elenco($db);
+$voti = $db->tabellaEsiste('voti_citta') ? VotiCitta::totali($db) : [];
+arsort($voti);
 ?>
+<?php if ($voti): ?><h2>Voti dal gioco</h2>
+<div class="carte">
+<?php foreach ($voti as $c => $n): ?>  <div class="carta"><b><?= $n ?></b><span><?= e(VotiCitta::CITTA[$c]) ?></span></div>
+<?php endforeach; ?></div>
+<p class="aiuto">Vota solo chi è iscritto, scegliendo fra queste città. Sono totali: non si sa chi ha votato.</p>
+<h2>Richieste dal sito</h2>
+<?php endif; ?>
 <div class="carte">
   <div class="carta"><b><?= (int)$db->valore('SELECT COUNT(*) FROM citta_richieste') ?></b><span>richieste</span></div>
   <div class="carta"><b><?= count($righe) ?></b><span>città diverse</span></div>
