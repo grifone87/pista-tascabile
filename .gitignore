@@ -4,3 +4,4 @@ config/locale.php
 __pycache__/
 *.pyc
 .DS_Store
+config/r2.php
