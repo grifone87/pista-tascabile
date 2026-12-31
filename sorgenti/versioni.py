@@ -36,6 +36,13 @@ TX = {
 }
 DATE = {"2026-12-26": ("26 dicembre 2026", "26 December 2026", "26. Dezember 2026"), "2026-12-27": ("27 dicembre 2026", "27 December 2026", "27. Dezember 2026"), "2026-12-28": ("28 dicembre 2026", "28 December 2026", "28. Dezember 2026"), "2026-12-29": ("29 dicembre 2026", "29 December 2026", "29. Dezember 2026"), "2026-12-30": ("30 dicembre 2026", "30 December 2026", "30. Dezember 2026"), "2026-12-31": ("31 dicembre 2026", "31 December 2026", "31. Dezember 2026")}
 VERSIONI = [
+    {"n": "0.90", "data": "2026-12-31", "punti": [
+        ("Al primo ingresso puoi fare il giro guidato con Nonno Gino: circa due minuti a Pisa per imparare i comandi.", "On your first visit you can take the guided lap with Nonno Gino: about two minutes in Pisa to learn the controls.", "Beim ersten Besuch kannst du die geführte Runde mit Nonno Gino fahren: etwa zwei Minuten in Pisa, um die Steuerung zu lernen."),
+        ("Mentre guidi leggi il nome della via vera. Lungo la pista ci sono cartelloni con i cibi del posto.", "As you drive you see the name of the real street. Billboards along the track show local food.", "Beim Fahren siehst du den Namen der echten Straße. Plakate an der Strecke zeigen Spezialitäten aus der Gegend."),
+        ("Pioggia a scelta, dalla voce Meteo, con la strada bagnata. Di sera e di notte si accendono le finestre.", "Optional rain, under Weather, with a wet road. Windows light up in the evening and at night.", "Regen nach Wunsch, unter Wetter, mit nasser Straße. Abends und nachts leuchten die Fenster."),
+        ("Duello contro il pilota appena più veloce di te.", "Duel against the driver just ahead of your time.", "Duell gegen den Fahrer, der knapp schneller ist als du."),
+        ("Menu con scritte più grandi, e i megabyte scaricati sotto la percentuale.", "Larger text in the menu, and the megabytes downloaded shown below the percentage.", "Größere Schrift im Menü, und die geladenen Megabyte unter der Prozentzahl."),
+    ]},
     {"n": "0.88", "data": "2026-12-31", "punti": [
         ("Sestri Levante, Bologna, Noto, Assisi, Roma e Roma San Pietro rifinite: porte, negozi, finestre e pietre come nelle città più curate.", "Sestri Levante, Bologna, Noto, Assisi, Rome and Rome St Peter's refined: doors, shops, windows and stonework to match the most detailed cities.", "Sestri Levante, Bologna, Noto, Assisi, Rom und Rom Petersplatz verfeinert: Türen, Läden, Fenster und Steine wie in den am besten ausgearbeiteten Städten."),
         ("L'Arno a Firenze ha le onde.", "The Arno in Florence now has waves.", "Der Arno in Florenz hat jetzt Wellen."),
