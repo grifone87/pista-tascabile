@@ -38,6 +38,7 @@
     'La mappa 3D non parte su questo dispositivo. Prova con un altro browser.': ["The 3D map won't start on this device. Try another browser.", 'Die 3D-Karte startet auf diesem Gerät nicht. Versuch es mit einem anderen Browser.'],
     'Il gioco si sta ancora caricando: tra poco si apre.': ['The game is still loading: it will open shortly.', 'Das Spiel lädt noch: Gleich geht es auf.'],
     "Mappa d'Italia in rilievo con la pista che collega le città": ['Relief map of Italy with the track linking the cities', 'Reliefkarte Italiens mit der Strecke, die die Städte verbindet'],
+    'Il codice della stanza': ['The room code', 'Der Raum-Code'], 'Te lo manda chi ha creato la stanza.': ['You get it from whoever created the room.', 'Du bekommst ihn von der Person, die den Raum erstellt hat.'], 'Controlla il codice: sono almeno 6 lettere e numeri.': ['Check the code: it has at least 6 letters and numbers.', 'Prüfe den Code: mindestens 6 Buchstaben und Zahlen.'], 'Annulla': ['Cancel', 'Abbrechen'], 'ENTRA': ['JOIN', 'BEITRETEN'],
     'Cosa vuoi fare': ['What do you want to do', 'Was möchtest du tun'], 'Caricamento': ['Loading', 'Laden'], 'Chiudi': ['Close', 'Schließen'],
     // crediti (nomi, autori e licenze restano come sono)
     'Crediti': ['Credits', 'Credits'], 'Foto delle città': ['City photos', 'Fotos der Städte'], 'foto': ['photo', 'Foto'],

@@ -141,6 +141,7 @@ svg.ic{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;str
 /* pannello per le altre voci */
 #altro{position:absolute;left:124px;top:50%;transform:translateY(-50%);width:min(380px,60cqw);padding:22px;z-index:6;display:grid;gap:12px}
 #altro h2{font-size:26px;font-weight:800;line-height:1.1}#altro p{color:#e2e5ec;font-size:16px}
+#codice{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9;width:min(420px,calc(100% - 32px));padding:22px;display:grid;gap:14px}#codice[hidden]{display:none}#codice h3{font-size:24px;margin:0}#codice p{margin:0;font-size:16px;color:var(--g)}#codice p.no{color:#ffc846}#codice input{font:800 28px Nunito,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-align:center;width:100%;box-sizing:border-box;padding:12px;border-radius:14px;border:3px solid #3a4252;background:#11151f;color:#fff}#codice input:focus{outline:none;border-color:#ffc846}#codice div{display:flex;gap:12px}#codice div button{flex:1}
 #avviso{position:absolute;left:50%;top:86px;transform:translateX(-50%);padding:12px 22px;font-size:17px;z-index:7;text-align:center;width:max-content;max-width:calc(100% - 36px)}
 #attesa{position:absolute;inset:0;z-index:30;display:grid;place-items:center;background:#1d7488;font-size:20px;transition:opacity .5s}
 /* visore: pannelli fermi nella stanza */
@@ -223,6 +224,7 @@ svg.ic{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;str
   </section>
   <section id="altro" class="box" hidden><h2></h2><p></p><button class="gri">Torna alla mappa</button></section>
   <div id="avviso" class="box" role="status" hidden></div>
+  <form id="codice" class="box" role="dialog" aria-labelledby="codt" hidden><h3 id="codt">Il codice della stanza</h3><p id="codp">Te lo manda chi ha creato la stanza.</p><input type="text" aria-labelledby="codt" aria-describedby="codp" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="120"><div><button type="button" class="gri">Annulla</button><button class="vai">ENTRA</button></div></form>
   <div id="fascia" role="status" translate="no" hidden><div><b></b><span></span></div><button class="vai"></button><button class="x">✕</button></div>
   <section id="car" aria-label="Caricamento"><div class="im"><img alt=""></div><p id="fonte" style="margin:0">Vista dal modello del gioco. Dati: © OpenStreetMap contributors, rilievo LiDAR MASE (CC BY 4.0)</p><div id="perc">0%</div>
     <div class="giu"><div><h2></h2><p></p></div><svg aria-hidden="true"></svg><div id="strada"><div id="pieno"></div><svg id="macchina" viewBox="0 0 52 24" aria-hidden="true" style="width:52px;height:24px;overflow:visible;filter:none"><rect x="6" y="1" width="8" height="22" rx="2" fill="#111"/><rect x="36" y="1" width="8" height="22" rx="2" fill="#111"/><path d="M2 6q0-3 4-3h30q14 1 14 9t-14 9H6q-4 0-4-3z" fill="#d8281e"/><path d="M2 9h48q1 3 0 6H2z" fill="#fff"/><path d="M17 5h13q5 0 5 7t-5 7H17q-3-7 0-14z" fill="#151a22"/><rect x="-1" y="2" width="4" height="20" rx="1.5" fill="#151a22"/></svg></div></div>
@@ -293,7 +295,7 @@ function scritte() {
   $('#testa p').textContent = T[0]; $('#viat').innerHTML = T[1]; $('#viab').textContent = T[2];
 }
 document.querySelectorAll('#modi button').forEach(b => b.onclick = () => { modo = b.dataset.m; altro(0); scritte(); if (scelta) riempi(scelta); });
-$('#viag').onclick = () => primo() ? scegli(qui) : carica(qui, 'codice');   // v92: chi ha ricevuto un codice lo mette da qui
+$('#viag').onclick = () => primo() ? scegli(qui) : chiediCodice(chiusa(qui) ? 'pisa' : qui);   // v92: chi ha ricevuto un codice lo mette da qui
 $('#viab').onclick = () => { if (primo()) return carica(qui, 'guida'); const k = modo === 'sfida' ? SFIDA : modo === 'scuola' ? prossima().c : qui; scegli(k); };
 
 // ---------- giro disegnato
@@ -314,8 +316,15 @@ function scegli(k) {
   const a = mioS, b = W.posti[k] + .012; let d = (b - a) % 1; if (d > .5) d -= 1; if (d < -.5) d += 1; viaggio = { a, d, t: 0, T: fermo.matches ? .01 : Math.min(2.6, .9 + Math.abs(d) * 4.4) }; mira();
 }
 function libera() { scelta = null; g.classList.remove('scelta'); $('#sch').classList.add('via'); $('#via').hidden = false; $('#modi').style.display = ''; $('#testa').style.opacity = 1; mira(); }
-$('#chiudi').onclick = libera; $('#b2').onclick = () => { if (INFO[scelta].nuova) return libera(); if (!chiusa(scelta)) return carica(scelta, modo === 'online' ? 'codice' : 'libera'); if (STATO.credito > 0) return carica(scelta, modo); if (INFO[STATO.dire]) return carica(STATO.dire, 'parere'); carica(STATO.prova, 'gara'); };
+$('#chiudi').onclick = libera; $('#b2').onclick = () => { if (INFO[scelta].nuova) return libera(); if (!chiusa(scelta)) return modo === 'online' ? chiediCodice(scelta) : carica(scelta, 'libera'); if (STATO.credito > 0) return carica(scelta, modo); if (INFO[STATO.dire]) return carica(STATO.dire, 'parere'); carica(STATO.prova, 'gara'); };
 $('#b1').onclick = () => { if (INFO[scelta].nuova) return libera(); carica(scelta, chiusa(scelta) && STATO.credito > 0 ? 'apri' : modo); };
+// v93: il codice si scrive qui, prima di caricare la città. Prima lo chiedeva il gioco con prompt(), che in certi browser non c'è e il caricamento restava fermo
+let codiceDi = 'pisa';
+function chiediCodice(k) { codiceDi = k; const f = $('#codice'), c = f.querySelector('input'); c.value = ''; nota(false); f.hidden = false; c.focus(); }
+function nota(no) { const p = $('#codp'); p.textContent = no ? 'Controlla il codice: sono almeno 6 lettere e numeri.' : 'Te lo manda chi ha creato la stanza.'; p.classList.toggle('no', no); }
+$('#codice .gri').onclick = () => { $('#codice').hidden = true; };
+$('#codice').onkeydown = e => { e.stopPropagation(); if (e.key === 'Escape') $('#codice').hidden = true; };
+$('#codice').onsubmit = e => { e.preventDefault(); const c = $('#codice input').value.toUpperCase().split(/[^A-Z0-9]+/).filter(x => x.length > 5 && x.length < 9).pop(); if (!c) return nota(true); $('#codice').hidden = true; carica(codiceDi, 'codice|' + c); };
 function altro(i) { document.querySelectorAll('#rail button').forEach((b, j) => b.setAttribute('aria-current', j === i)); const v = VOCI[i], x = $('#altro'), pr = v[0] === 'profilo'; x.hidden = !i || pr; profilo(pr ? undefined : null); if (i) { x.querySelector('h2').textContent = v[1]; x.querySelector('p').textContent = v[2]; } }
 document.querySelectorAll('#rail button').forEach(b => b.onclick = () => { const i = +b.dataset.k; if (scelta) libera(); if (i) { if (GIOCO) manda({ tipo: 'pagina', k: VOCI[i][0] }); else prenota(i, b); return; } annullaPagina(); altro(i); }); $('#altro button').onclick = () => altro(0);
 
