@@ -1,4 +1,4 @@
 device,clicks,impressions,ctr,position
-MOBILE,1,40,2.5,7.5
+MOBILE,2,58,3.45,7.4
+DESKTOP,1,40,2.5,18.5
 TABLET,1,4,25.0,8
-DESKTOP,0,27,0,14.1
