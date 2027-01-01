@@ -36,6 +36,14 @@ TX = {
 }
 DATE = {"2026-12-26": ("26 dicembre 2026", "26 December 2026", "26. Dezember 2026"), "2026-12-27": ("27 dicembre 2026", "27 December 2026", "27. Dezember 2026"), "2026-12-28": ("28 dicembre 2026", "28 December 2026", "28. Dezember 2026"), "2026-12-29": ("29 dicembre 2026", "29 December 2026", "29. Dezember 2026"), "2026-12-30": ("30 dicembre 2026", "30 December 2026", "30. Dezember 2026"), "2026-12-31": ("31 dicembre 2026", "31 December 2026", "31. Dezember 2026"), "2027-01-01": ("1 gennaio 2027", "1 January 2027", "1. Januar 2027")}
 VERSIONI = [
+    {"n": "0.96", "data": "2027-01-01", "punti": [
+        ("Scheda Oggi: tre carte con cosa fare, e un tasto che ti porta subito in pista.", "Today page: three cards with what to do, and a button that takes you straight to the track.", "Seite Heute: drei Karten mit dem, was ansteht, und eine Taste, die dich direkt auf die Strecke bringt."),
+        ("Benvenuto in quattro passi per chi entra la prima volta.", "A four-step welcome for first-time players.", "Begrüßung in vier Schritten für alle, die zum ersten Mal spielen."),
+        ("Prima delle curve strette si accendono gli stop rossi sull'auto.", "Red brake lights come on before tight corners.", "Vor engen Kurven leuchten am Auto die roten Bremslichter."),
+        ("Il dono trovato in pista cade con un'animazione, e se esci di strada lo perdi.", "The gift you find on the track drops in with an animation, and you lose it if you leave the road.", "Das Geschenk auf der Strecke fällt jetzt mit einer Animation herab, und du verlierst es, wenn du von der Straße abkommst."),
+        ("Gare più corte: coppe da 4 e 5 giri, gara veloce online da 5.", "Shorter races: cups of 4 and 5 laps, quick online race of 5.", "Kürzere Rennen: Pokale über 4 und 5 Runden, schnelles Online-Rennen über 5."),
+        ("Sulla mappa i nomi delle città aperte sono sempre scritti.", "The names of open cities are always shown on the map.", "Die Namen der offenen Städte stehen jetzt immer auf der Karte."),
+    ]},
     {"n": "0.94", "data": "2027-01-01", "punti": [
         ("Quando gli altri hanno finito, dalla pausa puoi terminare la gara.", "Once the others have finished, you can end the race from the pause menu.", "Wenn die anderen im Ziel sind, kannst du das Rennen im Pausenmenü beenden."),
     ]},
