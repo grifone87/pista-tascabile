@@ -44,6 +44,11 @@ VERSIONI = [
         ("Coppe più lunghe, da 4 e 5 giri. La gara veloce online è da 5.", "Longer cups, over 4 and 5 laps. The quick online race is 5 laps.", "Längere Pokalrennen über 4 und 5 Runden. Das schnelle Online-Rennen geht über 5."),
         ("Sulla mappa i nomi delle città aperte sono sempre scritti.", "The names of open cities are always shown on the map.", "Die Namen der offenen Städte stehen jetzt immer auf der Karte."),
     ]},
+    {"n": "0.95", "data": "2027-01-01", "punti": [
+        ("Nel duello contro il fantasma il tasto GARA! ti dice subito cosa fare: se manca il tuo giro da battere, lo registri e poi parti.", "In the duel against the ghost, the RACE! button tells you what to do: if there is no lap of yours to beat yet, you record one and then start.", "Im Duell gegen das Geisterauto sagt dir die Taste RENNEN! sofort, was zu tun ist: Fehlt noch eine eigene Runde zum Schlagen, fährst du sie ein und startest dann."),
+        ("Dalla schermata dei comandi si torna al menu con un tasto.", "One button takes you from the controls screen back to the menu.", "Von der Seite mit der Steuerung kommst du mit einer Taste zurück ins Menü."),
+        ("I doni sulla pista hanno un avviso, una scatola ben visibile e un punto sulla mappina.", "Gifts on the track come with an alert, an easy-to-see box and a dot on the mini-map.", "Geschenke auf der Strecke haben einen Hinweis, eine gut sichtbare Kiste und einen Punkt auf der Minikarte."),
+    ]},
     {"n": "0.94", "data": "2027-01-01", "punti": [
         ("Quando gli altri hanno finito, dalla pausa puoi terminare la gara.", "Once the others have finished, you can end the race from the pause menu.", "Wenn die anderen im Ziel sind, kannst du das Rennen im Pausenmenü beenden."),
     ]},
