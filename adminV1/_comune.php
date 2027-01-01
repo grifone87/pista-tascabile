@@ -11,7 +11,7 @@ require_once __DIR__ . '/../cms/Aggiorna.php';
 
 function adm_testa(string $titolo, ?array $utente = null, string $attiva = ''): string
 {
-    $voci = ['index.php' => 'Riepilogo', 'pareri.php' => 'Pareri', 'avvisami.php' => 'Vogliono provare', 'citta.php' => 'Città richieste', 'articoli.php' => 'Articoli', 'articolo.php' => 'Nuovo articolo'];
+    $voci = ['index.php' => 'Riepilogo', 'pareri.php' => 'Pareri', 'avvisami.php' => 'Vogliono provare', 'citta.php' => 'Città richieste', 'valori.php' => 'Valori del gioco', 'articoli.php' => 'Articoli', 'articolo.php' => 'Nuovo articolo'];
     $menu = '';
     if ($utente) {
         foreach ($voci as $f => $n) {
