@@ -230,7 +230,7 @@ VERSIONI = [
     ]},
     {"n": "49", "data": "2026-12-27", "punti": [
         ("Schermata d'ingresso: giochi subito, oppure entri con Google o con un soprannome.", "Opening screen: play right away, or sign in with Google or a nickname.", "Startbildschirm: sofort spielen oder mit Google oder einem Spitznamen anmelden."),
-        ("Fine gara nuova, con la telecamera che gira attorno all'auto e la domanda \"Com'era?\" per regolare gli avversari.", "New end of race, with the camera circling the car and a \"How was it?\" question to tune the rivals.", "Neues Rennende, mit der Kamera, die um das Auto kreist, und der Frage \"Wie war's?\", um die Gegner anzupassen."),
+        ("Fine gara nuova, con la telecamera che gira attorno all'auto.", "New end of race, with the camera circling the car.", "Neues Rennende, mit der Kamera, die um das Auto kreist."),
         ("Traguardo su misura: un tempo o una serie di giri puliti calcolati sui tuoi giri.", "A goal made for you: a lap time or a run of clean laps worked out from your own laps.", "Ein Ziel nach Maß: eine Rundenzeit oder eine Serie sauberer Runden, berechnet aus deinen Runden."),
         ("Il fantasma di te stesso: corri contro il tuo primo giorno o contro i mesi passati.", "Your own ghost: race against your first day or against past months.", "Dein eigener Geist: Fahr gegen deinen ersten Tag oder gegen vergangene Monate."),
         ("In classifica entra chi ha scelto un soprannome: i tempi fatti prima partono tutti insieme al momento dell'iscrizione.", "Players who pick a nickname enter the leaderboards: times set earlier are all sent when you sign up.", "In die Bestenlisten kommt, wer einen Spitznamen wählt: Früher gefahrene Zeiten werden bei der Anmeldung alle gesendet."),
