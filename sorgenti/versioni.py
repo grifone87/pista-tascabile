@@ -37,9 +37,6 @@ TX = {
 DATE = {"2026-12-26": ("26 dicembre 2026", "26 December 2026", "26. Dezember 2026"), "2026-12-27": ("27 dicembre 2026", "27 December 2026", "27. Dezember 2026"), "2026-12-28": ("28 dicembre 2026", "28 December 2026", "28. Dezember 2026"), "2026-12-29": ("29 dicembre 2026", "29 December 2026", "29. Dezember 2026"), "2026-12-30": ("30 dicembre 2026", "30 December 2026", "30. Dezember 2026"), "2026-12-31": ("31 dicembre 2026", "31 December 2026", "31. Dezember 2026"), "2027-01-01": ("1 gennaio 2027", "1 January 2027", "1. Januar 2027")}
 VERSIONI = [
     {"n": "0.94", "data": "2027-01-01", "punti": [
-        ("Un rivale su misura: segue il tuo passo già dalla prima gara.", "A rival that suits you: it follows your pace from the very first race.", "Ein Gegner nach Maß: Er passt sich schon ab dem ersten Rennen deinem Tempo an."),
-        ("Oltre al rivale scegli fra quattro livelli fissi: principiante, medio, esperto e campione.", "Besides the rival, choose from four fixed levels: beginner, medium, expert and champion.", "Neben dem Gegner nach Maß wählst du aus vier festen Stufen: Anfänger, Mittel, Experte und Champion."),
-        ("Nuova opzione Gare equilibrate.", "New option for balanced races.", "Neue Option für ausgeglichene Rennen."),
         ("Quando gli altri hanno finito, dalla pausa puoi terminare la gara.", "Once the others have finished, you can end the race from the pause menu.", "Wenn die anderen im Ziel sind, kannst du das Rennen im Pausenmenü beenden."),
     ]},
     {"n": "0.93", "data": "2026-12-31", "punti": [
