@@ -305,13 +305,8 @@ def pagina_telefono(lg):
                f'<p class="tel-nota">{esc(t("dl_versione", lg))} {CFG["scarica"]["versione"]} · {round(CFG["scarica"]["android"]["byte"] / 1e6)} MB</p>'
                f'<p class="tel-nota">{esc(t("tel_app_aperta", lg))}</p>')
     else:
-        app = f'<span class="btn btn-spento">{esc(t("dl_presto", lg))}</span><p class="tel-nota">{esc(t("tel_app_presto", lg))}</p>'
+        app = f'<a class="btn btn-grande" href="{avvisami.FILE[lg]}">{esc(t("tel_lista", lg))}</a><p class="tel-nota">{esc(t("tel_app_presto", lg))}</p>'
     punti = "".join(f"<li>{SPUNTA}{esc(x)}</li>" for x in t("tel_punti", lg))
-    # finché l'app non si scarica, il browser del telefono resta una scelta in evidenza
-    if aperto:
-        comunque = f'<p class="leggi"><a href="{GIOCA}" data-diretto>{esc(t("tel_comunque", lg))} →</a></p>'
-    else:
-        comunque = f'<p class="tel-comunque"><a class="btn btn-vuoto" href="{GIOCA}" data-diretto>{esc(t("tel_comunque", lg))}</a></p>'
     extra = '\n  <meta name="robots" content="noindex, follow">'
     return "\n".join([head(lg, t("tel_titolo_pagina", lg), t("tel_testo", lg), "telefono.html", extra),
                       '<body id="top" class="pagina-testo">', barra(lg, "telefono.html", home=False), f"""
@@ -331,8 +326,6 @@ def pagina_telefono(lg):
     <div class="tel-copia"><input type="text" readonly value="{indirizzo}" aria-label="{esc(t('tel_pc_t', lg))}"><button class="btn btn-piccolo" type="button" data-copia="{indirizzo}" data-fatto="{esc(t('tel_copiato', lg))}">{esc(t('tel_copia', lg))}</button></div>
     <p><button class="btn btn-vuoto btn-piccolo" type="button" data-invia="{indirizzo}" data-titolo="{esc(t('nome', lg))}" hidden>{esc(t('tel_invia', lg))}</button></p>
   </section>
-  {avvisami.banner(sys.modules[__name__], lg)}
-  {comunque}
 </main>""", piede(lg)])
 
 
@@ -717,7 +710,6 @@ def main():
         for qui, tutte in [(v[l], v) for v in fisse for l in LINGUE] + piste.genera(sys.modules[__name__]):
             alt = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{URL}{tutte[l]}"/>' for l in LINGUE)
             righe.append(f"<url><loc>{URL}{qui}</loc><lastmod>{CFG['data']}</lastmod>{alt}</url>")
-        righe.append(f"<url><loc>{URL}/gioca/</loc><lastmod>{CFG['data']}</lastmod></url>")
         open(os.path.join(SITO, "sitemap.xml"), "w", encoding="utf-8").write(
             '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
             + "\n".join(righe) + "\n</urlset>\n")

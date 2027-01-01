@@ -4,6 +4,24 @@
 RedirectMatch 404 ^/(sorgenti|modelli-blender|gioco-web|\.github|in-attesa)(/|$)
 RedirectMatch 404 ^/(README\.md|\.gitignore|\.nojekyll)$
 
+# Dal telefono non si gioca nel browser: /gioca/ porta alla lista d'attesa dell'app, nella lingua giusta (Matteo, 1/1/2027).
+# Solo la pagina, mai i file del gioco. I visori restano fuori: il loro browser dice "Android" ma il gioco lì deve aprirsi.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_USER_AGENT} (Android|iPhone|iPod|iPad) [NC]
+  RewriteCond %{HTTP_USER_AGENT} !(Quest|OculusBrowser|Pico) [NC]
+  RewriteRule ^gioca/(index\.html)?$ - [E=DAL_TELEFONO:it]
+  RewriteCond %{ENV:DAL_TELEFONO} =it
+  RewriteCond %{QUERY_STRING}#%{HTTP:Accept-Language} (?:^|&)lg=(en|de)|^(?!.*(?:^|&)lg=)[^#]*#(en|de) [NC]
+  RewriteRule ^gioca/(index\.html)?$ /%1%2/telefono.html? [R=302,L]
+  RewriteCond %{ENV:DAL_TELEFONO} =it
+  RewriteCond %{QUERY_STRING}#%{HTTP:Accept-Language} !(?:^|&)lg=it
+  RewriteCond %{QUERY_STRING}#%{HTTP:Accept-Language} #(?!it).+ [NC]
+  RewriteRule ^gioca/(index\.html)?$ /en/telefono.html? [R=302,L]
+  RewriteCond %{ENV:DAL_TELEFONO} =it
+  RewriteRule ^gioca/(index\.html)?$ /it/telefono.html? [R=302,L]
+</IfModule>
+
 # Protezioni del browser. HSTS lo mette gia' Plesk.
 # /__/auth/ (accesso Google di Firebase) deve potersi aprire dentro altre pagine: niente X-Frame-Options.
 <IfModule mod_headers.c>

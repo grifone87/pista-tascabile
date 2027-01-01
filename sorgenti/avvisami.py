@@ -23,7 +23,7 @@ TX = {
     "via": ("Ti sei già iscritto? Togli la mia email", "Already signed up? Remove my email", "Schon angemeldet? Meine E-Mail entfernen"),
     "manca": ("Scegli almeno un dispositivo e spunta le due caselle.", "Pick at least one device and tick both boxes.", "Wähle mindestens ein Gerät und setze beide Häkchen."),
     "fatto": ("Sei nell'elenco!", "You're on the list!", "Du bist auf der Liste!"),
-    "fatto_d": ("Ti scriviamo appena c'è qualcosa da provare. Intanto puoi giocare nel browser.", "We will write as soon as there is something to test. Meanwhile you can play in your browser.", "Wir schreiben dir, sobald es etwas zu testen gibt. Bis dahin kannst du im Browser spielen."),
+    "fatto_d": ("Ti scriviamo appena c'è qualcosa da provare. Intanto puoi giocare dal computer.", "We will write as soon as there is something to test. Meanwhile you can play on a computer.", "Wir schreiben dir, sobald es etwas zu testen gibt. Bis dahin kannst du am Computer spielen."),
     "tolto": ("Email tolta", "Email removed", "E-Mail entfernt"),
     "tolto_d": ("Non sei più nell'elenco e il tuo indirizzo è stato cancellato.", "You are no longer on the list and your address has been deleted.", "Du stehst nicht mehr auf der Liste, und deine Adresse wurde gelöscht."),
     "errore": ("Non ci siamo riusciti. Riprova tra poco.", "That didn't work. Please try again shortly.", "Das hat nicht geklappt. Versuch es gleich noch einmal."),

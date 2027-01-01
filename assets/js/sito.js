@@ -16,15 +16,15 @@
     l.addEventListener('click', function () { barra.classList.remove('aperto'); ham.setAttribute('aria-expanded', false); });
   });
 
-  // dal telefono: i pulsanti "Gioca" portano prima all'avviso con l'app e l'indirizzo per il computer
+  // dal telefono non si gioca nel browser (Matteo, 1/1/2027): i pulsanti "Gioca" portano alla lista d'attesa. Chi scrive /gioca/ a mano lo ferma .htaccess
   var ua = navigator.userAgent || '';
-  var telefono = /Android|iPhone|iPod/i.test(ua) && !/Quest|OculusBrowser|Pico/i.test(ua);
+  var telefono = (/Android|iPhone|iPod|iPad/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/Quest|OculusBrowser|Pico/i.test(ua);
   if (telefono) {
     var lg = (document.documentElement.lang || 'en').slice(0, 2);
-    document.querySelectorAll('a[href$="gioca/"]').forEach(function (l) {
-      if (!l.hasAttribute('data-diretto')) l.setAttribute('href', '/' + lg + '/telefono.html');
+    document.querySelectorAll('a[href]').forEach(function (l) {
+      if (/(^|\/)gioca\/(\?|#|$)/.test(l.getAttribute('href'))) l.setAttribute('href', '/' + lg + '/telefono.html');
     });
-    if (/iPhone|iPod/i.test(ua)) {
+    if (!/Android/i.test(ua)) {
       document.querySelectorAll('.tel-iphone').forEach(function (e) { e.hidden = false; });
       document.querySelectorAll('.tel-app .btn, .tel-app .tel-nota:not(.tel-iphone)').forEach(function (e) { e.hidden = true; });
     }
