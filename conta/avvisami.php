@@ -4,6 +4,7 @@ declare(strict_types=1);
  * Iscrizione all'avviso per le versioni di prova (assets/js/avvisami.js).
  * POST JSON {token, azione: iscrivi|togli, d: [android, quest], eta, ok, l, da}: l'email è quella verificata da Firebase (con Google, o col link di conferma per chi si iscrive nel gioco), mai quella scritta a mano.
  * da = "gioco": il sì viene dalla casella facoltativa del gioco, che ha un testo suo (Avvisami::TESTO_GIOCO).
+ * premio = {sp, dono, stelle}: quello vinto nell'assaggio sul telefono, tenuto da parte per l'app (cms/DoniAttesa.php, conta/dono.php).
  * GET ?via=<chiave>: collegamento in fondo alle email; chiede conferma e poi cancella.
  */
 require_once __DIR__ . '/../cms/avvio.php';
@@ -58,8 +59,15 @@ if (($dati['email_verified'] ?? false) !== true || strlen($email) > 190 || !filt
     $esci(401);
 }
 try {
-    $azione === 'togli' ? Avvisami::togli(db(), $email)
-        : Avvisami::iscrivi(db(), $email, $dove, in_array($d['l'] ?? '', cfg('lingue'), true) ? $d['l'] : 'it', ($d['da'] ?? '') === 'gioco');
+    if ($azione === 'togli') {
+        Avvisami::togli(db(), $email);
+    } else {
+        Avvisami::iscrivi(db(), $email, $dove, in_array($d['l'] ?? '', cfg('lingue'), true) ? $d['l'] : 'it', ($d['da'] ?? '') === 'gioco');
+        $premio = DoniAttesa::leggi($d['premio'] ?? null);
+        if ($premio && db()->tabellaEsiste('doni_attesa')) {
+            DoniAttesa::salva(db(), $email, $premio);
+        }
+    }
     $esci(204);
 } catch (Throwable $ex) {
     error_log('[avvisami] ' . $ex->getMessage());

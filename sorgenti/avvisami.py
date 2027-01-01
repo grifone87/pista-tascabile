@@ -28,6 +28,12 @@ TX = {
     "tolto_d": ("Non sei più nell'elenco e il tuo indirizzo è stato cancellato.", "You are no longer on the list and your address has been deleted.", "Du stehst nicht mehr auf der Liste, und deine Adresse wurde gelöscht."),
     "errore": ("Non ci siamo riusciti. Riprova tra poco.", "That didn't work. Please try again shortly.", "Das hat nicht geklappt. Versuch es gleich noch einmal."),
     "popup": ("Il browser ha bloccato la finestra di Google: permetti i popup e riprova.", "Your browser blocked the Google window: allow pop-ups and try again.", "Der Browser hat das Google-Fenster blockiert: Erlaube Pop-ups und versuch es noch einmal."),
+    "pr_t": ("Lo teniamo da parte per te", "We are keeping this for you", "Das heben wir für dich auf"),
+    "pr_sp": ("Spazzole", "Brushes", "Bürsten"),
+    "pr_dono": ("Cerchi Pisa", "Pisa wheels", "Pisa-Felgen"),
+    "pr_stelle": ("stelle su 3", "stars out of 3", "von 3 Sternen"),
+    "pr_d": ("Iscriviti qui sotto e lo ritrovi nell'app, quando entri con lo stesso account Google.", "Sign up below and it will be in the app when you sign in with the same Google account.", "Melde dich unten an: In der App bekommst du es, wenn du dich mit demselben Google-Konto anmeldest."),
+    "pr_ok": ("Il tuo premio è al sicuro: lo ritrovi nell'app, entrando con lo stesso account Google. Ti scriviamo quando esce.", "Your prize is safe: you will find it in the app when you sign in with the same Google account. We will write when it is out.", "Dein Preis ist gesichert: Du findest ihn in der App, wenn du dich mit demselben Google-Konto anmeldest. Wir schreiben dir, sobald sie da ist."),
     "nojs": ("Per iscriverti serve JavaScript.", "Signing up needs JavaScript.", "Zum Anmelden wird JavaScript benötigt."),
 }
 PRIVACY = {
@@ -35,17 +41,23 @@ PRIVACY = {
 
 Se ti iscrivi nella pagina "Prova l'app per primo" salviamo l'indirizzo email del tuo account Google, i dispositivi che hai scelto, la lingua, la data e il testo a cui hai detto sì. Nome e foto dell'account Google non li salviamo. Usiamo l'email solo per scriverti quando esce una versione da provare; se la prova passa da Google Play o dal negozio di Meta, aggiungiamo il tuo indirizzo all'elenco di chi può scaricarla. La base è il tuo consenso (articolo 6, paragrafo 1, lettera a del GDPR). Ti togli quando vuoi dalla stessa pagina o dal collegamento in fondo a ogni email: l'indirizzo viene cancellato subito dal nostro elenco. In ogni caso lo cancelliamo dopo 24 mesi.
 
-Puoi chiedere l’avviso anche nel gioco, quando ti iscrivi, con una casella separata. È facoltativa, parte spenta e le città si aprono lo stesso se la lasci vuota. In questo caso salviamo l’email con cui ti iscrivi, dopo che l’hai confermata. Per toglierti usa il collegamento in fondo a ogni email o scrivi a privacy@italyslotcar.com.""",
+Puoi chiedere l’avviso anche nel gioco, quando ti iscrivi, con una casella separata. È facoltativa, parte spenta e le città si aprono lo stesso se la lasci vuota. In questo caso salviamo l’email con cui ti iscrivi, dopo che l’hai confermata. Per toglierti usa il collegamento in fondo a ogni email o scrivi a privacy@italyslotcar.com.
+
+Se arrivi dalla prova del gioco sul telefono, insieme all'iscrizione salviamo anche le Spazzole vinte, il dono trovato e le stelle, per darteli nell'app quando entri con la stessa email. Si cancellano insieme alla tua iscrizione.""",
     "en": """### Notice for testing the apps
 
 If you sign up on the "Be first to test the app" page we store your Google account's email address, the devices you picked, the language, the date and the text you agreed to. We do not store the name or photo of your Google account. We use the email only to write to you when there is a version to test; if the test runs through Google Play or the Meta store, we add your address to the list of people who can download it. The basis is your consent (Article 6(1)(a) GDPR). You can leave whenever you like from the same page or from the link at the bottom of every email: the address is deleted from our list right away. In any case we delete it after 24 months.
 
-You can also ask for the notice in the game, when you sign up, with a separate box. It is optional, starts unticked, and the cities open just the same if you leave it empty. In this case we store the email you sign up with, after you have confirmed it. To leave, use the link at the bottom of every email or write to privacy@italyslotcar.com.""",
+You can also ask for the notice in the game, when you sign up, with a separate box. It is optional, starts unticked, and the cities open just the same if you leave it empty. In this case we store the email you sign up with, after you have confirmed it. To leave, use the link at the bottom of every email or write to privacy@italyslotcar.com.
+
+If you come from the trial of the game on your phone, we also store with your sign-up the Brushes you won, the gift you found and your stars, so we can give them to you in the app when you sign in with the same email. They are deleted together with your sign-up.""",
     "de": """### Benachrichtigung zum Testen der Apps
 
 Wenn du dich auf der Seite "Teste die App als Erster" anmeldest, speichern wir die E-Mail-Adresse deines Google-Kontos, die gewählten Geräte, die Sprache, das Datum und den Text, dem du zugestimmt hast. Name und Foto deines Google-Kontos speichern wir nicht. Wir nutzen die E-Mail nur, um dir zu schreiben, wenn es eine Testversion gibt; läuft der Test über Google Play oder den Meta-Store, tragen wir deine Adresse in die Liste derer ein, die sie laden dürfen. Grundlage ist deine Einwilligung (Artikel 6 Absatz 1 Buchstabe a DSGVO). Du kannst dich jederzeit auf derselben Seite oder über den Link am Ende jeder E-Mail abmelden: Die Adresse wird sofort aus unserer Liste gelöscht. In jedem Fall löschen wir sie nach 24 Monaten.
 
-Du kannst die Benachrichtigung auch im Spiel bei der Anmeldung über ein eigenes Kästchen anfordern. Sie ist freiwillig, das Kästchen ist anfangs leer, und die Städte öffnen sich auch ohne. In diesem Fall speichern wir die E-Mail, mit der du dich anmeldest, nachdem du sie bestätigt hast. Zum Abmelden nutzt du den Link am Ende jeder E-Mail oder schreibst an privacy@italyslotcar.com.""",
+Du kannst die Benachrichtigung auch im Spiel bei der Anmeldung über ein eigenes Kästchen anfordern. Sie ist freiwillig, das Kästchen ist anfangs leer, und die Städte öffnen sich auch ohne. In diesem Fall speichern wir die E-Mail, mit der du dich anmeldest, nachdem du sie bestätigt hast. Zum Abmelden nutzt du den Link am Ende jeder E-Mail oder schreibst an privacy@italyslotcar.com.
+
+Wenn du von der Spielprobe auf dem Handy kommst, speichern wir mit deiner Anmeldung auch die gewonnenen Bürsten, das gefundene Geschenk und die Sterne, um sie dir in der App zu geben, wenn du dich mit derselben E-Mail anmeldest. Sie werden zusammen mit deiner Anmeldung gelöscht.""",
 }
 
 
@@ -65,13 +77,14 @@ def pagina(B, lg):
     i = B.LINGUE.index(lg)
     x = lambda k: B.esc(TX[k][i])
     extra = f'\n  <link rel="stylesheet" href="../assets/css/parere.css?v={B.STILE}">' + ("" if attivo(B) else '\n  <meta name="robots" content="noindex">')
-    dati = " ".join(f'data-{k}="{x(k)}"' for k in ("manca", "errore", "popup", "fatto", "fatto_d", "tolto", "tolto_d"))
+    dati = " ".join(f'data-{k}="{x(k)}"' for k in ("manca", "errore", "popup", "fatto", "fatto_d", "tolto", "tolto_d", "pr_ok"))
     h = "\n".join([
         B.head(lg, TX["titolo"][i], TX["descr"][i], "__AVVISAMI__", extra),
         '<body id="top" class="pagina-testo">', B.barra(lg, "__AVVISAMI__", home=False),
         f"""<main class="contenitore stretto parere">
 <h1>{x("h1")}</h1>
 <p class="guida">{x("intro")}</p>
+<section class="a-premio" id="premio" hidden data-sp="{x("pr_sp")}" data-dono="{x("pr_dono")}" data-stelle="{x("pr_stelle")}"><h2>{x("pr_t")}</h2><ul></ul><p>{x("pr_d")}</p></section>
 <form id="avvisami" {dati} novalidate>
   <fieldset><legend>{x("dove")}</legend><div class="facce due">
     <label class="faccia"><input type="checkbox" name="d" value="android">{B.I_TEL}<span>Android</span></label>

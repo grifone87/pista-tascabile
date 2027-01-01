@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__ . '/DoniAttesa.php';
 
 /** Chi vuole l'email quando esce una versione di prova delle app. Si cancella dopo 24 mesi o quando lo chiede. */
 final class Avvisami
@@ -13,6 +14,7 @@ final class Avvisami
     public static function cancellaVecchi(Database $db): void
     {
         $db->esegui('DELETE FROM avvisami WHERE iscritto_il < :q', ['q' => date('Y-m-d H:i:s', strtotime('-' . self::MESI . ' months'))]);
+        DoniAttesa::togliSenzaIscrizione($db);
     }
 
     public static function iscrivi(Database $db, string $email, array $dispositivi, string $lingua, bool $dalGioco = false): void
@@ -27,10 +29,12 @@ final class Avvisami
     public static function togli(Database $db, string $email): void
     {
         $db->esegui('DELETE FROM avvisami WHERE email = :e', ['e' => $email]);
+        DoniAttesa::togliSenzaIscrizione($db);
     }
 
     public static function togliConChiave(Database $db, string $chiave): void
     {
         $db->esegui('DELETE FROM avvisami WHERE chiave = :c', ['c' => $chiave]);
+        DoniAttesa::togliSenzaIscrizione($db);
     }
 }
