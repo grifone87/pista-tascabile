@@ -2,7 +2,7 @@
 
 ### Italy Slot Car Privacy Policy
 
-Last updated: 1 January 2027
+Last updated: 2 January 2027
 
 Italy Slot Car is a slot car racing game. Today you play it in the browser, at italyslotcar.com; the apps for Android phones and the Meta Quest 3 headset are coming soon. This policy covers the website, the game and the apps, and explains what data we use, why, and what your rights are. We wrote it in plain language because some of our players are young people.
 

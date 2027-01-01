@@ -2,7 +2,7 @@
 
 ### Datenschutzerklärung für Italy Slot Car
 
-Stand: 1. Januar 2027
+Stand: 2. Januar 2027
 
 Italy Slot Car ist ein Slotcar-Rennspiel. Heute spielst du es im Browser auf italyslotcar.com; die Apps für Android-Handys und das Headset Meta Quest 3 folgen bald. Diese Erklärung gilt für die Website, das Spiel und die Apps und zeigt, welche Daten wir nutzen, wozu, und welche Rechte du hast. Wir haben sie einfach geschrieben, weil auch junge Menschen bei uns spielen.
 

@@ -2,7 +2,7 @@
 
 ### Informativa sulla privacy di Italy Slot Car
 
-Ultimo aggiornamento: 1 gennaio 2027
+Ultimo aggiornamento: 2 gennaio 2027
 
 Italy Slot Car è un gioco di piste elettriche. Oggi si gioca nel browser, su italyslotcar.com; le app per telefoni Android e per il visore Meta Quest 3 sono in arrivo. Questa informativa vale per il sito, per il gioco e per le app, e spiega quali dati usiamo, perché e quali diritti hai. L'abbiamo scritta in modo semplice perché tra i giocatori ci sono anche ragazzi.
 
