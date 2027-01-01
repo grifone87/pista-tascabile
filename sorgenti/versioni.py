@@ -36,6 +36,12 @@ TX = {
 }
 DATE = {"2026-12-26": ("26 dicembre 2026", "26 December 2026", "26. Dezember 2026"), "2026-12-27": ("27 dicembre 2026", "27 December 2026", "27. Dezember 2026"), "2026-12-28": ("28 dicembre 2026", "28 December 2026", "28. Dezember 2026"), "2026-12-29": ("29 dicembre 2026", "29 December 2026", "29. Dezember 2026"), "2026-12-30": ("30 dicembre 2026", "30 December 2026", "30. Dezember 2026"), "2026-12-31": ("31 dicembre 2026", "31 December 2026", "31. Dezember 2026"), "2027-01-01": ("1 gennaio 2027", "1 January 2027", "1. Januar 2027")}
 VERSIONI = [
+    {"n": "0.97", "data": "2027-01-01", "punti": [
+        ("Garage rifatto come un banco da lavoro, con quattro schede: Modelli, Assetto, Officina e Carrozzeria.", "The garage is now a workbench with four sections: cars, setup, workshop and bodywork.", "Die Garage ist jetzt eine Werkbank mit vier Bereichen: Modelle, Abstimmung, Werkstatt und Karosserie."),
+        ("84 oggetti da collezione ridisegnati in 3D.", "84 collectables redrawn in 3D.", "84 Sammelobjekte in 3D neu gestaltet."),
+        ("Le bandiere storiche delle città lungo la pista e sul gagliardetto dell'auto.", "The cities' historic flags along the track and on the car's pennant.", "Die historischen Flaggen der Städte an der Strecke und auf dem Wimpel des Autos."),
+        ("Primo caricamento più leggero: 136 MB invece di 187.", "Lighter first load: 136 MB instead of 187.", "Weniger Daten beim ersten Laden: 136 statt 187 MB."),
+    ]},
     {"n": "0.96", "data": "2027-01-01", "punti": [
         ("Scheda Oggi: tre carte con cosa fare, e un tasto che ti porta subito in pista.", "Today page: three cards with what to do, and a button that takes you straight to the track.", "Seite Heute: drei Karten mit dem, was ansteht, und eine Taste, die dich direkt auf die Strecke bringt."),
         ("Benvenuto in quattro passi per chi entra la prima volta.", "A four-step welcome for first-time players.", "Begrüßung in vier Schritten für alle, die zum ersten Mal spielen."),
