@@ -11,22 +11,24 @@ final class GareFatte
     /** Solo i campi previsti, ognuno controllato: il resto si butta, così non può entrare per sbaglio un dato di chi gioca. Null = richiesta sbagliata. */
     public static function leggi(mixed $d): ?array
     {
-        if (!is_array($d) || ($d['f'] ?? 0) !== 1) {
+        if (!is_array($d) || !in_array($d['f'] ?? 0, [1, 2], true)) {
             return null;
         }
+        $due = $d['f'] === 2;
         $int = fn(mixed $v, int $min, int $max) => is_int($v) && $v >= $min && $v <= $max;
+        $lasciata = $due && ($d['la'] ?? 0) === 1; // gara lasciata: posto 0 e anche nessun giro chiuso
         $testo = fn(string $k, string $r) => is_string($d[$k] ?? null) && preg_match($r, $d[$k]) === 1;
         if (!$testo('v', '/^\d{1,2}\.\d{1,3}(\.\d{1,3})?$/D') || !in_array($d['p'] ?? '', self::PIATTAFORME, true)
             || !$testo('c', '/^[a-z]+(-[a-z]+){0,5}$/D') || strlen($d['c']) > 40 || !$testo('cat', '/^[a-z0-9-]{1,20}$/D')
-            || !$int($d['g'] ?? null, 1, 50) || !$int($d['posto'] ?? null, 1, 8) || !$int($d['fps'] ?? null, 1, 240)) {
+            || !$int($d['g'] ?? null, 1, 50) || !$int($d['posto'] ?? null, $lasciata ? 0 : 1, 8) || !$int($d['fps'] ?? null, 1, 240)) {
             return null;
         }
         $righe = $d['t'] ?? null;
-        if (!is_array($righe) || !array_is_list($righe) || !$righe || count($righe) > $d['g']) {
+        if (!is_array($righe) || !array_is_list($righe) || (!$righe && !$lasciata) || count($righe) > $d['g']) {
             return null;
         }
         foreach ($righe as $r) {
-            if (!is_array($r) || !array_is_list($r) || count($r) !== 3 || !$int($r[0], 0, 600000) || !$int($r[1], 0, 600000) || !$int($r[2], -600000, 600000)) {
+            if (!is_array($r) || !array_is_list($r) || count($r) !== ($due ? 4 : 3) || !$int($r[0], 0, 600000) || !$int($r[1], 0, 600000) || !$int($r[2], -600000, 600000) || ($due && !$int($r[3], 0, 600000))) {
                 return null;
             }
         }
@@ -36,8 +38,24 @@ final class GareFatte
                 return null;
             }
         }
+        $piu = [];
+        if ($due) {
+            $x = $d['x'] ?? null;
+            if (!is_array($x) || !array_is_list($x) || count($x) > 100) {
+                return null;
+            }
+            foreach ($x as $q) {
+                if (!is_array($q) || !array_is_list($q) || count($q) !== 2 || !$int($q[0], 1, $d['g']) || !$int($q[1], 0, 1000)) {
+                    return null;
+                }
+            }
+            if (!$testo('com', '/^[a-z]{1,12}$/D') || !$int($d['ai'] ?? null, 0, 9) || !$int($d['pr'] ?? null, 0, 1) || !$int($d['la'] ?? null, 0, 1) || !$int($d['voto'] ?? 0, 0, 3) || !$int($d['ta'] ?? 0, 0, 99999)) {
+                return null;
+            }
+            $piu = ['f' => 2, 'x' => $x, 'com' => $d['com'], 'ai' => $d['ai'], 'pr' => $d['pr'], 'la' => $d['la'], 'voto' => $d['voto'] ?? 0, 'ta' => $d['ta'] ?? 0];
+        }
         return ['v' => $d['v'], 'p' => $d['p'], 'c' => $d['c'],
-            'dati' => ['cat' => $d['cat'], 'g' => $d['g'], 'posto' => $d['posto'], 'fps' => $d['fps'], 't' => $righe, 'u' => $d['u'], 'k' => $d['k']]];
+            'dati' => ['cat' => $d['cat'], 'g' => $d['g'], 'posto' => $d['posto'], 'fps' => $d['fps'], 't' => $righe, 'u' => $d['u'], 'k' => $d['k']] + $piu];
     }
 
     /** false = posti del giorno finiti */

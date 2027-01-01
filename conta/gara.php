@@ -7,6 +7,11 @@ declare(strict_types=1);
  *   {"f":1, "v":"0.99", "p":"browser|android|quest", "c":"sestri-levante", "cat":"gt", "g":10, "posto":1, "fps":60,
  *    "t":[[tempo del giocatore, tempo dell'altra auto, distacco al traguardo], ...],   una riga per giro, in millesimi; distacco positivo = giocatore davanti; 0 = tempo mancante
  *    "u":[uscite del giocatore, uscite dell'altra auto], "k":[da 1 a 12 numeri di regolazione della gara]}
+ * Formato 2 ("f":2), in più:
+ *    ogni riga di "t" ha un quarto numero, i millesimi passati fuori pista in quel giro;
+ *    "x":[[giro, punto della pista da 0 a 1000], ...] un'uscita per riga (al massimo 100), "com":"tasti" comando usato (lettere minuscole), "ai":0-9 livello di aiuto alla guida,
+ *    "pr":1 se è la prima gara dopo un'installazione, "la":1 se la gara è stata lasciata (allora "posto" può essere 0 e "t" vuoto),
+ *    "voto": 3 bella, 2 così così, 1 da rifare, 0 o assente se non risponde, "ta": numero della tabella di regolazione in uso, 0 o assente se è quella del gioco.
  * Niente nome, soprannome, email, codice del profilo o del dispositivo: i campi in più si buttano. Si salva il giorno, non l'ora né l'indirizzo IP.
  * Risposte: 204 salvata, 400 formato sbagliato, 429 troppe oggi, 503 database assente. Il gioco non riprova e non avvisa.
  * GET ?dopo=<id>: elenco per l'analisi, solo per la GitHub Action del repository privato (cms/GitHubOidc.php), come conta/totali.php.
