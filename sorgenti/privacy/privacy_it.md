@@ -2,7 +2,7 @@
 
 ### Informativa sulla privacy di Italy Slot Car
 
-Ultimo aggiornamento: 31 dicembre 2026
+Ultimo aggiornamento: 1 gennaio 2027
 
 Italy Slot Car è un gioco di piste elettriche. Oggi si gioca nel browser, su italyslotcar.com; le app per telefoni Android e per il visore Meta Quest 3 sono in arrivo. Questa informativa vale per il sito, per il gioco e per le app, e spiega quali dati usiamo, perché e quali diritti hai. L'abbiamo scritta in modo semplice perché tra i giocatori ci sono anche ragazzi.
 
@@ -40,6 +40,7 @@ Italy Slot Car è un gioco di piste elettriche. Oggi si gioca nel browser, su it
 | La città per cui corri e i punti che le porti nel mese (un punto per ogni giro pulito, al massimo 30 al giorno) | Tu, quando scegli la città, e il gioco mentre corri | Fare la classifica del mese tra le città | Tutti vedono solo i totali di ogni città. Il tuo soprannome non compare |
 | Quanti giri puliti fai ogni settimana nella città della sfida | Il gioco mentre corri | Sommare i giri di tutti per l'impresa comune della settimana | Tutti vedono solo il totale. Il tuo soprannome non compare |
 | Numeri di guida: giri fatti, uscite di strada e giri puliti di fila | Il gioco mentre corri | Mostrarti "Come guidi" nel profilo | Solo tu: restano sul dispositivo |
+| Identificativo casuale per il gioco online | Unity, la prima volta che apri il gioco online | Collegarti agli altri giocatori | Nessun altro giocatore lo vede nel gioco |
 | Dati tecnici di rete, come l'indirizzo IP | Il collegamento a Internet | Far funzionare il collegamento ai server | I fornitori elencati sotto |
 
 Restano solo sul tuo dispositivo, e non ci vengono inviati: impostazioni, lingua, regolazioni dell'officina, piste che costruisci, movimenti della testa e delle mani usati per giocare. Il gioco non usa la fotocamera, il microfono, i contatti o la posizione. Sul visore la vista della stanza è gestita dal sistema del visore e non arriva al gioco.
@@ -56,7 +57,7 @@ Non usiamo i dati per pubblicità o profilazione.
 ### Fornitori che ci aiutano
 
 - **Google Firebase** (Google Ireland Ltd): accesso (anonimo, con email o con Google), invio delle email di conferma e di recupero, database. Il database è in Europa (zona eur3). Il servizio di accesso può trattare dati anche fuori dall'Unione Europea, con le garanzie previste dal GDPR (clausole contrattuali standard e, dove vale, EU-US Data Privacy Framework).
-- **Unity Gaming Services** (Unity Technologies): accesso anonimo per l'online e server che collegano i giocatori durante le gare (Relay). I dati della gara passano dai server solo mentre giochi e noi non li salviamo. Unity può trattare dati anche fuori dall'Unione Europea, con le stesse garanzie.
+- **Unity Gaming Services** (Unity Technologies): il gioco online. Entra in funzione solo quando apri il gioco online o accetti una sfida. Crea un identificativo casuale, salvato sul tuo dispositivo, che non contiene nome, soprannome o email. Tiene l'elenco delle stanze aperte: il nome della stanza contiene il tuo soprannome ("Pista di" + soprannome) e lo vede chiunque apra l'elenco; le sfide tra amici non compaiono. Poi fa passare i dati della gara da un giocatore all'altro (servizio Relay), e per questo riceve il tuo indirizzo IP. Noi non salviamo i dati della gara. Unity conserva i dati personali del collegamento fino a 30 giorni, e l'identificativo casuale finché non viene cancellato. Lavora per nostro conto e può trattare dati anche fuori dall'Unione Europea, con le garanzie previste dal GDPR.
 - **Aruba S.p.A.** (Italia): il server che ospita il sito, il gioco nel browser, i pareri e le iscrizioni alle prove. Come ogni server web può annotare in un registro tecnico l'indirizzo IP, la pagina richiesta e l'ora, per sicurezza e per trovare i guasti. Per fermare gli abusi, conteggi e pareri hanno un limite di invii al giorno: dall'indirizzo IP ricaviamo un codice breve, che non basta a riconoscerti, vale solo per quel giorno e poi viene cancellato.
 - **Google Analytics** (Google Ireland Ltd): le misure di visita, solo se le accetti.
 - **Store da cui scaricherai le app** (Meta Horizon Store, Google Play), quando saranno disponibili: trattano i dati del tuo account con le loro informative, che non dipendono da noi.
@@ -66,7 +67,7 @@ Non usiamo i dati per pubblicità o profilazione.
 - Profilo, progressi e tempi in classifica: finché non li cancelli dal gioco o non ci chiedi di farlo.
 - Email e collegamento a Google: finché non li elimini tu o cancelli il profilo.
 - Codice per unire i dispositivi: 10 minuti.
-- Dati della gara online: solo per la durata della gara.
+- Dati della gara online: solo per la durata della gara. Indirizzo IP e identificativo usati per il collegamento: fino a 30 giorni presso Unity.
 
 ### Ragazzi
 
@@ -78,7 +79,7 @@ Se sei un genitore, puoi chiederci in ogni momento di vedere, correggere o cance
 
 Puoi chiederci di vedere, correggere o cancellare i tuoi dati, di limitarne l'uso, di riceverne una copia e di opporti al loro uso. Il soprannome puoi cambiarlo tu nel gioco.
 
-Per cancellare il profilo: nel gioco, Profilo > Cancella il mio profilo; oppure scrivi a privacy@italyslotcar.com indicando il tuo soprannome; per trovare il profilo ti chiederemo un codice che il gioco ti mostra. Cancelliamo profilo, progressi e tempi in classifica entro 30 giorni. Per togliere solo l'email o il collegamento a Google apri italyslotcar.com/entra/ e scegli "Elimina il mio accesso". "Cancella il mio profilo" toglie anche amici, presenza, giri registrati, il tuo pilota, i punti portati alla tua città, i giri dell'impresa comune e l'invito con cui sei entrato.
+Per eliminare l'account e i tuoi dati segui i passaggi in "Come eliminare l'account di Italy Slot Car", qui sopra.
 
 Puoi anche fare reclamo al Garante per la protezione dei dati personali (www.garanteprivacy.it) o all'autorità del tuo Paese.
 

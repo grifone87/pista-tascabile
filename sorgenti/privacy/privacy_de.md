@@ -2,7 +2,7 @@
 
 ### Datenschutzerklärung für Italy Slot Car
 
-Stand: 31. Dezember 2026
+Stand: 1. Januar 2027
 
 Italy Slot Car ist ein Slotcar-Rennspiel. Heute spielst du es im Browser auf italyslotcar.com; die Apps für Android-Handys und das Headset Meta Quest 3 folgen bald. Diese Erklärung gilt für die Website, das Spiel und die Apps und zeigt, welche Daten wir nutzen, wozu, und welche Rechte du hast. Wir haben sie einfach geschrieben, weil auch junge Menschen bei uns spielen.
 
@@ -40,6 +40,7 @@ Italy Slot Car ist ein Slotcar-Rennspiel. Heute spielst du es im Browser auf ita
 | Die Stadt, für die du fährst, und die Punkte, die du ihr im Monat bringst (ein Punkt pro sauberer Runde, höchstens 30 am Tag) | Du, wenn du die Stadt wählst, und das Spiel, während du fährst | Die Monatswertung der Städte erstellen | Alle sehen nur die Summen jeder Stadt. Dein Spitzname erscheint nicht |
 | Wie viele saubere Runden du jede Woche in der Stadt der Challenge fährst | Das Spiel, während du fährst | Die Runden aller für das gemeinsame Wochenziel zusammenzählen | Alle sehen nur die Summe. Dein Spitzname erscheint nicht |
 | Fahrwerte: gefahrene Runden, Abflüge und saubere Runden am Stück | Das Spiel, während du fährst | Dir im Profil "So fährst du" zeigen | Nur du: Sie bleiben auf deinem Gerät |
+| Zufällige Kennung für das Online-Spiel | Unity, wenn du das Online-Spiel zum ersten Mal öffnest | Dich mit anderen Spielern verbinden | Kein anderer Spieler sieht sie im Spiel |
 | Technische Netzwerkdaten, z. B. IP-Adresse | Deine Internetverbindung | Verbindung zu den Servern | Die unten genannten Dienstleister |
 
 Nur auf deinem Gerät bleiben und werden nicht an uns gesendet: Einstellungen, Sprache, Werkstatt-Einstellungen, selbst gebaute Strecken sowie Kopf- und Handbewegungen zum Spielen. Das Spiel nutzt weder Kamera noch Mikrofon, Kontakte oder Standort. Auf dem Headset wird die Ansicht deines Zimmers vom System des Headsets verarbeitet und erreicht das Spiel nicht.
@@ -56,7 +57,7 @@ Wir nutzen die Daten nicht für Werbung oder Profilbildung.
 ### Dienstleister
 
 - **Google Firebase** (Google Ireland Ltd): Anmeldung (anonym, per E-Mail oder mit Google), Versand der Bestätigungs- und Wiederherstellungs-E-Mails, Datenbank. Die Datenbank liegt in Europa (Region eur3). Der Anmeldedienst kann Daten auch außerhalb der Europäischen Union verarbeiten, mit den von der DSGVO vorgesehenen Garantien (Standardvertragsklauseln und, wo anwendbar, EU-US Data Privacy Framework).
-- **Unity Gaming Services** (Unity Technologies): anonyme Anmeldung für das Online-Spiel und Server, die die Spieler während der Rennen verbinden (Relay). Die Renndaten laufen nur während des Spiels über die Server und werden von uns nicht gespeichert. Unity kann Daten auch außerhalb der Europäischen Union verarbeiten, mit denselben Garantien.
+- **Unity Gaming Services** (Unity Technologies): das Online-Spiel. Es startet nur, wenn du das Online-Spiel öffnest oder eine Herausforderung annimmst. Es erzeugt eine zufällige Kennung, die auf deinem Gerät gespeichert wird und weder Namen noch Spitznamen oder E-Mail enthält. Es führt die Liste der offenen Räume: Der Raumname enthält deinen Spitznamen ("Pista di" + Spitzname), und alle, die die Liste öffnen, sehen ihn; Herausforderungen unter Freunden erscheinen dort nicht. Danach leitet es die Renndaten von einem Spieler zum anderen weiter (Dienst Relay) und erhält dafür deine IP-Adresse. Wir speichern die Renndaten nicht. Unity bewahrt die personenbezogenen Daten der Verbindung bis zu 30 Tage auf, die zufällige Kennung, bis sie gelöscht wird. Es arbeitet in unserem Auftrag und kann Daten auch außerhalb der Europäischen Union verarbeiten, mit den von der DSGVO vorgesehenen Garantien.
 - **Aruba S.p.A.** (Italien): der Server für die Website, das Browserspiel, die Rückmeldungen und die Anmeldungen zum Testen. Wie jeder Webserver kann er IP-Adresse, aufgerufene Seite und Uhrzeit in einem technischen Protokoll festhalten, zur Sicherheit und zur Fehlersuche. Gegen Missbrauch gibt es für Zählungen und Meinungen ein Tageslimit: Aus der IP-Adresse leiten wir einen kurzen Code ab, der nicht reicht, um dich zu erkennen, nur an diesem Tag gilt und dann gelöscht wird.
 - **Google Analytics** (Google Ireland Ltd): die Besuchsmessung, nur wenn du sie annimmst.
 - **Die Stores, aus denen du die Apps laden wirst** (Meta Horizon Store, Google Play), sobald sie verfügbar sind: Diese verarbeiten deine Kontodaten nach ihren eigenen Datenschutzerklärungen, auf die wir keinen Einfluss haben.
@@ -66,7 +67,7 @@ Wir nutzen die Daten nicht für Werbung oder Profilbildung.
 - Profil, Fortschritt und Bestenlistenzeiten: bis du sie im Spiel löschst oder uns darum bittest.
 - E-Mail und Google-Verknüpfung: bis du sie entfernst oder dein Profil löschst.
 - Code zum Verbinden von Geräten: 10 Minuten.
-- Daten des Online-Rennens: nur für die Dauer des Rennens.
+- Daten des Online-Rennens: nur für die Dauer des Rennens. IP-Adresse und Kennung für die Verbindung: bis zu 30 Tage bei Unity.
 
 ### Junge Spieler
 
@@ -77,7 +78,7 @@ Als Elternteil kannst du uns jederzeit bitten, die Daten deines Kindes einzusehe
 
 Du kannst Auskunft, Berichtigung oder Löschung deiner Daten verlangen, die Verarbeitung einschränken lassen, eine Kopie erhalten und der Verarbeitung widersprechen. Deinen Spitznamen kannst du im Spiel selbst ändern.
 
-Profil löschen: im Spiel unter Profil > Mein Profil löschen oder per E-Mail an privacy@italyslotcar.com mit deinem Spitznamen; um dein Profil zu finden, bitten wir dich um einen Code, den dir das Spiel anzeigt. Wir löschen Profil, Fortschritt und Bestenlistenzeiten innerhalb von 30 Tagen. Um nur die E-Mail oder die Google-Verknüpfung zu entfernen, öffne italyslotcar.com/entra/ und wähle "Meinen Zugang löschen". "Mein Profil löschen" entfernt auch Freunde, Anwesenheit, aufgezeichnete Runden, deinen Fahrer, die Punkte für deine Stadt, deine Runden für das Wochenziel und die Einladung, über die du gekommen bist.
+Um dein Konto und deine Daten zu löschen, folge den Schritten unter "So löschst du dein Konto bei Italy Slot Car" weiter oben.
 
 Du kannst dich auch bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der Behörde deines Bundeslandes oder in Italien beim Garante per la protezione dei dati personali (www.garanteprivacy.it).
 

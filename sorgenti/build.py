@@ -22,6 +22,7 @@ import avvisami  # noqa: E402
 import misure  # noqa: E402
 import cloudflare  # noqa: E402
 import scarica  # noqa: E402
+import elimina  # noqa: E402
 
 LINGUE = ["it", "en", "de"]
 BOT_AI = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User", "Claude-SearchBot", "PerplexityBot", "Perplexity-User",
@@ -42,6 +43,7 @@ def esc(s):
 # ---------- markdown minimo per la privacy ----------
 def inline(s):
     s = esc(s)
+    s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
     s = re.sub(r"(?<![\w*])\*(.+?)\*(?!\w)", r"<em>\1</em>", s)
     s = re.sub(r"\[([^\]]+)\](?!\()", r'<mark class="da-fare">[\1]</mark>', s)
@@ -105,12 +107,15 @@ def privacy_html(lg):
     # la sezione sui cookie viene da consenso.py (cambia se le misure di visita sono accese) e sta prima di "I tuoi diritti"
     titoli = [m.start() for m in re.finditer(r"^### ", testo, flags=re.M)]
     dove = titoli[-2] if len(titoli) >= 2 else len(testo)
-    testo = testo[:dove] + parere.PRIVACY[lg] + "\n\n" + richiesta.PRIVACY[lg] + "\n\n" + avvisami.PRIVACY[lg] + "\n\n" + (scarica.privacy(sys.modules[__name__], lg) + "\n\n" if scarica.attivo(sys.modules[__name__]) else "") + (misure.PRIVACY[lg] + "\n\n" if CFG.get("misure") else "") + consenso.sezione(lg, CFG.get("ga4")) + "\n" + testo[dove:]
+    testo = testo[:dove] + parere.PRIVACY[lg] + "\n\n" + richiesta.PRIVACY[lg] + "\n\n" + avvisami.PRIVACY[lg] + "\n\n" + (scarica.privacy(sys.modules[__name__], lg) + "\n\n" if scarica.attivo(sys.modules[__name__]) else "") + (misure.PRIVACY[lg] + "\n\n" if CFG.get("misure") else "") + consenso.sezione(lg, CFG.get("ga4")) + "\n\n" + elimina.TESTO[lg] + "\n\n" + testo[dove:]
     testo = re.sub(r"^### ", "## ", testo, flags=re.M)
     corpo = md(testo)
     titolo_cookie = md(consenso.BASE[lg].split("\n")[0].replace("### ", "## ")).strip()
     assert titolo_cookie in corpo, titolo_cookie
     corpo = corpo.replace(titolo_cookie, titolo_cookie.replace("<h2>", '<h2 id="cookie">', 1), 1)
+    tit = md(elimina.TESTO[lg].split("\n")[0].replace("### ", "## ")).strip()
+    assert tit in corpo, tit
+    corpo = corpo.replace(tit, tit.replace("<h2>", '<h2 id="elimina-account">', 1), 1)
     for ancora, modulo in (("pareri", parere), ("citta", richiesta), ("avvisami", avvisami)) + ((("misure", misure),) if CFG.get("misure") else ()):
         tit = md(modulo.PRIVACY[lg].split("\n")[0].replace("### ", "## ")).strip()
         assert tit in corpo, tit
@@ -120,6 +125,7 @@ def privacy_html(lg):
         assert tit in corpo, tit
         corpo = corpo.replace(tit, tit.replace("<h2>", '<h2 id="scarica">', 1), 1)
     corpo = corpo.replace("<h2>", "<h1>", 1).replace("</h2>", "</h1>", 1)
+    corpo = corpo.replace("</h1>", f'</h1>\n<p class="avviso"><a href="#elimina-account">{esc(elimina.BOX[lg])}</a></p>', 1)
     return avviso + corpo
 
 

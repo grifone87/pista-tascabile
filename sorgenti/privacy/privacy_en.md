@@ -2,7 +2,7 @@
 
 ### Italy Slot Car Privacy Policy
 
-Last updated: 31 December 2026
+Last updated: 1 January 2027
 
 Italy Slot Car is a slot car racing game. Today you play it in the browser, at italyslotcar.com; the apps for Android phones and the Meta Quest 3 headset are coming soon. This policy covers the website, the game and the apps, and explains what data we use, why, and what your rights are. We wrote it in plain language because some of our players are young people.
 
@@ -40,6 +40,7 @@ Italy Slot Car is a slot car racing game. Today you play it in the browser, at i
 | The city you race for and the points you bring it this month (one point per clean lap, 30 a day at most) | You, when you choose the city, and the game while you race | Building the monthly ranking of the cities | Everyone sees only each city's totals. Your nickname is not shown |
 | How many clean laps you drive each week in the challenge city | The game while you race | Adding up everyone's laps for the weekly team goal | Everyone sees only the total. Your nickname is not shown |
 | Driving numbers: laps driven, times off track and clean laps in a row | The game while you race | Showing you "How you drive" in your profile | Only you: they stay on your device |
+| Random identifier for online play | Unity, the first time you open online play | Connecting you to other players | No other player sees it in the game |
 | Technical network data, such as your IP address | Your internet connection | Connecting you to the servers | The providers listed below |
 
 These stay on your device only and are not sent to us: settings, language, workshop setups, tracks you build, and the head and hand movements used to play. The game does not use the camera, microphone, contacts or location. On the headset, the view of your room is handled by the headset's system and never reaches the game.
@@ -56,7 +57,7 @@ We do not use data for advertising or profiling.
 ### Providers that help us
 
 - **Google Firebase** (Google Ireland Ltd): sign-in (anonymous, by email or with Google), sending confirmation and recovery emails, and database. The database is in Europe (eur3 region). The sign-in service may process data outside the European Union, with the safeguards required by the GDPR (standard contractual clauses and, where applicable, the EU-US Data Privacy Framework).
-- **Unity Gaming Services** (Unity Technologies): anonymous sign-in for online play and the servers that connect players during races (Relay). Race data only passes through the servers while you play, and we do not store it. Unity may process data outside the European Union, with the same safeguards.
+- **Unity Gaming Services** (Unity Technologies): online play. It starts only when you open online play or accept a challenge. It creates a random identifier, saved on your device, that contains no name, nickname or email. It keeps the list of open rooms: the room name contains your nickname ("Pista di" + nickname) and anyone who opens the list can see it; challenges between friends are not listed. It then passes race data from one player to another (the Relay service), and for this it receives your IP address. We do not store race data. Unity keeps the personal data of the connection for up to 30 days, and the random identifier until it is deleted. It works on our behalf and may process data outside the European Union, with the safeguards required by the GDPR.
 - **Aruba S.p.A.** (Italy): the server that hosts the website, the browser game, the feedback and the test sign-ups. Like any web server, it may record the IP address, the page requested and the time in a technical log, for security and to find faults. To stop abuse, counts and feedback have a daily limit: from the IP address we derive a short code that is not enough to identify you, is valid for that day only and is then deleted.
 - **Google Analytics** (Google Ireland Ltd): visit statistics, only if you accept them.
 - **The stores you will download the apps from** (Meta Horizon Store, Google Play), once they are available: they process your account data under their own privacy policies, which we do not control.
@@ -66,7 +67,7 @@ We do not use data for advertising or profiling.
 - Profile, progress and leaderboard times: until you delete them in the game or ask us to do so.
 - Email and link to Google: until you remove them or delete your profile.
 - Device link code: 10 minutes.
-- Online race data: only for the length of the race.
+- Online race data: only for the length of the race. IP address and identifier used for the connection: up to 30 days at Unity.
 
 ### Young players
 
@@ -77,7 +78,7 @@ If you are a parent, you can ask us at any time to see, correct or delete your c
 
 You can ask us to access, correct or delete your data, to restrict its use, to receive a copy of it and to object to its use. You can change your nickname yourself in the game.
 
-To delete your profile: in the game, Profile > Delete my profile; or write to privacy@italyslotcar.com with your nickname; to find your profile we will ask for a code that the game shows you. We delete your profile, progress and leaderboard times within 30 days. To remove only your email or the link to Google, open italyslotcar.com/entra/ and choose "Delete my sign-in". "Delete my profile" also removes your friends, presence, recorded laps, your driver, the points you brought your city, your laps for the weekly team goal and the invite you joined with.
+To delete your account and your data, follow the steps in "How to delete your Italy Slot Car account" above.
 
 You can also lodge a complaint with your national data protection authority (in Italy, the Garante per la protezione dei dati personali, www.garanteprivacy.it).
 
