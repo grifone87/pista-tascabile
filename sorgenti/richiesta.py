@@ -102,15 +102,15 @@ PRIVACY = {
 
 Nella pagina "Richiedi la tua città" scrivi il nome di una città. Salviamo il nome che hai scritto, il giorno e la lingua della pagina. Non chiediamo nome né email e insieme alla richiesta non registriamo l'indirizzo IP: per questo non possiamo sapere chi l'ha mandata. Come per i conteggi e i pareri, c'è un limite di invii al giorno. Le richieste servono a scegliere le prossime città e si cancellano dopo 24 mesi.
 
-Se sei iscritto, nel gioco puoi anche votare la prossima città fra quelle in elenco. Il nostro server aggiunge uno al totale di quella città, diviso per giorno e lingua, e non salva chi ha votato. Che hai già votato lo ricorda solo il tuo browser. Anche questi totali si cancellano dopo 24 mesi.""",
+Se sei iscritto, nel gioco puoi anche votare la prossima città fra quelle in elenco. Il nostro server aggiunge uno al totale di quella città, diviso per giorno e lingua, e non salva chi ha votato. Che hai già votato lo ricorda solo il tuo dispositivo. Anche questi totali si cancellano dopo 24 mesi.""",
     "en": """### The cities you request
 
 On the "Request your city" page you write the name of a city. We store the name you wrote, the day and the language of the page. We ask for no name or email, and we do not record the IP address with your request, so we cannot tell who sent it. As with counts and feedback, there is a daily limit on how many you can send. Requests help us choose the next cities and are deleted after 24 months.
 
-If you have signed up, you can also vote in the game for the next city from a list. Our server adds one to that city's total, split by day and language, and does not store who voted. Only your browser remembers that you have voted. These totals are deleted after 24 months too.""",
+If you have signed up, you can also vote in the game for the next city from a list. Our server adds one to that city's total, split by day and language, and does not store who voted. Only your device remembers that you have voted. These totals are deleted after 24 months too.""",
     "de": """### Die Städte, die du dir wünschst
 
 Auf der Seite "Wunschstadt vorschlagen" schreibst du den Namen einer Stadt. Wir speichern den Namen, den Tag und die Sprache der Seite. Wir fragen weder nach deinem Namen noch nach deiner E-Mail und speichern zum Wunsch keine IP-Adresse: Deshalb können wir nicht wissen, wer ihn geschickt hat. Wie bei Zählungen und Meinungen gibt es ein Tageslimit. Die Wünsche helfen uns, die nächsten Städte auszuwählen, und werden nach 24 Monaten gelöscht.
 
-Wenn du angemeldet bist, kannst du im Spiel auch aus einer Liste für die nächste Stadt stimmen. Unser Server erhöht die Summe dieser Stadt um eins, getrennt nach Tag und Sprache, und speichert nicht, wer abgestimmt hat. Dass du schon abgestimmt hast, merkt sich nur dein Browser. Auch diese Summen werden nach 24 Monaten gelöscht.""",
+Wenn du angemeldet bist, kannst du im Spiel auch aus einer Liste für die nächste Stadt stimmen. Unser Server erhöht die Summe dieser Stadt um eins, getrennt nach Tag und Sprache, und speichert nicht, wer abgestimmt hat. Dass du schon abgestimmt hast, merkt sich nur dein Gerät. Auch diese Summen werden nach 24 Monaten gelöscht.""",
 }
