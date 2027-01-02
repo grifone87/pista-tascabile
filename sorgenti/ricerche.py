@@ -213,7 +213,7 @@ def pagina_gioco(B, lg):
         '<body id="top">', B.barra(lg, "__PAG__", home=False), f"""
 <main>
 <section class="hero hero-basso">
-  {B.figura('sestri-alto', B.t('img_sestri-alto', lg), 'hero-img', True, 'eager')}
+  {B.figura('italia-pista', B.t('img_italia-pista', lg), 'hero-img', True, 'eager')}
   <div class="hero-velo"></div>
   <div class="contenitore hero-in">
     <h1>{esc(d["h1"])}</h1>

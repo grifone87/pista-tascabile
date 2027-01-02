@@ -148,8 +148,8 @@ def loc(nome, lg):
 
 def figura(nome, alt, cls="", grande=True, carica="lazy"):
     # misure vere: riga a due colonne fino a 632 px, galleria fino a 593 px
-    return (f'<img class="{cls}" src="../assets/img/{nome}-1600.webp?i=4" '
-            f'srcset="../assets/img/{nome}-800.webp?i=4 800w, ../assets/img/{nome}-1280.webp?i=4 1280w, ../assets/img/{nome}-1600.webp?i=4 1600w" '
+    return (f'<img class="{cls}" src="../assets/img/{nome}-1600.webp?i=5" '
+            f'srcset="../assets/img/{nome}-800.webp?i=5 800w, ../assets/img/{nome}-1280.webp?i=5 1280w, ../assets/img/{nome}-1600.webp?i=5 1600w" '
             f'sizes="{"100vw" if carica == "eager" else "(max-width: 900px) 100vw, (max-width: 1340px) 47vw, 632px" if grande else "(max-width: 700px) 100vw, (max-width: 1200px) 33vw, 400px"}" '
             f'alt="{esc(alt)}" loading="{carica}"{' fetchpriority="high"' if carica == "eager" else ""} decoding="async">')
 
@@ -191,7 +191,7 @@ def head(lg, titolo, descr, pagina, extra=""):
   <meta property="og:locale" content="{OG_LOCALE[lg]}">
   <meta property="og:title" content="{esc(titolo)}">
   <meta property="og:description" content="{esc(descr)}">
-  <meta property="og:image" content="{ass('assets/img/og.jpg')}">
+  <meta property="og:image" content="{ass('assets/img/og.jpg?i=5')}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -336,8 +336,8 @@ def pagina_telefono(lg):
 
 
 # ---------- pagina principale ----------
-VETRINA = [("vm", "menu-italia"), ("v1", "sestri-baia"), ("v2", "sestri-tv"), ("vs", "scuola-italia"), ("v3", "sestri-mappa"), ("vp", "pilota-crea"), ("v4", "noto-strada"), ("v5", "verona-alto")]
-GALLERIA = ["sestri-lungomare", "sestri-tramonto", "roma-gara", "sestri-basilica", "bologna-portici", "bologna-abitacolo", "sestri-rotonda"]
+VETRINA = [("vm", "menu-italia"), ("v1", "sestri-baia"), ("v2", "sestri-tv"), ("vs", "scuola-italia"), ("v3", "sestri-mappa"), ("vp", "pilota-crea"), ("v4", "noto-strada"), ("v5", "bologna-partenza")]
+GALLERIA = ["bologna-partenza", "sestri-tramonto", "roma-gara", "sestri-basilica", "bologna-portici", "bologna-abitacolo", "sestri-tv"]
 ICONE = {
     "f1": '<path d="M9 5h14v7a7 7 0 0 1-14 0z"/><path d="M9 7H5c0 4 2 6 5 6M23 7h4c0 4-2 6-5 6M16 19v5M11 27h10"/>',
     "f2": '<path d="M20 5a6 6 0 0 0-5.600 8.200L5 22.600 9.400 27l9.400-9.400A6 6 0 0 0 27 12l-4 4-4-1-1-4 4-4a6 6 0 0 0-2-2z"/>',
@@ -431,7 +431,7 @@ def _tutto(lg):
     p.append(f"""
 <main>
 <section class="hero">
-  {figura('sestri-alto', t('img_sestri-alto', lg), 'hero-img', True, 'eager')}
+  {figura('italia-pista', t('img_italia-pista', lg), 'hero-img', True, 'eager')}
   <div class="hero-velo"></div>
   <div class="contenitore hero-in">
     <p class="occhiello">{esc(t('hero_occhiello', lg))}</p>
@@ -468,7 +468,7 @@ def _tutto(lg):
         punti = "".join(f"<li>{SPUNTA}{esc(x)}</li>" for x in t(f"{v}_punti", lg))
         p.append(f"""
   <article class="riga contenitore{' inversa' if k % 2 else ''}">
-    <figure class="riga-img"><a href="../assets/img/{loc(img, lg)}-1600.webp?i=4" data-galleria="v" data-didascalia="{esc(t('img_' + img, lg))}">{figura(loc(img, lg), t('img_' + img, lg))}</a></figure>
+    <figure class="riga-img"><a href="../assets/img/{loc(img, lg)}-1600.webp?i=5" data-galleria="v" data-didascalia="{esc(t('img_' + img, lg))}">{figura(loc(img, lg), t('img_' + img, lg))}</a></figure>
     <div class="riga-testo">
       <p class="occhiello">{esc(t(v + '_occhiello', lg))}</p>
       <h2>{esc(t(v + '_titolo', lg))}</h2>
@@ -497,7 +497,7 @@ def _tutto(lg):
   </div>
 </section>""")
     gal = "".join(
-        f'<a class="g{i}" href="../assets/img/{loc(g, lg)}-1600.webp?i=4" data-galleria="g" data-didascalia="{esc(t("img_" + g, lg))}">{figura(loc(g, lg), "", "", False)}<span>{esc(t("img_" + g, lg))}</span></a>'
+        f'<a class="g{i}" href="../assets/img/{loc(g, lg)}-1600.webp?i=5" data-galleria="g" data-didascalia="{esc(t("img_" + g, lg))}">{figura(loc(g, lg), "", "", False)}<span>{esc(t("img_" + g, lg))}</span></a>'
         for i, g in enumerate(GALLERIA))
     p.append(f"""
 <section class="sezione scura" id="immagini">
@@ -612,7 +612,7 @@ def pagina_sestri(lg):
     extra = f'\n  <script type="application/ld+json">{json.dumps(luogo, ensure_ascii=False)}</script>'
     blocchi = "".join(f"""
   <article class="riga contenitore{' inversa' if k % 2 else ''}">
-    <figure class="riga-img"><a href="../assets/img/{loc(img, lg)}-1600.webp?i=4" data-galleria="s" data-didascalia="{esc(t('img_' + img, lg))}">{figura(loc(img, lg), t('img_' + img, lg))}</a></figure>
+    <figure class="riga-img"><a href="../assets/img/{loc(img, lg)}-1600.webp?i=5" data-galleria="s" data-didascalia="{esc(t('img_' + img, lg))}">{figura(loc(img, lg), t('img_' + img, lg))}</a></figure>
     <div class="riga-testo"><h2>{esc(t(f'ses_s{k + 1}_t', lg))}</h2><p>{esc(t(f'ses_s{k + 1}_d', lg))}</p></div>
   </article>""" for k, img in enumerate(["sestri-mappa", "sestri-basilica", "sestri-lungomare"]))
     return "\n".join([head(lg, t("ses_titolo_pagina", lg), t("ses_descr", lg), f, extra), '<body id="top">', barra(lg, f, home=False), f"""

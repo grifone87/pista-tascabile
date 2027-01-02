@@ -400,6 +400,8 @@ T.update({
               ["Fahrer zum Selbstgestalten, auch per Zufall", "Italien-Pass mit deinen Medaillen", "Freunde per Code, und du forderst sie heraus", "\"So fährst du\" bleibt auf deinem Gerät"]),
  "img_noto-strada": ("In gara a Noto, tra la pietra chiara", "Racing in Noto, among the pale stone", "Rennen in Noto, zwischen hellem Stein"),
  "img_verona-alto": ("Verona dall'alto", "Verona from above", "Verona von oben"),
+ "img_bologna-partenza": ("Due auto al via a Bologna, in piazza Maggiore", "Two cars on the grid in Bologna, Piazza Maggiore", "Zwei Autos am Start in Bologna, Piazza Maggiore"),
+ "img_italia-pista": ("La mappa d'Italia del gioco con la pista che collega le città", "The game map of Italy with the track linking the cities", "Die Italienkarte im Spiel mit der Bahn, die die Städte verbindet"),
  "img_roma-gara": ("In gara a Roma", "Racing in Rome", "Rennen in Rom"),
  "img_bologna-portici": ("Bologna, tra i portici", "Bologna, among the porticoes", "Bologna, zwischen den Arkaden"),
  "img_bologna-abitacolo": ("Vista abitacolo a Bologna", "Cockpit view in Bologna", "Cockpit-Ansicht in Bologna"),

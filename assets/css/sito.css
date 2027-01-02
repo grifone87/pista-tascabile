@@ -91,7 +91,7 @@ p{margin:0 0 1em}
 .riga.inversa .riga-img{order:2}
 .riga-img{margin:0;position:relative;isolation:isolate}
 .riga-img a{display:block;border-radius:var(--raggio);overflow:hidden;box-shadow:0 30px 80px -30px rgba(0,0,0,.9),0 0 0 1px var(--linea)}
-.riga-img img{aspect-ratio:16/10;object-fit:cover;width:100%;transition:transform .5s}
+.riga-img img{aspect-ratio:16/9;object-fit:cover;width:100%;transition:transform .5s}
 .riga-img a:hover img{transform:scale(1.035)}
 .riga-img::after{content:"";position:absolute;left:8%;width:38%;bottom:-16px;height:7px;border-radius:4px;
   background:repeating-linear-gradient(90deg,var(--rosso) 0 16px,#f4f4f4 16px 32px)}
@@ -253,7 +253,7 @@ h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
 .hero-velo{background:
   linear-gradient(180deg,rgba(15,17,19,.88) 0%,rgba(15,17,19,.35) 20%,rgba(15,17,19,0) 42%,rgba(15,17,19,.6) 72%,var(--nero) 100%),
   linear-gradient(90deg,rgba(15,17,19,.9) 0%,rgba(15,17,19,.55) 38%,rgba(15,17,19,.05) 72%)}
-.hero-img{object-position:70% 45%}
+.hero-img{object-position:62% 40%}
 .dove{list-style:none;padding:0;margin:34px 0 0;display:flex;flex-wrap:wrap;gap:10px}
 .dove li{display:flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(15,17,19,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--tenue)}
 .dove li a{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
@@ -336,3 +336,4 @@ h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
 .avvisami{display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;margin-top:28px;margin-bottom:28px;padding:18px 24px;border:1px solid var(--ambra);border-radius:16px;background:rgba(255,194,61,.08)}
 .avvisami div{display:flex;align-items:center;gap:14px;flex:1 1 300px}.avvisami p{margin:0}.avvisami svg{flex:none;width:32px;height:32px;fill:none;stroke:var(--ambra);stroke-width:2}
 @media (max-width:700px){.avvisami{margin-left:16px;margin-right:16px;width:auto}.avvisami .btn{width:100%;justify-content:center}}
+@media (max-width:760px){.hero-velo{background:linear-gradient(180deg,rgba(15,17,19,.8) 0%,rgba(15,17,19,.66) 45%,rgba(15,17,19,.78) 75%,var(--nero) 100%)}}
