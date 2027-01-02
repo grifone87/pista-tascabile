@@ -41,6 +41,20 @@ final class Limite
         return true;
     }
 
+    /**
+     * La richiesta arriva da una pagina del sito o dalle app. Il browser manda sempre Origin con un POST e deve essere il nostro;
+     * le app (Android, Quest) non lo mandano e si riconoscono da "da":"gioco". Chiunque può imitarle: a fermare gli abusi è il limite del giorno.
+     */
+    public static function ammessa(?array $corpo): bool
+    {
+        $o = $_SERVER['HTTP_ORIGIN'] ?? '';
+        if ($o === '') {
+            return ($corpo['da'] ?? '') === 'gioco';
+        }
+        return parse_url($o, PHP_URL_HOST) === parse_url('http://' . ($_SERVER['HTTP_HOST'] ?? ''), PHP_URL_HOST)
+            && !preg_match('/bot|crawl|spider|slurp|preview|monitor|curl|wget/i', $_SERVER['HTTP_USER_AGENT'] ?? 'bot');
+    }
+
     private static function sale(string $f): ?string
     {
         $h = @fopen($f, 'x'); // solo il primo del giorno lo crea

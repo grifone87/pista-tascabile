@@ -5,6 +5,7 @@ declare(strict_types=1);
  * Salva faccina, testo facoltativo, giorno, lingua, dispositivo e provenienza: mai nome, email o indirizzo IP.
  * Dal gioco, in piu': "citta" (chiave di cms/piste.json, con o senza "-nos"), "cosa" (una di Pareri::COSA, facoltativa) e "ver" ("0.87").
  * Con "citta" il voto vale 3 bella, 2 cosi' cosi', 1 da rifare, e il testo si ferma a 300 caratteri.
+ * Le app non mandano Origin: per loro "da":"gioco" è obbligatorio, e "p" ("android" o "quest") dice il dispositivo.
  * Risposte: 204 salvato, 400 campi sbagliati, 422 il testo contiene collegamenti, 429 troppi pareri oggi, 503 database assente.
  */
 require_once __DIR__ . '/../cms/avvio.php';
@@ -23,12 +24,10 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     $esci(405);
 }
 $agente = $_SERVER['HTTP_USER_AGENT'] ?? 'bot';
-$origine = parse_url($_SERVER['HTTP_ORIGIN'] ?? '', PHP_URL_HOST);
-$mio = parse_url('http://' . ($_SERVER['HTTP_HOST'] ?? ''), PHP_URL_HOST);
-if (!$origine || $origine !== $mio || preg_match('/bot|crawl|spider|slurp|preview|monitor|curl|wget/i', $agente)) {
+$d = json_decode((string)file_get_contents('php://input', false, null, 0, 8000), true);
+if (!Limite::ammessa(is_array($d) ? $d : null)) {
     $esci(403);
 }
-$d = json_decode((string)file_get_contents('php://input', false, null, 0, 8000), true);
 $voto = is_array($d) ? ($d['v'] ?? null) : null;
 if (!in_array($voto, [1, 2, 3], true) || !is_string($d['t'] ?? '')) {
     $esci(400);
@@ -62,7 +61,7 @@ if (db() === null) {
 try {
     $esci(Pareri::salva(db(), $voto, $testo, [
         'lingua' => in_array($d['l'] ?? '', cfg('lingue'), true) ? $d['l'] : '',
-        'dispositivo' => preg_match('/Quest|OculusBrowser|Pico/i', $agente) ? 'visore' : (preg_match('/Android|iPhone|iPad|iPod|Mobile/i', $agente) ? 'telefono' : 'computer'),
+        'dispositivo' => ['android' => 'telefono', 'quest' => 'visore'][is_string($d['p'] ?? null) ? $d['p'] : ''] ?? (preg_match('/Quest|OculusBrowser|Pico/i', $agente) ? 'visore' : (preg_match('/Android|iPhone|iPad|iPod|Mobile/i', $agente) ? 'telefono' : 'computer')),
         'da' => ($d['da'] ?? '') === 'gioco' ? 'gioco' : 'sito',
         'citta' => $citta,
         'cosa' => $cosa,

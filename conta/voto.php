@@ -4,6 +4,7 @@ declare(strict_types=1);
  * Voto per la prossima città, mandato dal gioco a chi è iscritto (dalla 0.87).
  * GET: {"voti":{"torino":0,...}} con le città di VotiCitta::CITTA.
  * POST {"citta":"torino","l":"it","da":"gioco","sito":""}: aggiunge uno al totale del giorno, senza salvare chi ha votato.
+ * Le app non mandano Origin: per loro "da":"gioco" è obbligatorio (Limite::ammessa).
  * Risposte al POST: 204 contato, 400 città non in elenco, 429 troppi voti oggi dallo stesso visitatore, 503 database assente.
  */
 require_once __DIR__ . '/../cms/avvio.php';
@@ -24,12 +25,10 @@ if ($metodo !== 'POST' && $metodo !== 'GET') {
 }
 $citta = '';
 if ($metodo === 'POST') {
-    $origine = parse_url($_SERVER['HTTP_ORIGIN'] ?? '', PHP_URL_HOST);
-    $mio = parse_url('http://' . ($_SERVER['HTTP_HOST'] ?? ''), PHP_URL_HOST);
-    if (!$origine || $origine !== $mio || preg_match('/bot|crawl|spider|slurp|preview|monitor|curl|wget/i', $_SERVER['HTTP_USER_AGENT'] ?? 'bot')) {
+    $d = json_decode((string)file_get_contents('php://input', false, null, 0, 1000), true);
+    if (!Limite::ammessa(is_array($d) ? $d : null)) {
         $esci(403);
     }
-    $d = json_decode((string)file_get_contents('php://input', false, null, 0, 1000), true);
     $citta = is_array($d) && is_string($d['citta'] ?? null) ? $d['citta'] : '';
     if (!isset(VotiCitta::CITTA[$citta])) {
         $esci(400);
