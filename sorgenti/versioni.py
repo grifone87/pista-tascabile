@@ -36,6 +36,11 @@ TX = {
 }
 DATE = {"2026-12-26": ("26 dicembre 2026", "26 December 2026", "26. Dezember 2026"), "2026-12-27": ("27 dicembre 2026", "27 December 2026", "27. Dezember 2026"), "2026-12-28": ("28 dicembre 2026", "28 December 2026", "28. Dezember 2026"), "2026-12-29": ("29 dicembre 2026", "29 December 2026", "29. Dezember 2026"), "2026-12-30": ("30 dicembre 2026", "30 December 2026", "30. Dezember 2026"), "2026-12-31": ("31 dicembre 2026", "31 December 2026", "31. Dezember 2026"), "2027-01-01": ("1 gennaio 2027", "1 January 2027", "1. Januar 2027"), "2027-01-02": ("2 gennaio 2027", "2 January 2027", "2. Januar 2027")}
 VERSIONI = [
+    {"n": "0.101", "data": "2027-01-02", "punti": [
+        ("Un primo giro nuovo per chi comincia, con Nonno Gino che ti accompagna a Pisa.", "A new first lap for beginners, with Nonno Gino guiding you around Pisa.", "Eine neue erste Runde für Einsteiger: Nonno Gino begleitet dich durch Pisa."),
+        ("All'arrivo nel gioco trovi un solo tasto, GIOCA, e parti subito.", "When you arrive in the game there is a single PLAY button, and off you go.", "Beim Start gibt es nur eine Taste, SPIELEN, und schon geht es los."),
+        ("Le auto hanno i colori dei loro disegni.", "The cars now have the colours of their drawings.", "Die Autos haben jetzt die Farben ihrer Zeichnungen."),
+    ]},
     {"n": "0.100", "data": "2027-01-02", "punti": [
         ("Dopo ogni gara vedi la piantina della pista con le tue curve, una per una.", "After every race you see a plan of the track with your corners, one by one.", "Nach jedem Rennen siehst du einen Plan der Strecke mit deinen Kurven, eine nach der anderen."),
         ("Poi torna la mappa d'Italia, con la città in cui hai appena corso e la prossima.", "Then the map of Italy comes back, with the city you have just raced in and the next one.", "Danach kommt die Italienkarte zurück, mit der Stadt, in der du gerade gefahren bist, und der nächsten."),
