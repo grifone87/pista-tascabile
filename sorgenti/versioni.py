@@ -36,6 +36,11 @@ TX = {
 }
 DATE = {"2026-12-26": ("26 dicembre 2026", "26 December 2026", "26. Dezember 2026"), "2026-12-27": ("27 dicembre 2026", "27 December 2026", "27. Dezember 2026"), "2026-12-28": ("28 dicembre 2026", "28 December 2026", "28. Dezember 2026"), "2026-12-29": ("29 dicembre 2026", "29 December 2026", "29. Dezember 2026"), "2026-12-30": ("30 dicembre 2026", "30 December 2026", "30. Dezember 2026"), "2026-12-31": ("31 dicembre 2026", "31 December 2026", "31. Dezember 2026"), "2027-01-01": ("1 gennaio 2027", "1 January 2027", "1. Januar 2027"), "2027-01-02": ("2 gennaio 2027", "2 January 2027", "2. Januar 2027")}
 VERSIONI = [
+    {"n": "0.102", "data": "2027-01-02", "punti": [
+        ("Stile nuovo in tutto il gioco: menu, mappa, gara e fine gara.", "A new look for the whole game: menus, map, race and end of race.", "Neuer Look im ganzen Spiel: Menüs, Karte, Rennen und Rennende."),
+        ("La voce Piste apre sempre la mappa d'Italia.", "The Tracks button always opens the map of Italy.", "Der Menüpunkt Strecken öffnet immer die Italienkarte."),
+        ("In pausa c'è il tasto RIPRENDI per tornare subito in gara.", "The pause menu has a RESUME button that takes you straight back to the race.", "In der Pause bringt dich die Taste WEITER sofort zurück ins Rennen."),
+    ]},
     {"n": "0.101", "data": "2027-01-02", "punti": [
         ("Un primo giro nuovo per chi comincia, con Nonno Gino che ti accompagna a Pisa.", "A new first lap for beginners, with Nonno Gino guiding you around Pisa.", "Eine neue erste Runde für Einsteiger: Nonno Gino begleitet dich durch Pisa."),
         ("All'arrivo nel gioco trovi un solo tasto, GIOCA, e parti subito.", "When you arrive in the game there is a single PLAY button, and off you go.", "Beim Start gibt es nur eine Taste, SPIELEN, und schon geht es los."),
