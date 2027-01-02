@@ -9,6 +9,7 @@
     'Le 12 prove seguono la pista, da Sestri a Sirmione': ['The 12 tests follow the track, from Sestri to Sirmione', 'Die 12 Prüfungen folgen der Strecke, von Sestri bis Sirmione'],
     'Una città a settimana, uguale per tutti': ['One city a week, the same for everyone', 'Jede Woche eine Stadt, für alle gleich'],
     'Scegli la città e trova una stanza': ['Choose the city and find a room', 'Wähle die Stadt und finde einen Raum'],
+    'La tua Italia': ['Your Italy', 'Dein Italien'], 'La prossima': ['Next up', 'Als Nächstes'], 'la prossima': ['next up', 'als Nächstes'], 'appena corsa': ['just raced', 'gerade gefahren'], 'Hai corso a': ['You raced in', 'Du bist gefahren in'], 'CORRI!': ['RACE!', 'LOS!'], 'ANCORA': ['AGAIN', 'NOCHMAL'],
     'Riparti da': ['Start again from', 'Weiter in'], 'È la prima volta?': ['First time here?', 'Zum ersten Mal hier?'], 'Giro guidato con Nonno Gino': ['Guided lap with Grandpa Gino', 'Geführte Runde mit Opa Gino'], 'Il gioco sta ancora arrivando: scegli, parte da solo': ['The game is still loading: choose, it starts by itself', 'Das Spiel lädt noch: wähle, es startet von selbst'], 'GUIDAMI': ['GUIDE ME', 'STARTEN'], 'Subito in gara': ['Straight to the race', 'Direkt ins Rennen'], 'La prossima prova': ['Your next test', 'Deine nächste Prüfung'], 'Sfida della settimana': ['Weekly challenge', 'Wochen-Challenge'],
     'Gioca con un amico': ['Play with a friend', 'Spiel mit einem Freund'], 'Crea la stanza e manda il codice': ['Create the room and send the code', 'Erstelle den Raum und schick den Code'],
     'GARA!': ['RACE!', 'RENNEN!'], 'PROVA!': ['TEST!', 'PRÜFUNG!'], 'SFIDA!': ['CHALLENGE!', 'CHALLENGE!'], 'CREA': ['CREATE', 'ERSTELLEN'],
@@ -73,6 +74,9 @@
   const gradi = (s, l) => s.split(/ ed? /).map(x => d(x, l)).join(l ? ' und ' : ' and ');
   // modelli: [espressione, (pezzi, l) => testo]   l: 0 inglese, 1 tedesco
   const P = [
+    [/^(\d+) città su (\d+)$/, (m, l) => [`${m[1]} of ${m[2]} cities`, `${m[1]} von ${m[2]} Städten`][l]],
+    [/^Ancora (.+)$/, (m, l) => [`${d(m[1], l)} again`, `Nochmal ${d(m[1], l)}`][l]],
+    [/^appena corsa · (\d+)°$/, (m, l) => [`just raced · P${m[1]}`, `gerade gefahren · ${m[1]}.`][l]],
     [/^: finisci una gara a (.+), lascia un parere e apri una città a scelta\.$/, (m, l) => [`: finish a race in ${d(m[1], l)}, give feedback and open a city of your choice.`, `: Beende ein Rennen in ${d(m[1], l)}, gib Feedback und öffne eine Stadt deiner Wahl.`][l]],
     [/^: hai già corso a (.+)\. Lascia un parere e apri una città a scelta\.$/, (m, l) => [`: you have already raced in ${d(m[1], l)}. Give feedback and open a city of your choice.`, `: Du bist schon in ${d(m[1], l)} gefahren. Gib Feedback und öffne eine Stadt deiner Wahl.`][l]],
     [/^Due minuti a (.+) per imparare i comandi$/, (m, l) => [`Two minutes in ${d(m[1], l)} to learn the controls`, `Zwei Minuten in ${d(m[1], l)}, um die Steuerung zu lernen`][l]],
