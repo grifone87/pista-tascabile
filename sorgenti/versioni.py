@@ -34,8 +34,13 @@ TX = {
     "piede": ("Browser: Playtest Alpha {v} · Android: in arrivo · Meta Quest 3: in arrivo", "Browser: Playtest Alpha {v} · Android: coming soon · Meta Quest 3: coming soon",
               "Browser: Playtest Alpha {v} · Android: demnächst · Meta Quest 3: demnächst"),
 }
-DATE = {"2026-12-26": ("26 dicembre 2026", "26 December 2026", "26. Dezember 2026"), "2026-12-27": ("27 dicembre 2026", "27 December 2026", "27. Dezember 2026"), "2026-12-28": ("28 dicembre 2026", "28 December 2026", "28. Dezember 2026"), "2026-12-29": ("29 dicembre 2026", "29 December 2026", "29. Dezember 2026"), "2026-12-30": ("30 dicembre 2026", "30 December 2026", "30. Dezember 2026"), "2026-12-31": ("31 dicembre 2026", "31 December 2026", "31. Dezember 2026"), "2027-01-01": ("1 gennaio 2027", "1 January 2027", "1. Januar 2027")}
+DATE = {"2026-12-26": ("26 dicembre 2026", "26 December 2026", "26. Dezember 2026"), "2026-12-27": ("27 dicembre 2026", "27 December 2026", "27. Dezember 2026"), "2026-12-28": ("28 dicembre 2026", "28 December 2026", "28. Dezember 2026"), "2026-12-29": ("29 dicembre 2026", "29 December 2026", "29. Dezember 2026"), "2026-12-30": ("30 dicembre 2026", "30 December 2026", "30. Dezember 2026"), "2026-12-31": ("31 dicembre 2026", "31 December 2026", "31. Dezember 2026"), "2027-01-01": ("1 gennaio 2027", "1 January 2027", "1. Januar 2027"), "2027-01-02": ("2 gennaio 2027", "2 January 2027", "2. Januar 2027")}
 VERSIONI = [
+    {"n": "0.99", "data": "2027-01-02", "punti": [
+        ("Nonno Gino commenta la gara con le sue frasi, scritte sullo schermo mentre corri.", "Nonno Gino comments on the race with his own lines, shown on screen while you drive.", "Nonno Gino kommentiert das Rennen mit seinen Sprüchen, die beim Fahren auf dem Bildschirm stehen."),
+        ("In curva ricevi un voto su come sei entrato.", "In the corners you get a rating for how you entered.", "In den Kurven bekommst du eine Note dafür, wie du hineingefahren bist."),
+        ("Opzioni riordinate e rumore del motore meno forte.", "Tidier options and a quieter engine sound.", "Aufgeräumte Optionen und ein leiseres Motorgeräusch."),
+    ]},
     {"n": "0.97", "data": "2027-01-01", "punti": [
         ("Garage rifatto come un banco da lavoro, con quattro schede: Modelli, Assetto, Officina e Carrozzeria.", "The garage is now a workbench with four sections: cars, setup, workshop and bodywork.", "Die Garage ist jetzt eine Werkbank mit vier Bereichen: Modelle, Abstimmung, Werkstatt und Karosserie."),
         ("84 oggetti da collezione ridisegnati in 3D.", "84 collectables redrawn in 3D.", "84 Sammelobjekte in 3D neu gestaltet."),
