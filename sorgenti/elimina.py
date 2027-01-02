@@ -22,7 +22,7 @@ Cancelliamo tutto entro 30 giorni dalla richiesta e ti rispondiamo quando è fat
 
 **Cosa cancelliamo:** profilo e soprannome, email e collegamento a Google, progressi e Spazzole, tempi in classifica, giri registrati, amici, presenza, il tuo pilota, i punti portati alla tua città, i giri dell'impresa comune e l'invito con cui sei entrato. Se ce lo chiedi per email togliamo anche la tua iscrizione agli avvisi sulle app. Se cancelli dal gioco, da quegli avvisi ti togli a parte, con il collegamento in fondo a ogni email o scrivendoci.
 
-**Cosa resta:** i totali senza nome, come quante persone hanno giocato in un giorno. Se hai giocato online, resta per al massimo 30 giorni quello che Unity conserva per il collegamento (vedi "Fornitori che ci aiutano") e, finché non lo cancelliamo, un identificativo casuale di Unity che non contiene soprannome o email.
+**Cosa resta:** i totali senza nome, come quante persone hanno giocato in un giorno. Se hai giocato online, resta per al massimo 30 giorni quello che Unity conserva per il collegamento (vedi "Fornitori che ci aiutano"). L'identificativo casuale di Unity si cancella insieme all'account se lo elimini dal gioco, dalla versione 0.101. Se ci scrivi per email può restare, ma non contiene soprannome o email e non possiamo ricollegarlo a te.
 
 Vuoi togliere solo l'email o Google e tenere il profilo? Apri italyslotcar.com/entra/ e scegli "Elimina il mio accesso".""",
 "en": """### How to delete your Italy Slot Car account
@@ -40,7 +40,7 @@ We delete everything within 30 days of your request and reply when it is done.
 
 **What we delete:** your profile and nickname, email and link to Google, progress and Brushes, leaderboard times, recorded laps, friends, presence, your driver, the points you brought your city, your laps for the weekly team goal and the invite you joined with. If you ask by email, we also remove your sign-up for app notices. If you delete from the game, leave those notices separately, with the link at the bottom of every email or by writing to us.
 
-**What stays:** totals without names, such as how many people played on a day. If you played online, what Unity keeps for the connection stays for up to 30 days (see "Providers that help us") and, until we delete it, so does a random Unity identifier that contains no nickname or email.
+**What stays:** totals without names, such as how many people played on a day. If you played online, what Unity keeps for the connection stays for up to 30 days (see "Providers that help us"). The random Unity identifier is deleted together with your account if you delete it in the game, from version 0.101. If you ask by email it may stay, but it contains no nickname or email and we cannot link it back to you.
 
 Want to remove only your email or Google and keep your profile? Open italyslotcar.com/entra/ and choose "Delete my sign-in".""",
 "de": """### So löschst du dein Konto bei Italy Slot Car
@@ -58,7 +58,7 @@ Wir löschen alles innerhalb von 30 Tagen nach deiner Anfrage und antworten dir,
 
 **Was wir löschen:** Profil und Spitzname, E-Mail und Google-Verknüpfung, Fortschritt und Bürsten, Bestenlistenzeiten, aufgezeichnete Runden, Freunde, Anwesenheit, deinen Fahrer, die Punkte für deine Stadt, deine Runden für das Wochenziel und die Einladung, über die du gekommen bist. Wenn du per E-Mail fragst, entfernen wir auch deine Anmeldung für App-Hinweise. Wenn du im Spiel löschst, meldest du dich davon getrennt ab, über den Link am Ende jeder E-Mail oder indem du uns schreibst.
 
-**Was bleibt:** Summen ohne Namen, zum Beispiel wie viele Menschen an einem Tag gespielt haben. Wenn du online gespielt hast, bleibt höchstens 30 Tage lang, was Unity für die Verbindung speichert (siehe "Dienstleister"), und, bis wir sie löschen, eine zufällige Unity-Kennung, die weder Spitznamen noch E-Mail enthält.
+**Was bleibt:** Summen ohne Namen, zum Beispiel wie viele Menschen an einem Tag gespielt haben. Wenn du online gespielt hast, bleibt höchstens 30 Tage lang, was Unity für die Verbindung speichert (siehe "Dienstleister"). Die zufällige Unity-Kennung wird ab Version 0.101 zusammen mit dem Konto gelöscht, wenn du es im Spiel löschst. Wenn du per E-Mail fragst, kann sie bleiben, sie enthält aber weder Spitznamen noch E-Mail, und wir können sie dir nicht zuordnen.
 
 Möchtest du nur die E-Mail oder Google entfernen und dein Profil behalten? Öffne italyslotcar.com/entra/ und wähle "Meinen Zugang löschen".""",
 }
